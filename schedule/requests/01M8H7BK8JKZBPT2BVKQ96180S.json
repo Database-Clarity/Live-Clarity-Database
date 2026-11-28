@@ -8,24 +8,24 @@
   "requesterId": 117818418,
   "bodyDigest": "f41ba365ffcfa1438ebbd628fb8392730bd9de6f5cc8131607a86ac2d97cbeda",
   "admissionRevision": 7,
-  "status": "needs_attention",
+  "status": "cancelled",
   "attempt": 1,
-  "updatedAt": "2026-11-28T14:02:09.879Z",
+  "updatedAt": "2026-11-28T14:04:53.547Z",
   "retryable": false,
   "reasons": [
     {
+      "reason": "Conflicting batch save",
       "hash": 3425386926,
       "fields": [
         "compendium"
-      ],
-      "reason": "Conflicting batch save"
+      ]
     },
     {
+      "reason": "Conflicting batch save",
       "hash": 3551326236,
       "fields": [
         "compendium"
-      ],
-      "reason": "Conflicting batch save"
+      ]
     }
   ],
   "workflowUrl": "https://github.com/Database-Clarity/Live-Clarity-Database/actions/workflows/pipeline.yml"
