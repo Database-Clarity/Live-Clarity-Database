@@ -8,7 +8,26 @@
   "requesterId": 117818418,
   "bodyDigest": "329c651f2ebc18b5d2b4e87f6d49cef3d790f47d173763302a3609aaa4e7ffaf",
   "admissionRevision": 10,
-  "status": "pending",
+  "status": "needs_attention",
   "attempt": 1,
-  "updatedAt": "2026-11-28T14:11:12.790Z"
+  "updatedAt": "2026-11-28T14:11:35.600Z",
+  "retryable": false,
+  "reasons": [
+    {
+      "hash": 3425386926,
+      "fields": [
+        "text.en",
+        "compendium"
+      ],
+      "reason": "This field has saved changes that are not published yet; publish them first"
+    },
+    {
+      "hash": 3551326236,
+      "fields": [
+        "compendium"
+      ],
+      "reason": "This field has saved changes that are not published yet; publish them first"
+    }
+  ],
+  "workflowUrl": "https://github.com/Database-Clarity/Live-Clarity-Database/actions/workflows/pipeline.yml"
 }

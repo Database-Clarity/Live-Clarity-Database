@@ -6,9 +6,9 @@
     "login": "StardustD2"
   },
   "createdAt": "2026-11-28T13:36:39.179Z",
-  "revision": 10,
+  "revision": 11,
   "contentRevision": 1,
-  "status": "preparing",
+  "status": "needs_attention",
   "notBefore": "2026-11-28T15:00:00.000Z",
   "zone": "Europe/Budapest",
   "opId": "01M8H7XT2CK883821BZTE9JWMX",
@@ -24,9 +24,9 @@
   },
   "preparedRequestId": null,
   "lastPreparationFailure": {
-    "requestId": "01M8H7BK8JKZBPT2BVKQ96180S",
-    "at": "2026-11-28T14:02:09.879Z",
-    "reason": "Conflicting batch save"
+    "requestId": "01M8H7XT2CK883821BZTE9JWMX",
+    "at": "2026-11-28T14:11:35.600Z",
+    "reason": "This field has saved changes that are not published yet; publish them first"
   },
   "events": [
     {
@@ -131,6 +131,16 @@
       },
       "action": "request",
       "revision": 10,
+      "contentRevision": 1
+    },
+    {
+      "at": "2026-11-28T14:11:35.600Z",
+      "by": {
+        "id": 117818418,
+        "login": "StardustD2"
+      },
+      "action": "preparation_failed",
+      "revision": 11,
       "contentRevision": 1
     }
   ]
