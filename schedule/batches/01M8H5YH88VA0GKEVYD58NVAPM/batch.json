@@ -6,16 +6,22 @@
     "login": "StardustD2"
   },
   "createdAt": "2026-11-28T13:36:39.179Z",
-  "revision": 9,
+  "revision": 10,
   "contentRevision": 1,
-  "status": "draft",
-  "notBefore": null,
-  "zone": null,
-  "opId": null,
+  "status": "preparing",
+  "notBefore": "2026-11-28T15:00:00.000Z",
+  "zone": "Europe/Budapest",
+  "opId": "01M8H7XT2CK883821BZTE9JWMX",
   "scheduledContentRevision": null,
   "claim": null,
   "result": null,
-  "preparation": null,
+  "preparation": {
+    "requestId": "01M8H7XT2CK883821BZTE9JWMX",
+    "kind": "schedule",
+    "returnStatus": "scheduled",
+    "requestedAt": "2026-11-28T14:11:12.790Z",
+    "attempt": 1
+  },
   "preparedRequestId": null,
   "lastPreparationFailure": {
     "requestId": "01M8H7BK8JKZBPT2BVKQ96180S",
@@ -115,6 +121,16 @@
       },
       "action": "unschedule",
       "revision": 9,
+      "contentRevision": 1
+    },
+    {
+      "at": "2026-11-28T14:11:12.790Z",
+      "by": {
+        "id": 117818418,
+        "login": "StardustD2"
+      },
+      "action": "request",
+      "revision": 10,
       "contentRevision": 1
     }
   ]
