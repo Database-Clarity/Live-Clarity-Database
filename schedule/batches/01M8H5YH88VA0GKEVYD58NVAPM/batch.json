@@ -6,9 +6,9 @@
     "login": "StardustD2"
   },
   "createdAt": "2026-11-28T13:36:39.179Z",
-  "revision": 4,
+  "revision": 5,
   "contentRevision": 1,
-  "status": "preparing",
+  "status": "needs_attention",
   "notBefore": "2026-11-28T15:00:00.000Z",
   "zone": "Europe/Budapest",
   "opId": "01M8H79AF7W7AAF1ZGDJ6ZB8ZC",
@@ -23,6 +23,11 @@
     "attempt": 1
   },
   "preparedRequestId": null,
+  "lastPreparationFailure": {
+    "requestId": "01M8H79AF7W7AAF1ZGDJ6ZB8ZC",
+    "at": "2026-11-28T14:00:24.962Z",
+    "reason": "This field has saved changes that are not published yet; publish them first"
+  },
   "events": [
     {
       "at": "2026-11-28T13:36:39.179Z",
@@ -66,6 +71,16 @@
       },
       "action": "request",
       "revision": 4,
+      "contentRevision": 1
+    },
+    {
+      "at": "2026-11-28T14:00:24.962Z",
+      "by": {
+        "id": 117818418,
+        "login": "StardustD2"
+      },
+      "action": "preparation_failed",
+      "revision": 5,
       "contentRevision": 1
     }
   ]
