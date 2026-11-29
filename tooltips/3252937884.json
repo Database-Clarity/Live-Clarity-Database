@@ -1,27 +1,28 @@
 {
-  "associated": [],
   "hash": 3252937884,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1766262788278,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Picking up an Ammo Brick causes the next shot fired to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to <enhanced/><pve #pve /> <pvp [#pvp] /> Kinetic Damage and Exhausting targets in 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nenhanced (\n<enhanced/> Increases Sticky Bomb damage.\n)\n\nvar pve = ?\nvar pvp = ?\n\nenhanced (\nvar pve = 410\nvar pvp = ?\n)",
-      "updatedAt": "2025-12-20T20:33:08.278Z",
-      "updatedBy": "Stardust"
+      "text": "Picking up an Ammo Brick chambers a round from thin air and causes your next shot to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to <pve (varying) /> <enhanced/><pvp [${70+#d}] /> <kinetic Kinetic /> damage and Exhausting targets in a 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nBase damage dealt against PvE Combatants:\n• Hand Cannons and Scout Rifles: {{766}{843}}\n• Sniper Rifles: {{1044}{1149}}\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] /> and count as <kinetic Kinetic /> weapon damage.\n\nenhanced (\nvar d = 7\n<enhanced/> Increases Sticky Bomb damage.\n)",
+      "updatedAt": "2026-11-29T23:54:03.530Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          5,
+          6,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "next": 12,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Adhesive Ordnance",
@@ -281,6 +282,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-11-29T23:54:03.532Z"
+  },
+  "bungieSnapshot": {
+    "description": "Collecting ammo loads an explosive round that adheres to surfaces, detonates shortly after impact, and applies exhaust.",
+    "snapshotAt": "2026-11-29T23:54:03.531Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1766262788278,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }
