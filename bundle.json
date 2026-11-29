@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "0f27232cf7010bdda1f53b68d25ab9184abe86e2",
-  "generatedAt": "2026-11-29T06:25:55.708Z",
+  "sourceCommit": "a3cd13b7d6456f79f9df56f90ce771951e0edba6",
+  "generatedAt": "2026-11-29T06:58:15.547Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -18409,7 +18409,7 @@
       "hash": 122204356,
       "text": {
         "en": {
-          "text": "import main from 3252937884\n\nvar pve = 410\nvar pvp = ?",
+          "text": "import main from 3252937884",
           "updatedAt": "2025-12-20T20:33:41.041Z",
           "updatedBy": "Stardust"
         }
@@ -111672,7 +111672,7 @@
       "hash": 843406310,
       "text": {
         "en": {
-          "text": "//Enhanced Version\nKilling an <link Elite or higher-ranked Combatant [#CombatantClassifications] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-element matching damage (varying by archetype) in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. \n\n<enhanced/> Insectoid robot damage is increased by ?%",
+          "text": "import main from 3018257738",
           "updatedAt": "2026-07-21T18:22:44.500Z",
           "updatedBy": "Hawkmoona"
         }
@@ -389819,7 +389819,7 @@
       "hash": 3018257738,
       "text": {
         "en": {
-          "text": "//Non-Enhanced\nKilling an <link Elite or higher-ranked Combatant [#CombatantClassifications] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-element matching damage (varying by archetype) in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. ",
+          "text": "//Non-Enhanced\nKilling an <link Elite or higher-ranked Combatant [#CombatantClassifications] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-element matching damage (varying by archetype) in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. \n\nenhanced (\n//Enhanced Version\n<enhanced/> Insectoid robot damage is increased by ?%\n)",
           "updatedAt": "2026-07-21T18:22:53.455Z",
           "updatedBy": "Hawkmoona"
         }
@@ -415985,7 +415985,7 @@
       "hash": 3252937884,
       "text": {
         "en": {
-          "text": "Picking up an Ammo Brick causes the next shot fired to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to <enhanced/><pve #pve /> <pvp [#pvp] /> Kinetic Damage and Exhausting targets in 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nenhanced (\n<enhanced/> Increases Sticky Bomb damage.\n)\n\nvar pve = ?\nvar pvp = ?",
+          "text": "Picking up an Ammo Brick causes the next shot fired to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to <enhanced/><pve #pve /> <pvp [#pvp] /> Kinetic Damage and Exhausting targets in 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nenhanced (\n<enhanced/> Increases Sticky Bomb damage.\n)\n\nvar pve = ?\nvar pvp = ?\n\nenhanced (\nvar pve = 410\nvar pvp = ?\n)",
           "updatedAt": "2025-12-20T20:33:08.278Z",
           "updatedBy": "Stardust"
         }
@@ -553062,6 +553062,31 @@
         }
       }
     },
+    "3018257738": {
+      "hash": 3018257738,
+      "text": {
+        "en": {
+          "text": "//Non-Enhanced\nKilling an <link Elite or higher-ranked Combatant [#CombatantClassifications] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-element matching damage (varying by archetype) in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. ",
+          "updatedAt": "2026-07-21T18:22:53.455Z",
+          "updatedBy": "Hawkmoona"
+        }
+      },
+      "associated": [],
+      "legacy": {
+        "uploadedBy": "Hawkmoona",
+        "lastUpload": 1784660455134,
+        "inLiveDatabase": true,
+        "uploadToLive": false,
+        "updateTracker": {
+          "descriptions": {
+            "en": {
+              "lastUpdate": 1784658173455,
+              "updatedBy": "Hawkmoona"
+            }
+          }
+        }
+      }
+    },
     "3024601835": {
       "hash": 3024601835,
       "text": {
@@ -556126,15 +556151,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "214ad0a3d845eeb9f3ae9fed85bc2e1404274da7",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
