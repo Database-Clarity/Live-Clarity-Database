@@ -198,7 +198,7 @@ function putProp(target, key, value2) {
   else
     target[key] = value2;
 }
-function mirrorShape(target, source, keys, wrap) {
+function mirrorShape(target, source, keys, wrap2) {
   const raw = sourceShape(source);
   for (const key of keys) {
     const desc = Object.getOwnPropertyDescriptor(raw, key);
@@ -207,10 +207,10 @@ function mirrorShape(target, source, keys, wrap) {
     if (desc.get) {
       deferProp(target, key, () => {
         const value2 = source._zod.def.shape[key];
-        return wrap ? wrap(value2, key) : value2;
+        return wrap2 ? wrap2(value2, key) : value2;
       });
     } else
-      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+      putProp(target, key, wrap2 ? wrap2(desc.value, key) : desc.value);
   }
 }
 function mirrorProps(target, source) {
@@ -21233,7 +21233,7 @@ function markersPair(parts) {
   }
   return !open2;
 }
-function spans(line, titles) {
+function spans(line, titles, groupInlinePvp = false) {
   const parts = markupInlineParts(line, "preview").map((part) => part.text);
   const tinting = parts.length > 1 && markersPair(parts);
   let tint;
@@ -21263,7 +21263,7 @@ function spans(line, titles) {
     }
     const text = part.replace(elementTextMarkers, "");
     if (!text) continue;
-    for (const span2 of lineSpans(text, titles)) {
+    for (const span2 of lineSpans(text, titles, groupInlinePvp)) {
       if (tint && span2.text !== void 0 && !span2.classNames) {
         const spaces = lead >= 0 ? out.splice(lead).map((s) => s.text).join("") : "";
         lead = -1;
@@ -21279,16 +21279,18 @@ function spans(line, titles) {
   }
   return out;
 }
-function lineSpans(text, titles) {
+function lineSpans(text, titles, groupInlinePvp) {
   if (text === "\u{1F845}") return [{ text, classNames: ["enhancedArrow"] }];
   const wrapper2 = text.match(/<\w+/)?.[0].slice(1);
   if (wrapper2 === void 0) return [{ text }];
   if ([...parserColors, "background", "bold"].includes(wrapper2)) {
     const inner = text.replace(new RegExp(`^<${wrapper2} | />$`, "g"), "");
-    if (inner.includes("<arrow/>"))
+    if (inner.includes("<arrow/>")) {
+      const pvpTag = groupInlinePvp && wrapper2 === "pvp" ? /* @__PURE__ */ Symbol() : void 0;
       return inner.split(/(<arrow\/>)/).filter(Boolean).map(
-        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"] } : { text: part, classNames: [wrapper2] }
+        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...pvpTag ? { pvpTag } : {} } : { text: part, classNames: [wrapper2], ...pvpTag ? { pvpTag } : {} }
       );
+    }
     return [{ text: text.replace(new RegExp(`<${wrapper2} | />`, "g"), ""), classNames: [wrapper2] }];
   }
   if ([...markupIcons, ...markupEmpty].includes(wrapper2)) return [{ classNames: [wrapper2] }];
@@ -21329,7 +21331,7 @@ function tableRow(line, titles) {
     })
   };
 }
-function parseLines(text, titles) {
+function parseLines(text, titles, groupInlinePvp = false) {
   const blocks = weaponSectionHeadings(text).match(/(< table [^]+?\n<\$>\n?)|(.+\n?|\n)/g) ?? [];
   return blocks.flatMap((block) => {
     block = block.trimEnd();
@@ -21350,7 +21352,11 @@ function parseLines(text, titles) {
     return [
       {
         classNames,
-        linesContent: spans(trimMarked(cleanLine, !block.includes("<breakSpaces/>")), titles)
+        linesContent: spans(
+          trimMarked(cleanLine, !block.includes("<breakSpaces/>")),
+          titles,
+          groupInlinePvp
+        )
       }
     ];
   });
@@ -23138,9 +23144,12 @@ function parseWith(text, globals, lower2, numbered = false, indexed = false) {
         diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
       }
     }
-    titles[name] = parseLines(format(tidy(body)), {});
+    titles[name] = parseLines(format(tidy(body)), {}, globals.groupInlinePvp);
   }
-  return { lines: parseLines(format(tidy(prepared.text)), titles), diagnostics };
+  return {
+    lines: parseLines(format(tidy(prepared.text)), titles, globals.groupInlinePvp),
+    diagnostics
+  };
 }
 
 // packages/core/src/markup/index.ts
@@ -26200,8 +26209,9 @@ function buildAllLegacy(input2, previousVersions, options = {}) {
 var configSchemaVersion = 1;
 var configurableFormatVersion = 2;
 var supportedFormatVersions = [1, configurableFormatVersion];
-var currentFileFormatVersion = (preset, version2) => version2 === 1 && styles.some((style) => style === preset) ? configurableFormatVersion : version2;
-var styles = ["structured", "markdown", "discord", "plain"];
+var currentFileFormatVersion = (preset, version2) => version2 === 1 && (preset === "discord" || styles.some((style) => style === preset)) ? configurableFormatVersion : version2;
+var styles = ["structured", "markdown", "plain"];
+var currentStyle = (preset) => preset === "discord" ? "markdown" : preset;
 var shapes = ["lines", "text"];
 var exportLanguages = [
   "en",
@@ -26246,16 +26256,16 @@ var iconSymbols = [
   "titan",
   "warlock"
 ];
+var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
 var symbolIds = [
-  ...iconSymbols,
-  "arrow",
-  "enhancedArrow",
+  ...glyphSymbols,
   "bold",
   "exotic",
   "pve",
   "pvp",
   "elementText"
 ];
+var isGlyphSymbol = (name) => glyphSymbols.includes(name);
 var configLimits = {
   files: 3,
   /** Active files plus retained entries (spec section 3, "Workload bounds"). */
@@ -26288,6 +26298,40 @@ function fileUrls(projectId, file2) {
 // packages/export/src/v2/compile.ts
 init_braces();
 
+// packages/export/src/v2/categories.ts
+var isSandboxItem = (item) => item.definitionType === "DestinySandboxPerkDefinition" || isSetBonusType(item.categoryId);
+function categoryAvailability(catalog, perks) {
+  const result = new Map(
+    catalog.categories.map(({ id }) => [
+      id,
+      { id, inventoryItems: false, sandboxPerks: false, empty: true }
+    ])
+  );
+  for (const item of Object.values(catalog.items)) {
+    if (!item) continue;
+    const category = result.get(item.categoryId);
+    if (!category) continue;
+    if (isSandboxItem(item)) category.sandboxPerks = true;
+    else {
+      category.inventoryItems = true;
+      if (item.sandboxPerkHashes?.length) category.sandboxPerks = true;
+    }
+  }
+  for (const [hash2, raw] of Object.entries(perks)) {
+    if (Number(hash2) < 50) continue;
+    const alias = isAliasStub(raw) ? raw : void 0;
+    const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
+    const item = catalog.items[owner];
+    if (!item) continue;
+    const category = result.get(item.categoryId);
+    if (!category) continue;
+    if (alias?.aliasKind === "sandbox") category.sandboxPerks = true;
+    const source = alias ? perks[alias.aliasOf] : raw;
+    if (source && !isAliasStub(source) && source.editor.en?.main.trim()) category.empty = false;
+  }
+  return [...result.values()];
+}
+
 // packages/export/src/v2/transform.ts
 init_elementTags();
 var emptyNotes = () => ({
@@ -26310,6 +26354,51 @@ var unique = (names) => [
     (names ?? []).filter((name) => typeof name === "string").map((name) => name === "yellow" ? "exotic" : name)
   )
 ];
+var replaceArrow = { mode: "replace", text: "\u2192" };
+var glyphText = (rule) => rule.text ?? (rule.before ?? "") + (rule.after ?? "");
+function rebracket(parts, rule) {
+  let first = 0;
+  const leadingArrow = parts[0]?.classNames?.includes("enhancedArrow");
+  if (leadingArrow) {
+    first++;
+    while (parts[first]?.text?.trim() === "") first++;
+  }
+  const last = parts.length - 1;
+  const start = parts[first]?.text;
+  const end = parts[last]?.text;
+  if (start === void 0 || end === void 0) return void 0;
+  const prefix = leadingArrow ? /^\s*/ : /^🡅\s*/;
+  const offset = prefix.exec(start)?.[0].length ?? 0;
+  if (start[offset] !== "[" || !end.endsWith("]")) return void 0;
+  const open2 = (rule.before ?? "") + (rule.open ?? "[");
+  const close = (rule.close ?? "]") + (rule.after ?? "");
+  const leading = start.slice(0, offset) + open2;
+  const result = [...parts];
+  if (first === last) {
+    result[first] = { ...parts[first], text: leading + start.slice(offset + 1, -1) + close };
+  } else {
+    result[first] = { ...parts[first], text: leading + start.slice(offset + 1) };
+    result[last] = { ...parts[last], text: end.slice(0, -1) + close };
+  }
+  return result;
+}
+function inlinePvpBrackets(parts, rule) {
+  const result = [];
+  for (let first = 0; first < parts.length; first++) {
+    const part = parts[first];
+    if (!part.classNames?.includes("pvp")) {
+      result.push(part);
+      continue;
+    }
+    let last = first;
+    const tag = part.pvpTag;
+    while (tag && parts[last + 1]?.pvpTag === tag) last++;
+    const run = parts.slice(first, last + 1);
+    result.push(...rebracket(run, rule) ?? run);
+    first = last;
+  }
+  return result;
+}
 function span(input2, context) {
   const { format, shape } = context;
   const text = input2.text ?? "";
@@ -26347,12 +26436,14 @@ function span(input2, context) {
   }
   let out = input2.text === void 0 ? {} : { text };
   for (const name of names) {
-    const rule = name === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? { mode: "replace", before: "\u2192", after: "" } : ruleFor(name, format, context.notes);
+    const rule = name === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? replaceArrow : ruleFor(name, format, context.notes);
     if (rule?.mode === "keep" && shape === "lines") {
       out = { ...out, classNames: [...out.classNames ?? [], name] };
     } else if (rule?.mode === "replace") {
-      const inner = name === "enhancedArrow" ? "" : out.text ?? "";
-      out = { ...out, text: `${rule.before}${inner}${rule.after}` };
+      out = {
+        ...out,
+        text: isGlyphSymbol(name) ? glyphText(rule) : (rule.before ?? "") + (out.text ?? "") + (rule.after ?? "")
+      };
     } else if (name === "enhancedArrow") {
       out = { ...out };
       delete out.text;
@@ -26386,7 +26477,12 @@ function lines(input2, context) {
       continue;
     }
     let parts = line.linesContent ?? [];
-    const arrowRule = context.format.symbols.arrow ?? (context.shape === "text" ? { mode: "replace", before: "\u2192", after: "" } : { mode: "keep" });
+    const brackets = context.format.pvpBrackets;
+    if (brackets) {
+      const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
+      parts = wholeLine ?? inlinePvpBrackets(parts, brackets);
+    }
+    const arrowRule = context.format.symbols.arrow ?? (context.shape === "text" ? replaceArrow : { mode: "keep" });
     if (arrowRule.mode !== "keep" && parts.some((part) => part.classNames?.includes("arrow"))) {
       const joined = [];
       for (const input3 of parts) {
@@ -26394,7 +26490,7 @@ function lines(input2, context) {
         if (arrow && arrowRule.mode === "drop") continue;
         const part = arrow ? {
           ...input3,
-          text: arrowRule.mode === "replace" ? arrowRule.before + arrowRule.after : "",
+          text: arrowRule.mode === "replace" ? glyphText(arrowRule) : "",
           classNames: input3.classNames?.filter((name) => name !== "arrow")
         } : input3;
         const last = joined.at(-1);
@@ -26410,7 +26506,7 @@ function lines(input2, context) {
       const rule = ruleFor(name, context.format, context.notes);
       if (rule?.mode === "keep" && context.shape === "lines") classNames.push(name);
       else if (rule?.mode === "replace")
-        content = [{ text: rule.before }, ...content, { text: rule.after }];
+        content = [{ text: rule.before ?? "" }, ...content, { text: rule.after ?? "" }];
     }
     content = compact(content);
     if (!content.length) continue;
@@ -26426,7 +26522,7 @@ function lines(input2, context) {
 function renderText(input2, separator = "\n") {
   return input2.map((line) => (line.linesContent ?? []).map((part) => part.text ?? "").join("")).join(separator).trim();
 }
-var iconNames2 = /* @__PURE__ */ new Set([...iconSymbols, "arrow", "enhancedArrow"]);
+var iconNames2 = new Set(glyphSymbols);
 function toPart(span2) {
   const names = (span2.classNames ?? []).filter((name) => name !== "link" && name !== "title");
   let element;
@@ -26508,6 +26604,7 @@ function readFormatV2Lines(text, globals, hash2, language) {
 }
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
+  const groupInlinePvp = format.pvpBrackets !== void 0;
   const notices = [];
   const ran = [];
   validateReferences(input2.perks);
@@ -26531,7 +26628,8 @@ function compileStyle(input2, file2, options) {
       if (cell === void 0) continue;
       const markupGlobals = {
         ...globalsForCell(globals, language, cell.englishFallback),
-        type: perk.type
+        type: perk.type,
+        groupInlinePvp
       };
       const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
       if (lines2.length) rows[language] = lines2;
@@ -26555,12 +26653,17 @@ function compileStyle(input2, file2, options) {
     const alias = isAliasStub(raw) ? raw : void 0;
     if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
-    const category = options.catalog.items[owner]?.categoryId;
-    if (category === void 0 || !knownCategories.has(category)) {
+    const item = options.catalog.items[owner];
+    if (!item || !knownCategories.has(item.categoryId)) {
       uncategorised.push(Number(hash2));
       continue;
     }
-    if (!(alias?.aliasKind === "sandbox" ? sandbox : categories).has(category)) continue;
+    const category = item.categoryId;
+    if (alias?.aliasKind === "sandbox") {
+      if (!sandbox.has(category)) continue;
+    } else if (!categories.has(category) && !(sandbox.has(category) && isSandboxItem(item))) {
+      continue;
+    }
     const rows = resolve(hash2, perk);
     if (perLanguage ? !languages3.every((language) => rows[language] ?? rows.en) : !languages3.some((language) => rows[language]))
       continue;
@@ -26613,7 +26716,7 @@ ${language}`;
   if (data.includeShowcase) {
     const { lines: lines2, diagnostics } = parseMarkup(
       format.elementTags ? showcaseText : lowerConsumerMarkup(showcaseText),
-      showcaseGlobals
+      { ...showcaseGlobals, groupInlinePvp }
     );
     if (diagnostics.length) throw new Error("Invalid built-in showcase markup");
     showcase = transform2(lines2, format, shape, notes);
@@ -26720,7 +26823,8 @@ function validateV2(file2) {
 // packages/export/src/v2/styles.ts
 var keep = { mode: "keep" };
 var drop = { mode: "drop" };
-var replace = (before, after = "") => ({ mode: "replace", before, after });
+var replace = (text) => ({ mode: "replace", text });
+var wrap = (before, after) => ({ mode: "replace", before, after });
 var iconWords = {
   kinetic: "[Kinetic]",
   arc: "[Arc]",
@@ -26740,18 +26844,24 @@ var iconWords = {
   warlock: "[Warlock]"
 };
 var every = (rule) => Object.fromEntries(symbolIds.map((symbol2) => [symbol2, rule(symbol2)]));
-var markdownSymbols = (icons) => every((symbol2) => {
-  if (iconSymbols.includes(symbol2))
-    return icons === "words" ? replace(iconWords[symbol2]) : drop;
-  if (symbol2 === "arrow") return replace("\u2192");
-  if (symbol2 === "bold") return replace("**", "**");
-  if (symbol2 === "enhancedArrow") return replace("[enh]");
-  return drop;
-});
+var markdown = {
+  symbols: every((symbol2) => {
+    if (Object.hasOwn(iconWords, symbol2))
+      return replace(iconWords[symbol2]);
+    if (symbol2 === "arrow") return replace("\u2192");
+    if (symbol2 === "bold") return wrap("**", "**");
+    if (symbol2 === "enhancedArrow") return replace("[enh]");
+    if (symbol2 === "elementText") return wrap("*", "*");
+    return drop;
+  }),
+  titles: { mode: "drop" },
+  links: { mode: "replace", pattern: ["[", "]", "(<", ">)"] },
+  elementTags: true,
+  spacer: "keep"
+};
 var styleShapes = {
   structured: "lines",
   markdown: "text",
-  discord: "text",
   plain: "text"
 };
 var styleFormats = {
@@ -26762,20 +26872,7 @@ var styleFormats = {
     elementTags: true,
     spacer: "keep"
   },
-  markdown: {
-    symbols: markdownSymbols("words"),
-    titles: { mode: "drop" },
-    links: { mode: "replace", pattern: ["[", "]", "(", ")"] },
-    elementTags: true,
-    spacer: "keep"
-  },
-  discord: {
-    symbols: markdownSymbols("drop"),
-    titles: { mode: "drop" },
-    links: { mode: "replace", pattern: ["[", "]", "(", ")"] },
-    elementTags: true,
-    spacer: "keep"
-  },
+  markdown,
   plain: {
     symbols: { ...every(() => drop), arrow: replace("\u2192") },
     titles: { mode: "drop" },
@@ -26909,11 +27006,15 @@ function outputTokens(file2) {
       ...settings?.enhancedArrowReplacement ? [settings.enhancedArrowReplacement] : []
     ];
   }
-  const { symbols, titles, links } = file2.format;
+  const { symbols, titles, links, pvpBrackets } = file2.format;
   return [
-    ...Object.values(symbols).flatMap(
-      (rule) => rule?.mode === "replace" ? [rule.before, rule.after] : []
-    ),
+    ...Object.values(symbols).flatMap((rule) => {
+      if (rule?.mode !== "replace") return [];
+      const { text, before, after, legacySplit } = rule;
+      if (text === void 0) return [before ?? "", after ?? ""];
+      return legacySplit === void 0 ? [text] : [text.slice(0, legacySplit), text.slice(legacySplit)];
+    }),
+    ...Object.values(pvpBrackets ?? {}).filter((token) => token !== void 0),
     ...titles.mode === "inline" ? titles.pattern : [],
     ...links.mode === "replace" ? links.pattern : []
   ];
@@ -27064,12 +27165,14 @@ export {
   buildAllLegacy,
   buildLegacy,
   bungieIdentical,
+  categoryAvailability,
   compile2 as compile,
   compileStages,
   configLimits,
   configSchemaVersion,
   configurableFormatVersion,
   currentFileFormatVersion,
+  currentStyle,
   decodeV2 as decodeV1,
   decodeV2,
   defaultData,
@@ -27079,8 +27182,10 @@ export {
   filePath,
   fileStatus,
   fileUrls,
+  glyphSymbols,
   iconSymbols,
   idPattern,
+  isGlyphSymbol,
   isLegacyFile,
   isPerLanguage,
   isValidId,

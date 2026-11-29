@@ -23963,8 +23963,9 @@ var encoder2 = new TextEncoder();
 var configSchemaVersion = 1;
 var configurableFormatVersion = 2;
 var supportedFormatVersions = [1, configurableFormatVersion];
-var currentFileFormatVersion = (preset, version2) => version2 === 1 && styles.some((style) => style === preset) ? configurableFormatVersion : version2;
-var styles = ["structured", "markdown", "discord", "plain"];
+var currentFileFormatVersion = (preset, version2) => version2 === 1 && (preset === "discord" || styles.some((style) => style === preset)) ? configurableFormatVersion : version2;
+var styles = ["structured", "markdown", "plain"];
+var currentStyle = (preset) => preset === "discord" ? "markdown" : preset;
 var shapes = ["lines", "text"];
 var exportLanguages = [
   "en",
@@ -24009,16 +24010,16 @@ var iconSymbols = [
   "titan",
   "warlock"
 ];
+var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
 var symbolIds = [
-  ...iconSymbols,
-  "arrow",
-  "enhancedArrow",
+  ...glyphSymbols,
   "bold",
   "exotic",
   "pve",
   "pvp",
   "elementText"
 ];
+var isGlyphSymbol = (name) => glyphSymbols.includes(name);
 var configLimits = {
   files: 3,
   /** Active files plus retained entries (spec section 3, "Workload bounds"). */
@@ -24050,7 +24051,8 @@ function fileUrls(projectId, file2) {
 
 // packages/export/src/v2/config.ts
 var id = external_exports.string().refine(isValidId, "Use 2-32 of a-z, 0-9, and -, starting with a letter; not a reserved name");
-var plain = external_exports.string().max(configLimits.string).refine((value2) => !/[\u0000-\u001f\u007f]/.test(value2), "Control characters are not allowed");
+var plainText = (max) => external_exports.string().max(max).refine((value2) => !/[\u0000-\u001f\u007f]/.test(value2), "Control characters are not allowed");
+var plain = plainText(configLimits.string);
 var categoryId = external_exports.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
 var uniqueList = (item, max) => external_exports.array(item).max(max).refine((list) => new Set(list).size === list.length, "Duplicate entries");
 var symbolRule = external_exports.discriminatedUnion("mode", [
@@ -24058,14 +24060,46 @@ var symbolRule = external_exports.discriminatedUnion("mode", [
   external_exports.strictObject({ mode: external_exports.literal("drop") }),
   external_exports.strictObject({
     mode: external_exports.literal("replace"),
-    before: plain.default(""),
-    after: plain.default("")
+    before: plain.optional(),
+    after: plain.optional(),
+    // Two legacy fields, each up to the string limit, can be combined losslessly.
+    text: plainText(2 * configLimits.string).optional(),
+    // Migrated two-sided glyphs retain both old markers for published URLs.
+    legacySplit: external_exports.number().int().min(1).max(configLimits.string).optional()
   })
 ]);
 var symbolsSchema = external_exports.unknown().refine(
   (value2) => typeof value2 === "object" && value2 !== null && !Array.isArray(value2) && Object.keys(value2).every((key) => symbolIds.includes(key)),
   "Unknown symbol"
-).pipe(external_exports.partialRecord(external_exports.enum(symbolIds), symbolRule));
+).pipe(external_exports.partialRecord(external_exports.enum(symbolIds), symbolRule)).transform((symbols, ctx) => {
+  for (const key of symbolIds) {
+    const rule = symbols[key];
+    if (rule?.mode !== "replace") continue;
+    if (rule.legacySplit !== void 0 && (rule.text === void 0 || rule.text.length <= rule.legacySplit || rule.text.length - rule.legacySplit > configLimits.string))
+      ctx.addIssue({
+        code: "custom",
+        path: [key, "legacySplit"],
+        message: "The legacy split must divide the replacement into two valid markers"
+      });
+    if (rule.text !== void 0) {
+      if (!isGlyphSymbol(key) || rule.before !== void 0 || rule.after !== void 0)
+        ctx.addIssue({
+          code: "custom",
+          path: [key, "text"],
+          message: "Use one replacement string for a symbol or before/after for a text style"
+        });
+    } else {
+      const before = rule.before ?? "";
+      const after = rule.after ?? "";
+      symbols[key] = isGlyphSymbol(key) ? {
+        mode: "replace",
+        text: before + after,
+        ...before && after ? { legacySplit: before.length } : {}
+      } : { mode: "replace", before, after };
+    }
+  }
+  return symbols;
+});
 var titlesRule = external_exports.discriminatedUnion("mode", [
   external_exports.strictObject({ mode: external_exports.literal("keep") }),
   external_exports.strictObject({ mode: external_exports.literal("drop") }),
@@ -24091,15 +24125,22 @@ var dataSchema = external_exports.strictObject({
   /** One file with every language, or one URL per language (`<file>/<lang>.json`). */
   languageFiles: external_exports.enum(languageFilesModes),
   keys: uniqueList(external_exports.enum(itemKeys), itemKeys.length),
-  /** Include tooltips whose English text is exactly Bungie's own description. */
+  /** Compatibility for saved choices. New files omit text identical to Bungie's. */
   bungieIdentical: external_exports.boolean()
+});
+var pvpBracketsSchema = external_exports.strictObject({
+  open: plain.optional(),
+  close: plain.optional(),
+  before: plain.optional(),
+  after: plain.optional()
 });
 var formatSchema = external_exports.strictObject({
   symbols: symbolsSchema,
   titles: titlesRule,
   links: linksRule,
   elementTags: external_exports.boolean(),
-  spacer: external_exports.enum(["keep", "drop"])
+  spacer: external_exports.enum(["keep", "drop"]),
+  pvpBrackets: pvpBracketsSchema.optional()
 });
 var fileBase = {
   id,
@@ -24109,7 +24150,7 @@ var fileBase = {
 var styleFile = external_exports.strictObject({
   ...fileBase,
   formatVersion: external_exports.literal(configurableFormatVersion),
-  preset: external_exports.enum(styles),
+  preset: external_exports.enum([...styles, "discord"]).transform(currentStyle),
   shape: external_exports.enum(shapes),
   data: dataSchema,
   format: formatSchema
@@ -24335,6 +24376,7 @@ export {
   configSchemaVersion,
   configurableFormatVersion,
   currentFileFormatVersion,
+  currentStyle,
   dataSchema,
   deletesRetained,
   exportLanguages,
@@ -24342,9 +24384,11 @@ export {
   fileSchema,
   fileUrls,
   formatSchema,
+  glyphSymbols,
   iconSymbols,
   idPattern,
   immutableChanges,
+  isGlyphSymbol,
   isLegacyFile,
   isPerLanguage,
   isValidId,

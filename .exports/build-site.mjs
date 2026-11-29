@@ -198,7 +198,7 @@ function putProp(target, key, value2) {
   else
     target[key] = value2;
 }
-function mirrorShape(target, source, keys, wrap) {
+function mirrorShape(target, source, keys, wrap2) {
   const raw = sourceShape(source);
   for (const key of keys) {
     const desc = Object.getOwnPropertyDescriptor(raw, key);
@@ -207,10 +207,10 @@ function mirrorShape(target, source, keys, wrap) {
     if (desc.get) {
       deferProp(target, key, () => {
         const value2 = source._zod.def.shape[key];
-        return wrap ? wrap(value2, key) : value2;
+        return wrap2 ? wrap2(value2, key) : value2;
       });
     } else
-      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+      putProp(target, key, wrap2 ? wrap2(desc.value, key) : desc.value);
   }
 }
 function mirrorProps(target, source) {
@@ -23964,7 +23964,7 @@ var encoder2 = new TextEncoder();
 
 // packages/export/src/v2/vocabulary.ts
 var configurableFormatVersion = 2;
-var styles = ["structured", "markdown", "discord", "plain"];
+var styles = ["structured", "markdown", "plain"];
 var exportLanguages = [
   "en",
   "de",
@@ -24007,10 +24007,9 @@ var iconSymbols = [
   "titan",
   "warlock"
 ];
+var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
 var symbolIds = [
-  ...iconSymbols,
-  "arrow",
-  "enhancedArrow",
+  ...glyphSymbols,
   "bold",
   "exotic",
   "pve",
@@ -24180,9 +24179,9 @@ async function fetchBytes(url2, tries = 3) {
   }
   throw last instanceof Error ? last : new Error(String(last));
 }
-function stepSummary(markdown) {
+function stepSummary(markdown2) {
   const path = process.env.GITHUB_STEP_SUMMARY;
-  if (path) writeFileSync(path, markdown + "\n", { flag: "a" });
+  if (path) writeFileSync(path, markdown2 + "\n", { flag: "a" });
 }
 
 // packages/export/src/site/pins.ts
@@ -24465,7 +24464,8 @@ var BuildPool = class {
 // packages/export/src/v2/styles.ts
 var keep = { mode: "keep" };
 var drop = { mode: "drop" };
-var replace = (before, after = "") => ({ mode: "replace", before, after });
+var replace = (text) => ({ mode: "replace", text });
+var wrap = (before, after) => ({ mode: "replace", before, after });
 var iconWords = {
   kinetic: "[Kinetic]",
   arc: "[Arc]",
@@ -24485,18 +24485,24 @@ var iconWords = {
   warlock: "[Warlock]"
 };
 var every = (rule) => Object.fromEntries(symbolIds.map((symbol2) => [symbol2, rule(symbol2)]));
-var markdownSymbols = (icons) => every((symbol2) => {
-  if (iconSymbols.includes(symbol2))
-    return icons === "words" ? replace(iconWords[symbol2]) : drop;
-  if (symbol2 === "arrow") return replace("\u2192");
-  if (symbol2 === "bold") return replace("**", "**");
-  if (symbol2 === "enhancedArrow") return replace("[enh]");
-  return drop;
-});
+var markdown = {
+  symbols: every((symbol2) => {
+    if (Object.hasOwn(iconWords, symbol2))
+      return replace(iconWords[symbol2]);
+    if (symbol2 === "arrow") return replace("\u2192");
+    if (symbol2 === "bold") return wrap("**", "**");
+    if (symbol2 === "enhancedArrow") return replace("[enh]");
+    if (symbol2 === "elementText") return wrap("*", "*");
+    return drop;
+  }),
+  titles: { mode: "drop" },
+  links: { mode: "replace", pattern: ["[", "]", "(<", ">)"] },
+  elementTags: true,
+  spacer: "keep"
+};
 var styleShapes = {
   structured: "lines",
   markdown: "text",
-  discord: "text",
   plain: "text"
 };
 var styleFormats = {
@@ -24507,20 +24513,7 @@ var styleFormats = {
     elementTags: true,
     spacer: "keep"
   },
-  markdown: {
-    symbols: markdownSymbols("words"),
-    titles: { mode: "drop" },
-    links: { mode: "replace", pattern: ["[", "]", "(", ")"] },
-    elementTags: true,
-    spacer: "keep"
-  },
-  discord: {
-    symbols: markdownSymbols("drop"),
-    titles: { mode: "drop" },
-    links: { mode: "replace", pattern: ["[", "]", "(", ")"] },
-    elementTags: true,
-    spacer: "keep"
-  },
+  markdown,
   plain: {
     symbols: { ...every(() => drop), arrow: replace("\u2192") },
     titles: { mode: "drop" },
@@ -25609,7 +25602,7 @@ function symbolRulesTable() {
   return `<div class="table-wrap"><table class="symbol-rules"><thead><tr><th>Symbol</th>${styles.map((style) => `<th>${style}</th>`).join("")}</tr></thead><tbody>${symbolIds.map(
     (symbol2) => `<tr><th>${symbol2}</th>${styles.map((style) => {
       const rule = styleFormats[style].symbols[symbol2];
-      return `<td>${rule?.mode === "replace" ? `<code>${html(rule.before + (rule.after ? "\u2026" + rule.after : ""))}</code>` : rule?.mode === "keep" ? "Kept" : "Dropped"}</td>`;
+      return `<td>${rule?.mode === "replace" ? `<code>${html(rule.text ?? `${rule.before ?? ""}\u2026${rule.after ?? ""}`)}</code>` : rule?.mode === "keep" ? "Kept" : "Dropped"}</td>`;
     }).join("")}</tr>`
   ).join("")}</tbody></table></div>`;
 }
@@ -25890,7 +25883,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "text",
       "Text shape and starting styles",
-      `<p>A text description has one string per language. It contains no parts or note bodies. Your app cannot recover interactive behavior from it. You can change every rule in these starting styles. Element words keep their text, but text files contain no element metadata.</p><div class="table-wrap"><table><thead><tr><th>Style</th><th>Shape</th><th>Symbols and bold</th><th>Notes and links</th></tr></thead><tbody><tr><td>Structured</td><td>lines</td><td>All symbols and styles kept</td><td>Kept as structured parts</td></tr><tr><td>Markdown</td><td>text</td><td>Icons become names; arrow \u2192; enhanced [enh]; bold **text**; other styles dropped</td><td>Notes dropped; links [label](address)</td></tr><tr><td>Discord</td><td>text</td><td>Icons dropped; arrow \u2192; enhanced [enh]; bold **text**; other styles dropped</td><td>Notes dropped; links [label](address)</td></tr><tr><td>Plain</td><td>text</td><td>All symbols and styles dropped except arrow \u2192</td><td>Labels kept; note bodies and link addresses dropped</td></tr></tbody></table></div><details><summary>View every symbol rule for the four starting styles</summary>${symbolRulesTable()}</details><p>The reference text file uses the Markdown starting style. <a href="v2/text/en.json">Download the complete text file</a>.</p>${code(textShowcase ? String(textShowcase.descriptions[0]?.en ?? "") : "The first reference build is not available yet.", "text-example")}`
+      `<p>A text description has one string per language. It contains no parts or note bodies. Your app cannot recover interactive behavior from it. You can change every rule in these starting styles. Element words keep their text, but text files contain no element metadata.</p><div class="table-wrap"><table><thead><tr><th>Style</th><th>Shape</th><th>Symbols and bold</th><th>Notes and links</th></tr></thead><tbody><tr><td>Structured</td><td>lines</td><td>All symbols and styles kept</td><td>Kept as structured parts</td></tr><tr><td>Markdown</td><td>text</td><td>Icons become names; arrow \u2192; enhanced [enh]; bold **text**; element text italicized</td><td>Notes dropped; links [label](&lt;address&gt;)</td></tr><tr><td>Plain</td><td>text</td><td>All symbols and styles dropped except arrow \u2192</td><td>Labels kept; note bodies and link addresses dropped</td></tr></tbody></table></div><details><summary>View every symbol rule for the starting styles</summary>${symbolRulesTable()}</details><p>The reference text file uses the Markdown starting style. <a href="v2/text/en.json">Download the complete text file</a>.</p>${code(textShowcase ? String(textShowcase.descriptions[0]?.en ?? "") : "The first reference build is not available yet.", "text-example")}`
     ],
     [
       "languages",
@@ -25940,12 +25933,12 @@ renderText(lines, { notes: 'footnotes', links: 'address', icons: 'names', bold: 
     "reference/index.html",
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">example JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><dialog id="details-sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-header"><h3 id="sheet-title">Tooltip details</h3><button>Close details</button></div><div data-body></div></dialog><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="page.js"></script></body></html>`
   );
-  const markdown = "# " + title + "\n\n" + sectionBodies.map(
+  const markdown2 = "# " + title + "\n\n" + sectionBodies.map(
     ([id, label, body]) => `## ${label} {#${id}}
 
 ` + body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/g, "\n```\n$1\n```\n").replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)").replace(/<\/(?:p|div|h3|summary|tr|li)>/g, "\n\n").replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&")
   ).join("\n\n");
-  put("reference/reference.md", markdown);
+  put("reference/reference.md", markdown2);
   put(
     "llms.txt",
     [
