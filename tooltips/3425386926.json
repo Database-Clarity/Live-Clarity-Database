@@ -2,9 +2,21 @@
   "hash": 3425386926,
   "text": {
     "en": {
-      "text": "Weapon Kills grant a Stack of Rampage. Maximum of 3 Stacks.\n\nStacks expire one at a time every <enhanced/>${4.5+#d} seconds.\n\nGrants a 10%|21%|33.1% damage increase at 1|2|3 Stacks.\n\n#ExplosiveBuffExclusion\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
-      "updatedAt": "2025-12-27T19:02:43.449Z",
-      "updatedBy": "Stardust"
+      "text": "Weapon Kills grant a stack of 'Rampage'. Maximum of 3 stacks. Stacks expire one at a time every <enhanced/>${4.5+#d} seconds.\n\nIncreases weapon damage by 11%|22%|33% at 1|2|3 stacks.\n\n#ExplosiveBuffExclusion\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-11-29T23:54:03.530Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          7,
+          2,
+          8,
+          9,
+          5,
+          6
+        ],
+        "next": 10,
+        "retired": {}
+      }
     }
   },
   "associated": [],
@@ -67,7 +79,11 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-20T22:02:54.457Z"
+    "snapshotAt": "2026-11-29T23:54:03.532Z"
+  },
+  "bungieSnapshot": {
+    "description": "Kills with this weapon temporarily grant increased damage. Stacks 3x.",
+    "snapshotAt": "2026-11-29T23:54:03.531Z"
   },
   "legacy": {
     "uploadedBy": "Stardust",
