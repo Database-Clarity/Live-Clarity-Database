@@ -21,5 +21,396 @@
       "updatedAt": "1970-01-01T00:00:00.000Z",
       "updatedBy": ""
     }
+  },
+  "compendium": {
+    "gid": "473308249",
+    "rowKey": "Kinetic Synthesis",
+    "section": "Encrypted Data Disk (Renegades)",
+    "cells": [
+      {
+        "dRow": 1,
+        "dCol": -1
+      }
+    ],
+    "snapshot": {
+      "plain": "Dealing Kinetic Weapon Damage and scoring Kinetic Weapon Kills progress a 125 point counter, spawning an unique Kinetic Ammo Brick upon reaching 100%.\nCounter that lasts 15s and is refreshed upon dealing Kinetic Weapon Damage.\n\nEach damage point grants 0.03% progress, requiring 3770 damage to spawn a brick.\nA499 generates 75% less progress (15K damage for a brick).\nRnF Kill = 8% | Elite = 16% | Miniboss = 32% | Champion+ = 100%\nDamage requirement IGNORES Power-Delta, but considers ACTUAL DAMAGE DEALT.\nThis means it requires the same \"base damage\" regardless of reduced damage from PL deltas.\n\nUpon collecting a Kinetic Ammo Brick:\n+5% Special and +5% Heavy Ammo Progress. Cannot directly spawn a brick.\nRefills equipped Kinetic Damage Weapons and generates Special/Heavy Ammo for them.\nGenerates (1/3rd of Magazine) + 1 Ammo, with certain exceptions.\nCounts for Ammo Pickup effects. Kinetic Ammo Generation is unaffected by Scavenger Bricks.\n\nBastion = +1 Ammo | Cull's Shadow = +2 Ammo | Praxic = +2 Ammo |  Microcosm = +12 Ammo.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Dealing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " and scoring "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Kinetic Weapon Kills "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "progress a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 6,
+          "text": "125 point counter"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": ", spawning an unique "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Kinetic Ammo Brick"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " upon reaching 100%.\nCounter that lasts 15s and is refreshed upon dealing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": ".\n\nEach damage point grants 0.03% progress, requiring 3770 damage to spawn a brick.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 6,
+          "text": "A499 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "generates 75% less progress (15K damage for a brick).\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 6,
+          "text": "RnF Kill = 8% | Elite = 16% | Miniboss = 32% | Champion+ = 100%\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 6,
+          "text": "Damage requirement "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 6,
+          "text": "IGNORES Power-Delta"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 6,
+          "text": ", but considers ACTUAL DAMAGE DEALT.\nThis means it requires the same \"base damage\" regardless of reduced damage from PL deltas.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 6,
+          "text": "Upon collecting a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "italic": true,
+          "sizePt": 6,
+          "text": "Kinetic Ammo Brick"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 6,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 6,
+          "text": "+5% Special"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 6,
+          "text": "+5% Heavy"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " Ammo Progress. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 6,
+          "text": "Cannot directly spawn a brick."
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 6,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Refills equipped"
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": " Kinetic Damage Weapons"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " and generates "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Special"
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "/"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Heavy "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Ammo"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " for them.\nGenerates (1/3rd of Magazine) + 1 Ammo, with certain exceptions.\nCounts for Ammo Pickup effects. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Kinetic Ammo Generation"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " is unaffected by Scavenger Bricks.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Bastion "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "= "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 6,
+          "text": "+1 Ammo"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Cull's Shadow"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " = "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 6,
+          "text": "+2 Ammo"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Praxic "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "= "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 6,
+          "text": "+2 Ammo"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": " |  "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 6,
+          "text": "Microcosm "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "= "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 6,
+          "text": "+12 Ammo"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 6,
+          "text": "."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }
