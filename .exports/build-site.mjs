@@ -654,9 +654,9 @@ function hexToUint8Array(hex3) {
 function uint8ArrayToHex(bytes2) {
   return Array.from(bytes2).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-function members(proto, table2) {
-  for (const key in table2) {
-    const desc = Object.getOwnPropertyDescriptor(table2, key);
+function members(proto, table3) {
+  for (const key in table3) {
+    const desc = Object.getOwnPropertyDescriptor(table3, key);
     if (desc.get)
       Object.defineProperty(proto, key, { ...desc, enumerable: false });
     else
@@ -671,10 +671,10 @@ function hide(inst, key, value2) {
   return own(inst, key, value2, false);
 }
 // @__NO_SIDE_EFFECTS__
-function derived(computes, table2) {
+function derived(computes, table3) {
   for (const key in computes) {
     const compute = computes[key];
-    Object.defineProperty(table2, key, {
+    Object.defineProperty(table3, key, {
       configurable: true,
       enumerable: true,
       get() {
@@ -685,7 +685,7 @@ function derived(computes, table2) {
       }
     });
   }
-  return table2;
+  return table3;
 }
 function defineBound(proto, key, fn) {
   Object.defineProperty(proto, key, {
@@ -21215,7 +21215,7 @@ var init_inPlaceReview = __esm({
 });
 
 // packages/core/src/publishRequest.ts
-var publishOpIdSchema, digest, hashKey, publishBodySchema, publishPayloadSchema;
+var publishOpIdSchema, digest, publishImpactPageSize, publishImpactPages, publishImpactPageDigestsSchema, publishImpactApprovalSchema, publishImpactRequestSchema, impactCount, dispositionIdentity, impactDispositionSchema, impactChangeSchema, publishImpactSchema, hashKey, publishBodySchema, publishPayloadBase, publishPayloadSchema, publishSelectionPartSize, publishSelectionRowsSchema, publishSelectionManifestSchema, stagedPublishBodySchema, stagedPublishTransportSchema, stagedPublishPayloadSchema;
 var init_publishRequest = __esm({
   "packages/core/src/publishRequest.ts"() {
     "use strict";
@@ -21225,25 +21225,73 @@ var init_publishRequest = __esm({
     init_inPlaceReview();
     publishOpIdSchema = external_exports.string().regex(/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/);
     digest = external_exports.string().regex(/^[0-9a-f]{64}$/);
+    publishImpactPageSize = 80;
+    publishImpactPages = (total) => Math.max(1, Math.ceil(total / publishImpactPageSize));
+    publishImpactPageDigestsSchema = external_exports.array(digest).min(1);
+    publishImpactApprovalSchema = external_exports.object({
+      opId: publishOpIdSchema,
+      scope: digest
+    }).strict();
+    publishImpactRequestSchema = external_exports.union([external_exports.literal("inspect"), publishImpactApprovalSchema]);
+    impactCount = external_exports.number().int().nonnegative();
+    dispositionIdentity = {
+      kind: external_exports.enum(["tooltip", "global"]),
+      id: external_exports.string().min(1).max(160),
+      name: external_exports.string().max(160)
+    };
+    impactDispositionSchema = external_exports.discriminatedUnion("disposition", [
+      external_exports.object({ ...dispositionIdentity, disposition: external_exports.literal("kept") }).strict(),
+      external_exports.object({
+        ...dispositionIdentity,
+        disposition: external_exports.literal("held"),
+        reason: external_exports.string().min(1).max(2e3)
+      }).strict()
+    ]);
+    impactChangeSchema = external_exports.object({
+      hash: hashSchema,
+      name: external_exports.string().max(160),
+      dependent: external_exports.boolean(),
+      descriptions: external_exports.array(external_exports.string().max(24)).max(8),
+      metadata: external_exports.array(external_exports.string().max(24)).max(8)
+    }).strict();
+    publishImpactSchema = external_exports.object({
+      approval: publishImpactApprovalSchema,
+      total: impactCount,
+      partial: external_exports.object({ kept: impactCount, held: impactCount.positive() }).strict().optional(),
+      page: impactCount.default(0),
+      rows: external_exports.array(external_exports.union([impactChangeSchema, impactDispositionSchema])).max(publishImpactPageSize)
+    }).strict().refine(
+      ({ total, page, rows, partial: partial2 }) => page < publishImpactPages(total) && rows.length === Math.min(publishImpactPageSize, total - page * publishImpactPageSize) && (!partial2 || partial2.kept + partial2.held <= total) && rows.every((row, i) => {
+        const offset = page * publishImpactPageSize + i;
+        if (partial2 && offset < partial2.held)
+          return "disposition" in row && row.disposition === "held";
+        if (partial2 && offset < partial2.held + partial2.kept)
+          return "disposition" in row && row.disposition === "kept";
+        return !("disposition" in row);
+      })
+    );
     hashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((s) => Number(s) <= 4294967295);
     publishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
-      hashes: external_exports.array(hashSchema).max(3e3).refine((a) => new Set(a).size === a.length),
+      hashes: external_exports.array(hashSchema).refine((a) => new Set(a).size === a.length),
       expected: external_exports.record(hashKey, digest),
-      globals: external_exports.array(globalPublishSelectionSchema).min(1).max(3e3).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
+      globals: external_exports.array(globalPublishSelectionSchema).min(1).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
       /**
        * One request for a person's whole confirmed selection (PIN capability `wholeSelectionV1`):
        * the Worker admits it without reading rows, and the publisher runs every row check, holds a
        * row that fails one with what depends on it, and publishes the rest as one publication.
        */
-      selection: external_exports.literal("whole").optional()
+      selection: external_exports.literal("whole").optional(),
+      impact: publishImpactRequestSchema.optional()
     }).strict().superRefine((v, ctx) => {
       if (!v.hashes.length && !v.globals?.length)
         ctx.addIssue({ code: "custom", message: "Select a tooltip or a shared definition" });
       if (Object.keys(v.expected).length !== v.hashes.length || v.hashes.some((h) => !v.expected[h]))
         ctx.addIssue({ code: "custom", message: "Exactly one expected digest per hash is required" });
+      if (v.impact && v.selection !== "whole")
+        ctx.addIssue({ code: "custom", message: "Generated impact requires one whole selection" });
     });
-    publishPayloadSchema = external_exports.object({
+    publishPayloadBase = external_exports.object({
       ...publishBodySchema.shape,
       kind: external_exports.literal("push"),
       repo: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
@@ -21255,16 +21303,48 @@ var init_publishRequest = __esm({
       }).strict(),
       createdAt: external_exports.string().datetime(),
       intentDigest: digest
-    }).strict().superRefine((v, ctx) => {
+    }).strict();
+    publishPayloadSchema = publishPayloadBase.superRefine((v, ctx) => {
       if (!publishBodySchema.safeParse({
         opId: v.opId,
         hashes: v.hashes,
         expected: v.expected,
         globals: v.globals,
-        selection: v.selection
+        selection: v.selection,
+        impact: v.impact
       }).success)
         ctx.addIssue({ code: "custom", message: "Invalid publish intent" });
     });
+    publishSelectionPartSize = 500;
+    publishSelectionRowsSchema = external_exports.array(
+      external_exports.union([
+        external_exports.object({ hash: hashSchema, expected: digest }).strict(),
+        globalPublishSelectionSchema
+      ])
+    ).min(1).max(publishSelectionPartSize);
+    publishSelectionManifestSchema = external_exports.object({
+      parts: impactCount.positive(),
+      root: digest,
+      tooltips: impactCount,
+      globals: impactCount
+    }).strict().refine(
+      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+    );
+    stagedPublishBodySchema = external_exports.object({
+      opId: publishOpIdSchema,
+      staged: publishSelectionManifestSchema,
+      impact: publishImpactRequestSchema
+    }).strict();
+    stagedPublishTransportSchema = external_exports.union([
+      external_exports.object({ opId: publishOpIdSchema, part: impactCount, rows: publishSelectionRowsSchema }).strict(),
+      stagedPublishBodySchema
+    ]);
+    stagedPublishPayloadSchema = publishPayloadBase.omit({
+      hashes: true,
+      expected: true,
+      globals: true,
+      selection: true
+    }).extend(stagedPublishBodySchema.shape);
   }
 });
 
@@ -24809,6 +24889,81 @@ const node = (tag, text, classes) => {
   if (classes) result.className = classes;
   return result;
 };
+/** Render a decorative icon from an app's existing Bungie manifest path. */
+export function renderPerkIcon(path) {
+  if (typeof path !== 'string' || !/^\/common\/destiny2_content\/icons\/[a-z0-9_.-]+\.(png|jpe?g|webp)$/i.test(path)) return null;
+  const image = node('img', null, 'clarity-perk-icon');
+  image.alt = '';
+  image.loading = 'lazy';
+  image.addEventListener('error', () => image.remove(), { once: true });
+  image.src = 'https://www.bungie.net' + path;
+  return image;
+}
+
+export function renderHeader(name, itemTypeDisplayName, { main = false, controls = [], iconPath } = {}) {
+  const band = node('div', null, 'clarity-header' + (main ? ' clarity-header-main' : ''));
+  const text = node('div', null, 'clarity-header-copy');
+  text.append(node('strong', name));
+  if (typeof itemTypeDisplayName === 'string' && itemTypeDisplayName.trim())
+    text.append(node('span', itemTypeDisplayName, 'clarity-header-type'));
+  const icon = renderPerkIcon(iconPath);
+  if (icon) band.append(icon);
+  band.append(text, ...controls);
+  return band;
+}
+/** Resolve one level of references from a decoded file, in authored order. */
+export function references(perks, hash, language, { nameForHash } = {}) {
+  return resolveReferences(perks, hash, perks[hash]?.references, language, nameForHash);
+}
+
+/** Both lists are present on new rows. Historical references were ordinary related entries. */
+export function referenceGroups(perks, hash, language, { nameForHash } = {}) {
+  const perk = perks[hash];
+  const split = Array.isArray(perk?.related);
+  const resolve = entries => resolveReferences(perks, hash, entries, language, nameForHash);
+  return {
+    keyContext: split ? resolve(perk.references) : [],
+    related: resolve(split ? perk.related : perk?.references),
+  };
+}
+
+function resolveReferences(perks, hash, entries, language, nameForHash) {
+  if (!Array.isArray(entries)) return [];
+  return entries.flatMap(target => {
+    if (target === Number(hash) || !Object.hasOwn(perks, target)) return [];
+    const perk = perks[target];
+    const name = perk.name || nameForHash?.(target);
+    const lines = perk.descriptions[language] ?? perk.descriptions.en;
+    const hasText = typeof lines === 'string' ? Boolean(lines.trim()) :
+      lines?.some(line => line.parts?.some(part => part.text?.trim() || hasIcon(part.icon)));
+    return name && hasText ? [{ hash: target, name, lines, ...(perk.category ? { category: perk.category } : {}) }] : [];
+  });
+}
+
+/** The host supplies its translated heading and attaches its chosen interactions. */
+export function renderReferences(entries, { label, interactive = false } = {}) {
+  const group = node('div', null, 'clarity-references');
+  if (!entries.length) return group;
+  if (label) group.append(node('strong', label, 'clarity-references-label'));
+  const list = node('ul');
+  for (const entry of entries) {
+    const item = node('li');
+    const name = node(interactive ? 'button' : 'span', entry.name, 'clarity-reference-name');
+    if (interactive) name.type = 'button';
+    item.append(name);
+    list.append(item);
+  }
+  group.append(list);
+  return group;
+}
+
+export function renderReference(entry, options = {}) {
+  const content = node('div', null, 'clarity-reference');
+  const manifest = options.manifestForHash?.(entry.hash);
+  content.append(renderHeader(entry.name, manifest?.itemTypeDisplayName, { iconPath: manifest?.icon }),
+    renderDom(entry.lines, { notes: 'inline', interactive: options.interactive !== false, icon: options.icon }));
+  return content;
+}
 function decorate(target, value) {
   for (const style of value.style || []) if (styles.has(style)) target.classList.add('clarity-' + style);
   if (elements.has(value.element)) target.classList.add('clarity-element-' + value.element);
@@ -24882,6 +25037,9 @@ export function renderDom(lines, options = {}) {
     } else if (part.note) {
       if (opts.notes === 'inline' || opts.nested) {
         result.append(document.createTextNode(' ('), renderDom(part.note, { ...opts, notes: 'inline', nested: true, interactive: false }), document.createTextNode(')'));
+      } else if (opts.interactive && opts.notes === 'trigger') {
+        result = node('button', part.text || '', 'clarity-note');
+        result.type = 'button';
       } else if (opts.interactive && opts.notes !== 'numbered') {
         const wrapper = node('span', null, 'clarity-term');
         result = node('button', part.text || '', 'clarity-note'); result.type = 'button';
@@ -24894,7 +25052,11 @@ export function renderDom(lines, options = {}) {
           body.classList.add('clarity-expansion');
           expansions.push(body);
           result.setAttribute('aria-expanded', 'false');
-          result.onclick = () => { body.hidden = !body.hidden; result.setAttribute('aria-expanded', String(!body.hidden)); };
+          result.onclick = () => {
+            body.hidden = !body.hidden;
+            result.setAttribute('aria-expanded', String(!body.hidden));
+            result.dispatchEvent(new Event('clarity-expansion-change', { bubbles: true }));
+          };
         } else {
           body.classList.add('clarity-popover'); body.setAttribute('role', 'tooltip');
           result.setAttribute('aria-describedby', body.id);
@@ -25062,6 +25224,36 @@ ${Object.keys(themeTokens.dark).filter((key) => key.startsWith("el-")).map((key)
 .clarity-expansion{display:block;margin:.35em 0;padding:.35em .6em;border-inline-start:2px solid var(--ctl-edge);background:var(--raised);color:var(--text)}
 .clarity-popover{position:fixed;z-index:50;background:var(--raised);color:var(--text);padding:.6rem;border:1px solid var(--ctl-edge);border-radius:4px;box-sizing:border-box;max-height:calc(100dvh - 16px);overflow:auto}
 .clarity-details{padding-inline-start:1.6em;white-space:normal}.clarity-details .clarity-tooltip{display:inline}
+.clarity-references{margin-top:.55em;padding-top:.45em;border-top:1px solid var(--line)}
+.clarity-references-label,.reference-hint,.reference-count{color:var(--text2);font-weight:normal}
+.clarity-references ul{display:inline;list-style:none;margin:0;padding:0}
+.clarity-references li{display:inline}.clarity-references li:not(:last-child)::after{content:", "}
+.clarity-references-label:not(:last-child){margin-inline-end:.35em}
+button.clarity-reference-name{min-height:28px;font:inherit;color:var(--link);text-align:start;border:0;background:none;cursor:pointer;padding:0;text-decoration:underline dotted;text-underline-offset:.15em;white-space:normal}
+button.reference-current{color:var(--tp-text);text-decoration-style:solid}
+.reference-hint{display:block;text-align:end}.reference-hint kbd{font:inherit;border:1px solid var(--ctl-edge);padding:0 4px;border-radius:3px}
+.clarity-header{display:flex;align-items:center;gap:4px;flex:none;padding:7px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,currentColor 10%,transparent)}
+.clarity-header-copy{flex:1;min-width:0;overflow-wrap:anywhere}.clarity-header-copy strong{display:block;font-size:14px}
+.clarity-header-type{display:block;font-size:12px;color:var(--text2)}
+.clarity-perk-icon{width:24px;height:24px;flex:none;object-fit:contain;background:#252831;border-radius:3px}
+.clarity-header-main>.clarity-perk-icon{width:32px;height:32px}
+.clarity-header-main .clarity-header-copy strong{font-size:16px}.clarity-header-main .clarity-header-type{font-size:13px}
+.clarity-reference{background:var(--tp-surface);border:1px solid var(--line);border-radius:3px;overflow:hidden;overflow-wrap:anywhere}
+.clarity-reference+.clarity-reference{margin-top:4px}.clarity-reference>.clarity-tooltip{padding:8px 10px}
+.clarity-references-label+.clarity-reference{margin-top:.35em}
+.reference-overlay,.reference-full{box-sizing:border-box;background:var(--tp-surface);color:var(--tp-text);border:1px solid var(--ctl-edge);border-radius:4px;overflow:hidden}
+.reference-overlay{position:fixed;z-index:50;display:flex;flex-direction:column}
+.reference-count{white-space:nowrap}
+.reference-overlay-header button.reference-icon-button{display:grid;place-items:center;flex:none;width:28px;height:28px;min-height:28px;padding:0;color:var(--text);font:20px/1 Arial,sans-serif;background:var(--ctl);border:1px solid var(--ctl-edge);border-radius:3px;cursor:pointer}
+.reference-touch .reference-overlay-header button,.reference-full .reference-overlay-header button{width:36px;height:36px;min-height:36px}
+.reference-overlay-content,.reference-full-content{min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 9px;overflow-wrap:anywhere}
+.reference-touch{background:var(--raised)}
+.reference-flyout{display:block;background:transparent;border:0;overflow:auto;overscroll-behavior:contain}
+.reference-flyout .clarity-reference.reference-current{border-color:var(--accent-ink)}
+.reference-static-flyout{overflow:hidden;pointer-events:none}
+.reference-full{position:fixed;inset:8px;margin:auto;width:min(calc(100% - 16px),600px);max-width:none;height:calc(100dvh - 16px);max-height:none;padding:0}
+.reference-full[open]{display:flex;flex-direction:column}.reference-full::backdrop{background:var(--scrim)}
+.reference-full-content{flex:auto}
 [hidden]{display:none!important}
 `;
 var pageCss = `
@@ -25069,35 +25261,90 @@ var pageCss = `
 :root:not(.js) [data-js]{display:none!important}
 body{margin:0;background:var(--page);color:var(--text);font:14px/1.45 Arial,Helvetica,sans-serif;font-variant-ligatures:none}
 a{color:var(--link)}:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
-header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 16px;background:var(--chrome);border-bottom:1px solid var(--line)}
-header img{width:132px;height:30px;object-fit:contain}header h1{font-size:18px;margin:0;flex:1}header label{display:flex;align-items:center;gap:6px}
-.layout{display:grid;grid-template-columns:180px minmax(0,1fr);max-width:1440px;margin:auto}
-nav{padding:16px 12px;align-self:start;position:sticky;top:0;max-height:100dvh;overflow:auto}nav a{display:block;padding:4px 0}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--chrome);border-bottom:1px solid var(--line)}
+header img{display:block;width:112px;height:30px;object-fit:contain}header img.clarity-art-light{display:none}
+:root[data-theme=light] header img.clarity-art-light{display:block}:root[data-theme=light] header img.clarity-art-dark{display:none}
+@media(prefers-color-scheme:light){:root:not([data-theme]) header img.clarity-art-light{display:block}:root:not([data-theme]) header img.clarity-art-dark{display:none}}
+header h1{font-size:16px;margin:0;flex:1}header label{display:flex;align-items:center;gap:6px}
+.layout{display:grid;grid-template-columns:152px minmax(0,1fr);max-width:1152px;margin:auto}
+nav{padding:12px 8px;align-self:start;position:sticky;top:0;max-height:100dvh;overflow:auto;z-index:10;background:var(--page)}
+nav a{display:flex;align-items:center;min-height:32px;padding:4px 8px;border-inline-start:2px solid transparent;color:var(--text2);white-space:nowrap;text-decoration:none}
+nav a:is(:hover,:focus-visible){text-decoration:underline}nav a[aria-current]{border-color:var(--accent-ink);background:var(--chrome);color:var(--text)}
 main{min-width:0;padding:0 20px 36px}section{padding:20px 0;border-bottom:1px solid var(--line)}
-h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 6px}p{max-width:78ch;margin:8px 0}small,.muted{color:var(--text2)}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 6px}h4{font-size:14px;margin:0}
+p{margin:8px 0}small,.muted{color:var(--text2)}
 button,input,select{font:inherit;color:var(--text);background:var(--ctl);border:1px solid var(--ctl-edge);border-radius:3px;min-height:36px;padding:5px 8px;max-width:100%}
-button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.controls label{display:grid;gap:4px}.controls .search{flex:1 1 200px}
-.controls input{width:100%}.controls select{width:100%}.controls .picker{flex:1 1 240px}
-.load-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.load-status p{margin:8px 0}
-.live-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:12px}
-.live-grid>*{min-width:0}.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.concepts article{min-width:0;border-top:1px solid var(--line);padding-top:8px}.concepts article h3{margin-top:0}
-.tip{background:var(--tp-surface);color:var(--tp-text);padding:10px;font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:3px;min-width:0}
-.tip .clarity-note{min-height:0;border-radius:0;padding:0}.tip-name{display:block;font-size:15px;margin-bottom:8px}
-[data-case=touch-interactive] .tip .clarity-note,[data-case=touch-interactive] .tip .clarity-link{display:inline-block;min-height:32px;padding-block:6px}
-.tip pre{background:transparent;padding:0}.perk-trigger{width:100%;text-align:left;margin-bottom:6px;white-space:normal}
-pre{font:12px/1.5 Consolas,monospace;background:var(--raised);padding:10px;border:1px solid var(--line);border-radius:3px;white-space:pre;overflow-x:auto;overflow-wrap:normal;max-width:100%;margin:8px 0}
-code{font-family:Consolas,monospace;font-size:.9em;overflow-wrap:break-word}pre code{overflow-wrap:normal}.json{max-height:32rem;overflow:auto}summary{cursor:pointer;min-height:28px}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:10px 0}.feature h3{grid-column:1/-1;margin:0}.feature>div{min-width:0}.feature p{margin-top:0}
-.feature .tip{align-self:start}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:7px;overflow-wrap:normal}th{background:var(--chrome)}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){white-space:nowrap}.symbol-rules td{white-space:nowrap}
-.table-wrap{overflow:auto}dialog{color:var(--text);background:var(--raised);border:1px solid var(--ctl-edge);border-radius:6px;max-width:calc(100% - 16px);max-height:75dvh;overflow:auto;padding:12px;width:34rem}
-dialog.sheet{position:fixed;inset:auto 0 0;margin:0 auto;border-radius:6px 6px 0 0}dialog::backdrop{background:var(--scrim)}
-dialog h3{margin-top:0}.copy-row{display:flex;justify-content:end;gap:8px}.asset-list{columns:2;list-style:none;padding:0}.asset-list li{break-inside:avoid;margin:4px 0;overflow-wrap:anywhere}
-.sheet-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.sheet-header h3{margin:0}.sheet-open-link{display:inline-flex;align-items:center;min-height:36px;padding:5px 10px;margin-top:12px;border:1px solid var(--ctl-edge);border-radius:3px;background:var(--ctl);color:var(--link)}
-@media(max-width:1000px){.live-grid{grid-template-columns:1fr}.concepts{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.layout{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 12px;border-bottom:1px solid var(--line)}nav a{padding:2px 0}main{padding:0 12px 24px}header{padding:8px 12px}.concepts,.feature{grid-template-columns:1fr}.asset-list{columns:1}input,select{font-size:16px}}
+button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.controls label{display:grid;gap:4px}.controls .search{flex:1 1 150px}
+.controls input,.controls select{width:100%}.controls .picker{flex:1 1 180px}.controls label:last-child{max-width:100%}
+.load-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:36px}.load-status p{margin:4px 0}
+.live-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:6px}
+.live-grid>*{min-width:0}.live-grid h3{margin-top:0}.live-json{align-self:stretch;display:flex;flex-direction:column;min-height:0}
+.live-json h3{margin-bottom:0}.live-json pre{margin:6px 0 0;min-height:96px;max-height:28rem;flex:1 1 0}
+.display-group{margin:16px 0}.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.concepts article{display:grid;grid-template-rows:subgrid;grid-row:span 3;min-width:0;border-top:1px solid var(--line);padding-top:8px}
+.concept-hint{margin:0 0 3px}.concept-body,.concept-live{min-width:0}.concept-body{display:grid;gap:5px;align-items:start}
+.snapshot{min-width:0;color:var(--tp-text);background:var(--tp-surface);padding:8px 10px;border-inline-start:2px solid var(--line);font-size:13px}
+.snapshot>strong{display:block;margin-bottom:4px}.snapshot .clarity-reference{margin-top:4px}
+.tip{background:var(--tp-surface);color:var(--tp-text);padding:10px;font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:3px;min-width:0;overflow-wrap:anywhere}
+.tip .clarity-note{min-height:0;border-radius:0;padding:0}
+.tip:has(>.tip-content){padding:0}.tip-content{padding:8px 10px}
+.perk-tooltip{position:fixed;z-index:45;display:flex;flex-direction:column;text-align:start}
+.perk-tooltip>.tip-content{min-height:0;overflow:auto;overscroll-behavior:contain}
+.reference-notch{position:fixed;color:var(--ctl-edge);width:0;height:0;border:6px solid transparent;pointer-events:none}
+.reference-notch[data-where=right]{border-right-color:currentColor;transform:translate(-100%,-50%)}
+.reference-notch[data-where=left]{border-left-color:currentColor;transform:translateY(-50%)}
+.reference-notch[data-where=below]{border-bottom-color:currentColor;transform:translate(-50%,-100%)}
+.reference-notch[data-where=above]{border-top-color:currentColor;transform:translateX(-50%)}
+
+.clarity-details{margin:6px 0}.clarity-details:empty{display:none}
+[data-case=touch-interactive] .tip .clarity-note,[data-case=touch-interactive] .tip .clarity-link{padding-block:6px;margin-block:-6px}
+[data-case=touch-interactive] .tip .clarity-link{display:inline-block}
+.perk-row{display:flex;gap:10px;padding:8px;background:var(--chrome);border:1px solid var(--line);border-radius:3px}
+.perk-control{display:grid;flex:1 1 0;min-width:0;justify-items:center;align-content:start;gap:6px;text-align:center;font-size:13px;overflow-wrap:anywhere}
+.perk-trigger{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:21px;line-height:1}
+.perk-trigger:has(.clarity-perk-icon)>span{display:none}.perk-trigger .clarity-perk-icon{width:30px;height:30px;vertical-align:middle;border-radius:50%}
+.perk-trigger[aria-expanded=true]:not(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+pre{font:12px/1.5 Consolas,monospace;background:var(--raised);padding:10px;border:1px solid var(--line);border-radius:3px;white-space:pre;overflow:auto;max-width:100%;margin:8px 0}
+code{font-family:Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}pre code{font:inherit;overflow-wrap:normal}
+#text-example{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;min-height:28px;align-content:center}
+.copy-code{position:relative;display:flow-root}.copy-code button{position:absolute;inset:10px 2px auto auto;min-height:28px;z-index:1}
+.copy-code pre{padding-top:36px;max-height:30rem}.copy-code button:focus-visible{outline-offset:-2px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:7px}
+thead th{background:var(--chrome)}tbody th{font-weight:normal}.symbol-rules :is(th,td){white-space:nowrap}
+.table-wrap{overflow:auto}.parts-table{table-layout:fixed}.parts-table th:first-child{width:25%}
+.file-keys tbody th code{white-space:nowrap}.renderer-api tbody th code{overflow-wrap:normal}
+.parts-table tbody th{font-weight:bold}.parts-table th p{font-weight:normal;margin-bottom:0}.parts-table small{display:block}
+.parts-table pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.symbol-ids{margin-top:4px}.symbol-ids code{display:inline-block;margin-right:.25em}
+.language-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 12px;list-style:none;padding:0}
+.language-list code{display:inline-block;min-width:7ch}
+.asset-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:4px 12px;list-style:none;padding:0}
+.asset-list a{display:flex;align-items:center;gap:6px;min-height:28px;overflow-wrap:anywhere}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))}
+.asset-grid a{display:grid;align-content:start;gap:3px;height:100%;padding:4px 0}.asset-thumb,.asset-specimen{display:grid;place-items:center;height:40px;padding:5px;border:1px solid var(--line)}
+.asset-dual{display:grid;grid-template-columns:1fr 1fr}.asset-thumb img{max-width:100%;max-height:28px}.asset-dark{background:#16181c}.asset-light{background:#f6f9fc}
+.asset-specimen{font-size:15px}.asset-list a span:last-child{font-size:13px}
+@media(min-width:1050px){.concept-body:has(.snapshot:not([hidden])){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(max-width:700px){
+  html{scroll-padding-top:44px}
+  .layout{display:block}nav{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-inline:contain;padding:0 8px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+  nav a{min-height:36px;border-inline-start:0;border-bottom:2px solid transparent}
+  main{padding:0 12px 24px}header{padding:5px 10px;gap:8px;min-height:48px}header img{width:clamp(72px,23vw,90px);height:27px}.theme-label{display:none}
+  header h1{font-size:clamp(12px,3.8vw,16px);white-space:nowrap}header select{padding-inline:4px}
+  .controls label:last-child{flex:1 1 120px}
+  .live-grid,.concepts{grid-template-columns:minmax(0,1fr)}.concepts article{grid-template-rows:auto;grid-row:auto;gap:4px}
+  .live-json pre{flex:auto;max-height:16rem}.live-grid h3{margin-top:4px}
+  .parts-table,.parts-table tbody,.parts-table tr,.parts-table :is(td,th){display:block}
+  .parts-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .parts-table th:first-child{width:auto}.parts-table tr{padding:8px 0;border-bottom:1px solid var(--line)}.parts-table :is(td,th){padding:4px 0;border:0}
+  .starting-styles,.starting-styles tbody,.starting-styles tr,.starting-styles :is(td,th){display:block}
+  .starting-styles thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .starting-styles tr{border-bottom:1px solid var(--line);padding:6px 0}.starting-styles :is(td,th){border:0;padding:2px 0}
+  .starting-styles tbody th{font-weight:bold}.starting-styles td::before{content:attr(data-label) " \xB7 ";color:var(--text2)}
+}
+@media (pointer:coarse),(max-width:700px){
+  input,select{font-size:16px}
+  summary,.asset-list a,.copy-code button{min-height:36px}
+  .copy-code pre{padding-top:44px}
+}
 `;
 
 // packages/export/src/site/reference/features.ts
@@ -25409,22 +25656,766 @@ function formatSchema() {
   };
 }
 
+// packages/export/src/site/reference/overlays.ts
+var overlaySource = String.raw`
+const GAP = 4, INSET = 8, COLUMN_WIDTH = 320;
+
+function touchInput(event, touchDemo = false) {
+  return touchDemo || event?.pointerType === 'touch';
+}
+
+function flyoutSide(rect) {
+  const need = COLUMN_WIDTH + GAP + INSET;
+  return document.documentElement.clientWidth - rect.right >= need ? 'right' :
+    rect.left >= need ? 'left' : null;
+}
+
+function placeFlyout(panel, rect, side) {
+  panel.style.width = COLUMN_WIDTH + 'px';
+  panel.style.maxHeight = Math.max(0, innerHeight - 2 * INSET) + 'px';
+  panel.style.left = (side === 'right' ? rect.right + GAP : rect.left - GAP - COLUMN_WIDTH) + 'px';
+  panel.style.top = Math.max(INSET, Math.min(rect.top, innerHeight - INSET - panel.offsetHeight)) + 'px';
+}
+
+function placeAnchor(panel, rect, width, side, clearance) {
+  const view = document.documentElement.clientWidth;
+  width = Math.min(width, view - 2 * INSET);
+  const left = Math.max(INSET, Math.min(rect.left, view - INSET - width));
+  panel.style.left = left + 'px';
+  panel.style.width = width + 'px';
+  panel.style.maxHeight = 'none';
+  const height = panel.offsetHeight;
+  let belowStart = rect.bottom + GAP, belowEnd = innerHeight - INSET;
+  let aboveStart = INSET, aboveEnd = rect.top - GAP;
+  if (clearance && left < clearance.right && left + width > clearance.left) {
+    if (belowStart >= clearance.top && belowStart < clearance.bottom) belowStart = clearance.bottom;
+    else if (belowStart < clearance.top) belowEnd = Math.min(belowEnd, clearance.top);
+    if (aboveEnd > clearance.top && aboveEnd <= clearance.bottom) aboveEnd = clearance.top;
+    else if (aboveEnd > clearance.bottom) aboveStart = Math.max(aboveStart, clearance.bottom);
+  }
+  const below = Math.max(0, belowEnd - belowStart);
+  const above = Math.max(0, aboveEnd - aboveStart);
+  const under = side ? side === 'below' : height <= below || (height > above && below >= above);
+  const top = under ? belowStart : aboveEnd - Math.min(height, above);
+  panel.style.top = Math.max(INSET, top) + 'px';
+  panel.style.maxHeight = (under ? below : Math.max(0, aboveEnd - Math.max(INSET, top))) + 'px';
+}
+
+function onViewport(update, options) {
+  let frame;
+  const schedule = event => {
+    if (event.type === 'scroll' && event.target.closest?.('.reference-overlay,.reference-full,.tip-content')) return;
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; update(); });
+  };
+  window.addEventListener('resize', schedule, options);
+  window.addEventListener('scroll', schedule, { ...options, capture: true });
+  return () => cancelAnimationFrame(frame);
+}
+
+const overlayNode = (tag, className, text) => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text != null) element.textContent = text;
+  return element;
+};
+const overlayButton = (glyph, label) => {
+  const button = overlayNode('button', 'reference-icon-button', glyph);
+  button.type = 'button';
+  button.setAttribute('aria-label', label);
+  return button;
+};
+const visibleInViewport = rect => rect.bottom > INSET && rect.top < innerHeight - INSET;
+
+function cloneWithPerkIcons(node) {
+  const clone = node.cloneNode(true);
+  const images = clone.matches('.clarity-perk-icon') ? [clone] : clone.querySelectorAll('.clarity-perk-icon');
+  for (const image of images) image.addEventListener('error', () => image.remove(), { once: true });
+  return clone;
+}
+
+function copyHeaderIcon(header, source) {
+  header.querySelector('.clarity-perk-icon')?.remove();
+  const icon = source?.querySelector(':scope > .clarity-header > .clarity-perk-icon');
+  if (icon) header.prepend(cloneWithPerkIcons(icon));
+}
+
+function makeOverlay() {
+  const panel = overlayNode('div', 'reference-overlay');
+  const header = overlayNode('div', 'reference-overlay-header clarity-header');
+  const title = overlayNode('strong');
+  const type = overlayNode('span', 'clarity-header-type');
+  const copy = overlayNode('div', 'clarity-header-copy');
+  copy.append(title, type);
+  type.hidden = true;
+  const count = overlayNode('span', 'reference-count');
+  const prev = overlayButton('‹', 'Previous reference');
+  const next = overlayButton('›', 'Next reference');
+  const close = overlayButton('×', 'Close details');
+  const content = overlayNode('div', 'reference-overlay-content');
+  header.append(copy, count, prev, next, close);
+  panel.append(header, content);
+  panel.hidden = true;
+  return { panel, header, title, type, count, prev, next, close, content };
+}
+
+/** Use a flyout beside the host where it fits, otherwise step through or tap individual names. */
+export function interactiveReferences(tip, group, bodies, { touchDemo = false, managed = false, onDemand = false } = {}) {
+  const buttons = [...group.querySelectorAll('button.clarity-reference-name')];
+  if (!buttons.length) return () => {};
+  const abort = new AbortController(), options = { signal: abort.signal };
+  const { panel, header, title, type, count, prev, next, close, content } = makeOverlay();
+  const column = overlayNode('div', 'reference-overlay reference-flyout');
+  column.id = group.id + '-column'; column.hidden = true;
+  panel.id = group.id + '-overlay';
+  title.id = panel.id + '-title';
+  panel.setAttribute('aria-labelledby', title.id);
+  const names = buttons.map(button => button.textContent);
+  const entryBodies = bodies.map(body => body.querySelector('.clarity-tooltip'));
+  column.append(...bodies);
+  tip.append(column, panel);
+  let source = null, index = 0, mode, lastPointer, anchor, hideTimer;
+  let skipFocus = false, geometry, highlighted = false, perkTouch = false;
+
+  function mark(nextIndex, highlight = true, scroll = true) {
+    index = nextIndex;
+    highlighted = highlight;
+    buttons.forEach((button, n) => {
+      const current = highlight && n === index;
+      button.classList.toggle('reference-current', current);
+      bodies[n].classList.toggle('reference-current', current);
+      button.setAttribute('aria-expanded', String(mode === 'flyout' || current && !!mode));
+    });
+    if (scroll && highlight && mode === 'flyout') {
+      const block = bodies[index].getBoundingClientRect(), view = column.getBoundingClientRect();
+      if (block.top < view.top) column.scrollTop -= view.top - block.top;
+      else if (block.bottom > view.bottom) column.scrollTop += Math.min(block.top - view.top, block.bottom - view.bottom);
+    }
+  }
+  function showEntry() {
+    title.textContent = names[index];
+    copyHeaderIcon(header, bodies[index]);
+    type.textContent = bodies[index].querySelector('.clarity-header-type')?.textContent || '';
+    type.hidden = !type.textContent;
+    count.textContent = (index + 1) + ' of ' + buttons.length;
+    content.replaceChildren(entryBodies[index].cloneNode(true));
+    content.scrollTop = 0;
+  }
+  function refresh() {
+    if (!source) return;
+    const rect = tip.getBoundingClientRect();
+    if (!visibleInViewport(rect)) { hide(); return; }
+    const side = onDemand ? null : managed ? tip.dataset.column : flyoutSide(rect);
+    if (!onDemand && !side && 'relatedOpen' in tip.dataset && source === 'perk') { hide(); return; }
+    const touch = managed ? perkTouch : touchInput(lastPointer, touchDemo);
+    const nextMode = side ? 'flyout' : touch ? (anchor ? 'touch' : undefined) : 'step';
+    if (!nextMode) { hide(); return; }
+    const changed = mode !== nextMode;
+    mode = nextMode;
+    if (onDemand) tip.dataset.relatedOpen = '';
+    panel.hidden = mode === 'flyout';
+    column.hidden = mode !== 'flyout';
+    const controls = mode === 'flyout' ? column.id : panel.id;
+    buttons.forEach(button => button.setAttribute('aria-controls', controls));
+    if (mode === 'flyout') {
+      placeFlyout(column, rect, side);
+      mark(index, highlighted, changed);
+      return;
+    }
+    panel.classList.toggle('reference-touch', mode === 'touch');
+    panel.setAttribute('role', mode === 'touch' ? 'region' : 'group');
+    prev.hidden = next.hidden = count.hidden = buttons.length < 2;
+    close.hidden = mode !== 'touch';
+    prev.tabIndex = next.tabIndex = mode === 'touch' ? 0 : -1;
+    if (changed) showEntry();
+    mark(index);
+    const target = mode === 'touch' ? anchor.getBoundingClientRect() : rect;
+    if (mode === 'touch' && !visibleInViewport(target)) { hide(); return; }
+    const nextGeometry = [mode, target.x, target.y, target.width, target.height, innerWidth, innerHeight].join('/');
+    if (nextGeometry !== geometry) {
+      const forced = managed && mode === 'step' && !onDemand
+        ? (tip.dataset.where === 'above' ? 'above' : 'below') : undefined;
+      const clearance = managed && (mode === 'touch' || onDemand) ? perkPopoverClearance(tip) : undefined;
+      placeAnchor(panel, target, mode === 'touch' ? 420 : rect.width, forced, clearance);
+      if (onDemand && mode === 'step' && content.clientHeight < Math.min(content.scrollHeight, 36)) {
+        // A tall tooltip can leave too little room on either edge. Anchor to the active
+        // name instead, still aligned with the tooltip and clear of the marked perk.
+        const name = buttons[index].getBoundingClientRect();
+        placeAnchor(panel, { left: target.left, top: name.top, bottom: name.bottom }, rect.width, undefined, clearance);
+      }
+      geometry = nextGeometry;
+    }
+  }
+  function hide({ restore = false } = {}) {
+    clearTimeout(hideTimer);
+    const opener = anchor ?? buttons[index];
+    source = anchor = mode = geometry = undefined;
+    panel.hidden = column.hidden = true;
+    if (onDemand) delete tip.dataset.relatedOpen;
+    buttons.forEach(button => button.removeAttribute('aria-controls'));
+    mark(0, false);
+    if (restore) {
+      skipFocus = true;
+      opener.focus({ preventScroll: true });
+      skipFocus = false;
+    }
+  }
+  function activate(kind, event) {
+    clearTimeout(hideTimer);
+    if (event?.pointerType) lastPointer = event;
+    source = kind;
+    if (onDemand) tip.dataset.relatedOpen = '';
+    tip.dispatchEvent(new CustomEvent('reference-group-open', { detail: group.id }));
+    refresh();
+  }
+  function choose(n) {
+    mark(n);
+    if (mode === 'step' || mode === 'touch') {
+      showEntry();
+      if (mode === 'step') { geometry = undefined; refresh(); }
+    }
+  }
+
+  buttons.forEach((button, n) => {
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('pointerenter', event => {
+      if (!touchInput(event, touchDemo)) { activate('pointer', event); choose(n); }
+    }, options);
+    button.addEventListener('focus', () => {
+      if (!skipFocus && !anchor && !touchInput(lastPointer, touchDemo)) {
+        activate('focus');
+        choose(n);
+      }
+    }, options);
+    button.addEventListener('click', event => {
+      if (!touchInput(lastPointer, touchDemo) && !touchInput(event, touchDemo)) {
+        activate('focus'); choose(n); return;
+      }
+      if (managed && mode === 'flyout') { mark(n); return; }
+      if (anchor === button) { hide({ restore: true }); return; }
+      tip.dispatchEvent(new Event('reference-overlay-open'));
+      anchor = button;
+      index = n; highlighted = true; geometry = undefined; mode = undefined;
+      activate('tap', event);
+      if (mode === 'touch') close.focus({ preventScroll: true });
+    }, options);
+  });
+  tip.addEventListener('pointerenter', event => {
+    clearTimeout(hideTimer);
+    if (!managed && !onDemand && !touchInput(event, touchDemo)) activate('pointer', event);
+  }, options);
+  tip.addEventListener('pointerdown', event => { lastPointer = event; }, options);
+  tip.addEventListener('click', event => {
+    if (!event.detail || !touchInput(event.pointerType ? event : lastPointer, touchDemo) ||
+        event.target.closest('a,button,input,select,textarea,.reference-overlay')) return;
+    // The compact inline buttons own their visible boxes. Give unclaimed points
+    // to the nearest name within its 36 px touch band, including wrapped rows.
+    let target, nearest = Infinity;
+    for (const name of tip.querySelectorAll('button.clarity-reference-name')) {
+      const rect = name.getBoundingClientRect();
+      const scroller = name.closest('.tip-content');
+      if (scroller) {
+        const bounds = scroller.getBoundingClientRect();
+        const top = bounds.top + scroller.clientTop;
+        const left = bounds.left + scroller.clientLeft;
+        const bottom = top + scroller.clientHeight;
+        const right = left + scroller.clientWidth;
+        if (rect.bottom <= top || rect.top >= bottom || rect.right <= left || rect.left >= right) continue;
+      }
+      if (event.clientX < rect.left || event.clientX > rect.right) continue;
+      const distance = Math.max(rect.top - event.clientY, event.clientY - rect.bottom, 0);
+      if (distance <= Math.max(0, (36 - rect.height) / 2) && distance < nearest) {
+        target = name;
+        nearest = distance;
+      }
+    }
+    if (buttons.includes(target)) target.click();
+  }, options);
+  tip.addEventListener('pointerleave', () => {
+    if (!managed && source === 'pointer' && !tip.contains(document.activeElement)) {
+      hideTimer = setTimeout(() => hide(), 120);
+    }
+  }, options);
+  tip.addEventListener('focusin', () => {
+    clearTimeout(hideTimer);
+    if (!managed && !onDemand && !mode && !skipFocus && !touchInput(lastPointer, touchDemo)) activate('focus');
+  }, options);
+  tip.addEventListener('focusout', event => {
+    if (!managed && source !== 'tap' && !tip.contains(event.relatedTarget) && !tip.matches(':hover')) hide();
+  }, options);
+  tip.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mode) {
+      event.stopPropagation(); hide({ restore: panel.contains(document.activeElement) || column.contains(document.activeElement) });
+    }
+  }, options);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') lastPointer = undefined;
+  }, { ...options, capture: true });
+  tip.addEventListener('reference-detail-open', () => { if (mode !== 'flyout') hide(); }, options);
+  tip.addEventListener('reference-group-open', event => {
+    if (event.detail !== group.id && mode !== 'flyout') hide();
+  }, options);
+  tip.addEventListener('perk-position', event => {
+    perkTouch = event.detail.touch || touchDemo;
+    if (!onDemand) source ||= 'perk';
+    refresh();
+  }, options);
+  if (onDemand) {
+    for (const area of [group, panel]) {
+      area.addEventListener('pointerenter', () => clearTimeout(hideTimer), options);
+      area.addEventListener('pointerleave', () => {
+        if (source === 'pointer' && !group.contains(document.activeElement) && !panel.contains(document.activeElement)) {
+          hideTimer = setTimeout(() => hide(), 120);
+        }
+      }, options);
+      area.addEventListener('focusout', event => {
+        if (source !== 'tap' && !group.contains(event.relatedTarget) && !panel.contains(event.relatedTarget)) hide();
+      }, options);
+    }
+  }
+  tip.addEventListener('perk-close', () => hide(), options);
+  document.addEventListener('pointerdown', event => {
+    if (source === 'tap' && !panel.contains(event.target) && !group.contains(event.target) &&
+        !column.contains(event.target)) hide();
+  }, options);
+  const step = delta => {
+    choose((index + delta + buttons.length) % buttons.length);
+    if (mode === 'step') buttons[index].focus({ preventScroll: true });
+  };
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  close.onclick = () => hide({ restore: true });
+  header.classList.add('reference-step-header');
+  const stopViewport = onViewport(refresh, options);
+  return () => { stopViewport(); hide(); abort.abort(); panel.remove(); column.remove(); };
+}
+
+/** Touch notes and links use one anchored panel. Link navigation requires a second activation. */
+export function anchoredDetails(host, details, { touchDemo = false } = {}) {
+  const abort = new AbortController(), options = { signal: abort.signal };
+  const { panel, header, title, type, close, content, count, prev, next } = makeOverlay();
+  panel.classList.add('reference-touch');
+  panel.id = host.id + '-detail-popup';
+  panel.setAttribute('role', 'region');
+  count.hidden = prev.hidden = next.hidden = true;
+  host.append(panel);
+  const lines = host.matches('.clarity-tooltip') ? host : host.querySelector('.clarity-tooltip');
+  const terms = lines.querySelectorAll('[data-clarity-detail]');
+  let opener, pointer;
+  function dismiss(restore = false) {
+    const prior = opener;
+    opener = undefined;
+    panel.hidden = true;
+    prior?.setAttribute('aria-expanded', 'false');
+    if (restore) prior?.focus({ preventScroll: true });
+  }
+  function place() {
+    if (!opener) return;
+    const rect = opener.getBoundingClientRect();
+    if (!visibleInViewport(rect)) { dismiss(); return; }
+    placeAnchor(panel, rect, 420, undefined, perkPopoverClearance(host));
+  }
+  host.addEventListener('pointerdown', event => { pointer = event; }, options);
+  terms.forEach(term => {
+    if (!term.matches('button,a')) return;
+    term.addEventListener('click', event => {
+      if (term.matches('a') && !touchInput(pointer, touchDemo)) return;
+      event.preventDefault();
+      if (opener === term) { dismiss(true); return; }
+      const detail = details.querySelector('[data-clarity-detail="' + term.dataset.clarityDetail + '"]');
+      if (!detail) return;
+      dismiss();
+      host.dispatchEvent(new Event('reference-detail-open'));
+      opener = term;
+      const body = detail.cloneNode(true);
+      body.querySelector('strong')?.remove();
+      title.textContent = term.textContent;
+      copyHeaderIcon(header, host);
+      type.textContent = host.querySelector(':scope > .clarity-header .clarity-header-type')?.textContent || '';
+      type.hidden = !type.textContent;
+      panel.setAttribute('aria-label', title.textContent);
+      content.replaceChildren(...body.childNodes);
+      const link = content.querySelector('a');
+      if (term.matches('a') && link) { link.textContent = 'Open link (' + term.href + ')'; link.target = '_blank'; }
+      term.setAttribute('aria-controls', panel.id);
+      term.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      place();
+      close.focus({ preventScroll: true });
+    }, options);
+  });
+  close.onclick = () => dismiss(true);
+  host.addEventListener('reference-overlay-open', () => dismiss(), options);
+  host.addEventListener('perk-close', () => dismiss(), options);
+  host.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && opener) { event.stopPropagation(); dismiss(true); }
+  }, options);
+  document.addEventListener('pointerdown', event => {
+    if (opener && !panel.contains(event.target) && !opener.contains(event.target)) dismiss();
+  }, options);
+  const stopViewport = onViewport(place, options);
+  return () => { stopViewport(); dismiss(); abort.abort(); panel.remove(); };
+}
+
+/** Hold D for note details plus a non-interactive column where there is room. */
+export function holdReferences(host, tip, panel, expandedReferences) {
+  const column = overlayNode('div', 'reference-overlay reference-flyout reference-static-flyout');
+  tip.append(column);
+  column.hidden = true;
+  const abort = new AbortController(), options = { signal: abort.signal };
+  const idleNames = tip.querySelector('[data-reference-kind=keyContext], .clarity-references:not([data-reference-kind])');
+  const source = expandedReferences?.querySelectorAll('.clarity-reference') || [];
+  column.append(...[...source].map(cloneWithPerkIcons));
+  const update = () => {
+    const rect = tip.getBoundingClientRect(), side = 'perkAnchored' in tip.dataset ? tip.dataset.column : flyoutSide(rect);
+    const show = !panel.hidden && column.childElementCount > 0 && side && visibleInViewport(rect);
+    column.hidden = !show;
+    if (expandedReferences) expandedReferences.hidden = Boolean(show);
+    if (idleNames) idleNames.hidden = !panel.hidden && !show;
+    if (show) placeFlyout(column, rect, side);
+  };
+  const stopViewport = onViewport(update, options);
+  const cleanup = holdDetails(host, panel, () => {
+    update();
+    tip.dispatchEvent(new Event('perk-reposition'));
+  }, () => !tip.hidden);
+  tip.addEventListener('perk-position', update, options);
+  tip.addEventListener('perk-close', () => {
+    panel.hidden = true;
+    update();
+  }, options);
+  return () => { cleanup(); stopViewport(); abort.abort(); column.remove(); };
+}
+
+/** Open an in-place readout, or a modal when the expanded tooltip is taller than the viewport. */
+export function touchReadout(trigger, tip, panel, { long = false, managed = false } = {}) {
+  const abort = new AbortController(), options = { signal: abort.signal };
+  const dialog = overlayNode('dialog', 'reference-full');
+  const header = cloneWithPerkIcons(tip.querySelector('.clarity-header'));
+  header.classList.add('reference-overlay-header');
+  const close = overlayButton('×', 'Close details');
+  const body = overlayNode('div', 'reference-full-content');
+  const idleNames = tip.querySelector('[data-reference-kind=keyContext], .clarity-references:not([data-reference-kind])');
+  const relatedNames = tip.querySelector('[data-reference-kind=related]');
+  const title = header.querySelector('strong');
+  dialog.id = panel.id + '-fullscreen';
+  dialog.dataset.perkReadout = tip.id;
+  dialog.setAttribute('aria-label', title.textContent);
+  dialog.setAttribute('closedby', 'any');
+  header.append(close);
+  dialog.append(header, body);
+  document.body.append(dialog);
+  let timer, start;
+  function expanded(value) {
+    if (!managed) trigger.setAttribute('aria-expanded', String(value));
+  }
+  function reset() {
+    panel.hidden = true;
+    if (idleNames) idleNames.hidden = false;
+    expanded(false);
+    if (!managed) trigger.setAttribute('aria-controls', panel.id);
+    else tip.dispatchEvent(new Event('perk-reposition'));
+  }
+  function open() {
+    if (dialog.open || !panel.hidden) return;
+    if (idleNames) idleNames.hidden = true;
+    panel.hidden = false;
+    expanded(true);
+    const naturalHeight = tip.querySelector('.tip-content').scrollHeight +
+      tip.querySelector('.clarity-header').offsetHeight;
+    if (naturalHeight <= innerHeight - 2 * INSET) {
+      if (managed) tip.dispatchEvent(new Event('perk-reposition'));
+      return;
+    }
+    const lines = tip.querySelector('.clarity-tooltip');
+    body.replaceChildren(lines.cloneNode(true), ...[...panel.children].map(cloneWithPerkIcons));
+    if (relatedNames) {
+      const names = relatedNames.cloneNode(true);
+      names.removeAttribute('id');
+      body.append(names);
+    }
+    panel.hidden = true;
+    if (idleNames) idleNames.hidden = false;
+    if (!managed) trigger.setAttribute('aria-controls', dialog.id);
+    dialog.showModal();
+    close.focus();
+  }
+  function dismiss() {
+    if (dialog.open) dialog.close();
+    reset();
+  }
+  function cancel() { clearTimeout(timer); start = undefined; }
+  function toggle() { if (panel.hidden && !dialog.open) open(); else dismiss(); }
+  reset();
+  if (long) {
+    trigger.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      cancel();
+      start = { x: event.clientX, y: event.clientY };
+      timer = setTimeout(() => {
+        if (managed) trigger.dispatchEvent(new Event('perk-long-press'));
+        else toggle();
+      }, 500);
+    }, options);
+    trigger.addEventListener('pointermove', event => {
+      if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) cancel();
+    }, options);
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) trigger.addEventListener(type, cancel, options);
+    trigger.addEventListener('contextmenu', event => { if (!panel.hidden || dialog.open) event.preventDefault(); }, options);
+    if (!managed) trigger.addEventListener('click', event => { if (event.detail === 0) toggle(); }, options);
+  } else if (!managed) trigger.addEventListener('click', toggle, options);
+  tip.addEventListener('perk-retap', () => {
+    if (panel.hidden && !dialog.open) open();
+    else tip.dispatchEvent(new Event('perk-dismiss'));
+  }, options);
+  tip.addEventListener('perk-close', dismiss, options);
+  trigger.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss(); }, options);
+  close.onclick = dismiss;
+  let backdropPress = false;
+  dialog.addEventListener('pointerdown', event => { backdropPress = event.target === dialog; }, options);
+  dialog.addEventListener('click', event => {
+    if (backdropPress && event.target === dialog) dismiss();
+    backdropPress = false;
+  }, options);
+  dialog.addEventListener('close', () => { reset(); trigger.focus({ preventScroll: true }); }, options);
+  return () => { cancel(); abort.abort(); dismiss(); dialog.remove(); };
+}
+`;
+
+// packages/export/src/site/reference/perk-overlay.ts
+var perkOverlaySource = String.raw`
+const PERK_GAP = 10, TIP_WIDTH = 372, HEADER_CENTER = 22;
+// ref4-room and ref4-timing are independent choices.
+const KEEP_COLUMN_BY_STACKING = true;
+const OPEN_DELAY = 150, CLOSE_DELAY = 250;
+const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+function perkBounds(trigger) {
+  const button = trigger.getBoundingClientRect();
+  const label = trigger.parentElement.querySelector(':scope > .perk-label')?.getBoundingClientRect();
+  return label ? {
+    left: Math.min(button.left, label.left), right: Math.max(button.right, label.right),
+    top: Math.min(button.top, label.top), bottom: Math.max(button.bottom, label.bottom),
+  } : button;
+}
+
+function perkPopoverClearance(tip) {
+  if (!('perkAnchored' in tip.dataset)) return;
+  const box = perkBounds(tip.parentElement.querySelector('.perk-trigger'));
+  // The two-pixel outline is offset by another two pixels.
+  return { left: box.left - 4, right: box.right + 4, top: box.top - 4, bottom: box.bottom + 4 };
+}
+
+function placePerk(tip, perk, bounds, notch, wantColumn, wantStep) {
+  const view = document.documentElement.clientWidth;
+  const width = view < 480 ? view - INSET * 2 : Math.min(TIP_WIDTH, view - INSET * 2);
+  tip.style.width = width + 'px';
+  const body = tip.querySelector('.tip-content'), header = tip.querySelector('.clarity-header');
+  const height = body.scrollHeight + header.offsetHeight + 2;
+  const centerX = perk.left + perk.width / 2, centerY = perk.top + perk.height / 2;
+  const chain = width + GAP + COLUMN_WIDTH;
+  const roomRight = view - INSET - bounds.right - PERK_GAP;
+  const roomLeft = bounds.left - PERK_GAP - INSET;
+  const fitSide = need => roomRight >= need ? 'right' : roomLeft >= need ? 'left' : null;
+  const canStack = KEEP_COLUMN_BY_STACKING && wantColumn && view >= chain + INSET * 2;
+  let side = fitSide(wantColumn ? chain : width);
+  let column = wantColumn ? side : null;
+  if (!side && !canStack) side = fitSide(width);
+  let x, y, pointerX, pointerY, where;
+  const stepRoom = wantStep && !column && !canStack ? 88 : 0;
+  if (side) {
+    where = side;
+    const cap = Math.max(0, innerHeight - INSET * 2 - stepRoom);
+    const actual = Math.min(height, cap);
+    x = side === 'right' ? bounds.right + PERK_GAP : bounds.left - PERK_GAP - width;
+    y = clamp(centerY - HEADER_CENTER, INSET, innerHeight - INSET - actual - stepRoom);
+    tip.style.maxHeight = cap + 'px';
+    pointerX = side === 'right' ? x : x + width;
+    pointerY = clamp(centerY, y + 12, y + actual - 12);
+  } else {
+    const below = Math.max(0, innerHeight - INSET - PERK_GAP - bounds.bottom);
+    const above = Math.max(0, bounds.top - PERK_GAP - INSET);
+    const under = height + stepRoom <= below || (height + stepRoom > above && below >= above);
+    where = under ? 'below' : 'above';
+    const room = under ? below : above;
+    const cap = Math.max(0, room - Math.min(stepRoom, room / 3));
+    const actual = Math.min(height, cap);
+    y = under ? bounds.bottom + PERK_GAP : bounds.top - PERK_GAP - actual;
+    tip.style.maxHeight = cap + 'px';
+    const low = Math.max(INSET, centerX + 12 - width);
+    const high = Math.min(view - INSET - width, centerX - 12);
+    x = clamp(perk.left, low, high);
+    if (canStack) {
+      const rightLimit = Math.min(high, view - INSET - chain);
+      const leftLimit = Math.max(low, INSET + GAP + COLUMN_WIDTH);
+      if (low <= rightLimit) { x = clamp(perk.left, low, rightLimit); column = 'right'; }
+      else if (leftLimit <= high) { x = clamp(perk.left, leftLimit, high); column = 'left'; }
+    }
+    pointerX = clamp(centerX, x + 12, x + width - 12);
+    pointerY = under ? y : y + actual;
+  }
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+  tip.dataset.column = column || '';
+  tip.dataset.where = where;
+  notch.dataset.where = where;
+  notch.style.left = pointerX + 'px';
+  notch.style.top = pointerY + 'px';
+}
+
+let currentPerk, pendingPerk;
+
+/** Bind a perk button to a tooltip immediately after it in the tab order. */
+export function perkTooltip(trigger, tip, { touchDemo = false, entries = false, interactive = false,
+    column = interactive, retap = false, keyboardReadout = false } = {}) {
+  const area = trigger.parentElement;
+  const abort = new AbortController(), options = { signal: abort.signal };
+  const notch = overlayNode('span', 'reference-notch');
+  notch.setAttribute('aria-hidden', 'true');
+  tip.append(notch);
+  tip.classList.add('perk-tooltip');
+  tip.dataset.perkAnchored = '';
+  trigger.setAttribute('aria-controls', tip.id);
+  let timer, closeTimer, pointer, origin, suppressFocus, watcher, skipClick;
+  const send = (kind, detail) => tip.dispatchEvent(new CustomEvent('perk-' + kind, { detail }));
+  const recalc = () => {
+    if (tip.hidden) return;
+    const rect = trigger.getBoundingClientRect();
+    if (!visibleInViewport(rect)) { close(); return; }
+    const touch = origin === 'touch';
+    const bounds = perkBounds(trigger);
+    const row = area.getBoundingClientRect();
+    placePerk(tip, rect, {
+      left: bounds.left, right: bounds.right,
+      top: Math.min(bounds.top, row.top), bottom: Math.max(bounds.bottom, row.bottom),
+    }, notch, entries && column, entries && interactive && !touch);
+    send('position', { touch });
+  };
+  function cancelOpen() {
+    clearTimeout(timer);
+    if (pendingPerk === cancelOpen) pendingPerk = undefined;
+  }
+  function close(focus = false) {
+    cancelOpen();
+    clearTimeout(closeTimer);
+    if (tip.hidden) return;
+    tip.hidden = notch.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    watcher?.destroy();
+    watcher = undefined;
+    if (currentPerk === close) currentPerk = undefined;
+    send('close');
+    if (focus) {
+      suppressFocus = true;
+      trigger.focus({ preventScroll: true });
+      suppressFocus = false;
+    }
+  }
+  function open(kind) {
+    cancelOpen();
+    clearTimeout(closeTimer);
+    if (currentPerk !== close) currentPerk?.();
+    currentPerk = close;
+    origin = kind;
+    tip.hidden = notch.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    recalc();
+    if (kind === 'touch' && !tip.hidden && !watcher && typeof CloseWatcher === 'function') {
+      watcher = new CloseWatcher();
+      watcher.addEventListener('close', () => close(true));
+    }
+  }
+  function queueOpen() {
+    pendingPerk?.();
+    pendingPerk = cancelOpen;
+    if (currentPerk || OPEN_DELAY === 0) open('pointer');
+    else timer = setTimeout(() => open('pointer'), OPEN_DELAY);
+  }
+  tip.hidden = notch.hidden = true;
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.addEventListener('pointerenter', event => {
+    clearTimeout(closeTimer);
+    if (!touchInput(event, touchDemo) && tip.hidden) queueOpen();
+  }, options);
+  trigger.addEventListener('pointerleave', cancelOpen, options);
+  area.addEventListener('pointerenter', () => clearTimeout(closeTimer), options);
+  area.addEventListener('pointerleave', () => {
+    if (origin === 'pointer') closeTimer = setTimeout(close, CLOSE_DELAY);
+  }, options);
+  trigger.addEventListener('pointerdown', event => { pointer = event; skipClick = false; }, options);
+  trigger.addEventListener('pointercancel', () => { pointer = undefined; }, options);
+  trigger.addEventListener('focus', () => {
+    if (!suppressFocus && !pointer) open('keyboard');
+  }, options);
+  area.addEventListener('focusout', event => {
+    const readout = event.relatedTarget?.closest?.('.reference-full');
+    if (origin === 'keyboard' && !area.contains(event.relatedTarget) && readout?.dataset.perkReadout !== tip.id) close();
+  }, options);
+  trigger.addEventListener('click', event => {
+    const touch = touchInput(event.pointerType ? event : pointer, touchDemo);
+    pointer = undefined;
+    if (skipClick && event.detail) { skipClick = false; return; }
+    skipClick = false;
+    if (keyboardReadout && event.detail === 0) {
+      if (tip.hidden) open('keyboard');
+      send('retap');
+      return;
+    }
+    if (!touch && event.detail) return;
+    if (tip.hidden) open(touch ? 'touch' : 'keyboard');
+    else if (retap) send('retap');
+    else if (touch) close(true);
+  }, options);
+  trigger.addEventListener('perk-long-press', () => {
+    skipClick = true;
+    if (tip.hidden) open('touch');
+    send('retap');
+  }, options);
+  tip.addEventListener('perk-reposition', recalc, options);
+  tip.addEventListener('clarity-expansion-change', recalc, options);
+  tip.addEventListener('perk-dismiss', () => close(true), options);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') {
+      pointer = undefined;
+      if (!tip.hidden && area.contains(document.activeElement)) origin = 'keyboard';
+    }
+    if (event.key === 'Escape' && !tip.hidden && !document.querySelector('.reference-full[open]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+    }
+  }, { ...options, capture: true });
+  document.addEventListener('pointerdown', event => {
+    if (origin === 'touch' && !area.contains(event.target) && !event.target.closest?.('.reference-full')) close();
+  }, options);
+  const stopViewport = onViewport(recalc, options);
+  return () => { close(); abort.abort(); stopViewport(); notch.remove(); };
+}
+`;
+
 // packages/export/src/site/reference/behaviors.ts
 var behaviorSource = String.raw`// SPDX-License-Identifier: MIT
-export function holdDetails(host, panel) {
+export function holdDetails(host, panel, onChange = () => {}, canOpen = () => true) {
   const abort = new AbortController(), options = { signal: abort.signal };
   panel.hidden = true;
+  const setOpen = open => {
+    if (panel.hidden === !open) return;
+    panel.hidden = !open;
+    onChange(open);
+  };
   document.addEventListener('keydown', event => {
+    const context = host.contains(document.activeElement) || host.matches(':hover');
     if (event.key.toLowerCase() === 'd' && !event.ctrlKey && !event.metaKey && !event.altKey &&
-        !event.target.closest('input,select,textarea,[contenteditable]') && host.matches(':hover,:focus-within')) panel.hidden = false;
+        !event.target.closest?.('input,select,textarea,[contenteditable]') && context && canOpen()) setOpen(true);
   }, options);
-  const hide = () => { panel.hidden = true; };
+  const hide = () => setOpen(false);
   document.addEventListener('keyup', event => { if (event.key.toLowerCase() === 'd') hide(); }, options);
   window.addEventListener('blur', hide, options);
-  host.addEventListener('focusout', hide, options);
-  host.addEventListener('pointerleave', hide, options);
-  return () => abort.abort();
+  host.addEventListener('focusout', event => { if (!host.matches(':hover')) hide(); }, options);
+  host.addEventListener('pointerleave', () => { if (!host.contains(document.activeElement)) hide(); }, options);
+  return () => { hide(); abort.abort(); };
 }
+// Compatibility helpers used by existing partner integrations.
 export function sheetDetails(host, panel, dialog) {
   const abort = new AbortController(); let opener;
   host.addEventListener('click', event => {
@@ -25479,105 +26470,545 @@ export function longPress(trigger, panel) {
   }, options);
   return () => { cancel(); abort.abort(); };
 }
-`;
+` + overlaySource + perkOverlaySource;
 var pageSource = String.raw`
-import { decode, renderDom, renderDetails } from './clarity-tooltip.js';
-import { holdDetails, sheetDetails, tapAgain, longPress } from './display-examples.js';
+import { decode, referenceGroups, renderDom, renderDetails, renderHeader, renderPerkIcon, renderReference, renderReferences } from './clarity-tooltip.js';
+import { interactiveReferences, anchoredDetails, holdReferences, touchReadout, perkTooltip } from './display-examples.js';
+/* page helpers */
 const $ = id => document.getElementById(id);
+const read = id => JSON.parse($(id).textContent);
 document.documentElement.classList.add('js');
-const showcase = JSON.parse($('showcase-data').textContent);
-let perks = decode(showcase), selected = '-1', cleanups = [], request;
-const concepts = [
-  ['DI-P1','popover',true], ['DI-P3','expand',true],
-  ['DN-P1','numbered',false], ['DN-P2','numbered',false],
-  ['TI-P1','expand',true], ['TI-P2','expand',true],
-  ['TN-P1','numbered',false], ['TN-P2','numbered',false], ['TN-P3','numbered',false],
-];
-function draw() {
-  cleanups.forEach(cleanup => cleanup()); cleanups = [];
-  const perk = perks[selected] || perks['-1'];
-  const language = Object.hasOwn(perk.descriptions, $('language').value) ? $('language').value : 'en';
-  const lines = perk.descriptions[language] || '';
-  $('selected-name').textContent = perk.name || selected;
-  $('live-summary').replaceChildren(renderDom(lines, { notes: 'popover' }));
-  $('live-json').textContent = JSON.stringify({ ...perk, descriptions: { [language]: lines } }, null, 2);
-  for (const [id, notes, interactive] of concepts) {
-    const host = $(id), output = host.querySelector('[data-render]');
-    const tip = document.createElement('div'); tip.className = 'tip';
-    const name = document.createElement('strong'); name.className = 'tip-name'; name.textContent = perk.name || selected;
-    tip.append(name, renderDom(lines, { notes, interactive }));
-    const panel = renderDetails(lines, { interactive });
-    panel.id = id + '-details';
-    tip.append(panel); output.replaceChildren(tip);
-    const trigger = host.querySelector('.perk-trigger');
-    if (trigger) trigger.setAttribute('aria-controls', panel.id);
-    if (id === 'DI-P1' || id === 'DI-P3' || id === 'TI-P2') panel.hidden = true;
-    if (id === 'DN-P1') cleanups.push(holdDetails(host, panel));
-    if (id === 'TI-P1') { panel.hidden = true; cleanups.push(sheetDetails(tip, panel, $('details-sheet'))); }
-    if (id === 'TN-P1') cleanups.push(tapAgain(trigger, panel));
-    if (id === 'TN-P3') cleanups.push(longPress(trigger, panel));
+const showcase = decode(read('showcase-data'));
+const samples = read('display-fixture'), labels = read('reference-labels');
+const manifestHeaders = read('reference-manifest');
+const manifestTypeNames = JSON.parse($('reference-manifest-types')?.textContent ?? '{}');
+const manifestForHash = hash => {
+  const { icon, itemTypeDisplayName } = Object.hasOwn(manifestHeaders, hash) ? manifestHeaders[hash] : {};
+  const language = $('language').value;
+  const type = typeof itemTypeDisplayName === 'string'
+    ? (language === 'en' ? itemTypeDisplayName : undefined)
+    : itemTypeDisplayName?.[language];
+  const demoType = language === 'en' && Object.hasOwn(manifestTypeNames, hash) ? manifestTypeNames[hash] : undefined;
+  return { icon, itemTypeDisplayName: type ?? demoType };
+};
+const proposals = read('proposal-list');
+const rendering = {
+  popover: ['popover', true], expand: ['expand', true], hold: ['numbered', false],
+  footnotes: ['numbered', false], anchored: ['trigger', true], tap: ['numbered', false], long: ['numbered', false],
+};
+let perks = showcase, selected = demoHash, cleanups = [], request, status = 'loading';
+let loadedLanguage = 'en';
+
+function contentFor(hash) {
+  const catalog = Object.hasOwn(samples, hash) ? samples : perks;
+  const perk = catalog[hash];
+  const language = Object.hasOwn(perk.descriptions, loadedLanguage) ? loadedLanguage : 'en';
+  return {
+    perk, language, lines: perk.descriptions[language] ?? '', manifest: manifestForHash(hash),
+    name: hash === '-1' ? (perk.name === 'Reference unavailable' ? perk.name : showcaseName) : perk.name || hash,
+    groups: referenceGroups(catalog, hash, language),
+    labels: labels[$('language').value],
+  };
+}
+function referenceLists(tip, content, id, { interactive, managed = false, touchDemo = false, mode }) {
+  const body = tip.querySelector('.tip-content') || tip;
+  for (const [kind, entries] of Object.entries(content.groups)) {
+    if (!entries.length) continue;
+    const group = renderReferences(entries, { label: content.labels[kind], interactive });
+    group.id = id + '-' + kind;
+    group.dataset.referenceKind = kind;
+    body.append(group);
+    if (interactive) {
+      const bodies = entries.map(entry => renderReference(entry, { manifestForHash }));
+      cleanups.push(interactiveReferences(tip, group, bodies, { managed, touchDemo, onDemand: kind === 'related' }));
+    }
+  }
+  if (!interactive && body.querySelector('.clarity-references') && ['hold', 'tap', 'long'].includes(mode)) {
+    const hint = document.createElement('span');
+    hint.className = 'reference-hint';
+    if (mode === 'hold') {
+      const key = document.createElement('kbd'); key.textContent = 'D';
+      hint.append('Hold ', key);
+    } else hint.textContent = mode === 'long' ? 'Long-press' : 'Tap again';
+    body.append(hint);
   }
 }
-function choices() {
-  const query = $('query').value.trim().toLowerCase();
-  const matches = Object.entries(perks).filter(([hash, perk]) => hash === '-1' || (hash + ' ' + (perk.name || '')).toLowerCase().includes(query));
-  const real = matches.filter(([hash]) => hash !== '-1');
-  const count = real.length + (real.length === 1 ? ' perk' : ' perks');
-  $('match-count').textContent = query ? real.length + (real.length === 1 ? ' matching perk' : ' matching perks') + '. The example tooltip is always available.' : count + ' and the example tooltip.';
-  $('picker').replaceChildren(...matches.sort(([a], [b]) => a === '-1' ? -1 : b === '-1' ? 1 : 0).map(([hash, perk]) => {
-    const option = document.createElement('option'); option.value = hash; option.textContent = hash === '-1' ? 'Example tooltip' : (perk.name || 'Perk') + ' (' + hash + ')'; return option;
+function expandedEntries(entries, label) {
+  if (!entries.length) return null;
+  const area = document.createElement('div');
+  area.className = 'clarity-references';
+  const heading = document.createElement('div');
+  heading.className = 'clarity-references-label';
+  heading.textContent = label;
+  area.append(heading, ...entries.map(entry => renderReference(entry, { interactive: false, manifestForHash })));
+  return area;
+}
+function demoTip(content, { notes, interactive }) {
+  const tip = document.createElement('div'); tip.className = 'tip';
+  const body = document.createElement('div'); body.className = 'tip-content';
+  body.append(renderDom(content.lines, { notes, interactive }));
+  tip.append(renderHeader(content.name, content.manifest?.itemTypeDisplayName, {
+    main: true, iconPath: content.manifest?.icon,
+  }), body);
+  return tip;
+}
+function showSnapshot(snapshot, content, mode) {
+  if (!snapshot) return;
+  const { lines, groups, labels } = content;
+  const details = renderDetails(lines, { interactive: false });
+  const showReferences = ['popover', 'anchored', 'hold', 'tap', 'long'].includes(mode);
+  const context = showReferences ? expandedEntries(groups.keyContext, labels.keyContext) : null;
+  const related = showReferences && groups.related.length
+    ? renderReferences(groups.related, { label: labels.related })
+    : null;
+  snapshot.hidden = !details.childElementCount && !context && !related;
+  const title = document.createElement('strong'); title.textContent = 'Details shown';
+  snapshot.replaceChildren(title, details);
+  if (context) snapshot.append(context);
+  if (related) snapshot.append(related);
+}
+function renderPerk(output, id, index, mode, content) {
+  const [notes, interactive] = rendering[mode];
+  const key = id + '-' + index;
+  const slot = document.createElement('div');
+  slot.className = 'perk-control';
+  const trigger = document.createElement('button');
+  trigger.className = 'perk-trigger';
+  trigger.type = 'button';
+  const glyph = document.createElement('span');
+  glyph.textContent = index === 0 ? '+' : '◇';
+  glyph.setAttribute('aria-hidden', 'true');
+  trigger.append(glyph);
+  const icon = renderPerkIcon(content.manifest?.icon);
+  if (icon) trigger.append(icon);
+  trigger.setAttribute('aria-label', content.name);
+  trigger.setAttribute('aria-describedby', id + '-hint');
+  const label = document.createElement('span');
+  label.className = 'perk-label';
+  label.textContent = content.name;
+  const tip = demoTip(content, { notes, interactive });
+  tip.id = key + '-tip';
+  slot.append(trigger, tip, label);
+  output.append(slot);
+  const touchDemo = mode === 'anchored' || id === 'TI-P2';
+  referenceLists(tip, content, key, { interactive, managed: true, touchDemo, mode });
+  const panel = document.createElement('div');
+  panel.id = key + '-details';
+  const details = renderDetails(content.lines, { interactive });
+  panel.append(details);
+  const readout = mode === 'tap' || mode === 'long';
+  const written = mode === 'hold' || readout ? expandedEntries(content.groups.keyContext, content.labels.keyContext) : null;
+  if (written) panel.append(written);
+  const body = tip.querySelector('.tip-content');
+  const names = body.querySelector('.clarity-references');
+  if (mode === 'hold' && names) names.before(panel);
+  else body.append(panel);
+  panel.hidden = mode !== 'footnotes';
+  if (mode === 'hold') cleanups.push(holdReferences(slot, tip, panel, written));
+  if (mode === 'anchored') cleanups.push(anchoredDetails(tip, details, { touchDemo: true }));
+  if (readout) cleanups.push(touchReadout(trigger, tip, panel, { long: mode === 'long', managed: true }));
+  cleanups.push(perkTooltip(trigger, tip, {
+    touchDemo: touchDemo || readout || id === 'TN-P2',
+    interactive,
+    entries: content.groups.keyContext.length > 0 || content.groups.related.length > 0,
+    column: content.groups.keyContext.length > 0 && (interactive || mode === 'hold'),
+    retap: mode === 'tap',
+    keyboardReadout: mode === 'long',
   }));
-  if (!matches.some(([hash]) => hash === selected)) selected = '-1';
-  $('picker').value = selected; draw();
+}
+function draw() {
+  cleanups.forEach(cleanup => cleanup()); cleanups = [];
+  const content = contentFor(selected || demoHash);
+  $('live-summary').parentElement.hidden = !selected;
+  $('live-json').parentElement.hidden = !selected;
+  if (selected) {
+    const { perk, language, lines } = content;
+    const summary = demoTip(content, { notes: 'popover', interactive: true });
+    summary.querySelector('.clarity-header-copy strong').id = 'selected-name';
+    $('live-summary').replaceChildren(summary);
+    referenceLists(summary, content, 'live', { interactive: true });
+    $('live-json').textContent = compactJson({ ...perk, descriptions: { [language]: lines } });
+  }
+  for (const { id, mode } of proposals) {
+    const host = $(id), output = host.querySelector('[data-render]');
+    output.replaceChildren();
+    renderPerk(output, id, 0, mode, content);
+    renderPerk(output, id, 1, mode, contentFor(selected === longDemoHash ? demoHash : longDemoHash));
+    showSnapshot(host.querySelector('[data-snapshot]'), content, mode);
+  }
+}
+function choices(searching = false) {
+  const query = $('query').value.trim().toLowerCase();
+  const real = Object.entries(perks).filter(([hash, perk]) => hash !== '-1' &&
+    (hash + ' ' + (perk.name || '')).toLowerCase().includes(query));
+  const examples = [[demoHash, samples[demoHash]], [longDemoHash, samples[longDemoHash]], ['-1', { name: showcaseName }]];
+  const matches = query ? [...real, ...examples.filter(([, perk]) => perk.name.toLowerCase().includes(query))] : [...examples, ...real];
+  const picker = $('picker');
+  picker.replaceChildren(...matches.map(([hash, perk]) => {
+    const option = document.createElement('option');
+    option.value = hash;
+    option.textContent = Number(hash) < 0 ? perk.name : (perk.name || 'Perk') + ' (' + hash + ')';
+    return option;
+  }));
+  picker.disabled = !matches.length;
+  if (searching || !matches.some(([hash]) => hash === selected)) selected = matches[0]?.[0] ?? '';
+  picker.value = selected;
+  const count = new Intl.NumberFormat('en').format(query ? matches.length : real.length);
+  const noun = count === '1' ? 'perk' : 'perks';
+  $('load-state').textContent = status === 'loading' ? 'Loading the published file…' :
+    status === 'error' ? 'Could not load this language. Retry to load its published perks.' :
+    query ? count + ' matching ' + noun + '.' : count + ' ' + noun + ' loaded.';
+  draw();
 }
 async function load() {
   request?.abort(); request = new AbortController(); const signal = request.signal;
-  $('load-state').textContent = 'Loading the published file...'; $('retry').hidden = true;
+  const language = $('language').value;
+  status = 'loading'; $('load-state').textContent = 'Loading the published file…'; $('retry').hidden = true;
+  const textRequest = fetch('./v2/text/' + language + '.json', { signal }).then(async response => {
+    if (!response.ok) throw new Error('Text file unavailable');
+    return decode(await response.json())['-1']?.descriptions[language];
+  }).catch(() => null);
   try {
-    const response = await fetch('./v2/lines/' + $('language').value + '.json', { signal });
+    const response = await fetch('./v2/lines/' + language + '.json', { signal });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const file = await response.json();
     if (signal.aborted) return;
     perks = decode(file);
-    // Showcase is available even when a carried file predates its introduction.
-    if (!perks['-1']) perks['-1'] = decode(showcase)['-1'];
-    $('file-json').textContent = JSON.stringify({ ...file, descriptions: file.descriptions.slice(0, 1), perks: Object.fromEntries(Object.entries(file.perks).slice(0, 2)) }, null, 2);
-    const textResponse = await fetch('./v2/text/' + $('language').value + '.json', { signal });
-    if (textResponse.ok) {
-      const textPerks = decode(await textResponse.json());
-      if (!signal.aborted) $('text-example').textContent = textPerks['-1']?.descriptions[$('language').value] || '';
-    }
+    // The showcase remains available when a carried file predates its introduction.
+    if (!perks['-1']) perks['-1'] = showcase['-1'];
+    loadedLanguage = language; status = 'loaded';
+    $('file-json').textContent = compactJson(fileSample(file));
+    choices(Boolean($('query').value.trim()));
+  } catch {
     if (signal.aborted) return;
-    $('load-state').textContent = 'Published file loaded.'; choices();
-  } catch (error) {
-    if (signal.aborted) return;
-    perks = decode(showcase); selected = '-1';
-    $('load-state').textContent = 'Could not load this language. The English example tooltip is shown below. Select Retry to load the language again.';
-    $('retry').hidden = false; choices();
+    perks = showcase; loadedLanguage = 'en'; status = 'error';
+    $('file-json').textContent = 'The requested lines file is unavailable.';
+    $('retry').hidden = false;
+    choices();
   }
+  const text = await textRequest;
+  if (!signal.aborted) $('text-example').textContent = text ?? 'The requested text file is unavailable.';
 }
-$('query').addEventListener('input', choices);
+$('query').addEventListener('input', () => choices(true));
 $('picker').addEventListener('change', () => { selected = $('picker').value; draw(); });
 $('language').addEventListener('change', load); $('retry').addEventListener('click', load);
 $('theme').addEventListener('change', () => {
   if ($('theme').value === 'system') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = $('theme').value;
 });
-$('details-sheet').querySelector('button').onclick = () => $('details-sheet').close();
-$('details-sheet').addEventListener('click', event => { if (event.target === $('details-sheet')) {
-  const r = event.target.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) event.target.close();
-} });
+const sampleReferences = referenceGroups(samples, demoHash, 'en');
+$('references-example').replaceChildren(...Object.entries(sampleReferences).map(([kind, entries]) =>
+  renderReferences(entries, { label: labels.en[kind] })));
 for (const feature of document.querySelectorAll('[data-feature]')) {
-  const example = JSON.parse(document.querySelector('[data-example="' + feature.dataset.feature + '"]').textContent);
-  feature.replaceChildren(renderDom(Array.isArray(example) ? example : [example.parts || example.spacer ? example : { parts: [example] }], { notes: 'inline' }));
+  const sample = JSON.parse(document.querySelector('[data-example="' + feature.dataset.feature + '"]').textContent);
+  let lines = Array.isArray(sample) ? sample : [sample.parts || sample.spacer ? sample : { parts: [sample] }];
+  if (feature.dataset.feature === 'part-spacer') lines = [{ parts: [{ text: 'Above the gap.' }] }, sample, { parts: [{ text: 'Below the gap.' }] }];
+  if (feature.dataset.feature === 'part-icon-arrow') lines = [{ parts: [{ text: '30%' }, sample, { text: '33%' }] }];
+  if (feature.dataset.feature === 'part-icon-enhanced-arrow') lines = [{ parts: [{ text: '30% ' }, sample, { text: '33%' }] }];
+  const note = feature.dataset.feature === 'part-note';
+  const result = renderDom(lines, { notes: note ? 'expand' : 'inline' });
+  feature.replaceChildren(result);
+  if (note) result.querySelector('button').click();
 }
 for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => {
-  try { await navigator.clipboard.writeText($(button.dataset.copy).textContent); button.textContent = 'Copied'; }
-  catch { button.textContent = 'Select the code to copy'; }
+  try {
+    const source = button.dataset.source;
+    const loadSource = async () => {
+      const response = await fetch(source);
+      if (!response.ok) throw new Error('Source unavailable');
+      return response.text();
+    };
+    if (source) {
+      if (typeof ClipboardItem === 'function' && navigator.clipboard.write) {
+        const plaintext = loadSource().then(value => new Blob([value], { type: 'text/plain' }));
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': plaintext })]);
+      } else await navigator.clipboard.writeText(await loadSource());
+    } else await navigator.clipboard.writeText($(button.dataset.copy).textContent);
+    button.textContent = 'Copied';
+  } catch { button.textContent = 'Copy failed'; }
 };
-choices(); load();
+const nav = document.querySelector('nav');
+const links = [...nav.querySelectorAll('a')];
+let current, navFrame;
+function currentSection() {
+  navFrame = 0;
+  const top = Math.max(0, nav.getBoundingClientRect().bottom);
+  const threshold = nav.clientWidth >= document.documentElement.clientWidth - 1
+    ? top + 16 : Math.min(148, innerHeight * .2);
+  const active = links.findLast(link => $(link.hash.slice(1)).getBoundingClientRect().top <= threshold) || links[0];
+  if (active === current) return;
+  current?.removeAttribute('aria-current');
+  current = active;
+  current.setAttribute('aria-current', 'location');
+  const bounds = nav.getBoundingClientRect(), target = current.getBoundingClientRect();
+  if (target.left < bounds.left) nav.scrollLeft -= bounds.left - target.left;
+  if (target.right > bounds.right) nav.scrollLeft += target.right - bounds.right;
+}
+function scheduleNav() {
+  if (!navFrame) navFrame = requestAnimationFrame(currentSection);
+}
+for (const type of ['scroll', 'resize', 'hashchange']) window.addEventListener(type, scheduleNav, { passive: true });
+choices(); load(); scheduleNav();
 `;
+
+// packages/export/src/site/reference/docs.ts
+var languageNames = {
+  en: "English",
+  de: "Deutsch",
+  es: "Espa\xF1ol",
+  "es-mx": "Espa\xF1ol (Latinoam\xE9rica)",
+  fr: "Fran\xE7ais",
+  it: "Italiano",
+  ja: "\u65E5\u672C\u8A9E",
+  ko: "\uD55C\uAD6D\uC5B4",
+  pl: "Polski",
+  "pt-br": "Portugu\xEAs (Brasil)",
+  ru: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+  "zh-chs": "\u7B80\u4F53\u4E2D\u6587",
+  "zh-cht": "\u7E41\u9AD4\u4E2D\u6587"
+};
+var referenceLabels = {
+  en: { keyContext: "Key context:", related: "Related:" },
+  de: { keyContext: "Wichtiger Kontext:", related: "Verwandt:" },
+  es: { keyContext: "Contexto clave:", related: "Relacionados:" },
+  "es-mx": { keyContext: "Contexto clave:", related: "Relacionados:" },
+  fr: { keyContext: "Contexte essentiel :", related: "\xC9l\xE9ments associ\xE9s :" },
+  it: { keyContext: "Contesto essenziale:", related: "Correlati:" },
+  ja: { keyContext: "\u91CD\u8981\u306A\u88DC\u8DB3\uFF1A", related: "\u95A2\u9023\u9805\u76EE\uFF1A" },
+  ko: { keyContext: "\uD575\uC2EC \uB9E5\uB77D:", related: "\uAD00\uB828 \uD56D\uBAA9:" },
+  pl: { keyContext: "Kluczowy kontekst:", related: "Powi\u0105zane:" },
+  "pt-br": { keyContext: "Contexto essencial:", related: "Relacionados:" },
+  ru: { keyContext: "\u0412\u0430\u0436\u043D\u044B\u0439 \u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442:", related: "\u0421\u0432\u044F\u0437\u0430\u043D\u043D\u043E\u0435:" },
+  "zh-chs": { keyContext: "\u5173\u952E\u80CC\u666F\uFF1A", related: "\u76F8\u5173\u6761\u76EE\uFF1A" },
+  "zh-cht": { keyContext: "\u95DC\u9375\u80CC\u666F\uFF1A", related: "\u76F8\u95DC\u9805\u76EE\uFF1A" }
+};
+var demoHash = "-2";
+var demoName = "Reload drill";
+var showcaseName = "Feature showcase";
+var longDemoHash = "-5";
+var fieldGuide = [
+  "Start each drill with a full magazine and enough ammo in reserves for two reloads.",
+  "Fire at the first target until the magazine is half empty. Reload and record the time from the last shot to the moment the ammo counter updates.",
+  "Return to the same position before moving to the second target. Fire and reload again without sprinting or swapping weapons.",
+  "Repeat the sequence after a final blow to compare the same reload with the speed bonus active.",
+  "Some perks activate only while the weapon is held. If you swap between attempts, check the HUD before recording a result.",
+  "Timing can vary with animation cancels. Use the same input sequence for every attempt and record interrupted reloads separately.",
+  "Compare the middle result across three complete attempts. Keep the weapon, magazine, and reserve ammo consistent.",
+  "A refill can add ammo to the magazine without playing a reload animation. Record refills separately from manual reloads.",
+  "If the target disappears mid-drill, start a new attempt from the first step.",
+  "Write down the magazine size and whether the perk was active on the final shot so you can compare later runs."
+];
+var displayFixture = {
+  [demoHash]: {
+    hash: -2,
+    name: demoName,
+    category: "weapon-trait",
+    references: [-4, -3],
+    related: [-7],
+    descriptions: {
+      en: [
+        {
+          parts: [
+            { text: "After a final blow, " },
+            {
+              text: "refill",
+              note: [{ parts: [{ text: "Move ammo from reserves into the magazine." }] }]
+            },
+            { text: " the magazine." }
+          ]
+        },
+        { parts: [{ text: "Reload speed: ", style: ["bold"] }, { text: "+20%." }] },
+        {
+          parts: [
+            { text: "See " },
+            { text: "Clarity", link: "https://d2clarity.com" },
+            { text: " for more." }
+          ]
+        }
+      ]
+    }
+  },
+  "-3": {
+    hash: -3,
+    name: "Extended magazine",
+    category: "weapon-perk",
+    descriptions: { en: [{ parts: [{ text: "Increases magazine capacity." }] }] }
+  },
+  "-4": {
+    hash: -4,
+    name: "Quick reload",
+    category: "weapon-trait",
+    references: [-3],
+    descriptions: {
+      en: [
+        {
+          parts: [
+            { text: "Reloads are faster while " },
+            { text: "active", note: [{ parts: [{ text: "For 5 seconds after a final blow." }] }] },
+            { text: "." }
+          ]
+        }
+      ]
+    }
+  },
+  [longDemoHash]: {
+    hash: -5,
+    name: "Reload field test",
+    category: "weapon-trait-enhanced",
+    references: [-6, -4],
+    related: [],
+    descriptions: {
+      en: [{ parts: [{ text: "Measure reload time before and after a final blow." }] }]
+    }
+  },
+  "-6": {
+    hash: -6,
+    name: "Field test procedure",
+    descriptions: {
+      en: fieldGuide.flatMap((text, index) => [
+        ...index ? [{ spacer: true }] : [],
+        { parts: [{ text }] }
+      ])
+    }
+  },
+  "-7": {
+    hash: -7,
+    name: "Reserve check",
+    descriptions: { en: [{ parts: [{ text: "Check the reserve ammo count before reloading." }] }] }
+  }
+};
+function compactJson(value2, depth = 0) {
+  const indent = "  ".repeat(depth);
+  const childIndent = indent + "  ";
+  if (Array.isArray(value2)) {
+    const inline2 = JSON.stringify(value2);
+    if (inline2.length <= 80 && !value2.some((item) => item?.parts)) return inline2;
+    return "[\n" + value2.map((item) => childIndent + compactJson(item, depth + 1)).join(",\n") + "\n" + indent + "]";
+  }
+  if (!value2 || typeof value2 !== "object") return JSON.stringify(value2);
+  const entries = Object.entries(value2);
+  if (!entries.length) return "{}";
+  return "{\n" + entries.map(([key, item]) => {
+    const printed = key === "parts" && Array.isArray(item) ? "[\n" + item.map((part) => childIndent + "  " + JSON.stringify(part)).join(",\n") + "\n" + childIndent + "]" : compactJson(item, depth + 1);
+    return childIndent + JSON.stringify(key) + ": " + printed;
+  }).join(",\n") + "\n" + indent + "}";
+}
+function fileSample(file2) {
+  const entries = Object.entries(file2.perks).slice(0, 2);
+  const indexes = [...new Set(entries.map(([, perk]) => perk.description))];
+  return {
+    ...file2,
+    descriptions: indexes.map((index) => file2.descriptions[index]),
+    perks: Object.fromEntries(
+      entries.map(([hash2, perk]) => [
+        hash2,
+        { ...perk, description: indexes.indexOf(perk.description) }
+      ])
+    )
+  };
+}
+var fileKeys = [
+  ["format", "Number", "Required", "File format version (2)."],
+  ["shape", "String", "Required", "Lines or text."],
+  ["languages", "Array of ids", "Required", "Languages included in this file."],
+  ["descriptions", "Array of objects", "Required", "Each distinct description appears once."],
+  ["perks", "Object", "Required", "Perks keyed by hash."],
+  ["description", "Number", "Required", "Zero-based index into descriptions."],
+  ["name", "String", "Optional", "Perk name."],
+  ["itemHash", "Number", "Optional", "Item hash."],
+  ["itemName", "String", "Optional", "Item name."],
+  ["category", "String", "Optional", "Perk category."],
+  ["edited", "Object", "Optional", "Per-language edit metadata."],
+  ["edited.<lang>.at", "ISO timestamp", "Optional", "Time of the last edit. Omitted when unknown."],
+  ["edited.<lang>.by", "String", "Optional", "Editor name. Omitted when unknown."],
+  [
+    "references",
+    "Array of hashes",
+    "Optional",
+    "Key context in authored order. Historical rows with only references use them as Related."
+  ],
+  [
+    "related",
+    "Array of hashes",
+    "Optional",
+    "Related perks in authored order. New rows include both arrays when they have associations, even if one array is empty."
+  ]
+];
+var rendererApi = [
+  ["decode(file)", "A parsed format v2 file.", "Perks keyed by hash."],
+  ["details(lines)", "A lines description.", "Numbered notes and links in reading order."],
+  [
+    "renderHeader(name, itemTypeDisplayName, options)",
+    "Pass the localized itemTypeDisplayName for the displayed hash. main: true for the main tooltip. iconPath: the same perk\u2019s manifest icon path. controls: optional DOM elements.",
+    "A name band with the manifest icon and type when available."
+  ],
+  [
+    "renderDom(lines, options)",
+    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. icon(id): optional artwork override.",
+    "Tooltip content as a DOM element."
+  ],
+  [
+    "renderDetails(lines, options)",
+    "interactive: false writes addresses as text.",
+    "An ordered list of notes and links."
+  ],
+  [
+    "renderText(lines, options)",
+    "notes: inline, footnotes, or drop. links: address, markdown, or drop. icons: names or drop. bold: markdown or drop.",
+    "Plain text. Text-shape strings pass through unchanged."
+  ],
+  [
+    "references(perks, hash, language, options)",
+    "nameForHash(hash): optional app name lookup when the file omits name.",
+    "One level of { hash, name, lines, category? } in file order. Missing or nameless targets are omitted."
+  ],
+  [
+    "referenceGroups(perks, hash, language, options)",
+    "nameForHash(hash): optional app name lookup. Historical reference-only rows go into Related.",
+    "A pair of ordered lists, { keyContext, related }. Both resolve one level."
+  ],
+  [
+    "renderReferences(entries, options)",
+    "label: the app\u2019s translation of \u201CKey context:\u201D or \u201CRelated:\u201D. interactive: true for buttons.",
+    "A list of names, ready for the host to attach its interactions."
+  ],
+  [
+    "renderReference(entry, options)",
+    "interactive: false disables links. icon(id): optional symbol artwork override. manifestForHash(hash): optional icon and localized itemTypeDisplayName lookup.",
+    "A named tooltip with notes written inline."
+  ]
+];
+var textStyles = [
+  ["Structured", "lines", "All symbols and styles kept", "Kept as structured parts"],
+  [
+    "Markdown",
+    "text",
+    "Icons become names, arrow \u2192, enhanced [enh], bold **text**, and element text italicized",
+    "Notes dropped and links written as [label](<address>)"
+  ],
+  [
+    "Plain",
+    "text",
+    "All symbols and styles dropped except arrow \u2192",
+    "Labels kept, with note bodies and link addresses dropped"
+  ]
+];
+var partNames = {
+  text: "Text",
+  "style-bold": "Bold",
+  "style-exotic": "Exotic",
+  "style-pve": "PvE",
+  "style-pvp": "PvP",
+  "line-style": "Line style",
+  icon: "Game symbols",
+  "icon-arrow": "Value arrow",
+  "icon-enhanced-arrow": "Enhanced arrow",
+  element: "Element tint",
+  link: "Link",
+  note: "Note",
+  spacer: "Spacer"
+};
+var partSample = (id, value2) => id === "icon" ? { icon: iconSymbols[0] } : value2;
 
 // packages/export/src/site/reference/site.ts
 var bytes = (value2) => Buffer.from(value2, "utf8");
@@ -25589,15 +27020,17 @@ var example = (id, value2) => `<script type="application/json" data-example="${i
 var bungiePolicy = "https://www.bungie.net/7/en/Legal/IntellectualPropertyTrademarks";
 var bungieCredit = "Destiny symbols (the symbol SVGs and DestinySymbols font) are (c) Bungie, Inc. and used under Bungie's fan content policy";
 var bungieCreditNote = `${bungieCredit}: ${bungiePolicy}.`;
-function compactExample(value2) {
-  const line = value2;
-  if (!line.parts) return JSON.stringify(value2);
-  return `{
-${line.style ? '  "style": ' + JSON.stringify(line.style) + ",\n" : ""}  "parts": [
-    ${line.parts.map((part) => JSON.stringify(part)).join(",\n    ")}
-  ]
-}`;
-}
+var table2 = (headings, rows, classes = "") => `<div class="table-wrap"><table class="${classes}"><thead><tr>${headings.map((heading) => `<th scope="col">${heading}</th>`).join("")}</tr></thead><tbody>${rows.map(([name, ...cells]) => `<tr><th scope="row">${name}</th>${cells.map((cell, index) => `<td data-label="${headings[index + 1]}">${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+var inline = (value2) => `<code>${html(value2)}</code>`;
+var copyCode = (value2, id, label, source) => `<div class="copy-code"><button data-js data-copy="${id}"${source ? ` data-source="${source}"` : ""} aria-label="${label}">Copy</button>${code(value2, id)}</div>`;
+var partDescription = (id, description) => id.startsWith("style-") ? partNames[id] + " on a part or a whole line." : description;
+var compactPart = (value2) => value2 && typeof value2 === "object" && "parts" in value2 ? compactJson(value2) : JSON.stringify(value2);
+var rendererView = rendererSource.replace(
+  /^const artwork = .*;$/m,
+  "// artwork bundles 36 SVGs in the downloaded module."
+);
+var languageOptions = exportLanguages.map((lang) => `<option value="${lang}">${html(languageNames[lang])}</option>`).join("");
+var languageList = exportLanguages.map((lang) => `<li>${inline(lang)} ${html(languageNames[lang])}</li>`).join("");
 function symbolRulesTable() {
   return `<div class="table-wrap"><table class="symbol-rules"><thead><tr><th>Symbol</th>${styles.map((style) => `<th>${style}</th>`).join("")}</tr></thead><tbody>${symbolIds.map(
     (symbol2) => `<tr><th>${symbol2}</th>${styles.map((style) => {
@@ -25633,7 +27066,16 @@ function assetDownloads(kit) {
   return groups.map(([title, prefix, note]) => {
     const paths = [...remaining].filter((path) => path.startsWith(prefix)).sort();
     paths.forEach((path) => remaining.delete(path));
-    return `<h3>${title}</h3><p>${note}</p><ul class="asset-list">${paths.map((path) => `<li><a href="kit/${encodeURI(path)}" download>${html(path.slice(prefix.length))}</a></li>`).join("")}</ul>`;
+    const previews = [];
+    const downloads = [];
+    for (const [index, path] of paths.entries()) {
+      const url2 = "kit/" + encodeURI(path);
+      const name = html(path.slice(prefix.length));
+      const visual = path === "brand/clarity-icon.svg" ? `<span class="asset-dual"><span class="asset-thumb asset-light"><img src="${url2}" alt="" loading="lazy"></span><span class="asset-thumb asset-dark"><img src="${url2}" alt="" loading="lazy"></span></span>` : path.endsWith(".svg") ? `<span class="asset-thumb ${path.includes("/dark/") || path.endsWith("-dark.svg") ? "asset-dark" : "asset-light"}"><img src="${url2}" alt="" loading="lazy"></span>` : /\.(woff2|ttf)$/.test(path) && path.includes("ClarityCut/") ? `<span class="asset-specimen" style="font-family:kit-${index}">Clarity 0123</span>` : "";
+      const list = visual ? previews : downloads;
+      list.push(`<li><a href="${url2}" download>${visual}<span>${name}</span></a></li>`);
+    }
+    return `<h3>${title}</h3><p>${note}</p>${previews.length ? `<ul class="asset-list asset-grid">${previews.join("")}</ul>` : ""}${downloads.length ? `<ul class="asset-list">${downloads.join("")}</ul>` : ""}`;
   }).join("");
 }
 var mit = `MIT License
@@ -25706,67 +27148,82 @@ var proposals = [
     id: "DI-P1",
     group: "Desktop, interactive",
     title: "Popover on hover",
-    hint: "Hover over a note or focus it to show details. Press Escape to close them. Links open as usual.",
+    hint: "Hover over or focus a perk, then point at a reference or Tab to its name.",
     mode: "popover"
   },
   {
     id: "DI-P3",
     group: "Desktop, interactive",
     title: "Expand in place",
-    hint: "Activate a note to show its text below the line. Activate it again to hide the text.",
+    hint: "Activate a note to toggle its text below the line.",
     mode: "expand"
   },
   {
     id: "DN-P1",
     group: "Desktop, non-interactive",
     title: "Hold a key",
-    hint: "Hover over this example or focus it, then hold D to show details. Release D to hide them. Use footnotes if your app cannot read key presses.",
+    hint: "Hover over or focus a perk and hold D to show details.",
     mode: "hold"
   },
   {
     id: "DN-P2",
     group: "Desktop, non-interactive",
     title: "Footnotes",
-    hint: "Details stay below the text. Nothing inside the tooltip takes focus.",
+    hint: "Footnotes stay visible below the text.",
     mode: "footnotes"
   },
   {
     id: "TI-P1",
     group: "Touch, interactive",
-    title: "Bottom sheet",
-    hint: "Tap an underlined word to open its details in a sheet. Close the sheet or press Escape to return focus to the word.",
-    mode: "sheet"
+    title: "Popover at the tap",
+    hint: "Tap a perk, then tap an underlined word or reference for details.",
+    mode: "anchored"
   },
   {
     id: "TI-P2",
     group: "Touch, interactive",
     title: "Expand in place",
-    hint: "Tap a note to show its text below the line. Tap it again to hide the text.",
+    hint: "Tap a note to toggle its text below the line.",
     mode: "expand"
   },
   {
     id: "TN-P1",
     group: "Touch, non-interactive",
     title: "Tap the perk again",
-    hint: "With the tooltip open, tap its perk button again to show or hide details. The button stays outside the tooltip content.",
+    hint: "Tap a perk to open it, then tap it again for details.",
     mode: "tap"
   },
   {
     id: "TN-P2",
     group: "Touch, non-interactive",
     title: "Footnotes",
-    hint: "Details stay below the tooltip. Links show their full addresses.",
+    hint: "Footnotes show notes and full link addresses.",
     mode: "footnotes"
   },
   {
     id: "TN-P3",
     group: "Touch, non-interactive",
     title: "Long-press",
-    hint: "Hold the perk button for half a second to show details. Moving your pointer cancels the hold. Press Enter to show details or Escape to hide them.",
+    hint: "Hold the perk for half a second or press Enter to show details.",
     mode: "long"
   }
 ];
-function referenceSite(read) {
+var navLabel = {
+  text: "Text shape",
+  versions: "Versions",
+  display: "Display",
+  renderer: "Renderer",
+  agents: "For agents"
+};
+function displayGroups() {
+  return [...new Set(proposals.map((proposal) => proposal.group))].map(
+    (group) => `<div class="display-group"><h3>${group}</h3><div class="concepts">${proposals.filter((p) => p.group === group).map((p) => {
+      const snapshot = p.mode === "footnotes" ? "" : '<div class="snapshot" data-snapshot></div>';
+      return `<article id="${p.id}" aria-labelledby="${p.id}-title" data-case="${p.group.toLowerCase().replaceAll(", ", "-")}"><h4 id="${p.id}-title">${p.title}</h4><p class="muted concept-hint" id="${p.id}-hint">${p.hint}</p><div class="concept-body" data-js><div class="concept-live"><div class="perk-row" data-render></div></div>${snapshot}</div></article>`;
+    }).join("")}</div></div>`
+  ).join("");
+}
+function referenceSite(read, catalogItems = {}, inventory = {}) {
   const output2 = /* @__PURE__ */ new Map();
   const put = (path, value2) => output2.set(path, bytes(typeof value2 === "string" ? value2 : json3(value2)));
   const kit = /* @__PURE__ */ new Map();
@@ -25812,8 +27269,22 @@ export const decodeV2 = ${decodeV2.toString()};
 `
   );
   put("reference/display-examples.js", behaviorSource);
-  put("reference/page.js", pageSource);
-  put("reference/page.css", pageCss);
+  const fonts = [...kit.keys()].filter((path) => path.startsWith("brand/ClarityCut/")).sort();
+  const fontCss = fonts.map(
+    (path, index) => /\.(woff2|ttf)$/.test(path) ? `@font-face{font-family:kit-${index};src:url("kit/${encodeURI(path)}");font-display:swap}` : ""
+  ).join("\n");
+  put("reference/page.css", pageCss + "\n" + fontCss);
+  put(
+    "reference/page.js",
+    pageSource.replace(
+      "/* page helpers */",
+      `const compactJson = ${compactJson.toString()};
+const fileSample = ${fileSample.toString()};
+const demoHash = ${JSON.stringify(demoHash)};
+const showcaseName = ${JSON.stringify(showcaseName)};
+const longDemoHash = ${JSON.stringify(longDemoHash)};`
+    )
+  );
   put("reference/LICENSE", mit);
   put("reference/features.json", featureTable());
   put("reference/format-v2.schema.json", formatSchema());
@@ -25830,6 +27301,19 @@ export const decodeV2 = ${decodeV2.toString()};
       perks: { "-1": { ...perk, description: 0 } }
     } : void 0;
   };
+  const publishedHashes = Object.keys(linesFile?.perks ?? {});
+  const manifestHeaders = Object.fromEntries(
+    publishedHashes.flatMap((hash2) => {
+      const { icon, itemTypeDisplayName } = catalogItems[hash2] ?? {};
+      return icon || itemTypeDisplayName ? [[hash2, { icon, itemTypeDisplayName }]] : [];
+    })
+  );
+  const manifestTypeNames = Object.fromEntries(
+    publishedHashes.flatMap((hash2) => {
+      const name = inventory[hash2]?.itemTypeDisplayName;
+      return typeof name === "string" && name.trim() ? [[hash2, name]] : [];
+    })
+  );
   const linesShowcase = showcase(linesFile), textShowcase = showcase(textFile);
   if (linesShowcase) put("reference/showcase/lines.json", linesShowcase);
   if (textShowcase) put("reference/showcase/text.json", textShowcase);
@@ -25850,7 +27334,7 @@ const response = await fetch(url);
 if (!response.ok) throw new Error('Data unavailable');
 const file = await response.json();
 const perks = decode(file);
-const perk = perks['-1'];
+const perk = perks['2978966579'];
 const lines = perk.descriptions.en;
 const content = renderDom(lines, { notes: 'popover' });
 document.querySelector('#tooltip').replaceChildren(content);`;
@@ -25858,37 +27342,45 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "start",
       "Get started",
-      `<p>Clarity publishes Destiny 2 perk research as format v2 JSON. Decode the file to look up a perk by hash, then render its description.</p>${code(startCode)}<p>Load <a href="clarity-tooltip.css">clarity-tooltip.css</a> to use the optional tooltip styles. Your app must create and position the tooltip window.</p>`
+      `<p>Clarity publishes Destiny 2 perk research as format v2 JSON. Download the <a href="clarity-tooltip.js">renderer</a> and optional <a href="clarity-tooltip.css">stylesheet</a>. Replace the URL with your project\u2019s file and use your perk\u2019s hash in place of Chill Clip\u2019s.</p>${copyCode(startCode, "start-code", "Copy setup example")}<p>Your app creates and positions the tooltip window. Your app has to supply the item's type name and icon from its manifest.</p>`
     ],
     [
       "live",
       "Live renderer",
-      `<div class="controls" data-js><label class="search">Search name or hash<input id="query" type="search" placeholder="Perk name or hash"></label><label class="picker">Tooltip<select id="picker"><option value="-1">Example tooltip</option></select></label><label>Language<select id="language">${exportLanguages.map((lang) => `<option>${lang}</option>`).join("")}</select></label></div><div class="load-status"><p id="load-state" role="status">Choose a tooltip from the published reference file. The example tooltip uses the same build.</p><button id="retry" hidden data-js>Retry</button></div><p id="match-count" role="status"></p><div class="live-grid"><div><h3 id="selected-name">Example tooltip</h3><p>Each display example below uses the selected tooltip. <a href="#display">View display examples</a>.</p><div id="live-summary" class="tip" data-js></div></div><div><h3>Selected tooltip JSON</h3><pre id="live-json" class="json">${html(json3(decodeV2(liveShowcase)["-1"]))}</pre></div></div>`
+      `<div class="controls" data-js><label class="search">Search name or hash<input id="query" type="search" placeholder="Perk name or hash"></label><label class="picker">Tooltip<select id="picker"></select></label><label>Language<select id="language">${languageOptions}</select></label></div><div class="load-status" data-js><p id="load-state" role="status" aria-live="polite"></p><button id="retry" hidden>Retry</button></div><div class="live-grid" data-js><div><h3>Selected tooltip</h3><div id="live-summary"></div></div><div class="live-json"><h3>Selected tooltip JSON</h3><pre id="live-json" class="json"></pre></div></div><p data-js>The <a href="#display">display examples</a> use the selected tooltip.</p>`
     ],
     [
       "file",
       "The file",
-      `<p><code>format: 2</code> identifies the file format. <code>shape</code> is lines or text. <code>languages</code> lists the file's language ids. <code>descriptions</code> stores each distinct description once. Each hash in <code>perks</code> points to it by a zero-based <code>description</code> index.</p><p>The project's file settings choose which optional perk keys to include: <code>name</code>, <code>itemHash</code>, <code>itemName</code>, <code>category</code>, <code>edited</code>, and <code>references</code>. <code>edited.&lt;lang&gt;.at</code> is an ISO timestamp, and <code>.by</code> is the editor's name. You can include the timestamp, the editor's name, or both. <code>.at</code> and <code>.by</code> are omitted when unknown, and <code>edited</code> may be absent. In a per-language file, an English stand-in carries <code>edited.en</code> whenever the file selects <code>edited</code> or <code>editedBy</code>; it may be <code>{}</code> when both values are unknown. With neither selected, there is no <code>edited</code> and no stand-in marker. <code>references</code> contains target perk hashes in the same file.</p><p>The sample below shows part of the published file. Its indexes refer to the complete download. <a href="v2/lines/en.json">Download the complete lines file</a>.</p>${code(linesFile ? json3({ ...linesFile, descriptions: linesFile.descriptions.slice(0, 1), perks: Object.fromEntries(Object.entries(linesFile.perks).slice(0, 2)) }) : "The first reference build is not available yet.", "file-json")}`
+      `${table2(
+        ["Key", "Type", "Presence", "Meaning"],
+        fileKeys.map(([key, ...rest]) => [inline(key), ...rest.map(html)]),
+        "file-keys"
+      )}<p>Download the <a href="v2/lines/en.json">complete file</a> for all perks and descriptions.</p>${code(linesFile ? compactJson(fileSample(linesFile)) : "The first reference build is not available yet.", "file-json")}`
     ],
     [
       "lines",
       "Lines shape",
-      `<p>A description contains an array of lines. Each line is either <code>{"spacer":true}</code> or <code>{"parts":[...]}</code>, with optional <code>style</code>. A spacer creates a gap. Text keeps its own whitespace and bullets.</p>${code(json3([{ parts: [{ text: "Above the gap." }] }, { spacer: true }, { style: ["bold"], parts: [{ text: "A bold line." }] }]))}`
+      `<p>A description contains an array of lines. Each line is either <code>{"spacer":true}</code> or <code>{"parts":[...]}</code>, with optional <code>style</code>. A spacer creates a gap. Text keeps its own whitespace and bullets.</p>${code(compactJson([{ parts: [{ text: "Above the gap." }] }, { spacer: true }, { style: ["bold"], parts: [{ text: "A bold line." }] }]))}`
     ],
     [
       "parts",
       "Parts",
-      `<p>The renderer ignores unknown keys, styles, and element values. An unknown icon falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.</p>${features.map((f) => `<article id="part-${f.id}" class="feature"><h3>${html(f.id)}</h3><div><p>${html(f.description)}</p>${code(compactExample(f.example))}${example("part-" + f.id, f.example)}</div><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div></article>`).join("")}`
+      `<p>The renderer ignores unknown keys, styles, and element values. An unknown icon falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.</p><table class="parts-table"><thead><tr><th scope="col">Part</th><th scope="col">JSON</th><th scope="col">Rendered</th></tr></thead><tbody>${features.map((f) => `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDescription(f.id, f.description))}</p></th><td>${code(compactPart(partSample(f.id, f.example)))}${f.id === "icon" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, f.example)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div></td></tr>`).join("")}<tr id="perk-references"><th scope="row">Key context and Related <small><code>references</code>, <code>related</code></small><p>Target perk hashes in authored order.</p></th><td>${code('{"references":[-4,-3],"related":[-7]}')}</td><td><div class="tip" id="references-example">Key context: Quick reload, Extended magazine<br>Related: Reserve check</div></td></tr></tbody></table>`
     ],
     [
       "text",
       "Text shape and starting styles",
-      `<p>A text description has one string per language. It contains no parts or note bodies. Your app cannot recover interactive behavior from it. You can change every rule in these starting styles. Element words keep their text, but text files contain no element metadata.</p><div class="table-wrap"><table><thead><tr><th>Style</th><th>Shape</th><th>Symbols and bold</th><th>Notes and links</th></tr></thead><tbody><tr><td>Structured</td><td>lines</td><td>All symbols and styles kept</td><td>Kept as structured parts</td></tr><tr><td>Markdown</td><td>text</td><td>Icons become names; arrow \u2192; enhanced [enh]; bold **text**; element text italicized</td><td>Notes dropped; links [label](&lt;address&gt;)</td></tr><tr><td>Plain</td><td>text</td><td>All symbols and styles dropped except arrow \u2192</td><td>Labels kept; note bodies and link addresses dropped</td></tr></tbody></table></div><details><summary>View every symbol rule for the starting styles</summary>${symbolRulesTable()}</details><p>The reference text file uses the Markdown starting style. <a href="v2/text/en.json">Download the complete text file</a>.</p>${code(textShowcase ? String(textShowcase.descriptions[0]?.en ?? "") : "The first reference build is not available yet.", "text-example")}`
+      `<p>A text description has one string per language. It contains no parts or note bodies. Your app cannot recover interactive behavior from it. You can change every rule in these starting styles. Element words keep their text, but text files contain no element metadata.</p>${table2(
+        ["Style", "Shape", "Symbols and bold", "Notes and links"],
+        textStyles.map((row) => row.map(html)),
+        "starting-styles"
+      )}<details><summary>View every symbol rule for the starting styles</summary>${symbolRulesTable()}</details><p>The reference text file uses the Markdown starting style. <a href="v2/text/en.json">Download the complete text file</a>.</p>${code(textShowcase ? String(textShowcase.descriptions[0]?.en ?? "") : "The first reference build is not available yet.", "text-example")}`
     ],
     [
       "languages",
       "Languages",
-      `<p>The 13 ids are <code>${exportLanguages.join(", ")}</code>. A project can use one combined file (<code>&lt;project&gt;/v2/&lt;file&gt;.json</code>) or one complete file per language (<code>&lt;project&gt;/v2/&lt;file&gt;/&lt;lang&gt;.json</code>).</p><p>Missing translations and translations at least 90 days behind English use English text in per-language files. When the file selects <code>edited</code> or <code>editedBy</code>, an English stand-in carries <code>edited.en</code>. Its <code>.at</code> and <code>.by</code> fields are omitted when unknown, so the marker can be <code>{"edited":{"en":{}}}</code>. With neither selected, the file exports no <code>edited</code> and no stand-in marker.</p>`
+      `<ul class="language-list">${languageList}</ul><p>A project can use one combined file (<code>&lt;project&gt;/v2/&lt;file&gt;.json</code>) or one complete file per language (<code>&lt;project&gt;/v2/&lt;file&gt;/&lt;lang&gt;.json</code>).</p><p>Per-language files use English when a translation is missing or more than 90 days have passed since the first English change after that translation. When the file selects <code>edited</code> or <code>editedBy</code>, an English stand-in carries <code>edited.en</code>. Its <code>.at</code> and <code>.by</code> fields are omitted when unknown, so the marker can be <code>{"edited":{"en":{}}}</code>. With neither selected, the file exports no <code>edited</code> and no stand-in marker.</p>`
     ],
     [
       "updates",
@@ -25903,24 +27395,24 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "display",
       "Display options",
-      `<p>All nine display examples render the selected tooltip. You can activate interactive examples with the keyboard. Non-interactive tooltip content contains no focusable elements. Your app's perk buttons stay outside that content.</p><div class="concepts">${proposals.map((p) => `<article id="${p.id}" data-case="${p.group.toLowerCase().replaceAll(", ", "-")}" data-proposal="${p.id}" tabindex="${p.mode === "hold" ? "0" : "-1"}"><h3>${p.group}: ${p.title}</h3><p class="muted">${p.hint}</p>${p.mode === "tap" || p.mode === "long" ? `<button class="perk-trigger" data-js>${p.mode === "tap" ? "Tap perk again" : "Hold perk for details"}</button>` : ""}<div data-render></div></article>`).join("")}</div><h3>Use these behaviors in your app</h3><p>Call the function after placing the rendered tooltip. Pass its host element and details panel. The sheet also needs a modal dialog with a <code>[data-body]</code> element. Call the returned cleanup function before replacing the tooltip.</p><div class="copy-row"><button data-js data-copy="behavior-code">Copy behavior examples</button></div>${code(behaviorSource, "behavior-code")}<p>Expand in place uses <code>renderDom(lines, { notes: 'expand' })</code>. Footnotes use <code>renderDom(lines, { notes: 'numbered', interactive: false })</code> followed by <code>renderDetails(lines, { interactive: false })</code>.</p>`
+      `<p>Try <strong>${demoName}</strong> for a short example or <strong>Reload field test</strong> for longer references. Interactive tooltips accept keyboard focus. Non-interactive tooltips keep their controls outside the content.</p>${displayGroups()}<h3>Use these behaviors in your app</h3><p>Call the function after placing the rendered tooltip. Pass its host element and details panel. The host helpers position the flyout and popovers, and open the large readout when the text needs more space. Call the returned cleanup function before replacing the tooltip.</p><details><summary>Display example source</summary>${copyCode(behaviorSource, "behavior-code", "Copy behavior examples")}</details><p>Expand in place uses <code>renderDom(lines, { notes: 'expand' })</code>. Footnotes use <code>renderDom(lines, { notes: 'numbered', interactive: false })</code> followed by <code>renderDetails(lines, { interactive: false })</code>.</p>`
     ],
     [
       "renderer",
       "Reference renderer and decoder",
-      `<p>The renderer is an ES module with no dependencies. It exports <code>decode</code>, <code>details</code>, <code>renderDom</code>, <code>renderDetails</code>, and <code>renderText</code>. It bundles light and dark SVG symbols. Supply <code>icon(id)</code> to override the artwork. Set the root's <code>data-theme</code> to light or dark, or omit it to follow the system.</p><p>Keep each symbol with the word that touches its right side. Keep the regular arrow with touching words on both sides. For example, put the group in an inline-block wrapper with a maximum width of 100%, and allow long words to break inside it.</p>${code(`details(lines); // [{ n, kind, label, note? , link? }]
-renderDom(lines, { notes: 'popover', interactive: true, icon: id => null });
-// notes: 'popover' | 'numbered' | 'expand' | 'inline'
-renderDetails(lines, { interactive: false }); // numbered <ol>
-renderText(lines, { notes: 'footnotes', links: 'address', icons: 'names', bold: 'drop' });
-// notes: 'inline' | 'footnotes' | 'drop'; links: 'address' | 'markdown' | 'drop'
-// icons: 'names' | 'drop'; bold: 'markdown' | 'drop'
-// A text-shape string passes through unchanged.`)}<p><a href="clarity-tooltip.js" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><details><summary>Renderer source</summary><div class="copy-row"><button data-js data-copy="renderer-code">Copy renderer</button></div>${code(rendererSource, "renderer-code")}</details>`
+      `<p>The renderer is an ES module with no dependencies. It bundles light and dark SVG symbols. Set the root's <code>data-theme</code> to light or dark, or omit it to follow the system.</p><p>Keep each symbol with the word that touches its right side. Keep the regular arrow with touching words on both sides. For example, put the group in an inline-block wrapper with a maximum width of 100%, and allow long words to break inside it.</p>${table2(
+        ["Function", "Options", "Returns"],
+        rendererApi.map(([fn, ...rest]) => [
+          `<code>${html(fn).replace("(", "(<wbr>")}</code>`,
+          ...rest.map(html)
+        ]),
+        "renderer-api"
+      )}<p><a href="clarity-tooltip.js" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", "clarity-tooltip.js")}</details>`
     ],
     [
       "agents",
       "Machine-readable reference",
-      `<p><a href="/llms.txt">llms.txt</a> lists the files and formats. <a href="format-v2.schema.json">JSON Schema 2020-12</a> covers both shapes and the project index. <a href="features.json">features.json</a> lists the vocabulary, examples, anchors, and plain-text fallbacks.</p><p>Download the example tooltip at these fixed URLs: <a href="showcase/lines.json">lines</a> and <a href="showcase/text.json">text</a>. <a href="reference.md">Markdown version of this page</a>. JSON examples also appear in <code>script[type="application/json"][data-example]</code> elements. Your app can fetch public files across origins.</p>`
+      `<p><a href="/llms.txt">llms.txt</a> lists the files and formats. <a href="format-v2.schema.json">JSON Schema 2020-12</a> covers both shapes and the project index. <a href="features.json">features.json</a> lists the vocabulary, examples, anchors, and plain-text fallbacks.</p><p>Download the Feature showcase at these fixed URLs: <a href="showcase/lines.json">lines</a> and <a href="showcase/text.json">text</a>. <a href="reference.md">Markdown version of this page</a>. JSON examples also appear in <code>script[type="application/json"][data-example]</code> elements. Your app can fetch public files across origins.</p>`
     ],
     [
       "kit",
@@ -25931,12 +27423,42 @@ renderText(lines, { notes: 'footnotes', links: 'address', icons: 'names', bold: 
   const title = "Clarity data reference";
   put(
     "reference/index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">example JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><dialog id="details-sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-header"><h3 id="sheet-title">Tooltip details</h3><button>Close details</button></div><div data-body></div></dialog><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="page.js"></script></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-fixture">${embedded(displayFixture)}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="page.js"></script></body></html>`
   );
+  const markdownTable = (columns, rows) => [columns, columns.map(() => "---"), ...rows].map((row) => "| " + row.join(" | ") + " |").join("\n");
+  const markdownOverrides = {
+    live: "Look up a perk by name or hash in the [live renderer](./#live), or download the [Feature showcase](showcase/lines.json).",
+    file: markdownTable(
+      ["Key", "Type", "Presence", "Meaning"],
+      fileKeys.map(([key, ...rest]) => ["`" + key + "`", ...rest])
+    ) + "\n\n[Complete English lines file](v2/lines/en.json)",
+    parts: markdownTable(
+      ["Part", "JSON", "Meaning"],
+      [
+        ...features.map((f) => [
+          partNames[f.id],
+          "`" + JSON.stringify(partSample(f.id, f.example)) + "`",
+          partDescription(f.id, f.description)
+        ]),
+        [
+          "Key context and Related",
+          '`{"references":[-4,-3],"related":[-7]}`',
+          "Perk-level target hashes in authored order. A historical row with only references uses them as Related. Resolve one level using the same file."
+        ]
+      ]
+    ) + "\n\nGame symbols: " + iconSymbols.map((id) => "`" + id + "`").join(", ") + ".",
+    text: markdownTable(["Style", "Shape", "Symbols and bold", "Notes and links"], textStyles) + "\n\n[Complete English text file](v2/text/en.json) \xB7 [Symbol rules](./#text)",
+    display: "The [live display examples](./#display) cover four desktop and touch cases. See the [host behavior module](display-examples.js).",
+    renderer: markdownTable(
+      ["Function", "Options", "Returns"],
+      rendererApi.map(([fn, ...rest]) => ["`" + fn + "`", ...rest])
+    ) + "\n\n[Renderer source](clarity-tooltip.js) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)",
+    kit: "[Partner kit ZIP](partner-kit.zip) \xB7 [Contents](kit/contents.json) \xB7 [Asset sources and licence notes](kit/usage.json)"
+  };
   const markdown2 = "# " + title + "\n\n" + sectionBodies.map(
-    ([id, label, body]) => `## ${label} {#${id}}
+    ([id, label, body]) => `## ${label}
 
-` + body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/g, "\n```\n$1\n```\n").replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)").replace(/<\/(?:p|div|h3|summary|tr|li)>/g, "\n\n").replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&")
+` + (markdownOverrides[id] ?? body.replace(/<button\b[^>]*>[\s\S]*?<\/button>/g, "").replace(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/g, "\n\n```\n$1\n```\n").replace(/<code>(.*?)<\/code>/g, "`$1`").replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)").replace(/<li>/g, "\n- ").replace(/<\/(?:p|ul)>/g, "\n\n").replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&"))
   ).join("\n\n");
   put("reference/reference.md", markdown2);
   put(
@@ -25965,6 +27487,7 @@ renderText(lines, { notes: 'footnotes', links: 'address', icons: 'names', bold: 
       "The header contains format, shape, and languages. Each perk points to an entry in the shared descriptions table.",
       "The lines shape contains parts and spacers. The text shape contains one string per language.",
       "Ignore unknown keys and styles. For unknown icons, keep their text.",
+      "Resolve Key context (references) and Related (related) against the same file, in authored order, one level deep. Historical references-only rows use those hashes as Related.",
       "The edited key is optional. Omit unknown .at and .by fields. In per-language files, English stand-ins carry edited.en when edited or editedBy is selected. The marker can be {} if both fields are unknown. With neither selected, there is no edited key or stand-in marker.",
       "Poll index.json for your file id and language. Fetch the file when sha256 changes.",
       "File status is current, stale, or frozen. Kept URLs include updatesUntil.",
@@ -25974,6 +27497,29 @@ renderText(lines, { notes: 'footnotes', links: 'address', icons: 'names', bold: 
     ].join("\n") + "\n"
   );
   return output2;
+}
+
+// packages/export/src/site/reference/manifest.ts
+var bungie = "https://www.bungie.net";
+var inventoryTable = (value2) => value2 && typeof value2 === "object" && !Array.isArray(value2) ? value2 : void 0;
+async function readReferenceInventory(version2, file2) {
+  try {
+    if (file2) {
+      const manifest = readJson(file2);
+      return manifest.version === version2 ? inventoryTable(manifest.inventoryItem) : void 0;
+    }
+    const signal = AbortSignal.timeout(3e4);
+    const response = await fetch(bungie + "/Platform/Destiny2/Manifest/", { signal });
+    if (!response.ok) return void 0;
+    const index = await response.json();
+    if (index.Response?.version !== version2) return void 0;
+    const path = index.Response.jsonWorldComponentContentPaths?.en?.DestinyInventoryItemDefinition;
+    if (!path?.startsWith("/common/")) return void 0;
+    const inventory = await fetch(bungie + path, { signal });
+    if (inventory.ok) return inventoryTable(await inventory.json());
+  } catch {
+  }
+  return void 0;
 }
 
 // packages/export/src/site/build-site.ts
@@ -26544,10 +28090,18 @@ async function buildSite(options) {
       put(path, await carried(path));
       files[path] = { ...previous.files[path], outcome: "carried" };
     }
-  for (const [path, bytes2] of referenceSite((path2) => {
-    const outcome2 = outcomes.get(path2);
-    return outcome2 ? outcome2.bytes ?? readFileSync5(outcome2.from) : void 0;
-  }))
+  const hasEnglishReference = outcomes.has("reference/v2/lines/en.json");
+  const inventory = hasEnglishReference ? await readReferenceInventory(pin.manifestVersion, options["manifest-file"]) : void 0;
+  if (hasEnglishReference && !inventory)
+    console.log("Pinned English inventory unavailable for the reference demo type labels");
+  for (const [path, bytes2] of referenceSite(
+    (path2) => {
+      const outcome2 = outcomes.get(path2);
+      return outcome2 ? outcome2.bytes ?? readFileSync5(outcome2.from) : void 0;
+    },
+    catalog.items,
+    inventory
+  ))
     record3(path, bytes2);
   const changelogPath = join3(exportsDir, "changelog.json");
   const changelog = existsSync3(changelogPath) ? checkChangelog(readFileSync5(changelogPath, "utf8")) : { entries: [] };

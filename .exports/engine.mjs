@@ -22342,7 +22342,7 @@ var init_inPlaceReview = __esm({
 });
 
 // packages/core/src/publishRequest.ts
-var publishOpIdSchema, digest, hashKey, publishBodySchema, publishPayloadSchema;
+var publishOpIdSchema, digest, publishImpactPageSize, publishImpactPages, publishImpactPageDigestsSchema, publishImpactApprovalSchema, publishImpactRequestSchema, impactCount, dispositionIdentity, impactDispositionSchema, impactChangeSchema, publishImpactSchema, hashKey, publishBodySchema, publishPayloadBase, publishPayloadSchema, publishSelectionPartSize, publishSelectionRowsSchema, publishSelectionManifestSchema, stagedPublishBodySchema, stagedPublishTransportSchema, stagedPublishPayloadSchema;
 var init_publishRequest = __esm({
   "packages/core/src/publishRequest.ts"() {
     "use strict";
@@ -22352,25 +22352,73 @@ var init_publishRequest = __esm({
     init_inPlaceReview();
     publishOpIdSchema = external_exports.string().regex(/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/);
     digest = external_exports.string().regex(/^[0-9a-f]{64}$/);
+    publishImpactPageSize = 80;
+    publishImpactPages = (total) => Math.max(1, Math.ceil(total / publishImpactPageSize));
+    publishImpactPageDigestsSchema = external_exports.array(digest).min(1);
+    publishImpactApprovalSchema = external_exports.object({
+      opId: publishOpIdSchema,
+      scope: digest
+    }).strict();
+    publishImpactRequestSchema = external_exports.union([external_exports.literal("inspect"), publishImpactApprovalSchema]);
+    impactCount = external_exports.number().int().nonnegative();
+    dispositionIdentity = {
+      kind: external_exports.enum(["tooltip", "global"]),
+      id: external_exports.string().min(1).max(160),
+      name: external_exports.string().max(160)
+    };
+    impactDispositionSchema = external_exports.discriminatedUnion("disposition", [
+      external_exports.object({ ...dispositionIdentity, disposition: external_exports.literal("kept") }).strict(),
+      external_exports.object({
+        ...dispositionIdentity,
+        disposition: external_exports.literal("held"),
+        reason: external_exports.string().min(1).max(2e3)
+      }).strict()
+    ]);
+    impactChangeSchema = external_exports.object({
+      hash: hashSchema,
+      name: external_exports.string().max(160),
+      dependent: external_exports.boolean(),
+      descriptions: external_exports.array(external_exports.string().max(24)).max(8),
+      metadata: external_exports.array(external_exports.string().max(24)).max(8)
+    }).strict();
+    publishImpactSchema = external_exports.object({
+      approval: publishImpactApprovalSchema,
+      total: impactCount,
+      partial: external_exports.object({ kept: impactCount, held: impactCount.positive() }).strict().optional(),
+      page: impactCount.default(0),
+      rows: external_exports.array(external_exports.union([impactChangeSchema, impactDispositionSchema])).max(publishImpactPageSize)
+    }).strict().refine(
+      ({ total, page, rows, partial: partial2 }) => page < publishImpactPages(total) && rows.length === Math.min(publishImpactPageSize, total - page * publishImpactPageSize) && (!partial2 || partial2.kept + partial2.held <= total) && rows.every((row, i) => {
+        const offset = page * publishImpactPageSize + i;
+        if (partial2 && offset < partial2.held)
+          return "disposition" in row && row.disposition === "held";
+        if (partial2 && offset < partial2.held + partial2.kept)
+          return "disposition" in row && row.disposition === "kept";
+        return !("disposition" in row);
+      })
+    );
     hashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((s) => Number(s) <= 4294967295);
     publishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
-      hashes: external_exports.array(hashSchema).max(3e3).refine((a) => new Set(a).size === a.length),
+      hashes: external_exports.array(hashSchema).refine((a) => new Set(a).size === a.length),
       expected: external_exports.record(hashKey, digest),
-      globals: external_exports.array(globalPublishSelectionSchema).min(1).max(3e3).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
+      globals: external_exports.array(globalPublishSelectionSchema).min(1).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
       /**
        * One request for a person's whole confirmed selection (PIN capability `wholeSelectionV1`):
        * the Worker admits it without reading rows, and the publisher runs every row check, holds a
        * row that fails one with what depends on it, and publishes the rest as one publication.
        */
-      selection: external_exports.literal("whole").optional()
+      selection: external_exports.literal("whole").optional(),
+      impact: publishImpactRequestSchema.optional()
     }).strict().superRefine((v, ctx) => {
       if (!v.hashes.length && !v.globals?.length)
         ctx.addIssue({ code: "custom", message: "Select a tooltip or a shared definition" });
       if (Object.keys(v.expected).length !== v.hashes.length || v.hashes.some((h) => !v.expected[h]))
         ctx.addIssue({ code: "custom", message: "Exactly one expected digest per hash is required" });
+      if (v.impact && v.selection !== "whole")
+        ctx.addIssue({ code: "custom", message: "Generated impact requires one whole selection" });
     });
-    publishPayloadSchema = external_exports.object({
+    publishPayloadBase = external_exports.object({
       ...publishBodySchema.shape,
       kind: external_exports.literal("push"),
       repo: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
@@ -22382,16 +22430,48 @@ var init_publishRequest = __esm({
       }).strict(),
       createdAt: external_exports.string().datetime(),
       intentDigest: digest
-    }).strict().superRefine((v, ctx) => {
+    }).strict();
+    publishPayloadSchema = publishPayloadBase.superRefine((v, ctx) => {
       if (!publishBodySchema.safeParse({
         opId: v.opId,
         hashes: v.hashes,
         expected: v.expected,
         globals: v.globals,
-        selection: v.selection
+        selection: v.selection,
+        impact: v.impact
       }).success)
         ctx.addIssue({ code: "custom", message: "Invalid publish intent" });
     });
+    publishSelectionPartSize = 500;
+    publishSelectionRowsSchema = external_exports.array(
+      external_exports.union([
+        external_exports.object({ hash: hashSchema, expected: digest }).strict(),
+        globalPublishSelectionSchema
+      ])
+    ).min(1).max(publishSelectionPartSize);
+    publishSelectionManifestSchema = external_exports.object({
+      parts: impactCount.positive(),
+      root: digest,
+      tooltips: impactCount,
+      globals: impactCount
+    }).strict().refine(
+      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+    );
+    stagedPublishBodySchema = external_exports.object({
+      opId: publishOpIdSchema,
+      staged: publishSelectionManifestSchema,
+      impact: publishImpactRequestSchema
+    }).strict();
+    stagedPublishTransportSchema = external_exports.union([
+      external_exports.object({ opId: publishOpIdSchema, part: impactCount, rows: publishSelectionRowsSchema }).strict(),
+      stagedPublishBodySchema
+    ]);
+    stagedPublishPayloadSchema = publishPayloadBase.omit({
+      hashes: true,
+      expected: true,
+      globals: true,
+      selection: true
+    }).extend(stagedPublishBodySchema.shape);
   }
 });
 
