@@ -27168,6 +27168,34 @@ async function publishableHash(tooltip, aliases = {}) {
 // packages/core/src/index.ts
 init_publishRequest();
 
+// packages/core/src/enhancedPairPublish.ts
+var enhancedPublishPairs = [
+  {
+    name: "Adhesive Ordnance",
+    base: 3252937884,
+    enhanced: 122204356,
+    movedBlock: "enhanced (\nvar pve = 410\nvar pvp = ?\n)"
+  },
+  {
+    name: "Carrion Munitions",
+    base: 3018257738,
+    enhanced: 843406310,
+    movedBlock: "enhanced (\n//Enhanced Version\n<enhanced/> Insectoid robot damage is increased by ?%\n)"
+  }
+];
+function sharedEnhancedEnglish(pair2, english) {
+  return english?.trim() === `import main from ${pair2.base}`;
+}
+function switchingEnhancedPair(pair2, base, enhanced2, liveEnhanced) {
+  return !sharedEnhancedEnglish(pair2, liveEnhanced) && (sharedEnhancedEnglish(pair2, enhanced2) || !!base?.replaceAll("\r\n", "\n").includes(pair2.movedBlock));
+}
+function splitComposedEnhancedPair(pair2, base, enhanced2, liveBase, liveEnhanced) {
+  const baseMoved = switchingEnhancedPair(pair2, base, void 0, liveEnhanced);
+  const enhancedMoved = switchingEnhancedPair(pair2, void 0, enhanced2, liveEnhanced);
+  return baseMoved !== enhancedMoved || base !== liveBase !== (enhanced2 !== liveEnhanced);
+}
+var enhancedPairPublishMessage = ({ name: name2 }) => `${name2} (base) and ${name2} (enhanced) must publish together.`;
+
 // packages/core/src/publishAccounts.ts
 init_zod();
 init_legacy();
@@ -27202,6 +27230,16 @@ var entrySchema = external_exports.object({
 var publishAccountSchema = external_exports.object({ entries: external_exports.array(entrySchema).max(publishAccountLimit) }).strict();
 function readPublishAccount(raw) {
   return publishAccountSchema.safeParse(raw).data ?? { entries: [] };
+}
+var openPublishEntry = (entry) => entry.status === "pending" || entry.status === "stale" || entry.status === "rejected" || entry.held > 0;
+function admitToPublishAccount(raw, entry) {
+  const entries = readPublishAccount(raw).entries.filter(({ opId }) => opId !== entry.opId);
+  entries.push(entry);
+  while (entries.length > publishAccountLimit) {
+    const settled = entries.findIndex((candidate) => !openPublishEntry(candidate));
+    entries.splice(settled < 0 ? 0 : settled, 1);
+  }
+  return { entries };
 }
 function recordInPublishAccount(raw, opId, outcome2) {
   const index = readPublishAccount(raw);
@@ -32948,6 +32986,165 @@ exportBlob.safeParse({ object: { oid: "0".repeat(40), isTruncated: false, text: 
 exportsDir.safeParse({ object: { entries: [{ name: "warm.json", object: {} }] } });
 exportsHistory.safeParse({ nodes: [{ committedDate: "2026-01-01T00:00:00Z" }] });
 
+// apps/worker/src/permissions.ts
+var clearedSaveMessage = (hash2) => `Tooltip ${hash2} is not published, so its English text cannot be cleared`;
+function canEditLanguage(access, lang) {
+  if (access.role === "maintainer") return true;
+  if (lang === "en") return access.role === "editor" || access.role === "trial";
+  return access.languages?.includes(lang) === true;
+}
+function requireAccess(config2, user, roles) {
+  const access = config2.users[String(user.id)];
+  if (!access || !roles.includes(access.role)) throw new HttpError(403, "Permission denied");
+  return access;
+}
+function sameTranslation(before, after) {
+  return before === after || before !== void 0 && after !== void 0 && before.text === after.text && before.updatedAt === after.updatedAt && before.updatedBy === after.updatedBy && before.sourceUpdatedAt === after.sourceUpdatedAt;
+}
+function checkEdit(access, base, next, inherited) {
+  if (isTextlessDescription(next) && (base === null || hasTooltipText(base))) {
+    if (!["maintainer", "editor"].includes(access.role))
+      throw new HttpError(403, "Only editors and maintainers can create link-only tooltips");
+    if (base === null && !next.compendium)
+      throw new HttpError(422, "A text-less tooltip requires a Compendium link");
+  }
+  if (access.role === "trial" && clearsEnglish(base, next))
+    throw new HttpError(403, "Only editors and maintainers can clear the English text");
+  if (access.role === "translator" && base === null)
+    throw new HttpError(403, "Translators may not create tooltips");
+  if (next.hash > 3 && base && !hasTooltipText(base) && hasTooltipText(next) && !next.text.en?.text.trim())
+    throw new HttpError(422, "Write English text before adding translations to this tooltip");
+  if (JSON.stringify(base?.archive) !== JSON.stringify(next.archive) && access.role !== "maintainer" && !(access.role === "editor" && base?.archive && !next.archive))
+    throw new HttpError(403, "Archive changes require maintainer role");
+  const categoryChanged = base?.custom?.categoryId !== next.custom?.categoryId;
+  const attachmentCategoryChange = [base?.custom?.categoryId, next.custom?.categoryId].some(
+    (category) => category === "weapon-attachment" || category === "attachment-effect"
+  );
+  if (categoryChanged && attachmentCategoryChange && !["editor", "maintainer"].includes(access.role))
+    throw new HttpError(403, "Attachment category changes require editor role or higher");
+  if (access.role === "translator") {
+    const withoutAllowed = (value2) => ({
+      ...value2,
+      text: Object.fromEntries(
+        Object.entries(value2.text).filter(
+          ([lang]) => !canEditLanguage(access, lang)
+        )
+      )
+    });
+    const original = base;
+    if (stableStringify(withoutAllowed(original)) !== stableStringify(withoutAllowed(next))) {
+      throw new HttpError(403, "Translators may change only text in their assigned languages");
+    }
+  } else if (access.role !== "maintainer") {
+    for (const lang of languages2) {
+      const before = base?.text[lang];
+      const after = next.text[lang];
+      if (!canEditLanguage(access, lang) && !sameTranslation(before, after) && !(inherited && sameTranslation(inherited[lang], after))) {
+        throw new HttpError(403, `You do not have permission to edit ${lang} text`);
+      }
+    }
+  }
+  for (const [language, entry] of Object.entries(next.text)) {
+    const issue2 = gluedNumberIssues(entry.text)[0];
+    if (issue2)
+      throw new HttpError(422, "Tooltip " + next.hash + " (" + language + "): " + issue2.message);
+  }
+}
+function checkEnglishRevision(access, head, next, noTranslationImpact, now = Date.now()) {
+  const before = head?.text.en;
+  const after = next.text.en;
+  if (!after) return "none";
+  const future = () => {
+    const at = Date.parse(after.updatedAt);
+    if (at > now + 5 * 6e4 && !(before && at === Date.parse(before.updatedAt) + 1))
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: the English revision is in the future; check your device clock`
+      );
+  };
+  if (!before) {
+    future();
+    const sources = languages2.map((lang) => lang === "en" ? void 0 : head?.text[lang]?.sourceUpdatedAt).filter((source2) => source2 !== void 0).map((source2) => Date.parse(source2));
+    if (sources.length && !(Date.parse(after.updatedAt) > Math.max(...sources)))
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: the new English revision must be newer than its translations' source`
+      );
+    return "none";
+  }
+  if (after.text === before.text || isMarkupOnly(before.text, after.text)) {
+    if (after.updatedAt !== before.updatedAt || after.updatedBy !== before.updatedBy)
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: unchanged English must keep its stored revision`
+      );
+    return "none";
+  }
+  if (after.updatedAt === before.updatedAt) {
+    if (!noTranslationImpact)
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: English text changed without a new English revision`
+      );
+    if (access.role !== "maintainer" && access.role !== "editor")
+      throw new HttpError(
+        403,
+        "Only editors and maintainers can mark a save as having no translation impact"
+      );
+    if (after.updatedBy !== before.updatedBy)
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: a change with no translation impact keeps the English revision author`
+      );
+    return "kept";
+  }
+  if (!(Date.parse(after.updatedAt) > Date.parse(before.updatedAt)))
+    throw new HttpError(
+      422,
+      `Tooltip ${next.hash}: the new English revision must be newer than the stored one`
+    );
+  future();
+  return "new";
+}
+function checkTranslationStamps(head, next, english = next.text.en, verified = []) {
+  for (const lang of languages2) {
+    if (lang === "en" || verified.includes(lang)) continue;
+    const before = head?.text[lang];
+    const after = next.text[lang];
+    if (!after) continue;
+    if (before && keepsTranslationRevision(head, lang, after.text, english)) {
+      if (after.updatedAt !== before.updatedAt || after.updatedBy !== before.updatedBy || after.sourceUpdatedAt !== before.sourceUpdatedAt)
+        throw new HttpError(
+          422,
+          `Tooltip ${next.hash}: unchanged ${lang} text must keep its stored revision`
+        );
+      continue;
+    }
+    if (english && after.sourceUpdatedAt === void 0)
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: the changed ${lang} text needs the English revision it translates`
+      );
+    if (english && !(Date.parse(after.sourceUpdatedAt) <= Date.parse(english.updatedAt)))
+      throw new HttpError(
+        422,
+        `Tooltip ${next.hash}: the ${lang} source revision is newer than the English revision`
+      );
+  }
+}
+function keepsTranslationRevision(head, lang, text, english = head?.text.en) {
+  const before = head?.text[lang];
+  if (!before) return false;
+  if (text === before.text) return true;
+  const tokenEdit = before.text.includes("#{=") || text.includes("#{=");
+  return isMarkupOnly(
+    before.text,
+    text,
+    tokenEdit && head?.text.en ? numberValues(head.text.en, lang) : void 0,
+    tokenEdit && english ? numberValues(english, lang) : void 0
+  );
+}
+
 // apps/worker/src/globals/storage.ts
 var decoder = new TextDecoder("utf-8", { fatal: true });
 
@@ -33720,149 +33917,6 @@ function refuseUnlowerableTags(tooltip, lowers, action, lowersPrismatic = lowers
   throw new HttpError(
     422,
     `Tooltip ${tooltip.hash} (${found.lang}) contains element-tagged text "${found.text}", which can't be ${action}: the publisher installed in the data branch does not lower it yet (${publisherPinPath} lacks the "${capability}" capability). Write "<${found.tag.element}/>${found.tag.text}" for now.`
-  );
-}
-
-// apps/worker/src/permissions.ts
-var clearedSaveMessage = (hash2) => `Tooltip ${hash2} is not published, so its English text cannot be cleared`;
-function requireAccess(config2, user, roles) {
-  const access = config2.users[String(user.id)];
-  if (!access || !roles.includes(access.role)) throw new HttpError(403, "Permission denied");
-  return access;
-}
-function checkEdit(access, base, next) {
-  if (isTextlessDescription(next) && (base === null || hasTooltipText(base))) {
-    if (!["maintainer", "editor"].includes(access.role))
-      throw new HttpError(403, "Only editors and maintainers can create link-only tooltips");
-    if (base === null && !next.compendium)
-      throw new HttpError(422, "A text-less tooltip requires a Compendium link");
-  }
-  if (access.role === "trial" && clearsEnglish(base, next))
-    throw new HttpError(403, "Only editors and maintainers can clear the English text");
-  if (access.role === "translator" && base === null)
-    throw new HttpError(403, "Translators may not create tooltips");
-  if (next.hash > 3 && base && !hasTooltipText(base) && hasTooltipText(next) && !next.text.en?.text.trim())
-    throw new HttpError(422, "Write English text before adding translations to this tooltip");
-  if (JSON.stringify(base?.archive) !== JSON.stringify(next.archive) && access.role !== "maintainer" && !(access.role === "editor" && base?.archive && !next.archive))
-    throw new HttpError(403, "Archive changes require maintainer role");
-  const categoryChanged = base?.custom?.categoryId !== next.custom?.categoryId;
-  const attachmentCategoryChange = [base?.custom?.categoryId, next.custom?.categoryId].some(
-    (category) => category === "weapon-attachment" || category === "attachment-effect"
-  );
-  if (categoryChanged && attachmentCategoryChange && !["editor", "maintainer"].includes(access.role))
-    throw new HttpError(403, "Attachment category changes require editor role or higher");
-  if (access.role === "translator") {
-    const withoutAllowed = (value2) => ({
-      ...value2,
-      text: Object.fromEntries(
-        Object.entries(value2.text).filter(
-          ([lang]) => lang === "en" || !access.languages?.includes(lang)
-        )
-      )
-    });
-    const original = base;
-    if (stableStringify(withoutAllowed(original)) !== stableStringify(withoutAllowed(next))) {
-      throw new HttpError(403, "Translators may change only text in their assigned languages");
-    }
-  }
-  for (const [language, entry] of Object.entries(next.text)) {
-    const issue2 = gluedNumberIssues(entry.text)[0];
-    if (issue2)
-      throw new HttpError(422, "Tooltip " + next.hash + " (" + language + "): " + issue2.message);
-  }
-}
-function checkEnglishRevision(access, head, next, noTranslationImpact, now = Date.now()) {
-  const before = head?.text.en;
-  const after = next.text.en;
-  if (!after) return "none";
-  const future = () => {
-    const at = Date.parse(after.updatedAt);
-    if (at > now + 5 * 6e4 && !(before && at === Date.parse(before.updatedAt) + 1))
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: the English revision is in the future; check your device clock`
-      );
-  };
-  if (!before) {
-    future();
-    const sources = languages2.map((lang) => lang === "en" ? void 0 : head?.text[lang]?.sourceUpdatedAt).filter((source2) => source2 !== void 0).map((source2) => Date.parse(source2));
-    if (sources.length && !(Date.parse(after.updatedAt) > Math.max(...sources)))
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: the new English revision must be newer than its translations' source`
-      );
-    return "none";
-  }
-  if (after.text === before.text || isMarkupOnly(before.text, after.text)) {
-    if (after.updatedAt !== before.updatedAt || after.updatedBy !== before.updatedBy)
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: unchanged English must keep its stored revision`
-      );
-    return "none";
-  }
-  if (after.updatedAt === before.updatedAt) {
-    if (!noTranslationImpact)
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: English text changed without a new English revision`
-      );
-    if (access.role !== "maintainer" && access.role !== "editor")
-      throw new HttpError(
-        403,
-        "Only editors and maintainers can mark a save as having no translation impact"
-      );
-    if (after.updatedBy !== before.updatedBy)
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: a change with no translation impact keeps the English revision author`
-      );
-    return "kept";
-  }
-  if (!(Date.parse(after.updatedAt) > Date.parse(before.updatedAt)))
-    throw new HttpError(
-      422,
-      `Tooltip ${next.hash}: the new English revision must be newer than the stored one`
-    );
-  future();
-  return "new";
-}
-function checkTranslationStamps(head, next, english = next.text.en, verified = []) {
-  for (const lang of languages2) {
-    if (lang === "en" || verified.includes(lang)) continue;
-    const before = head?.text[lang];
-    const after = next.text[lang];
-    if (!after) continue;
-    if (before && keepsTranslationRevision(head, lang, after.text, english)) {
-      if (after.updatedAt !== before.updatedAt || after.updatedBy !== before.updatedBy || after.sourceUpdatedAt !== before.sourceUpdatedAt)
-        throw new HttpError(
-          422,
-          `Tooltip ${next.hash}: unchanged ${lang} text must keep its stored revision`
-        );
-      continue;
-    }
-    if (english && after.sourceUpdatedAt === void 0)
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: the changed ${lang} text needs the English revision it translates`
-      );
-    if (english && !(Date.parse(after.sourceUpdatedAt) <= Date.parse(english.updatedAt)))
-      throw new HttpError(
-        422,
-        `Tooltip ${next.hash}: the ${lang} source revision is newer than the English revision`
-      );
-  }
-}
-function keepsTranslationRevision(head, lang, text, english = head?.text.en) {
-  const before = head?.text[lang];
-  if (!before) return false;
-  if (text === before.text) return true;
-  const tokenEdit = before.text.includes("#{=") || text.includes("#{=");
-  return isMarkupOnly(
-    before.text,
-    text,
-    tokenEdit && head?.text.en ? numberValues(head.text.en, lang) : void 0,
-    tokenEdit && english ? numberValues(english, lang) : void 0
   );
 }
 
@@ -34971,8 +35025,8 @@ async function verifyTranslationRevisions(change, head, merged, access, now, his
     if (lang === "en") continue;
     const proof2 = revisions[lang];
     if (!proof2) continue;
-    if (access.role === "translator" && !access.languages?.includes(lang))
-      throw new HttpError(403, "Translators may confirm only their assigned languages");
+    if (!canEditLanguage(access, lang))
+      throw new HttpError(403, "You may confirm only languages you can edit");
     const before = head?.text[lang];
     const submitted = change.base?.text[lang];
     const after = merged.text[lang];
@@ -35527,6 +35581,43 @@ function savedDocuments(reader, tree) {
     }
   });
 }
+function pairEnglish(reader, tree, prefix, hash2) {
+  const tooltip = tooltipSchema.safeParse(reader.read(tree, `${prefix}/${hash2}.json`)).data;
+  return tooltip?.hash === hash2 ? tooltip.text.en?.text : void 0;
+}
+function switchingPair(reader, tree, pair2, proposed = []) {
+  const english = (prefix, hash2) => pairEnglish(reader, tree, prefix, hash2);
+  const live = english("live/tooltips", pair2.enhanced);
+  const proposedEnglish = (hash2) => proposed.find((tooltip) => tooltip.hash === hash2)?.text.en?.text;
+  return switchingEnhancedPair(
+    pair2,
+    english("tooltips", pair2.base),
+    english("tooltips", pair2.enhanced),
+    live
+  ) || switchingEnhancedPair(pair2, proposedEnglish(pair2.base), proposedEnglish(pair2.enhanced), live);
+}
+function splitEnhancedPair(reader, tree, hashes, aliases, proposed) {
+  const selected = new Set(hashes.map((hash2) => resolveAlias(hash2, aliases)));
+  const split = enhancedPublishPairs.find((pair2) => {
+    const hasBase = selected.has(pair2.base);
+    const hasEnhanced = selected.has(pair2.enhanced);
+    if (!hasBase && !hasEnhanced || hasBase && hasEnhanced && !proposed) return false;
+    if (!switchingPair(reader, tree, pair2, proposed)) return false;
+    if (!hasBase || !hasEnhanced) return true;
+    const english = (hash2) => proposed?.find((tooltip) => tooltip.hash === hash2)?.text.en?.text;
+    return splitComposedEnhancedPair(
+      pair2,
+      english(pair2.base),
+      english(pair2.enhanced),
+      pairEnglish(reader, tree, "live/tooltips", pair2.base),
+      pairEnglish(reader, tree, "live/tooltips", pair2.enhanced)
+    );
+  });
+  return split && {
+    message: enhancedPairPublishMessage(split),
+    hash: selected.has(split.base) ? split.base : split.enhanced
+  };
+}
 async function heldRows(inputs, payload) {
   const { reader, tree, aliases, stored, moves, facts } = inputs;
   const held = /* @__PURE__ */ new Map();
@@ -35602,9 +35693,19 @@ async function heldRows(inputs, payload) {
       hold({ hash: root, code: "refused", reason: setBonusHoldMessage });
   }
   const dependencies = selectedDependencies(inputs, roots, saved);
+  const pairs = enhancedPublishPairs.filter(
+    (pair2) => roots.has(pair2.base) && roots.has(pair2.enhanced) && switchingPair(reader, tree, pair2)
+  );
   const close = () => {
     for (let changed = true; changed; ) {
       changed = false;
+      for (const pair2 of pairs) {
+        const { base, enhanced: enhanced2 } = pair2;
+        if (held.has(base) === held.has(enhanced2)) continue;
+        const [hash2, on] = held.has(base) ? [enhanced2, base] : [base, enhanced2];
+        hold({ hash: hash2, code: "dependency", reason: enhancedPairPublishMessage(pair2), on });
+        changed = true;
+      }
       for (const [root, needs] of dependencies) {
         if (held.has(root)) continue;
         const on = needs.find((hash2) => held.has(hash2));
@@ -36498,6 +36599,13 @@ var ConsumerOutputRejected = class extends Error {
 };
 var ProposalOutputRejected = class extends ConsumerOutputRejected {
 };
+var EnhancedPairRefusal = class extends ConsumerOutputRejected {
+  constructor(pair2) {
+    super(pair2.message);
+    this.pair = pair2;
+  }
+  pair;
+};
 var TextlessConsumerOutput = class extends ProposalOutputRejected {
   constructor(message2) {
     super(message2);
@@ -37204,6 +37312,8 @@ var Publisher = class _Publisher {
         "Missing pinned generator facts for the publication receipt"
       );
     const aliases = this.aliasesAt(frozen, options);
+    const pairError = splitEnhancedPair(this, frozen, verified.hashes, aliases);
+    if (pairError) throw new ConsumerOutputRejected(pairError.message);
     let signed = verified;
     if (verified.kind === "push" && verified.selection === "whole") {
       const held = await this.wholeSelectionHeld(
@@ -37241,6 +37351,8 @@ var Publisher = class _Publisher {
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
     }
+    const composedPairError = splitEnhancedPair(this, frozen, signed.hashes, aliases, documents);
+    if (composedPairError) throw new ConsumerOutputRejected(composedPairError.message);
     if (signed.kind === "push") {
       this.assertRequestedDigests(
         this.reviewedEntries(frozen, receipt.entries, documents, moves),
@@ -37484,15 +37596,23 @@ var Publisher = class _Publisher {
     } catch {
       return;
     }
-    if (payload?.selection !== "whole") return;
+    if (!payload || payload.selection !== "whole" && !result?.enhancedPairRefusal) return;
     const path = publishAccountPath(payload.requester.id);
     const status = result ? ["stale", "rejected", "done", "unchanged"].find((s) => s === result.status) ?? "rejected" : receipt?.outcome === "unchanged" ? "unchanged" : "done";
-    const index = recordInPublishAccount(this.read(tree, path), opId, {
+    const previous = this.read(tree, path);
+    const outcome2 = {
       status,
       // Held tooltips and refused shared definitions: whatever of it did not go live.
       held: (result?.held ?? receipt?.held ?? []).length + (receipt?.inPlace?.refusals?.length ?? 0),
       updatedAt: iso(this.options.now())
-    });
+    };
+    const index = recordInPublishAccount(previous, opId, outcome2) ?? (result?.enhancedPairRefusal ? admitToPublishAccount(previous, {
+      opId,
+      createdAt: payload.createdAt,
+      rows: payload.hashes.length,
+      globals: payload.globals?.length ?? 0,
+      ...outcome2
+    }) : void 0);
     if (index) tree[path] = this.git.writeBlob(json6(index));
   }
   async record(opId, receipt, candidate, result, requestBlob, landing, atomicLive, refusalFence) {
@@ -37875,6 +37995,11 @@ var Publisher = class _Publisher {
             code: "selected-rows-changed",
             error: error62.message,
             outcomes: error62.outcomes
+          } : error62 instanceof EnhancedPairRefusal ? {
+            status: "rejected",
+            error: String(error62),
+            enhancedPairRefusal: true,
+            held: [{ hash: error62.pair.hash, code: "refused", reason: error62.message }]
           } : { status: "rejected", error: String(error62) },
           requestBlob,
           void 0,
@@ -38002,6 +38127,8 @@ var Publisher = class _Publisher {
           }
           candidate = this.createCandidate(opId, blob, live, r2, rebuilding?.candidate);
         } else {
+          const pairError = splitEnhancedPair(this, tree, payload.hashes, aliases);
+          if (pairError) throw new EnhancedPairRefusal(pairError);
           let held;
           let push = payload;
           if (push.selection === "whole") {
@@ -38096,6 +38223,8 @@ var Publisher = class _Publisher {
             (hash2) => push.expected[hash2],
             aliases
           );
+          const composedPairError = splitEnhancedPair(this, tree, push.hashes, aliases, tooltips);
+          if (composedPairError) throw new EnhancedPairRefusal(composedPairError);
           const inPlace = this.inPlaceOptions(tree, push, live);
           const neutral = neutralRenameHashes(this, tree, entries, inPlace.rewritten);
           const publishable = neutral?.size ? tooltips.filter(({ hash: hash2 }) => !neutral.has(hash2)) : tooltips;
@@ -38346,6 +38475,8 @@ var Publisher = class _Publisher {
       return {
         failure: { status: "rejected", error: "Batch members differ from the signed request" }
       };
+    const pairError = splitEnhancedPair(this, tree, payload.hashes, aliases);
+    if (pairError) return { failure: { status: "rejected", error: pairError.message } };
     if (await approvedDigest(members3) !== payload.approvedDigest)
       return {
         failure: { status: "rejected", error: "Batch content differs from what was approved" }
@@ -38450,6 +38581,9 @@ var Publisher = class _Publisher {
         }
       };
     }
+    const proposedPairError = splitEnhancedPair(this, tree, payload.hashes, aliases, tooltips);
+    if (proposedPairError)
+      return { failure: { status: "rejected", error: proposedPairError.message } };
     let inPlace;
     try {
       inPlace = this.inPlaceOptions(tree, payload, live);
