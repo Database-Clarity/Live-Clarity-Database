@@ -24855,6 +24855,70 @@ function symbolWrapRuns(parts) {
   return runs;
 }
 
+// packages/export/src/site/reference/note-placement.ts
+var notePlacementSource = String.raw`
+function perkBounds(trigger) {
+  const button = trigger.getBoundingClientRect();
+  const label = trigger.parentElement.querySelector(':scope > .perk-label')?.getBoundingClientRect();
+  return label ? {
+    left: Math.min(button.left, label.left), right: Math.max(button.right, label.right),
+    top: Math.min(button.top, label.top), bottom: Math.max(button.bottom, label.bottom),
+  } : button;
+}
+
+function perkPopoverClearance(tip) {
+  if (!('perkAnchored' in tip.dataset)) return;
+  const trigger = tip.parentElement.querySelector(':scope > .perk-trigger');
+  if (!trigger) return;
+  const box = perkBounds(trigger);
+  // The two-pixel outline is offset by another two pixels.
+  return { left: box.left - 4, right: box.right + 4, top: box.top - 4, bottom: box.bottom + 4 };
+}
+
+function placeNote(panel, term, tip) {
+  const inset = 8, gap = 4;
+  const view = document.documentElement.clientWidth, height = window.innerHeight;
+  const anchor = term.getBoundingClientRect(), bounds = tip.getBoundingClientRect();
+  const clip = term.closest('.tip-content')?.getBoundingClientRect() ?? bounds;
+  if (!term.getClientRects().length || anchor.bottom <= Math.max(inset, clip.top) ||
+      anchor.top >= Math.min(height - inset, clip.bottom)) return false;
+  const columns = [...tip.querySelectorAll('.reference-overlay:not([hidden])')]
+    .filter(node => node !== panel && node.getClientRects().length)
+    .map(node => node.getBoundingClientRect());
+  const clearance = perkPopoverClearance(tip);
+  const occupied = [bounds, ...columns, ...(clearance ? [clearance] : [])];
+  const width = Math.min(320, view - 2 * inset);
+  panel.style.width = width + 'px';
+  panel.style.maxHeight = 'none';
+  const size = panel.offsetHeight;
+  const align = (value, min, max) => Math.max(min, Math.min(value, max));
+  const left = align(anchor.left, inset, view - inset - width);
+  const top = align(anchor.top, inset, height - inset - size);
+  const edges = {
+    left: Math.min(...occupied.map(rect => rect.left)),
+    right: Math.max(...occupied.map(rect => rect.right)),
+    top: Math.min(...occupied.map(rect => rect.top)),
+    bottom: Math.max(...occupied.map(rect => rect.bottom)),
+  };
+  const slots = [
+    ...columns.map(column => [
+      column.left >= bounds.right ? bounds.right + gap : bounds.left - gap - width,
+      Math.min(top, column.top - gap - size),
+    ]),
+    [bounds.right + gap, top], [bounds.left - gap - width, top],
+    [edges.right + gap, top], [edges.left - gap - width, top],
+    [left, edges.bottom + gap], [left, edges.top - gap - size],
+  ];
+  const slot = slots.find(([x, y]) => x >= inset && x + width <= view - inset &&
+    y >= inset && y + size <= height - inset && occupied.every(rect =>
+      x + width <= rect.left || x >= rect.right || y + size <= rect.top || y >= rect.bottom));
+  if (!slot) return false;
+  panel.style.left = slot[0] + 'px';
+  panel.style.top = slot[1] + 'px';
+  return true;
+}
+`;
+
 // packages/export/src/site/reference/renderer.ts
 var symbols = Object.fromEntries(
   [...iconSymbols, "arrow", "enhancedArrow"].map((id) => [
@@ -24876,13 +24940,14 @@ export const decode = ${decodeV2.toString()};
 const wrapRuns = ${symbolWrapRuns.toString()};
 const wrapEdges = ${symbolWrapEdges.toString()};
 const artwork = ${JSON.stringify(symbols)};
-` + String.raw`
+` + notePlacementSource + String.raw`
 const styles = new Set(['bold', 'exotic', 'pve', 'pvp']);
 const elements = new Set(['kinetic', 'arc', 'solar', 'void', 'stasis', 'strand', 'prismatic']);
 const hasIcon = id => Object.hasOwn(artwork, id);
 const safeUrl = value => typeof value === 'string' && /^(https?:\/\/|mailto:)/i.test(value.trim()) ? value.trim() : null;
 const key = part => part.note ? 'note:' + JSON.stringify(part.note) : 'link:' + part.link;
 let serial = 0;
+let closeNote;
 const node = (tag, text, classes) => {
   const result = document.createElement(tag);
   if (text != null) result.textContent = text;
@@ -25060,14 +25125,32 @@ export function renderDom(lines, options = {}) {
         } else {
           body.classList.add('clarity-popover'); body.setAttribute('role', 'tooltip');
           result.setAttribute('aria-describedby', body.id);
-          const hide = () => { body.hidden = true; };
+          let controller, frame;
+          const hide = () => {
+            body.hidden = true;
+            controller?.abort();
+            cancelAnimationFrame(frame);
+            if (closeNote === hide) closeNote = undefined;
+          };
+          const place = () => {
+            const tip = root.closest('[data-perk-anchored],.tip') || root;
+            if (!root.isConnected || !placeNote(body, result, tip)) hide();
+          };
           const show = () => {
+            closeNote?.();
+            closeNote = hide;
             body.hidden = false;
-            const rect = result.getBoundingClientRect();
-            const width = Math.min(320, document.documentElement.clientWidth - 16);
-            body.style.width = width + 'px';
-            body.style.left = Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - width - 8)) + 'px';
-            body.style.top = Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - body.offsetHeight - 8)) + 'px';
+            controller = new AbortController();
+            const options = { signal: controller.signal, capture: true };
+            const schedule = event => {
+              if (event.target instanceof Node && body.contains(event.target)) return;
+              cancelAnimationFrame(frame);
+              frame = requestAnimationFrame(place);
+            };
+            window.addEventListener('scroll', schedule, options);
+            window.addEventListener('resize', schedule, options);
+            root.closest('[data-perk-anchored]')?.addEventListener('perk-close', hide, options);
+            place();
           };
           wrapper.onpointerenter = event => { if (event.pointerType !== 'touch') show(); };
           wrapper.onpointerleave = hide; result.onfocus = show; result.onblur = hide;
@@ -25251,6 +25334,8 @@ button.reference-current{color:var(--tp-text);text-decoration-style:solid}
 .reference-flyout{display:block;background:transparent;border:0;overflow:auto;overscroll-behavior:contain}
 .reference-flyout .clarity-reference.reference-current{border-color:var(--accent-ink)}
 .reference-static-flyout{overflow:hidden;pointer-events:none}
+.reference-static-flyout>.clarity-references{margin:0;padding:0;border:0}
+.reference-static-flyout .clarity-references-label{margin:0;padding:4px 8px;background:var(--tp-surface);border:1px solid var(--line);border-radius:3px}
 .reference-full{position:fixed;inset:8px;margin:auto;width:min(calc(100% - 16px),600px);max-width:none;height:calc(100dvh - 16px);max-height:none;padding:0}
 .reference-full[open]{display:flex;flex-direction:column}.reference-full::backdrop{background:var(--scrim)}
 .reference-full-content{flex:auto}
@@ -25285,6 +25370,7 @@ button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:fle
 .concept-hint{margin:0 0 3px}.concept-body,.concept-live{min-width:0}.concept-body{display:grid;gap:5px;align-items:start}
 .snapshot{min-width:0;color:var(--tp-text);background:var(--tp-surface);padding:8px 10px;border-inline-start:2px solid var(--line);font-size:13px}
 .snapshot>strong{display:block;margin-bottom:4px}.snapshot .clarity-reference{margin-top:4px}
+.concept-body:has(.perk-tooltip:not([hidden]))>.snapshot{visibility:hidden}
 .tip{background:var(--tp-surface);color:var(--tp-text);padding:10px;font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:3px;min-width:0;overflow-wrap:anywhere}
 .tip .clarity-note{min-height:0;border-radius:0;padding:0}
 .tip:has(>.tip-content){padding:0}.tip-content{padding:8px 10px}
@@ -25657,7 +25743,7 @@ function formatSchema() {
 }
 
 // packages/export/src/site/reference/overlays.ts
-var overlaySource = String.raw`
+var overlaySource = notePlacementSource + String.raw`
 const GAP = 4, INSET = 8, COLUMN_WIDTH = 320;
 
 function touchInput(event, touchDemo = false) {
@@ -26011,9 +26097,15 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
   }
   function place() {
     if (!opener) return;
-    const rect = opener.getBoundingClientRect();
-    if (!visibleInViewport(rect)) { dismiss(); return; }
-    placeAnchor(panel, rect, 420, undefined, perkPopoverClearance(host));
+    if (opener.matches('a')) {
+      const rect = opener.getBoundingClientRect();
+      const clip = opener.closest('.tip-content')?.getBoundingClientRect();
+      if (visibleInViewport(rect) && (!clip || (rect.bottom > clip.top && rect.top < clip.bottom))) {
+        placeAnchor(panel, rect, 420, undefined, perkPopoverClearance(host));
+        return;
+      }
+    } else if (placeNote(panel, opener, host)) return;
+    dismiss(panel.contains(document.activeElement));
   }
   host.addEventListener('pointerdown', event => { pointer = event; }, options);
   terms.forEach(term => {
@@ -26041,12 +26133,14 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
       term.setAttribute('aria-expanded', 'true');
       panel.hidden = false;
       place();
-      close.focus({ preventScroll: true });
+      if (opener) close.focus({ preventScroll: true });
     }, options);
   });
   close.onclick = () => dismiss(true);
   host.addEventListener('reference-overlay-open', () => dismiss(), options);
   host.addEventListener('perk-close', () => dismiss(), options);
+  host.addEventListener('perk-position', place, options);
+  host.querySelector('.tip-content')?.addEventListener('scroll', place, options);
   host.addEventListener('keydown', event => {
     if (event.key === 'Escape' && opener) { event.stopPropagation(); dismiss(true); }
   }, options);
@@ -26058,30 +26152,35 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
 }
 
 /** Hold D for note details plus a non-interactive column where there is room. */
-export function holdReferences(host, tip, panel, expandedReferences) {
+export function holdReferences(host, tip, panel, expandedReferences, showNotes = () => {}) {
   const column = overlayNode('div', 'reference-overlay reference-flyout reference-static-flyout');
   tip.append(column);
   column.hidden = true;
   const abort = new AbortController(), options = { signal: abort.signal };
-  const idleNames = tip.querySelector('[data-reference-kind=keyContext], .clarity-references:not([data-reference-kind])');
-  const source = expandedReferences?.querySelectorAll('.clarity-reference') || [];
-  column.append(...[...source].map(cloneWithPerkIcons));
+  const idleNames = tip.querySelector('[data-reference-kind=keyContext]') ||
+    [...tip.querySelectorAll('.clarity-references:not([data-reference-kind])')].find(group => !panel.contains(group));
+  if (expandedReferences?.querySelector('.clarity-reference'))
+    column.append(cloneWithPerkIcons(expandedReferences));
   const update = () => {
     const rect = tip.getBoundingClientRect(), side = 'perkAnchored' in tip.dataset ? tip.dataset.column : flyoutSide(rect);
-    const show = !panel.hidden && column.childElementCount > 0 && side && visibleInViewport(rect);
-    column.hidden = !show;
-    if (expandedReferences) expandedReferences.hidden = Boolean(show);
-    if (idleNames) idleNames.hidden = !panel.hidden && !show;
-    if (show) placeFlyout(column, rect, side);
+    column.hidden = panel.hidden || !column.childElementCount || !side || !visibleInViewport(rect);
+    if (!column.hidden) {
+      placeFlyout(column, rect, side);
+      column.hidden = column.scrollHeight > innerHeight - 2 * INSET;
+    }
+    if (expandedReferences) expandedReferences.hidden = !column.hidden;
+    if (idleNames) idleNames.hidden = !panel.hidden;
   };
   const stopViewport = onViewport(update, options);
-  const cleanup = holdDetails(host, panel, () => {
+  const cleanup = holdDetails(host, panel, open => {
+    showNotes(open);
     update();
     tip.dispatchEvent(new Event('perk-reposition'));
   }, () => !tip.hidden);
   tip.addEventListener('perk-position', update, options);
   tip.addEventListener('perk-close', () => {
     panel.hidden = true;
+    showNotes(false);
     update();
   }, options);
   return () => { cleanup(); stopViewport(); abort.abort(); column.remove(); };
@@ -26095,7 +26194,8 @@ export function touchReadout(trigger, tip, panel, { long = false, managed = fals
   header.classList.add('reference-overlay-header');
   const close = overlayButton('×', 'Close details');
   const body = overlayNode('div', 'reference-full-content');
-  const idleNames = tip.querySelector('[data-reference-kind=keyContext], .clarity-references:not([data-reference-kind])');
+  const idleNames = tip.querySelector('[data-reference-kind=keyContext]') ||
+    [...tip.querySelectorAll('.clarity-references:not([data-reference-kind])')].find(group => !panel.contains(group));
   const relatedNames = tip.querySelector('[data-reference-kind=related]');
   const title = header.querySelector('strong');
   dialog.id = panel.id + '-fullscreen';
@@ -26189,22 +26289,6 @@ const PERK_GAP = 10, TIP_WIDTH = 372, HEADER_CENTER = 22;
 const KEEP_COLUMN_BY_STACKING = true;
 const OPEN_DELAY = 150, CLOSE_DELAY = 250;
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
-
-function perkBounds(trigger) {
-  const button = trigger.getBoundingClientRect();
-  const label = trigger.parentElement.querySelector(':scope > .perk-label')?.getBoundingClientRect();
-  return label ? {
-    left: Math.min(button.left, label.left), right: Math.max(button.right, label.right),
-    top: Math.min(button.top, label.top), bottom: Math.max(button.bottom, label.bottom),
-  } : button;
-}
-
-function perkPopoverClearance(tip) {
-  if (!('perkAnchored' in tip.dataset)) return;
-  const box = perkBounds(tip.parentElement.querySelector('.perk-trigger'));
-  // The two-pixel outline is offset by another two pixels.
-  return { left: box.left - 4, right: box.right + 4, top: box.top - 4, bottom: box.bottom + 4 };
-}
 
 function placePerk(tip, perk, bounds, notch, wantColumn, wantStep) {
   const view = document.documentElement.clientWidth;
@@ -26479,17 +26563,18 @@ const $ = id => document.getElementById(id);
 const read = id => JSON.parse($(id).textContent);
 document.documentElement.classList.add('js');
 const showcase = decode(read('showcase-data'));
-const samples = read('display-fixture'), labels = read('reference-labels');
+const { examples, perks: samples } = read('display-examples'), labels = read('reference-labels');
+const sampleChoices = new Map(examples.map(example => ['example-' + example.hash, example]));
+const [demoHash = '-1', longDemoHash = demoHash] = sampleChoices.keys();
 const manifestHeaders = read('reference-manifest');
 const manifestTypeNames = JSON.parse($('reference-manifest-types')?.textContent ?? '{}');
-const manifestForHash = hash => {
+const manifestForHash = (hash, language, sample) => {
   const { icon, itemTypeDisplayName } = Object.hasOwn(manifestHeaders, hash) ? manifestHeaders[hash] : {};
-  const language = $('language').value;
   const type = typeof itemTypeDisplayName === 'string'
     ? (language === 'en' ? itemTypeDisplayName : undefined)
     : itemTypeDisplayName?.[language];
   const demoType = language === 'en' && Object.hasOwn(manifestTypeNames, hash) ? manifestTypeNames[hash] : undefined;
-  return { icon, itemTypeDisplayName: type ?? demoType };
+  return { icon, itemTypeDisplayName: sample ? demoType ?? type : type ?? demoType };
 };
 const proposals = read('proposal-list');
 const rendering = {
@@ -26500,13 +26585,16 @@ let perks = showcase, selected = demoHash, cleanups = [], request, status = 'loa
 let loadedLanguage = 'en';
 
 function contentFor(hash) {
-  const catalog = Object.hasOwn(samples, hash) ? samples : perks;
-  const perk = catalog[hash];
+  const example = sampleChoices.get(hash);
+  const itemHash = example?.hash ?? hash;
+  const perk = (example ? samples : perks)[itemHash];
   const language = Object.hasOwn(perk.descriptions, loadedLanguage) ? loadedLanguage : 'en';
+  const manifest = id => manifestForHash(id, language, Boolean(example));
+  const catalog = example ? { ...samples, [itemHash]: { ...perk, ...example } } : perks;
   return {
-    perk, language, lines: perk.descriptions[language] ?? '', manifest: manifestForHash(hash),
+    perk, language, lines: perk.descriptions[language] ?? '', manifest: manifest(itemHash), manifestForHash: manifest,
     name: hash === '-1' ? (perk.name === 'Reference unavailable' ? perk.name : showcaseName) : perk.name || hash,
-    groups: referenceGroups(catalog, hash, language),
+    groups: referenceGroups(catalog, itemHash, language),
     labels: labels[$('language').value],
   };
 }
@@ -26519,7 +26607,7 @@ function referenceLists(tip, content, id, { interactive, managed = false, touchD
     group.dataset.referenceKind = kind;
     body.append(group);
     if (interactive) {
-      const bodies = entries.map(entry => renderReference(entry, { manifestForHash }));
+      const bodies = entries.map(entry => renderReference(entry, { manifestForHash: content.manifestForHash }));
       cleanups.push(interactiveReferences(tip, group, bodies, { managed, touchDemo, onDemand: kind === 'related' }));
     }
   }
@@ -26533,7 +26621,7 @@ function referenceLists(tip, content, id, { interactive, managed = false, touchD
     body.append(hint);
   }
 }
-function expandedEntries(entries, label) {
+function expandedEntries(entries, label, manifestForHash) {
   if (!entries.length) return null;
   const area = document.createElement('div');
   area.className = 'clarity-references';
@@ -26557,7 +26645,7 @@ function showSnapshot(snapshot, content, mode) {
   const { lines, groups, labels } = content;
   const details = renderDetails(lines, { interactive: false });
   const showReferences = ['popover', 'anchored', 'hold', 'tap', 'long'].includes(mode);
-  const context = showReferences ? expandedEntries(groups.keyContext, labels.keyContext) : null;
+  const context = showReferences ? expandedEntries(groups.keyContext, labels.keyContext, content.manifestForHash) : null;
   const related = showReferences && groups.related.length
     ? renderReferences(groups.related, { label: labels.related })
     : null;
@@ -26595,16 +26683,23 @@ function renderPerk(output, id, index, mode, content) {
   const panel = document.createElement('div');
   panel.id = key + '-details';
   const details = renderDetails(content.lines, { interactive });
-  panel.append(details);
+  if (mode !== 'hold') panel.append(details);
   const readout = mode === 'tap' || mode === 'long';
-  const written = mode === 'hold' || readout ? expandedEntries(content.groups.keyContext, content.labels.keyContext) : null;
+  const written = mode === 'hold' || readout ? expandedEntries(content.groups.keyContext, content.labels.keyContext, content.manifestForHash) : null;
   if (written) panel.append(written);
   const body = tip.querySelector('.tip-content');
   const names = body.querySelector('.clarity-references');
   if (mode === 'hold' && names) names.before(panel);
   else body.append(panel);
   panel.hidden = mode !== 'footnotes';
-  if (mode === 'hold') cleanups.push(holdReferences(slot, tip, panel, written));
+  if (mode === 'hold') {
+    const numbered = body.firstElementChild;
+    const inline = renderDom(content.lines, { notes: 'inline', interactive: false });
+    cleanups.push(holdReferences(slot, tip, panel, written, open => {
+      if (open) numbered.replaceWith(inline);
+      else inline.replaceWith(numbered);
+    }));
+  }
   if (mode === 'anchored') cleanups.push(anchoredDetails(tip, details, { touchDemo: true }));
   if (readout) cleanups.push(touchReadout(trigger, tip, panel, { long: mode === 'long', managed: true }));
   cleanups.push(perkTooltip(trigger, tip, {
@@ -26633,7 +26728,8 @@ function draw() {
     const host = $(id), output = host.querySelector('[data-render]');
     output.replaceChildren();
     renderPerk(output, id, 0, mode, content);
-    renderPerk(output, id, 1, mode, contentFor(selected === longDemoHash ? demoHash : longDemoHash));
+    const alternate = selected === longDemoHash ? demoHash : longDemoHash;
+    if (alternate !== (selected || demoHash)) renderPerk(output, id, 1, mode, contentFor(alternate));
     showSnapshot(host.querySelector('[data-snapshot]'), content, mode);
   }
 }
@@ -26641,13 +26737,15 @@ function choices(searching = false) {
   const query = $('query').value.trim().toLowerCase();
   const real = Object.entries(perks).filter(([hash, perk]) => hash !== '-1' &&
     (hash + ' ' + (perk.name || '')).toLowerCase().includes(query));
-  const examples = [[demoHash, samples[demoHash]], [longDemoHash, samples[longDemoHash]], ['-1', { name: showcaseName }]];
-  const matches = query ? [...real, ...examples.filter(([, perk]) => perk.name.toLowerCase().includes(query))] : [...examples, ...real];
+  const defaults = [...sampleChoices].map(([id, { hash }]) => [id, samples[hash]]);
+  defaults.push(['-1', { name: showcaseName }]);
+  const matches = query ? [...real, ...defaults.filter(([id, perk]) =>
+    id === '-1' && perk.name.toLowerCase().includes(query))] : [...defaults, ...real];
   const picker = $('picker');
   picker.replaceChildren(...matches.map(([hash, perk]) => {
     const option = document.createElement('option');
     option.value = hash;
-    option.textContent = Number(hash) < 0 ? perk.name : (perk.name || 'Perk') + ' (' + hash + ')';
+    option.textContent = defaults.some(([id]) => id === hash) ? perk.name : (perk.name || 'Perk') + ' (' + hash + ')';
     return option;
   }));
   picker.disabled = !matches.length;
@@ -26696,7 +26794,7 @@ $('theme').addEventListener('change', () => {
   if ($('theme').value === 'system') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = $('theme').value;
 });
-const sampleReferences = referenceGroups(samples, demoHash, 'en');
+const sampleReferences = contentFor(demoHash).groups;
 $('references-example').replaceChildren(...Object.entries(sampleReferences).map(([kind, entries]) =>
   renderReferences(entries, { label: labels.en[kind] })));
 for (const feature of document.querySelectorAll('[data-feature]')) {
@@ -26782,101 +26880,11 @@ var referenceLabels = {
   "zh-chs": { keyContext: "\u5173\u952E\u80CC\u666F\uFF1A", related: "\u76F8\u5173\u6761\u76EE\uFF1A" },
   "zh-cht": { keyContext: "\u95DC\u9375\u80CC\u666F\uFF1A", related: "\u76F8\u95DC\u9805\u76EE\uFF1A" }
 };
-var demoHash = "-2";
-var demoName = "Reload drill";
 var showcaseName = "Feature showcase";
-var longDemoHash = "-5";
-var fieldGuide = [
-  "Start each drill with a full magazine and enough ammo in reserves for two reloads.",
-  "Fire at the first target until the magazine is half empty. Reload and record the time from the last shot to the moment the ammo counter updates.",
-  "Return to the same position before moving to the second target. Fire and reload again without sprinting or swapping weapons.",
-  "Repeat the sequence after a final blow to compare the same reload with the speed bonus active.",
-  "Some perks activate only while the weapon is held. If you swap between attempts, check the HUD before recording a result.",
-  "Timing can vary with animation cancels. Use the same input sequence for every attempt and record interrupted reloads separately.",
-  "Compare the middle result across three complete attempts. Keep the weapon, magazine, and reserve ammo consistent.",
-  "A refill can add ammo to the magazine without playing a reload animation. Record refills separately from manual reloads.",
-  "If the target disappears mid-drill, start a new attempt from the first step.",
-  "Write down the magazine size and whether the perk was active on the final shot so you can compare later runs."
+var displayExamples = [
+  { hash: 2817499044, references: [1523832109, 136456835], related: [398661035] },
+  { hash: 968510818, references: [3987942396, 1523832109], related: [398661035] }
 ];
-var displayFixture = {
-  [demoHash]: {
-    hash: -2,
-    name: demoName,
-    category: "weapon-trait",
-    references: [-4, -3],
-    related: [-7],
-    descriptions: {
-      en: [
-        {
-          parts: [
-            { text: "After a final blow, " },
-            {
-              text: "refill",
-              note: [{ parts: [{ text: "Move ammo from reserves into the magazine." }] }]
-            },
-            { text: " the magazine." }
-          ]
-        },
-        { parts: [{ text: "Reload speed: ", style: ["bold"] }, { text: "+20%." }] },
-        {
-          parts: [
-            { text: "See " },
-            { text: "Clarity", link: "https://d2clarity.com" },
-            { text: " for more." }
-          ]
-        }
-      ]
-    }
-  },
-  "-3": {
-    hash: -3,
-    name: "Extended magazine",
-    category: "weapon-perk",
-    descriptions: { en: [{ parts: [{ text: "Increases magazine capacity." }] }] }
-  },
-  "-4": {
-    hash: -4,
-    name: "Quick reload",
-    category: "weapon-trait",
-    references: [-3],
-    descriptions: {
-      en: [
-        {
-          parts: [
-            { text: "Reloads are faster while " },
-            { text: "active", note: [{ parts: [{ text: "For 5 seconds after a final blow." }] }] },
-            { text: "." }
-          ]
-        }
-      ]
-    }
-  },
-  [longDemoHash]: {
-    hash: -5,
-    name: "Reload field test",
-    category: "weapon-trait-enhanced",
-    references: [-6, -4],
-    related: [],
-    descriptions: {
-      en: [{ parts: [{ text: "Measure reload time before and after a final blow." }] }]
-    }
-  },
-  "-6": {
-    hash: -6,
-    name: "Field test procedure",
-    descriptions: {
-      en: fieldGuide.flatMap((text, index) => [
-        ...index ? [{ spacer: true }] : [],
-        { parts: [{ text }] }
-      ])
-    }
-  },
-  "-7": {
-    hash: -7,
-    name: "Reserve check",
-    descriptions: { en: [{ parts: [{ text: "Check the reserve ammo count before reloading." }] }] }
-  }
-};
 function compactJson(value2, depth = 0) {
   const indent = "  ".repeat(depth);
   const childIndent = indent + "  ";
@@ -27148,7 +27156,7 @@ var proposals = [
     id: "DI-P1",
     group: "Desktop, interactive",
     title: "Popover on hover",
-    hint: "Hover over or focus a perk, then point at a reference or Tab to its name.",
+    hint: "Hover over or focus a perk, then point at a note or reference, or Tab to it.",
     mode: "popover"
   },
   {
@@ -27280,9 +27288,7 @@ export const decodeV2 = ${decodeV2.toString()};
       "/* page helpers */",
       `const compactJson = ${compactJson.toString()};
 const fileSample = ${fileSample.toString()};
-const demoHash = ${JSON.stringify(demoHash)};
-const showcaseName = ${JSON.stringify(showcaseName)};
-const longDemoHash = ${JSON.stringify(longDemoHash)};`
+const showcaseName = ${JSON.stringify(showcaseName)};`
     )
   );
   put("reference/LICENSE", mit);
@@ -27301,10 +27307,23 @@ const longDemoHash = ${JSON.stringify(longDemoHash)};`
       perks: { "-1": { ...perk, description: 0 } }
     } : void 0;
   };
+  const published = linesFile ? decodeV2(linesFile) : {};
+  const samplePerks = Object.fromEntries(
+    displayExamples.flatMap(
+      ({ hash: hash2, references, related }) => [hash2, ...references, ...related].flatMap(
+        (id) => published[id]?.name && Object.hasOwn(published[id].descriptions, "en") ? [[id, published[id]]] : []
+      )
+    )
+  );
+  const availableExamples = displayExamples.filter(({ hash: hash2 }) => Object.hasOwn(samplePerks, hash2));
+  const sampleHashes = new Set(Object.keys(samplePerks));
   const publishedHashes = Object.keys(linesFile?.perks ?? {});
   const manifestHeaders = Object.fromEntries(
     publishedHashes.flatMap((hash2) => {
-      const { icon, itemTypeDisplayName } = catalogItems[hash2] ?? {};
+      const item = catalogItems[hash2];
+      const ownIcon = sampleHashes.has(hash2) ? inventory[hash2]?.displayProperties?.icon : void 0;
+      const icon = typeof ownIcon === "string" && ownIcon ? ownIcon : item?.icon;
+      const itemTypeDisplayName = item?.itemTypeDisplayName;
       return icon || itemTypeDisplayName ? [[hash2, { icon, itemTypeDisplayName }]] : [];
     })
   );
@@ -27366,7 +27385,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "parts",
       "Parts",
-      `<p>The renderer ignores unknown keys, styles, and element values. An unknown icon falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.</p><table class="parts-table"><thead><tr><th scope="col">Part</th><th scope="col">JSON</th><th scope="col">Rendered</th></tr></thead><tbody>${features.map((f) => `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDescription(f.id, f.description))}</p></th><td>${code(compactPart(partSample(f.id, f.example)))}${f.id === "icon" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, f.example)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div></td></tr>`).join("")}<tr id="perk-references"><th scope="row">Key context and Related <small><code>references</code>, <code>related</code></small><p>Target perk hashes in authored order.</p></th><td>${code('{"references":[-4,-3],"related":[-7]}')}</td><td><div class="tip" id="references-example">Key context: Quick reload, Extended magazine<br>Related: Reserve check</div></td></tr></tbody></table>`
+      `<p>The renderer ignores unknown keys, styles, and element values. An unknown icon falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.</p><table class="parts-table"><thead><tr><th scope="col">Part</th><th scope="col">JSON</th><th scope="col">Rendered</th></tr></thead><tbody>${features.map((f) => `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDescription(f.id, f.description))}</p></th><td>${code(compactPart(partSample(f.id, f.example)))}${f.id === "icon" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, f.example)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div></td></tr>`).join("")}<tr id="perk-references"><th scope="row">Key context and Related <small><code>references</code>, <code>related</code></small><p>Target perk hashes in authored order.</p></th><td>${code(JSON.stringify({ references: displayExamples[0].references, related: displayExamples[0].related }))}</td><td><div class="tip" id="references-example"></div></td></tr></tbody></table>`
     ],
     [
       "text",
@@ -27395,7 +27414,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "display",
       "Display options",
-      `<p>Try <strong>${demoName}</strong> for a short example or <strong>Reload field test</strong> for longer references. Interactive tooltips accept keyboard focus. Non-interactive tooltips keep their controls outside the content.</p>${displayGroups()}<h3>Use these behaviors in your app</h3><p>Call the function after placing the rendered tooltip. Pass its host element and details panel. The host helpers position the flyout and popovers, and open the large readout when the text needs more space. Call the returned cleanup function before replacing the tooltip.</p><details><summary>Display example source</summary>${copyCode(behaviorSource, "behavior-code", "Copy behavior examples")}</details><p>Expand in place uses <code>renderDom(lines, { notes: 'expand' })</code>. Footnotes use <code>renderDom(lines, { notes: 'numbered', interactive: false })</code> followed by <code>renderDetails(lines, { interactive: false })</code>.</p>`
+      `<p>These examples use published tooltips with illustrative associations.</p>${displayGroups()}<h3>Use these behaviors in your app</h3><p>Call the function after placing the rendered tooltip. Pass its host element and details panel. The host helpers position the flyout and popovers, and open the large readout when the text needs more space. Call the returned cleanup function before replacing the tooltip.</p><details><summary>Display example source</summary>${copyCode(behaviorSource, "behavior-code", "Copy behavior examples")}</details><p>Expand in place uses <code>renderDom(lines, { notes: 'expand' })</code>. Footnotes use <code>renderDom(lines, { notes: 'numbered', interactive: false })</code> followed by <code>renderDetails(lines, { interactive: false })</code>.</p>`
     ],
     [
       "renderer",
@@ -27423,7 +27442,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
   const title = "Clarity data reference";
   put(
     "reference/index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-fixture">${embedded(displayFixture)}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="page.js"></script></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-examples">${embedded({ examples: availableExamples, perks: samplePerks })}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="page.js"></script></body></html>`
   );
   const markdownTable = (columns, rows) => [columns, columns.map(() => "---"), ...rows].map((row) => "| " + row.join(" | ") + " |").join("\n");
   const markdownOverrides = {
