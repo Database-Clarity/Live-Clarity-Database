@@ -11,8 +11,16 @@ on:
   push:
     branches: [editor-data]
     # Exports, glossary, snippets, and entry marks never trigger the publish pipeline.
-    # The final Current-save manifest writes a kick. Individual uploads leave the pipeline idle.
-    paths-ignore: ['exports/**', 'glossary/**', 'snippets/**', 'config/marks.json', 'current-saves/**']
+    # Current-save kicks and signed publish requests trigger the pipeline after their parts arrive.
+    paths-ignore:
+      [
+        'exports/**',
+        'glossary/**',
+        'snippets/**',
+        'config/marks.json',
+        'current-saves/**',
+        'publish/selection/**',
+      ]
 
 permissions:
   contents: write

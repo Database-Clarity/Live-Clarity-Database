@@ -24324,6 +24324,13 @@ var init_schedule = __esm({
 });
 
 // packages/core/src/publishRequest.ts
+async function publishContentDigest(value2) {
+  const bytes = new TextEncoder().encode(stableStringify(value2));
+  return Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+    (byte) => byte.toString(16).padStart(2, "0")
+  ).join("");
+}
 async function publishIntentDigest(value2) {
   const bytes = new TextEncoder().encode(
     stableStringify({
@@ -24338,7 +24345,8 @@ async function publishIntentDigest(value2) {
       ...value2.globals === void 0 ? {} : {
         globals: [...value2.globals].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
       },
-      ...value2.selection === void 0 ? {} : { selection: value2.selection }
+      ...value2.selection === void 0 ? {} : { selection: value2.selection },
+      ...value2.impact === void 0 ? {} : { impact: value2.impact }
     })
   );
   return Array.from(
@@ -24361,7 +24369,7 @@ async function publishRequestIntentDigest(value2) {
   if (value2.kind === "batch") return (await schedule()).batchIntentDigest(value2);
   return publishIntentDigest(value2);
 }
-var publishOpIdSchema, digest2, hashKey, publishBodySchema, publishPayloadSchema, schedule;
+var publishOpIdSchema, digest2, publishImpactPageSize, publishImpactPagePath, publishImpactProgressPath, publishImpactPages, publishImpactPageDigestsSchema, publishImpactApprovalSchema, publishImpactRequestSchema, impactCount, dispositionIdentity, impactDispositionSchema, impactChangeSchema, publishImpactSchema, publishImpactRowsDigest, isPublishImpactPage, hashKey, publishBodySchema, publishPayloadBase, publishPayloadSchema, publishSelectionPartSize, publishSelectionPartPath, publishSelectionRowsSchema, publishSelectionManifestSchema, stagedPublishBodySchema, stagedPublishTransportSchema, stagedPublishPayloadSchema, schedule;
 var init_publishRequest = __esm({
   "packages/core/src/publishRequest.ts"() {
     "use strict";
@@ -24371,25 +24379,77 @@ var init_publishRequest = __esm({
     init_inPlaceReview();
     publishOpIdSchema = external_exports.string().regex(/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/);
     digest2 = external_exports.string().regex(/^[0-9a-f]{64}$/);
+    publishImpactPageSize = 80;
+    publishImpactPagePath = (opId, page) => `publish/impact/${publishMonth(opId)}/${opId}-${page}.json`;
+    publishImpactProgressPath = (opId) => `publish/impact-progress/${publishMonth(opId)}/${opId}.json`;
+    publishImpactPages = (total) => Math.max(1, Math.ceil(total / publishImpactPageSize));
+    publishImpactPageDigestsSchema = external_exports.array(digest2).min(1);
+    publishImpactApprovalSchema = external_exports.object({
+      opId: publishOpIdSchema,
+      scope: digest2
+    }).strict();
+    publishImpactRequestSchema = external_exports.union([external_exports.literal("inspect"), publishImpactApprovalSchema]);
+    impactCount = external_exports.number().int().nonnegative();
+    dispositionIdentity = {
+      kind: external_exports.enum(["tooltip", "global"]),
+      id: external_exports.string().min(1).max(160),
+      name: external_exports.string().max(160)
+    };
+    impactDispositionSchema = external_exports.discriminatedUnion("disposition", [
+      external_exports.object({ ...dispositionIdentity, disposition: external_exports.literal("kept") }).strict(),
+      external_exports.object({
+        ...dispositionIdentity,
+        disposition: external_exports.literal("held"),
+        reason: external_exports.string().min(1).max(2e3)
+      }).strict()
+    ]);
+    impactChangeSchema = external_exports.object({
+      hash: hashSchema,
+      name: external_exports.string().max(160),
+      dependent: external_exports.boolean(),
+      descriptions: external_exports.array(external_exports.string().max(24)).max(8),
+      metadata: external_exports.array(external_exports.string().max(24)).max(8)
+    }).strict();
+    publishImpactSchema = external_exports.object({
+      approval: publishImpactApprovalSchema,
+      total: impactCount,
+      partial: external_exports.object({ kept: impactCount, held: impactCount.positive() }).strict().optional(),
+      page: impactCount.default(0),
+      rows: external_exports.array(external_exports.union([impactChangeSchema, impactDispositionSchema])).max(publishImpactPageSize)
+    }).strict().refine(
+      ({ total, page, rows, partial: partial2 }) => page < publishImpactPages(total) && rows.length === Math.min(publishImpactPageSize, total - page * publishImpactPageSize) && (!partial2 || partial2.kept + partial2.held <= total) && rows.every((row, i) => {
+        const offset = page * publishImpactPageSize + i;
+        if (partial2 && offset < partial2.held)
+          return "disposition" in row && row.disposition === "held";
+        if (partial2 && offset < partial2.held + partial2.kept)
+          return "disposition" in row && row.disposition === "kept";
+        return !("disposition" in row);
+      })
+    );
+    publishImpactRowsDigest = (rows) => publishContentDigest(rows);
+    isPublishImpactPage = (first, page, value2) => value2.page === page && value2.total === first.total && value2.approval.opId === first.approval.opId && value2.approval.scope === first.approval.scope && value2.partial?.kept === first.partial?.kept && value2.partial?.held === first.partial?.held;
     hashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((s) => Number(s) <= 4294967295);
     publishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
-      hashes: external_exports.array(hashSchema).max(3e3).refine((a) => new Set(a).size === a.length),
+      hashes: external_exports.array(hashSchema).refine((a) => new Set(a).size === a.length),
       expected: external_exports.record(hashKey, digest2),
-      globals: external_exports.array(globalPublishSelectionSchema).min(1).max(3e3).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
+      globals: external_exports.array(globalPublishSelectionSchema).min(1).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
       /**
        * One request for a person's whole confirmed selection (PIN capability `wholeSelectionV1`):
        * the Worker admits it without reading rows, and the publisher runs every row check, holds a
        * row that fails one with what depends on it, and publishes the rest as one publication.
        */
-      selection: external_exports.literal("whole").optional()
+      selection: external_exports.literal("whole").optional(),
+      impact: publishImpactRequestSchema.optional()
     }).strict().superRefine((v, ctx) => {
       if (!v.hashes.length && !v.globals?.length)
         ctx.addIssue({ code: "custom", message: "Select a tooltip or a shared definition" });
       if (Object.keys(v.expected).length !== v.hashes.length || v.hashes.some((h) => !v.expected[h]))
         ctx.addIssue({ code: "custom", message: "Exactly one expected digest per hash is required" });
+      if (v.impact && v.selection !== "whole")
+        ctx.addIssue({ code: "custom", message: "Generated impact requires one whole selection" });
     });
-    publishPayloadSchema = external_exports.object({
+    publishPayloadBase = external_exports.object({
       ...publishBodySchema.shape,
       kind: external_exports.literal("push"),
       repo: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
@@ -24401,16 +24461,49 @@ var init_publishRequest = __esm({
       }).strict(),
       createdAt: external_exports.string().datetime(),
       intentDigest: digest2
-    }).strict().superRefine((v, ctx) => {
+    }).strict();
+    publishPayloadSchema = publishPayloadBase.superRefine((v, ctx) => {
       if (!publishBodySchema.safeParse({
         opId: v.opId,
         hashes: v.hashes,
         expected: v.expected,
         globals: v.globals,
-        selection: v.selection
+        selection: v.selection,
+        impact: v.impact
       }).success)
         ctx.addIssue({ code: "custom", message: "Invalid publish intent" });
     });
+    publishSelectionPartSize = 500;
+    publishSelectionPartPath = (userId, opId, part) => `publish/selection/${userId}/${opId}/${part}.json`;
+    publishSelectionRowsSchema = external_exports.array(
+      external_exports.union([
+        external_exports.object({ hash: hashSchema, expected: digest2 }).strict(),
+        globalPublishSelectionSchema
+      ])
+    ).min(1).max(publishSelectionPartSize);
+    publishSelectionManifestSchema = external_exports.object({
+      parts: impactCount.positive(),
+      root: digest2,
+      tooltips: impactCount,
+      globals: impactCount
+    }).strict().refine(
+      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+    );
+    stagedPublishBodySchema = external_exports.object({
+      opId: publishOpIdSchema,
+      staged: publishSelectionManifestSchema,
+      impact: publishImpactRequestSchema
+    }).strict();
+    stagedPublishTransportSchema = external_exports.union([
+      external_exports.object({ opId: publishOpIdSchema, part: impactCount, rows: publishSelectionRowsSchema }).strict(),
+      stagedPublishBodySchema
+    ]);
+    stagedPublishPayloadSchema = publishPayloadBase.omit({
+      hashes: true,
+      expected: true,
+      globals: true,
+      selection: true
+    }).extend(stagedPublishBodySchema.shape);
     schedule = () => Promise.resolve().then(() => (init_schedule(), schedule_exports));
   }
 });
@@ -32053,6 +32146,114 @@ init_zod();
 import { createHash as createHash2 } from "node:crypto";
 
 // scripts/publisher/consumerOutput.ts
+function preservePublishedConsumerData(previous, candidate) {
+  for (const [hash2, current] of Object.entries(candidate)) {
+    const old = previous[hash2];
+    if (!old || !("editor" in old) || !("editor" in current)) continue;
+    let output2 = current;
+    if (old !== current) {
+      const descriptions = current.updateTracker?.descriptions;
+      const credits = languages2.flatMap((language) => {
+        const credit = old.updateTracker?.descriptions?.[language];
+        return credit && !old.editor[language] && !current.editor[language] && !descriptions?.[language] ? [[language, credit]] : [];
+      });
+      if (credits.length)
+        output2 = {
+          ...output2,
+          updateTracker: {
+            ...current.updateTracker,
+            descriptions: { ...descriptions, ...Object.fromEntries(credits) }
+          }
+        };
+    }
+    for (const language of Object.keys(old.editor)) {
+      const reader = old.editor[language];
+      const next = current.editor[language];
+      if (!reader || !next || next.main !== reader.main || next.secondary !== reader.secondary || next.englishFallback !== reader.englishFallback)
+        continue;
+      const source2 = /^import secondary from (\d+) *$/.exec(reader.secondary)?.[1];
+      if (!source2) continue;
+      if (reader.main.trim() === `import main from ${source2}`) continue;
+      const importLanguage = reader.englishFallback ? "en" : language;
+      const oldSource = previous[source2];
+      const nextSource = candidate[source2];
+      const oldPart = oldSource && "editor" in oldSource && oldSource.editor[importLanguage];
+      const nextPart = nextSource && "editor" in nextSource && nextSource.editor[importLanguage];
+      if (oldPart && /^import self *$/.test(oldPart.secondary) && nextPart && nextPart.main === nextPart.secondary && nextPart.secondary.trim() !== "import self") {
+        output2 = {
+          ...output2,
+          editor: { ...output2.editor, [language]: { ...next, secondary: reader.main } }
+        };
+      }
+    }
+    if (output2 !== current) candidate[hash2] = output2;
+  }
+  return candidate;
+}
+function comparePublishImpact(convert, before, after, selected, resolveConsumer = (_preset, compare) => compare()) {
+  const changed = /* @__PURE__ */ new Map();
+  let compared = 0;
+  for (const preset of legacyPresets) {
+    const result = resolveConsumer(preset, () => compareConsumer(preset), compared);
+    compared += result.compared;
+    for (const row of result.rows) {
+      const prior = changed.get(row.hash);
+      if (prior) {
+        prior.descriptions.push(...row.descriptions);
+        prior.metadata.push(...row.metadata);
+      } else {
+        changed.set(row.hash, {
+          ...row,
+          descriptions: [...row.descriptions],
+          metadata: [...row.metadata]
+        });
+      }
+    }
+  }
+  return [...changed.values()].sort(
+    (a, b) => Number(b.dependent && !!b.descriptions.length) - Number(a.dependent && !!a.descriptions.length) || Number(!!b.descriptions.length) - Number(!!a.descriptions.length) || a.hash - b.hash
+  );
+  function compareConsumer(preset) {
+    const old = JSON.parse(Buffer.from(convert(before, preset)).toString());
+    const next = JSON.parse(Buffer.from(convert(after, preset)).toString());
+    const result = { compared: 0, rows: [] };
+    for (const { keys, differences } of compareConsumerRows(old, next)) {
+      result.compared += keys;
+      for (const { key, text, metadata } of differences) {
+        const hash2 = Number(key);
+        result.rows.push({
+          hash: hash2,
+          name: (next[key]?.name ?? old[key]?.name ?? after.perks[key]?.name ?? before.perks[key]?.name ?? `Tooltip ${key}`).slice(0, 160),
+          dependent: !selected.has(hash2),
+          descriptions: text ? [preset] : [],
+          metadata: metadata ? [preset] : []
+        });
+      }
+    }
+    return result;
+  }
+}
+function* compareConsumerRows(old, next) {
+  let keys = 0;
+  let differences = [];
+  for (const key of /* @__PURE__ */ new Set([...Object.keys(old), ...Object.keys(next)])) {
+    if (JSON.stringify(old[key]) !== JSON.stringify(next[key])) {
+      const { descriptions: oldText, ...oldMetadata } = old[key] ?? {};
+      const { descriptions: newText, ...newMetadata } = next[key] ?? {};
+      differences.push({
+        key,
+        text: JSON.stringify(oldText) !== JSON.stringify(newText),
+        metadata: JSON.stringify(oldMetadata) !== JSON.stringify(newMetadata)
+      });
+    }
+    if (++keys === 512) {
+      yield { keys, differences };
+      keys = 0;
+      differences = [];
+    }
+  }
+  if (keys) yield { keys, differences };
+}
 function requireEnhancedEngine(repo2, tree) {
   const record3 = tree[exportEngineCapabilitiesPath];
   if (!engineSupportsEnhancedSymbol(
@@ -32838,13 +33039,13 @@ function refillImportedTooltips(pub, tree, plan, documents, aliases, exported) {
   Object.assign(plan.refills, refills);
   plan.live = { ...plan.live, perks: { ...plan.live.perks, ...refills } };
 }
-function planInPlaceRelease(pub, tree, live, selection2, maintainer, hasTooltipSelection = false) {
+function planInPlaceRelease(pub, tree, live, selection2, maintainer, hasTooltipSelection = false, inspectRefusals = false) {
   const plan = (items) => selectedRelease(pub, tree, live, items, maintainer);
   const refusals = [];
   try {
     return { ...plan(selection2), globals: selection2.map(({ id }) => id), refusals };
   } catch (error62) {
-    if (selection2.length < 2 && !hasTooltipSelection) throw error62;
+    if (selection2.length < 2 && !hasTooltipSelection && !inspectRefusals) throw error62;
     const accepted = [];
     let result = plan(accepted);
     let pending = [...selection2].sort((a, b) => a.id.localeCompare(b.id));
@@ -32863,7 +33064,7 @@ function planInPlaceRelease(pub, tree, live, selection2, maintainer, hasTooltipS
       if (retry.length === pending.length) break;
       pending = retry;
     }
-    if (!accepted.length && !hasTooltipSelection) throw error62;
+    if (!accepted.length && !hasTooltipSelection && !inspectRefusals) throw error62;
     return { ...result, globals: accepted.map(({ id }) => id), refusals };
   }
 }
@@ -36725,6 +36926,11 @@ var ConsumerOutputRejected = class extends Error {
 };
 var ProposalOutputRejected = class extends ConsumerOutputRejected {
 };
+var ImpactCheckpointFailure = class extends Error {
+};
+var impactPageCheckpointSize = 32;
+var impactComparisonChunkSize = 512;
+var impactWorkPrefix = (opId) => `publish/impact-work/${publishMonth(opId)}/${opId}/`;
 var EnhancedPairRefusal = class extends ConsumerOutputRejected {
   constructor(pair2) {
     super(pair2.message);
@@ -36767,6 +36973,9 @@ var NamedPartRefusal = class extends ConsumerOutputRejected {
   outcomes;
 };
 var sha2565 = (text) => createHash7("sha256").update(text).digest("hex");
+function uploadStampHashes(entries, pushed, neutral) {
+  return entries.filter(({ hash: hash2, digest: digest6 }) => !neutral?.has(hash2) && pushed[hash2] !== digest6).map(({ hash: hash2 }) => hash2);
+}
 var removalMarker = (hash2) => sha2565(inactiveRemovalInput(hash2));
 var Publisher = class _Publisher {
   constructor(git, options, translationWork) {
@@ -36986,7 +37195,7 @@ var Publisher = class _Publisher {
           payload: batch.data
         };
       }
-      const push = value2 && value2.scope === "translations" ? translationPublishPayloadSchema.safeParse(value2) : publishPayloadSchema.safeParse(value2);
+      const push = value2 && value2.scope === "translations" ? translationPublishPayloadSchema.safeParse(value2) : value2?.staged ? stagedPublishPayloadSchema.safeParse(value2) : publishPayloadSchema.safeParse(value2);
       return push.success ? { opId, kind: "push", createdAt: Date.parse(push.data.createdAt) } : { opId, kind: "push" };
     });
   }
@@ -37047,8 +37256,9 @@ var Publisher = class _Publisher {
     if (fingerprint !== this.options.keyFingerprint || !verify3(null, Buffer.from(envelope2.payload), key, Buffer.from(envelope2.sig, "base64")))
       throw new Error("Invalid signature or key pin");
     const raw = JSON.parse(envelope2.payload);
-    const p = live && raw?.scope === "translations" ? translationPublishPayloadSchema.parse(raw) : await parsePublishRequestPayload(raw);
-    if (stableStringify(p) !== envelope2.payload || await scopedPublishRequestIntentDigest(p) !== p.intentDigest)
+    const staged = raw?.staged ? stagedPublishPayloadSchema.parse(raw) : void 0;
+    const p = staged ? await this.assemblePublishSelection(tree, staged) : live && raw?.scope === "translations" ? translationPublishPayloadSchema.parse(raw) : await parsePublishRequestPayload(raw);
+    if (stableStringify(staged ?? p) !== envelope2.payload || (staged ? await publishContentDigest({ ...staged, createdAt: void 0, intentDigest: void 0 }) : await scopedPublishRequestIntentDigest(p)) !== p.intentDigest)
       throw new Error("Noncanonical or altered intent");
     if (p.opId !== opId || p.repo !== this.options.repo || p.dataBranch !== this.options.dataBranch || p.liveBranch !== this.options.liveBranch)
       throw new Error("Request target mismatch");
@@ -37076,6 +37286,51 @@ var Publisher = class _Publisher {
     requesterCredits(p.requester);
     return p;
   }
+  stagedRows(tree, payload) {
+    const { staged, opId, requester: requester3, ...metadata } = payload;
+    const hashes = [];
+    const expected2 = {};
+    const globals = [];
+    const parts = [];
+    for (let i = 0; i < staged.parts; i++) {
+      const part = publishSelectionRowsSchema.parse(
+        this.read(tree, publishSelectionPartPath(requester3.id, opId, i))
+      );
+      if (part.length !== Math.min(
+        publishSelectionPartSize,
+        staged.tooltips + staged.globals - i * publishSelectionPartSize
+      ))
+        throw new Error("Staged publish part length mismatch");
+      parts.push(part);
+      for (const row of part) {
+        if ("hash" in row) {
+          hashes.push(row.hash);
+          expected2[row.hash] = row.expected;
+        } else globals.push(row);
+      }
+    }
+    if (hashes.length !== staged.tooltips || globals.length !== staged.globals)
+      throw new Error("Staged publish selection count mismatch");
+    return {
+      parts,
+      payload: publishPayloadSchema.parse({
+        ...metadata,
+        opId,
+        requester: requester3,
+        selection: "whole",
+        hashes,
+        expected: expected2,
+        ...globals.length ? { globals } : {}
+      })
+    };
+  }
+  async assemblePublishSelection(tree, manifest) {
+    const { parts, payload } = this.stagedRows(tree, manifest);
+    const digests = await Promise.all(parts.map(publishContentDigest));
+    if (await publishContentDigest(digests) !== manifest.staged.root)
+      throw new Error("Staged publish selection digest mismatch");
+    return payload;
+  }
   /** Recovery credits come from the signed envelope, never from an unverified log or receipt. */
   credits(blob, opId) {
     const envelope2 = JSON.parse(this.git.blob(blob));
@@ -37090,7 +37345,7 @@ var Publisher = class _Publisher {
     if (createHash7("sha256").update(key.export({ type: "spki", format: "der" })).digest("hex") !== this.options.keyFingerprint || typeof envelope2.payload !== "string" || typeof envelope2.sig !== "string" || !verify3(null, Buffer.from(envelope2.payload), key, Buffer.from(envelope2.sig, "base64")))
       throw new Error("Invalid credit envelope");
     const raw = JSON.parse(envelope2.payload);
-    const payload = raw.scope === "translations" ? translationPublishPayloadSchema.parse(raw) : raw.kind === "batch" ? batchPublishPayloadSchema.parse(raw) : publishPayloadSchema.parse(raw);
+    const payload = raw.scope === "translations" ? translationPublishPayloadSchema.parse(raw) : raw.kind === "batch" ? batchPublishPayloadSchema.parse(raw) : raw.staged ? stagedPublishPayloadSchema.parse(raw) : publishPayloadSchema.parse(raw);
     if (stableStringify(payload) !== envelope2.payload || payload.opId !== opId || payload.repo !== this.options.repo || payload.dataBranch !== this.options.dataBranch || payload.liveBranch !== this.options.liveBranch)
       throw new Error("Credit request target mismatch");
     return requesterCredits(payload.requester);
@@ -37117,18 +37372,273 @@ var Publisher = class _Publisher {
       return { c, r };
     }
   }
-  mergePublicationPerks(sourceTree, live, entries, hashes, moves = this.movesAt(sourceTree)) {
+  mergePublicationPerks(sourceTree, live, entries, hashes, moves = this.movesAt(sourceTree), publishedParent = live) {
     const aliases = this.aliasesAt(sourceTree);
     const raw = this.read(sourceTree, aliasGroupsPath);
     const groups = raw === void 0 ? void 0 : { aliases, catalog: this.options.facts };
     const removed = raw === void 0 ? void 0 : aliasGroupsSchema.parse(raw).removed;
-    return applyInactiveLive(
+    const merged = applyInactiveLive(
       mergeLivePerks(live, entries, this.pickRecomputeAt(sourceTree), groups, removed),
       moves,
       hashes,
       aliases,
       live
     );
+    return preservePublishedConsumerData(
+      publishedParent,
+      merged
+    );
+  }
+  impactScope(payload, receipt, bytes, pageDigests) {
+    const tree = this.git.tree(receipt.sourceCommit);
+    const source2 = Object.fromEntries(
+      Object.entries(tree).filter(([path]) => !path.startsWith("publish/"))
+    );
+    return sha2565(
+      stableStringify({
+        source: source2,
+        bytes: sha2565(bytes),
+        pageDigests,
+        live: receipt.liveParent,
+        now: receipt.now,
+        generator: receipt.generatorSha,
+        publisher: receipt.publisherSha,
+        runtime: this.read(tree, ".publisher/PIN")?.sha256,
+        kept: receipt.entries.map(({ hash: hash2, digest: digest6 }) => ({ hash: hash2, digest: digest6 })),
+        held: receipt.held ?? [],
+        globalsApplied: receipt.inPlace?.globals ?? [],
+        globalsRefused: receipt.inPlace?.refusals ?? [],
+        selection: {
+          repo: payload.repo,
+          dataBranch: payload.dataBranch,
+          liveBranch: payload.liveBranch,
+          requester: payload.requester,
+          hashes: payload.hashes,
+          expected: payload.expected,
+          globals: payload.globals
+        }
+      })
+    );
+  }
+  async impactPreview(tree, payload) {
+    if (!payload.impact || payload.impact === "inspect") return;
+    try {
+      return await this.readImpactPreview(tree, payload.impact, payload.requester.id);
+    } catch (error62) {
+      if (error62 instanceof RefRace || error62 instanceof SourceAdvanced) throw error62;
+      throw new ConsumerOutputRejected("Generated impact changed. Review the publish again.");
+    }
+  }
+  async readImpactPreview(tree, approval, requesterId) {
+    const { opId, scope } = approval;
+    const log = this.read(tree, paths2(opId).log);
+    const expected2 = publishImpactSchema.safeParse(log?.result?.impact);
+    const digests = publishImpactPageDigestsSchema.safeParse(log?.result?.impactPageDigests);
+    const raw = JSON.parse(log?.request?.payload ?? "null");
+    const preview = raw?.staged ? stagedPublishPayloadSchema.safeParse(raw) : publishPayloadSchema.safeParse(raw);
+    if (log?.result?.status !== "done" || !expected2.success || !digests.success || expected2.data.page !== 0 || expected2.data.approval.opId !== opId || expected2.data.approval.scope !== scope || expected2.data.partial?.kept === 0 || !preview.success || preview.data.impact !== "inspect" || preview.data.requester.id !== requesterId || typeof log.result.impactTime !== "number" || !Number.isSafeInteger(log.result.impactTime))
+      throw new ConsumerOutputRejected("Generated impact changed. Review the publish again.");
+    this.credits(this.git.writeBlob(json6(log.request)), opId);
+    if (digests.data.length !== publishImpactPages(expected2.data.total))
+      throw new Error("Inspection is missing page digests");
+    for (const [page, digest6] of digests.data.entries()) {
+      const saved = page === 0 ? expected2.data : publishImpactSchema.parse(this.read(tree, publishImpactPagePath(opId, page)));
+      if (!isPublishImpactPage(expected2.data, page, saved) || await publishImpactRowsDigest(saved.rows) !== digest6)
+        throw new Error("Inspection page mismatch");
+    }
+    return { now: log.result.impactTime, pageDigests: digests.data };
+  }
+  impactDispositions(payload, r) {
+    if (!r.held?.length && !r.inPlace?.refusals?.length) return [];
+    const tree = this.git.tree(r.sourceCommit);
+    const aliases = this.aliasesAt(tree);
+    const kept = new Set(r.entries.map(({ hash: hash2 }) => hash2));
+    const held = new Map(r.held?.map(({ hash: hash2, reason }) => [hash2, reason]));
+    const keptGlobals = new Set(r.inPlace?.globals);
+    const refusedGlobals = new Map(r.inPlace?.refusals?.map(({ id, error: error62 }) => [id, error62]));
+    const rows = [];
+    for (const id of payload.hashes) {
+      const hash2 = resolveAlias(id, aliases);
+      const reason = held.get(hash2);
+      const row = {
+        kind: "tooltip",
+        id: String(id),
+        name: this.partNames(tree, [hash2]).slice(0, 160)
+      };
+      if (reason) rows.push({ ...row, disposition: "held", reason });
+      else if (kept.has(hash2)) rows.push({ ...row, disposition: "kept" });
+      else throw new Error("Inspection is missing a selected tooltip");
+    }
+    if (payload.globals?.length) {
+      const { saved, published } = inPlaceStores(this, tree);
+      const names = new Map(
+        [...published.store.entries, ...saved.entries].map(({ id, name: name2 }) => [id, name2])
+      );
+      for (const { id } of payload.globals) {
+        const reason = refusedGlobals.get(id);
+        const row = { kind: "global", id, name: (names.get(id) ?? id).slice(0, 160) };
+        if (reason) rows.push({ ...row, disposition: "held", reason });
+        else if (keptGlobals.has(id)) rows.push({ ...row, disposition: "kept" });
+        else throw new Error("Inspection is missing a selected shared definition");
+      }
+    }
+    return rows.sort((a, b) => Number(b.disposition === "held") - Number(a.disposition === "held"));
+  }
+  async inspectPublishImpact(payload, r, bytes) {
+    const tree = this.git.tree(r.liveParent);
+    const disposition = this.impactDispositions(payload, r);
+    const held = disposition.filter((row) => row.disposition === "held").length;
+    const partial2 = held ? { held, kept: disposition.length - held } : void 0;
+    const rows = [...disposition];
+    if (partial2?.kept !== 0) {
+      const installed = tree[exportEnginePath];
+      if (!installed || !tree[exportEnginePinPath])
+        throw new ConsumerOutputRejected(
+          "Generated impact is unavailable for this publish target."
+        );
+      const encoded = Buffer.from(this.git.blob(installed)).toString("base64");
+      const engine = await import(`data:text/javascript;base64,${encoded}`);
+      const before = this.read(tree, "liveDescriptions.json");
+      const after = JSON.parse(bytes);
+      const checkpoints = this.git.tree(r.sourceCommit);
+      const scope = sha2565(
+        stableStringify([r.requestBlob, this.impactScope(payload, r, bytes, [])])
+      );
+      for (const row of comparePublishImpact(
+        engine.buildLegacy,
+        before,
+        after,
+        new Set(r.entries.map(({ hash: hash2 }) => hash2)),
+        (preset, compare, previouslyCompared) => this.impactConsumer(r, checkpoints, scope, preset, compare, previouslyCompared)
+      ))
+        rows.push(row);
+    }
+    const total = rows.length;
+    const pageRows = Array.from(
+      { length: publishImpactPages(total) },
+      (_, page) => rows.slice(page * publishImpactPageSize, (page + 1) * publishImpactPageSize)
+    );
+    const pageDigests = await Promise.all(pageRows.map(publishImpactRowsDigest));
+    const approval = {
+      opId: payload.opId,
+      scope: this.impactScope(payload, r, bytes, pageDigests)
+    };
+    const pages = pageRows.map(
+      (rows2, page) => publishImpactSchema.parse({
+        approval,
+        total,
+        partial: partial2,
+        page,
+        rows: rows2
+      })
+    );
+    return { pages, pageDigests };
+  }
+  impactConsumer(r, checkpoints, scope, preset, compare, previouslyCompared) {
+    const prefix = impactWorkPrefix(r.opId) + preset;
+    const manifest = prefix + ".json";
+    const cached2 = this.read(
+      checkpoints,
+      manifest
+    );
+    if (cached2?.scope === scope && Number.isSafeInteger(cached2.compared) && cached2.compared >= 0 && Array.isArray(cached2.blobs) && cached2.blobs.every(
+      (blob, i) => typeof blob === "string" && checkpoints[prefix + "-" + i + ".json"] === blob
+    )) {
+      const rows = [];
+      for (let i = 0; i < cached2.blobs.length; i++) {
+        const chunk = this.read(checkpoints, prefix + "-" + i + ".json");
+        if (!Array.isArray(chunk) || chunk.length > impactComparisonChunkSize)
+          throw new ConsumerOutputRejected("Invalid impact comparison checkpoint.");
+        for (const row of chunk) rows.push(row);
+      }
+      return { rows, compared: cached2.compared };
+    }
+    const result = compare();
+    try {
+      this.writeImpactCheckpoint(r.opId, r.requestBlob, (tree, path) => {
+        const next = { ...tree };
+        const blobs = [];
+        for (let start = 0; start < result.rows.length; start += impactComparisonChunkSize) {
+          const blob = this.git.writeBlob(
+            json6(result.rows.slice(start, start + impactComparisonChunkSize))
+          );
+          next[prefix + "-" + blobs.length + ".json"] = blob;
+          blobs.push(blob);
+        }
+        next[manifest] = this.git.writeBlob(json6({ scope, compared: result.compared, blobs }));
+        next[path] = this.git.writeBlob(
+          json6({
+            scope,
+            now: r.now,
+            compared: previouslyCompared + result.compared,
+            pages: 0,
+            total: 0,
+            request: this.read(tree, paths2(r.opId).request)
+          })
+        );
+        return next;
+      });
+    } catch (cause) {
+      throw new ImpactCheckpointFailure("Impact comparison checkpoint could not be saved", {
+        cause
+      });
+    }
+    return result;
+  }
+  writeImpactCheckpoint(opId, requestBlob, update) {
+    const path = publishImpactProgressPath(opId);
+    for (; ; ) {
+      const head = this.head(this.options.dataBranch);
+      const tree = this.git.tree(head);
+      if (tree[paths2(opId).log]) return;
+      if (tree[paths2(opId).request] !== requestBlob)
+        throw new RefRace("Inspection request changed");
+      const next = update(tree, path);
+      if (!next) return;
+      const commit2 = this.git.commit(
+        head,
+        next,
+        `Checkpoint publish inspection ${opId}`,
+        this.credits(requestBlob, opId)
+      );
+      try {
+        this.git.cas(dataRef(this.options.dataBranch), head, commit2);
+        return;
+      } catch (error62) {
+        if (!(error62 instanceof RefRace)) throw error62;
+      }
+    }
+  }
+  checkpointImpact(opId, requestBlob, now, pages) {
+    const groupSize = impactPageCheckpointSize;
+    if (pages.length <= groupSize) return { impactPages: pages.slice(1) };
+    const checkpointFiles = {};
+    for (let start = 1; start < pages.length; start += groupSize) {
+      const end = Math.min(start + groupSize, pages.length);
+      const files = pages.slice(start, end).map(
+        (page) => [publishImpactPagePath(opId, page.page), this.git.writeBlob(json6(page))]
+      );
+      Object.assign(checkpointFiles, Object.fromEntries(files));
+      this.writeImpactCheckpoint(opId, requestBlob, (tree, path) => {
+        const prior = this.read(tree, path);
+        const scope = pages[0].approval.scope;
+        if (prior?.scope === scope && prior.pages >= end && files.every(([name2, blob]) => tree[name2] === blob))
+          return;
+        const progress = {
+          scope,
+          now,
+          pages: end,
+          total: pages.length,
+          request: this.read(tree, paths2(opId).request)
+        };
+        return {
+          ...tree,
+          ...Object.fromEntries(files),
+          [path]: this.git.writeBlob(json6(progress))
+        };
+      });
+    }
+    return { checkpointFiles };
   }
   merge(parent, r) {
     const tree = this.git.tree(parent);
@@ -37161,7 +37671,8 @@ var Publisher = class _Publisher {
         base,
         entries,
         r.entries.map((e) => e.hash),
-        moves
+        moves,
+        live.perks
       );
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
@@ -37303,7 +37814,9 @@ var Publisher = class _Publisher {
       }
       const localized = /^(?:glossary|snippets)\/([^/]+)\.json$/.exec(path)?.[1];
       if (path === marksPath || localized !== "en" && langSchema.safeParse(localized).success || /^exports\/projects\/[a-z0-9][a-z0-9-]*\.json$/.test(path) || // Account publish indexes: admissions and RECORDs of other whole-selection publishes.
-      /^publish\/accounts\/[1-9]\d*\.json$/.test(path) || /^current-saves\/(?:[0-7][0-9A-HJKMNP-TV-Z]{25}\/(?:\d+|request|conflicts)|requesters\/\d+)\.json$/.test(
+      /^publish\/accounts\/[1-9]\d*\.json$/.test(path) || /^publish\/impact-progress\/\d{4}-\d{2}\/[0-7][0-9A-HJKMNP-TV-Z]{25}\.json$/.test(path) || /^publish\/impact-work\/\d{4}-\d{2}\/[0-7][0-9A-HJKMNP-TV-Z]{25}\/[a-zA-Z0-9-]+\.json$/.test(
+        path
+      ) || /^current-saves\/(?:[0-7][0-9A-HJKMNP-TV-Z]{25}\/(?:\d+|request|conflicts)|requesters\/\d+)\.json$/.test(
         path
       ))
         return true;
@@ -37337,7 +37850,11 @@ var Publisher = class _Publisher {
       const kick = /^publish\/kicks\/(?:batch-)?([^/]+)-[0-9]+\.json$/.exec(path)?.[1];
       const saveKick = /^publish\/kicks\/current-save-([^/]+)\.json$/.exec(path)?.[1];
       const log = /^publish\/log\/([^/]+)\/([^/.]+)(?:\.dup-[0-9]+)?\.json$/.exec(path);
-      const queueAddition = request !== opId && publishOpIdSchema.safeParse(request).success || publishOpIdSchema.safeParse(kick).success || publishOpIdSchema.safeParse(saveKick).success || /^publish\/kicks\/due-[0-9]{12}-[0-9]+\.json$/.test(path) || log && log[2] !== opId && publishOpIdSchema.safeParse(log[2]).success && log[1] === publishMonth(log[2]);
+      const impact = /^publish\/impact\/(\d{4}-\d{2})\/([0-7][0-9A-HJKMNP-TV-Z]{25})-([1-9]\d*)\.json$/.exec(
+        path
+      );
+      const selection2 = /^publish\/selection\/[1-9]\d*\/([0-7][0-9A-HJKMNP-TV-Z]{25})\/\d+\.json$/.exec(path);
+      const queueAddition = request !== opId && publishOpIdSchema.safeParse(request).success || selection2 && selection2[1] !== opId || publishOpIdSchema.safeParse(kick).success || publishOpIdSchema.safeParse(saveKick).success || /^publish\/kicks\/due-[0-9]{12}-[0-9]+\.json$/.test(path) || log && log[2] !== opId && publishOpIdSchema.safeParse(log[2]).success && log[1] === publishMonth(log[2]) || impact && impact[2] !== opId && impact[1] === publishMonth(impact[2]) && (tree[paths2(impact[2]).log] || tree[publishImpactProgressPath(impact[2])]) && !reviewed[paths2(impact[2]).log];
       const clashProof = /^globals\/proofs\/clashes\/(?:exports|variables|titles)\/[0-9a-f]{64}\.json$/;
       if (!queueAddition && !clashProof.test(path) && !nameProofRequest(tree, path) && !acceptChange(path))
         return "blocked";
@@ -37424,7 +37941,7 @@ var Publisher = class _Publisher {
       payload
     );
   }
-  async verifyReceiptDigests(receipt) {
+  async verifyReceiptDigests(receipt, candidate) {
     if (!receipt.inPlace || receipt.globals)
       throw new ConsumerOutputRejected(
         "Use the pre-migration publisher to recover a legacy receipt."
@@ -37433,6 +37950,14 @@ var Publisher = class _Publisher {
     if (this.read(frozen, ".publisher/PIN")?.sourceSha !== receipt.publisherSha)
       throw new ConsumerOutputRejected("Receipt does not match its frozen publisher PIN");
     const verified = await this.verifyRequest(receipt.requestBlob, receipt.opId, frozen);
+    if (verified.kind === "push" && verified.impact) {
+      if (verified.impact === "inspect")
+        throw new ConsumerOutputRejected("An impact inspection cannot publish.");
+      const preview = await this.impactPreview(frozen, verified);
+      const blob = candidate && this.git.tree(candidate)["liveDescriptions.json"];
+      if (!preview || preview.now !== receipt.now || !blob || verified.impact.scope !== this.impactScope(verified, receipt, this.git.blob(blob), preview.pageDigests))
+        throw new ConsumerOutputRejected("Generated impact changed. Review the publish again.");
+    }
     const options = receipt.generatorSha === this.options.generatorSha ? this.options : this.read(frozen, ".publisher/config.json");
     if (options?.generatorSha !== receipt.generatorSha)
       throw new ConsumerOutputRejected(
@@ -37586,9 +38111,7 @@ var Publisher = class _Publisher {
         );
       }
       const output2 = this.publicationOutput(inPlace, exported);
-      if (stableStringify(output2.exported) !== stableStringify(receipt.exported) || stableStringify(output2.inPlace) !== stableStringify(receipt.inPlace) || stableStringify(
-        receipt.entries.filter(({ hash: hash2, digest: digest6 }) => !neutral?.has(hash2) && pushed[hash2] !== digest6).map(({ hash: hash2 }) => hash2)
-      ) !== stableStringify(receipt.changed))
+      if (stableStringify(output2.exported) !== stableStringify(receipt.exported) || stableStringify(output2.inPlace) !== stableStringify(receipt.inPlace) || stableStringify(uploadStampHashes(receipt.entries, pushed, neutral)) !== stableStringify(receipt.changed))
         throw new Error("Publication receipt export or upload markers differ from its snapshots");
       return inPlace;
     } catch (error62) {
@@ -37717,13 +38240,13 @@ var Publisher = class _Publisher {
     let payload;
     try {
       this.credits(blob, opId);
-      payload = publishPayloadSchema.safeParse(
-        JSON.parse(JSON.parse(this.git.blob(blob)).payload)
-      ).data;
+      const raw = JSON.parse(JSON.parse(this.git.blob(blob)).payload);
+      payload = raw.staged ? stagedPublishPayloadSchema.parse(raw) : publishPayloadSchema.parse(raw);
     } catch {
       return;
     }
-    if (!payload || payload.selection !== "whole" && !result?.enhancedPairRefusal) return;
+    if (!payload || payload.impact === "inspect" || !("staged" in payload) && payload.selection !== "whole" && !result?.enhancedPairRefusal)
+      return;
     const path = publishAccountPath(payload.requester.id);
     const status = result ? ["stale", "rejected", "done", "unchanged"].find((s) => s === result.status) ?? "rejected" : receipt?.outcome === "unchanged" ? "unchanged" : "done";
     const previous = this.read(tree, path);
@@ -37736,8 +38259,8 @@ var Publisher = class _Publisher {
     const index = recordInPublishAccount(previous, opId, outcome2) ?? (result?.enhancedPairRefusal ? admitToPublishAccount(previous, {
       opId,
       createdAt: payload.createdAt,
-      rows: payload.hashes.length,
-      globals: payload.globals?.length ?? 0,
+      rows: "staged" in payload ? payload.staged.tooltips : payload.hashes.length,
+      globals: "staged" in payload ? payload.staged.globals : payload.globals?.length ?? 0,
       ...outcome2
     }) : void 0);
     if (index) tree[path] = this.git.writeBlob(json6(index));
@@ -37750,7 +38273,10 @@ var Publisher = class _Publisher {
       const h = this.head(this.options.dataBranch), tree = this.git.tree(h);
       requireGlobalsMode(this, tree);
       if (tree[p.log]) return;
-      if (receipt && !receipt.translations) inPlace ??= await this.verifyReceiptDigests(receipt);
+      if (result?.checkpointFiles && Object.entries(result.checkpointFiles).some(([path, blob2]) => tree[path] !== blob2))
+        throw new RefRace("Inspection pages changed before completion");
+      if (receipt && !receipt.translations)
+        inPlace ??= await this.verifyReceiptDigests(receipt, candidate);
       if (receipt && tree[globalsInPlacePath] !== this.git.tree(receipt.sourceCommit)[globalsInPlacePath])
         throw new ConsumerOutputRejected("Publication is fenced by a different shared text mode.");
       if (typeof refusalFence === "string" && refusalFence !== h)
@@ -37949,13 +38475,22 @@ var Publisher = class _Publisher {
           )
         );
       }
+      const impactPages = result?.impactPages;
+      const statusResult = { ...result };
+      delete statusResult.impactPages;
+      delete statusResult.checkpointFiles;
+      delete tree[publishImpactProgressPath(opId)];
+      const work = impactWorkPrefix(opId);
+      for (const path of Object.keys(tree)) if (path.startsWith(work)) delete tree[path];
+      for (const page of impactPages ?? [])
+        tree[publishImpactPagePath(opId, page.page)] = this.git.writeBlob(json6(page));
       tree[p.log] = this.git.writeBlob(
         json6(
           scoped ? translationRecordLog(receipt, candidate, request) : {
             request,
             intentDigest: receipt?.intentDigest ?? intentDigest2 ?? null,
             candidateCommit: candidate ?? null,
-            result: result ?? {
+            result: result ? statusResult : {
               status: receipt?.outcome === "unchanged" ? "unchanged" : "done",
               outcomes: receipt?.entries.map((e) => ({
                 hash: e.hash,
@@ -38184,17 +38719,17 @@ var Publisher = class _Publisher {
     const blob = tree[p.request];
     let candidate = this.candidate(opId, blob);
     if (rebuilding && !candidate) throw new RefRace("Publish candidate moved");
-    if (candidate?.r.batchId) {
-      this.assertBatchRuntime(tree, runtime);
+    if (candidate && !candidate.r.translations) {
+      if (candidate.r.batchId) this.assertBatchRuntime(tree, runtime);
       const { c: c2, r: r2 } = candidate;
-      if (c2 !== rebuilding?.candidate && (r2.publisherSha !== this.options.publisherSha || r2.generatorSha !== this.options.generatorSha || r2.verifierSha256 !== this.options.verifierDigest))
+      if (c2 !== rebuilding?.candidate && (r2.publisherSha !== this.options.publisherSha || r2.generatorSha !== this.options.generatorSha || r2.verifierSha256 !== this.options.verifierDigest) && !this.git.ancestor(c2, live))
         throw new SourceAdvanced(
           c2,
           blob,
           r2.sourceCommit,
           s,
           r2.entries.map(({ hash: hash2 }) => hash2),
-          true
+          !!r2.batchId
         );
     }
     if (!candidate || candidate.c === rebuilding?.candidate) {
@@ -38261,7 +38796,7 @@ var Publisher = class _Publisher {
           if (push.selection === "whole") {
             held = await this.wholeSelectionHeld(tree, push, aliases, live);
             push = keptPayload(push, held, aliases);
-            if (!push.hashes.length && !push.globals?.length) {
+            if (!push.impact && !push.hashes.length && !push.globals?.length) {
               const changed = held.some(({ code }) => code === "changed");
               await this.record(
                 opId,
@@ -38355,7 +38890,16 @@ var Publisher = class _Publisher {
           const inPlace = this.inPlaceOptions(tree, push, live);
           const neutral = neutralRenameHashes(this, tree, entries, inPlace.rewritten);
           const publishable = neutral?.size ? tooltips.filter(({ hash: hash2 }) => !neutral.has(hash2)) : tooltips;
-          const checked = this.checkAndExport(tree, publishable, aliases, inPlace, moves);
+          const preview = await this.impactPreview(tree, push);
+          const checkpoint = push.impact === "inspect" ? this.read(tree, publishImpactProgressPath(opId)) : void 0;
+          const checked = this.checkAndExport(
+            tree,
+            publishable,
+            aliases,
+            inPlace,
+            moves,
+            preview?.now ?? (Number.isSafeInteger(checkpoint?.now) ? checkpoint?.now : void 0)
+          );
           if ("error" in checked) {
             await this.record(
               opId,
@@ -38379,12 +38923,50 @@ var Publisher = class _Publisher {
             outcome: "published",
             entries,
             exported: checked.exported,
-            changed: entries.filter(({ hash: hash2, digest: digest6 }) => !neutral?.has(hash2) && pushed[hash2] !== digest6).map(({ hash: hash2 }) => hash2),
+            changed: uploadStampHashes(entries, pushed, neutral),
             requester: push.requester,
             intentDigest: push.intentDigest,
             inPlace: checked.inPlace,
             ...held ? { held } : {}
           };
+          if (push.impact) {
+            if (push.impact === "inspect") {
+              let projection;
+              try {
+                const bytes2 = r2.entries.length || r2.inPlace?.globals.length ? this.merge(live, r2).bytes : this.git.blob(this.git.tree(live)["liveDescriptions.json"]);
+                projection = await this.inspectPublishImpact(payload, r2, bytes2);
+              } catch (error62) {
+                if (error62 instanceof RefRace || error62 instanceof SourceAdvanced || error62 instanceof ImpactCheckpointFailure)
+                  throw error62;
+                throw new ConsumerOutputRejected(
+                  "Generated impact is unavailable for this publish target."
+                );
+              }
+              await this.record(
+                opId,
+                void 0,
+                void 0,
+                {
+                  status: "done",
+                  impact: projection.pages[0],
+                  ...this.checkpointImpact(opId, blob, r2.now, projection.pages),
+                  impactPageDigests: projection.pageDigests,
+                  impactTime: r2.now
+                },
+                blob
+              );
+              return;
+            }
+            if (!r2.entries.length && !r2.inPlace?.globals.length)
+              throw new ConsumerOutputRejected(
+                "Generated impact changed. Review the publish again."
+              );
+            const { bytes } = this.merge(live, r2);
+            if (!preview || push.impact.scope !== this.impactScope(payload, r2, bytes, preview.pageDigests))
+              throw new ConsumerOutputRejected(
+                "Generated impact changed. Review the publish again."
+              );
+          }
           candidate = this.createCandidate(opId, blob, live, r2, rebuilding?.candidate);
         }
       }
@@ -38450,7 +39032,7 @@ var Publisher = class _Publisher {
    * The manual-publish content checks and the export, shared by `push` and `batch` (same order,
    * same messages). An error is a terminal rejection before any write.
    */
-  checkAndExport(tree, tooltips, aliases, inPlace, allMoves = this.movesAt(tree)) {
+  checkAndExport(tree, tooltips, aliases, inPlace, allMoves = this.movesAt(tree), now = this.options.now()) {
     const moves = selectedInactiveMoves(
       allMoves,
       tooltips.map((t) => t.hash),
@@ -38478,7 +39060,6 @@ var Publisher = class _Publisher {
       return { error: baseEnhancedPublishMessage, proposalRejected: true };
     if (active.some((t) => isHeldSetBonus(t, this.options.facts[t.hash])))
       return { error: setBonusHoldMessage, proposalRejected: true };
-    const now = this.options.now();
     let exported;
     try {
       const globalsInPlace = authoredInPlaceOptions(
@@ -38550,7 +39131,8 @@ var Publisher = class _Publisher {
         input2,
         selection2,
         role === "maintainer",
-        payload.hashes.length > 0
+        payload.hashes.length > 0,
+        payload.kind === "push" && !!payload.impact
       );
       return {
         ...plan,
@@ -38735,7 +39317,7 @@ var Publisher = class _Publisher {
       entries,
       now: checked.now,
       exported: checked.exported,
-      changed: entries.filter(({ hash: hash2, digest: digest7 }) => pushed[hash2] !== digest7).map(({ hash: hash2 }) => hash2),
+      changed: uploadStampHashes(entries, pushed),
       inPlace: checked.inPlace
     };
   }
@@ -39092,7 +39674,8 @@ var Publisher = class _Publisher {
         const value2 = JSON.parse(e.payload);
         if (value2?.kind === "batch") return batchEntry(batchPublishPayloadSchema.parse(value2));
         if (value2?.scope === "translations") return [];
-        const p = publishPayloadSchema.parse(value2);
+        if (value2?.impact === "inspect") return [];
+        const p = value2?.staged ? this.stagedRows(t, stagedPublishPayloadSchema.parse(value2)).payload : publishPayloadSchema.parse(value2);
         return {
           opId: id,
           requester: p.requester,
