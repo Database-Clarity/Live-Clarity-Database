@@ -13,154 +13,6 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// packages/core/src/markup/arithmetic.ts
-function evaluateMarkupMath(text) {
-  return text.replace(/\${.+?}/g, (expression) => {
-    const source = expression.match(
-      /(-?\d+(\.\d+)?)(\s{0,9}[+\-/*]\s{0,9}(-?\d+(\.\d+)?)){0,99}/
-    )?.[0];
-    if (!source) return expression;
-    const tokens = source.match(/-?\d+(?:\.\d+)?|[+*/-]/g) ?? [];
-    let index = 0;
-    function number5() {
-      return Number(tokens[index++]);
-    }
-    function product() {
-      let value3 = number5();
-      while (tokens[index] === "*" || tokens[index] === "/") {
-        const operator = tokens[index++];
-        const right = number5();
-        value3 = operator === "*" ? value3 * right : value3 / right;
-      }
-      return value3;
-    }
-    let value2 = product();
-    while (index < tokens.length) {
-      const operator = tokens[index];
-      if (operator.startsWith("-") && operator.length > 1) value2 += product();
-      else {
-        index++;
-        const right = product();
-        value2 = operator === "+" ? value2 + right : value2 - right;
-      }
-    }
-    if (!Number.isFinite(value2)) return String(value2);
-    const [coefficient, exponent = "0"] = String(value2).split("e");
-    const shifted = Math.round(Number(`${coefficient}e${Number(exponent) + 2}`));
-    const [rounded, roundedExponent = "0"] = String(shifted).split("e");
-    return String(Number(`${rounded}e${Number(roundedExponent) - 2}`));
-  });
-}
-var init_arithmetic = __esm({
-  "packages/core/src/markup/arithmetic.ts"() {
-    "use strict";
-  }
-});
-
-// packages/core/src/markup/elementTags.ts
-function elementTagToken(token) {
-  const match = taggedToken.exec(token);
-  if (!match || !match[2].trim()) return void 0;
-  return { element: match[1], text: match[2] };
-}
-function findElementTags(text) {
-  if (!text.includes(" />")) return [];
-  const found = [];
-  for (const match of text.matchAll(inlineTokens)) {
-    const tag = elementTagToken(match[0]);
-    if (tag) found.push({ ...tag, from: match.index, to: match.index + match[0].length });
-  }
-  return found;
-}
-function lowerElementTags(text) {
-  return lower(text, "", "");
-}
-function lower(text, open2, close) {
-  const tags = findElementTags(text);
-  if (!tags.length) return text;
-  let lowered = "";
-  let at = 0;
-  for (const tag of tags) {
-    const [, lead, body, trail] = /^(\s*)([^]*?)(\s*)$/.exec(tag.text);
-    const [o, c] = unsafeTint.test(body) ? ["", ""] : [open2, close];
-    lowered += `${text.slice(at, tag.from)}<${tag.element}/>${lead}${o}${body}${c}${trail}`;
-    at = tag.to;
-  }
-  return lowered + text.slice(at);
-}
-function markElementTags(text) {
-  let result = marked.get(text);
-  if (result === void 0) {
-    result = lower(text, elementTextOpen, elementTextClose);
-    if (marked.size >= 256) marked.delete(marked.keys().next().value);
-    marked.set(text, result);
-  }
-  return result;
-}
-var elementTagNames, inlineTokens, taggedToken, unsafeTint, elementTextOpen, elementTextClose, elementTextMarkers, marked;
-var init_elementTags = __esm({
-  "packages/core/src/markup/elementTags.ts"() {
-    "use strict";
-    elementTagNames = [
-      "kinetic",
-      "arc",
-      "solar",
-      "void",
-      "stasis",
-      "strand",
-      "prismatic"
-    ];
-    inlineTokens = /<.+?\/>/g;
-    taggedToken = new RegExp(`^<(${elementTagNames.join("|")}) ([^<|[\\]\\n]+) />$`);
-    unsafeTint = /[#${}]|\/\*|\*\/|\/\/|[/*]$/;
-    elementTextOpen = "\uE000";
-    elementTextClose = "\uE001";
-    elementTextMarkers = /[\uE000\uE001]/g;
-    marked = /* @__PURE__ */ new Map();
-  }
-});
-
-// packages/core/src/markup/comments.ts
-function markupCommentContext(text) {
-  let offsets = Array.from({ length: text.length }, (_, index) => index);
-  const comments = [];
-  for (const [index, pattern] of [/\r/g, ...markupCommentPatterns].entries()) {
-    const matches = text.matchAll(pattern);
-    let next = matches.next();
-    if (next.done) continue;
-    let remaining = "";
-    let remainingOffsets = [];
-    let last = 0;
-    for (; !next.done; next = matches.next()) {
-      const match = next.value;
-      remaining += text.slice(last, match.index);
-      remainingOffsets = remainingOffsets.concat(offsets.slice(last, match.index));
-      if (index > 0) {
-        comments.push({
-          from: offsets[match.index],
-          to: offsets[match.index + match[0].length - 1] + 1
-        });
-      }
-      last = match.index + match[0].length;
-    }
-    remaining += text.slice(last);
-    remainingOffsets = remainingOffsets.concat(offsets.slice(last));
-    text = remaining;
-    offsets = remainingOffsets;
-  }
-  return { text, offsets, comments };
-}
-function removeMarkupComments(text) {
-  return text.replace(/\r/g, "").replace(markupCommentPatterns[0], "").replace(markupCommentPatterns[1], "");
-}
-var markupCommentPatterns;
-var init_comments = __esm({
-  "packages/core/src/markup/comments.ts"() {
-    "use strict";
-    markupCommentPatterns = [/\/\*[^]*\*\/\n?/g, /^ *?\/\/.*$\n?| +\/\/.*$/gm];
-  }
-});
-
 // node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
@@ -222,7 +74,7 @@ __export(util_exports, {
   own: () => own,
   parsedType: () => parsedType,
   partial: () => partial,
-  pick: () => pick2,
+  pick: () => pick,
   prefixIssues: () => prefixIssues,
   primitiveTypes: () => primitiveTypes,
   promiseAllObject: () => promiseAllObject,
@@ -346,7 +198,7 @@ function putProp(target, key, value2) {
   else
     target[key] = value2;
 }
-function mirrorShape(target, source, keys, wrap) {
+function mirrorShape(target, source, keys, wrap2) {
   const raw = sourceShape(source);
   for (const key of keys) {
     const desc = Object.getOwnPropertyDescriptor(raw, key);
@@ -355,10 +207,10 @@ function mirrorShape(target, source, keys, wrap) {
     if (desc.get) {
       deferProp(target, key, () => {
         const value2 = source._zod.def.shape[key];
-        return wrap ? wrap(value2, key) : value2;
+        return wrap2 ? wrap2(value2, key) : value2;
       });
     } else
-      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+      putProp(target, key, wrap2 ? wrap2(desc.value, key) : desc.value);
   }
 }
 function mirrorProps(target, source) {
@@ -522,7 +374,7 @@ function optionalKeys(shape) {
     return shape[k]._zod.optin !== void 0 && shape[k]._zod.optout === "optional";
   });
 }
-function pick2(schema, mask) {
+function pick(schema, mask) {
   const currDef = schema._zod.def;
   const checks = currDef.checks;
   const hasChecks = checks && checks.length > 0;
@@ -20924,12 +20776,11 @@ var init_schemas3 = __esm({
   }
 });
 
-// packages/core/src/numbers/identity.ts
-var init_identity = __esm({
-  "packages/core/src/numbers/identity.ts"() {
+// packages/core/src/contentHash.ts
+var init_contentHash = __esm({
+  "packages/core/src/contentHash.ts"() {
     "use strict";
-    init_braces();
-    init_numberSlots();
+    init_schemas3();
   }
 });
 
@@ -20995,6 +20846,196 @@ var init_baseEnhanced = __esm({
   }
 });
 
+// packages/core/src/markup/inlineTokens.ts
+function* inlineTokenRanges(text, mode) {
+  const candidates = mode === "preview" ? /<|🡅|[\uE000\uE001]/g : mode === "legacy" ? /<|🡅/g : /</g;
+  const breaks = /[\r\n\u2028\u2029]/g;
+  const color = mode === "source" ? sourceColors : colors;
+  let nextBreak = -1;
+  let nextClose = -1;
+  for (let candidate; candidate = candidates.exec(text); ) {
+    const from = candidate.index;
+    let to = candidates.lastIndex;
+    if (candidate[0] === "<") {
+      if (mode !== "element") {
+        color.lastIndex = from;
+        if (color.test(text)) {
+          to = candidates.lastIndex = color.lastIndex;
+          yield { from, to };
+          continue;
+        }
+      }
+      if (nextClose < from + 2) {
+        const close = text.indexOf("/>", from + 2);
+        nextClose = close < 0 ? Infinity : close;
+      }
+      if (nextBreak <= from) {
+        breaks.lastIndex = from + 1;
+        nextBreak = breaks.exec(text)?.index ?? text.length;
+      }
+      if (nextClose >= nextBreak) continue;
+      to = candidates.lastIndex = nextClose + 2;
+    }
+    yield { from, to };
+  }
+}
+function markupInlineParts(text, mode) {
+  const parts = [];
+  let at = 0;
+  for (const { from, to } of inlineTokenRanges(text, mode)) {
+    if (from > at) parts.push({ text: text.slice(at, from), token: false });
+    parts.push({ text: text.slice(from, to), token: true });
+    at = to;
+  }
+  if (at < text.length) parts.push({ text: text.slice(at), token: false });
+  return parts;
+}
+function bracketRange(line, open2, close) {
+  const from = line.indexOf(open2);
+  const end = line.lastIndexOf(close);
+  if (from >= 0 && end > from + open2.length) return { from, to: end + close.length };
+}
+function markupTargetRange(text) {
+  for (const line of text.matchAll(/.+/g)) {
+    const range = bracketRange(line[0], "[", "]");
+    if (range) return { from: line.index + range.from, to: line.index + range.to };
+  }
+}
+function markupTargetAndLabel(text) {
+  const range = markupTargetRange(text);
+  if (!range) return { target: void 0, label: text };
+  return {
+    target: text.slice(range.from, range.to).replace(/\[|\]/g, ""),
+    label: text.replace(/.+/g, (line) => {
+      const suffix = bracketRange(line, " [", "] />");
+      return suffix ? line.slice(0, suffix.from) + line.slice(suffix.to) : line;
+    })
+  };
+}
+var colors, sourceColors;
+var init_inlineTokens = __esm({
+  "packages/core/src/markup/inlineTokens.ts"() {
+    "use strict";
+    colors = /<(?:blue|green|purple|yellow|center|bold|pve|pvp|background) (?:(?:<arrow\/>)|[^<>])*? \/>/y;
+    sourceColors = /<(?:blue|green|purple|yellow|exotic|center|bold|pve|pvp|background) (?:(?:<arrow\/>)|[^<>])*? \/>/y;
+  }
+});
+
+// packages/core/src/markup/elementTags.ts
+function elementTagToken(token) {
+  const match = taggedToken.exec(token);
+  if (!match || !match[2].trim()) return void 0;
+  return { element: match[1], text: match[2] };
+}
+function findElementTags(text) {
+  if (!text.includes(" />")) return [];
+  const found = [];
+  for (const { from, to } of inlineTokenRanges(text, "element")) {
+    const tag = elementTagToken(text.slice(from, to));
+    if (tag) found.push({ ...tag, from, to });
+  }
+  return found;
+}
+function lowerElementTags(text) {
+  return lower(text, "", "");
+}
+function lower(text, open2, close) {
+  const tags = findElementTags(text);
+  if (!tags.length) return text;
+  let lowered = "";
+  let at = 0;
+  for (const tag of tags) {
+    const body = tag.text.trim();
+    const start = tag.text.length - tag.text.trimStart().length;
+    const lead = tag.text.slice(0, start);
+    const trail = tag.text.slice(start + body.length);
+    const [o, c] = unsafeTint.test(body) ? ["", ""] : [open2, close];
+    lowered += `${text.slice(at, tag.from)}<${tag.element}/>${lead}${o}${body}${c}${trail}`;
+    at = tag.to;
+  }
+  return lowered + text.slice(at);
+}
+function markElementTags(text) {
+  let result = marked.get(text);
+  if (result === void 0) {
+    result = lower(text, elementTextOpen, elementTextClose);
+    if (marked.size >= 256) marked.delete(marked.keys().next().value);
+    marked.set(text, result);
+  }
+  return result;
+}
+var elementTagNames, taggedToken, unsafeTint, elementTextOpen, elementTextClose, elementTextMarkers, marked;
+var init_elementTags = __esm({
+  "packages/core/src/markup/elementTags.ts"() {
+    "use strict";
+    init_inlineTokens();
+    elementTagNames = [
+      "kinetic",
+      "arc",
+      "solar",
+      "void",
+      "stasis",
+      "strand",
+      "prismatic"
+    ];
+    taggedToken = new RegExp(`^<(${elementTagNames.join("|")}) ([^<|[\\]\\n]+) />$`);
+    unsafeTint = /[#${}]|\/\*|\*\/|\/\/|[/*]$/;
+    elementTextOpen = "\uE000";
+    elementTextClose = "\uE001";
+    elementTextMarkers = /[\uE000\uE001]/g;
+    marked = /* @__PURE__ */ new Map();
+  }
+});
+
+// packages/core/src/markup/comments.ts
+function blockComment(text) {
+  const from = text.indexOf("/*");
+  if (from < 0) return;
+  const close = text.lastIndexOf("*/");
+  if (close < from + 2) return;
+  return { from, to: close + (text[close + 2] === "\n" ? 3 : 2) };
+}
+function markupCommentContext(text) {
+  let offsets = Array.from({ length: text.length }, (_, index) => index);
+  const comments = [];
+  for (const kind2 of ["carriageReturn", "block", "line"]) {
+    const block = kind2 === "block" ? blockComment(text) : void 0;
+    const ranges = kind2 === "block" ? block ? [block] : [] : Array.from(text.matchAll(kind2 === "line" ? lineComment : /\r/g), (match) => ({
+      from: match.index,
+      to: match.index + match[0].length
+    }));
+    if (!ranges.length) continue;
+    let remaining = "";
+    const remainingOffsets = [];
+    let last = 0;
+    for (const { from, to } of ranges) {
+      remaining += text.slice(last, from);
+      for (let at = last; at < from; at++) remainingOffsets.push(offsets[at]);
+      if (kind2 !== "carriageReturn")
+        comments.push({ from: offsets[from], to: offsets[to - 1] + 1 });
+      last = to;
+    }
+    remaining += text.slice(last);
+    for (let at = last; at < text.length; at++) remainingOffsets.push(offsets[at]);
+    text = remaining;
+    offsets = remainingOffsets;
+  }
+  return { text, offsets, comments };
+}
+function removeMarkupComments(text) {
+  text = text.replace(/\r/g, "");
+  const block = blockComment(text);
+  if (block) text = text.slice(0, block.from) + text.slice(block.to);
+  return text.replace(lineComment, "");
+}
+var lineComment;
+var init_comments = __esm({
+  "packages/core/src/markup/comments.ts"() {
+    "use strict";
+    lineComment = /^ *?\/\/.*$\n?|(?<! ) +\/\/.*$/gm;
+  }
+});
+
 // packages/core/src/markup/syntax.ts
 function extractVariables(text) {
   return Object.fromEntries(
@@ -21004,17 +21045,38 @@ function extractVariables(text) {
     ])
   );
 }
+function* markupBlocks(text, opener) {
+  const closes = /\n\)$/gm;
+  let end = 0;
+  for (const open2 of text.matchAll(opener)) {
+    if (open2.index < end) continue;
+    closes.lastIndex = open2.index + open2[0].length;
+    const close = closes.exec(text);
+    if (!close) break;
+    end = closes.lastIndex;
+    yield { from: open2.index, to: end };
+  }
+}
+function removeMarkupBlocks(text, opener) {
+  let result = "";
+  let at = 0;
+  for (const { from, to } of markupBlocks(text, opener)) {
+    result += text.slice(at, from);
+    at = to;
+  }
+  return result + text.slice(at);
+}
 function extractBlocks(text, kind2) {
-  const pattern = kind2 === "title" ? /^title [A-z0-9 ]+ \([^]*?\n\)$/gm : /^export [A-z0-9 ]+ \([\s\S]*?\n\)$/gm;
+  const opener = kind2 === "title" ? titleBlockOpen : /^export [A-z0-9 ]+ \(/gm;
   return Object.fromEntries(
-    [...text.matchAll(pattern)].map(([block]) => {
-      const lines2 = block.split("\n");
+    Array.from(markupBlocks(text, opener), ({ from, to }) => {
+      const lines2 = text.slice(from, to).split("\n");
       const name = lines2[0].replace(kind2 === "title" ? /title|\(.*/gi : /export|hidden|\(.*/gi, "").trim();
       return [name, lines2.slice(1, -1).join("\n")];
     })
   );
 }
-var markupColors, markupIcons, markupEmpty, markupLineClasses, markupRetiredColors, markupRetiredLineStyles, markupRetired, markupTableClasses;
+var markupColors, markupIcons, markupEmpty, markupLineClasses, markupRetiredColors, markupRetiredLineStyles, markupRetired, markupTableClasses, titleBlockOpen, hiddenExportBlockOpen, unusedTitleBlockOpen;
 var init_syntax = __esm({
   "packages/core/src/markup/syntax.ts"() {
     "use strict";
@@ -21060,6 +21122,340 @@ var init_syntax = __esm({
       "formula",
       "wide"
     ];
+    titleBlockOpen = /^title [A-z0-9 ]+ \(/gm;
+    hiddenExportBlockOpen = /^export hidden .* \(/gm;
+    unusedTitleBlockOpen = /\n?^title .+ \(/gm;
+  }
+});
+
+// packages/core/src/markup/weaponHeadings.ts
+function weaponSectionHeadings(text) {
+  return text.replace(/\r/g, "").split("\n").map((line) => {
+    const header = line.match(/^\s*<weapons(?:\s+(.*?))?\s*>\s*$/i) ?? line.match(/^\s*<\s*(?:weapon type\s*)?\((.*?)\)\s*>\s*$/);
+    if (header) {
+      const label = (header[1] || "Weapons").split(",").map((name) => {
+        const clean = name.trim();
+        return clean.toLowerCase() === "other" ? "Other weapons" : Object.hasOwn(legacyNames, clean.toLowerCase()) ? legacyNames[clean.toLowerCase()] : clean;
+      }).join(", ");
+      return `<bold ${label} />`;
+    }
+    if (/^\s*(<\/weapons\s*>|<\$\$>)\s*$/i.test(line)) return "";
+    return line;
+  }).join("\n");
+}
+var legacyNames;
+var init_weaponHeadings = __esm({
+  "packages/core/src/markup/weaponHeadings.ts"() {
+    "use strict";
+    legacyNames = {
+      ar: "Auto Rifle",
+      bow: "Combat Bow",
+      fusion: "Fusion Rifle",
+      gl: "Grenade Launcher",
+      hc: "Hand Cannon",
+      "heavy gl": "Heavy Grenade Launcher",
+      lfr: "Linear Fusion Rifle",
+      lmg: "Machine Gun",
+      pulse: "Pulse Rifle",
+      rocket: "Rocket Launcher",
+      scout: "Scout Rifle",
+      smg: "Submachine Gun",
+      sniper: "Sniper Rifle",
+      trace: "Trace Rifle"
+    };
+  }
+});
+
+// packages/core/src/markup/lines.ts
+function lineClasses(line, allowed2, offsets) {
+  const classNames = allowed2.filter((name) => line.includes(`<${name}/>`));
+  let cleanLine = line;
+  for (const name of classNames) {
+    const marker2 = `<${name}/>`;
+    const index = cleanLine.indexOf(marker2);
+    if (index !== -1) {
+      cleanLine = cleanLine.slice(0, index) + cleanLine.slice(index + marker2.length);
+      offsets?.splice(index, marker2.length);
+    }
+  }
+  return {
+    classNames,
+    cleanLine
+  };
+}
+function markupInlineRanges(line) {
+  if (!line.includes("<")) return [];
+  return [markupLineClasses, markupEmpty, []].flatMap((allowed2) => {
+    if (!allowed2.some((name) => line.includes(`<${name}/>`)))
+      return [...inlineTokenRanges(line, "source")];
+    const offsets = Array.from({ length: line.length }, (_, index) => index);
+    const { cleanLine } = lineClasses(line, allowed2, offsets);
+    return Array.from(inlineTokenRanges(cleanLine, "source"), ({ from, to }) => ({
+      from: offsets[from],
+      to: offsets[to - 1] + 1
+    }));
+  });
+}
+function markupStrayTags(text) {
+  const stray = [];
+  for (const line of weaponSectionHeadings(text).split("\n")) {
+    if (line.startsWith("< table ") || line.startsWith("<$>")) continue;
+    for (const { text: segment, token: isToken } of markupInlineParts(line, "tags")) {
+      const tags = segment.match(/<\w+/g) ?? [];
+      const wrapper2 = /^<(\w+)(?: |\/>)/.exec(segment)?.[1] ?? "";
+      const arrows = isToken && [...parserColors, "background"].includes(wrapper2) && segment.endsWith(" />") ? segment.match(/<arrow\/>/g)?.length ?? 0 : 0;
+      if (tags.length > (isToken ? 1 + arrows : 0)) stray.push(tags[0]);
+      else if (isToken && wrapper2 && ![...parserColors, ...markupIcons, ...markupEmpty, "link", "title"].includes(wrapper2))
+        stray.push(tags[0]);
+    }
+  }
+  return stray;
+}
+function trimMarked(text, start = true) {
+  if (!text.includes(elementTextOpen) && !text.includes(elementTextClose))
+    return start ? text.trim() : text.trimEnd();
+  const end = /(?<![\s\uE000\uE001])[\s\uE000\uE001]*$/.exec(text)[0];
+  text = text.slice(0, text.length - end.length) + end.replace(/\s/g, "");
+  if (!start) return text;
+  const lead = /^[\s\uE000\uE001]*/.exec(text)[0];
+  return lead.replace(/\s/g, "") + text.slice(lead.length);
+}
+function markersPair(parts) {
+  let open2 = false;
+  for (const part of parts) {
+    if (part === elementTextOpen) {
+      if (open2) return false;
+      open2 = true;
+    } else if (part === elementTextClose) {
+      if (!open2) return false;
+      open2 = false;
+    }
+  }
+  return !open2;
+}
+function spans(line, titles, groupInlinePvp = false) {
+  const parts = markupInlineParts(line, "preview").map((part) => part.text);
+  const tinting = parts.length > 1 && markersPair(parts);
+  let tint;
+  let lead = -1;
+  let closed;
+  const out = [];
+  const space = (span2) => span2.text !== void 0 && !span2.classNames && !span2.text.trim();
+  for (const part of parts) {
+    if (!part) continue;
+    if (part === elementTextOpen) {
+      if (!tinting) continue;
+      closed = void 0;
+      let at = out.length - 1;
+      while (at >= 0 && space(out[at])) at--;
+      const icon = out[at];
+      const element = icon && icon.text === void 0 ? icon.classNames?.[0] : void 0;
+      tint = element && elements.has(element) ? element : void 0;
+      lead = tint ? at + 1 : -1;
+      continue;
+    }
+    if (part === elementTextClose) {
+      const last = out.at(-1);
+      closed = tint && last?.classNames?.[0] === "elementText" ? last : void 0;
+      tint = void 0;
+      lead = -1;
+      continue;
+    }
+    const text = part.replace(elementTextMarkers, "");
+    if (!text) continue;
+    for (const span2 of lineSpans(text, titles, groupInlinePvp)) {
+      if (tint && span2.text !== void 0 && !span2.classNames) {
+        const spaces = lead >= 0 ? out.splice(lead).map((s) => s.text).join("") : "";
+        lead = -1;
+        out.push({ text: spaces + span2.text, classNames: ["elementText", tint] });
+      } else if (closed && space(span2)) {
+        closed.text += span2.text;
+      } else {
+        lead = -1;
+        out.push(span2);
+      }
+      closed = void 0;
+    }
+  }
+  return out;
+}
+function lineSpans(text, titles, groupInlinePvp) {
+  if (text === "\u{1F845}") return [{ text, classNames: ["enhancedArrow"] }];
+  const wrapper2 = text.match(/<\w+/)?.[0].slice(1);
+  if (wrapper2 === void 0) return [{ text }];
+  if ([...parserColors, "background", "bold"].includes(wrapper2)) {
+    const inner = text.replace(new RegExp(`^<${wrapper2} | />$`, "g"), "");
+    if (inner.includes("<arrow/>")) {
+      const pvpTag = groupInlinePvp && wrapper2 === "pvp" ? /* @__PURE__ */ Symbol() : void 0;
+      return inner.split(/(<arrow\/>)/).filter(Boolean).map(
+        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...pvpTag ? { pvpTag } : {} } : { text: part, classNames: [wrapper2], ...pvpTag ? { pvpTag } : {} }
+      );
+    }
+    return [{ text: text.replace(new RegExp(`<${wrapper2} | />`, "g"), ""), classNames: [wrapper2] }];
+  }
+  if ([...markupIcons, ...markupEmpty].includes(wrapper2)) return [{ classNames: [wrapper2] }];
+  const { target, label } = markupTargetAndLabel(text);
+  if (!target || !label) return [];
+  if (wrapper2 === "link")
+    return [{ text: label.replace("<link ", ""), link: target, classNames: ["link"] }];
+  if (wrapper2 === "title")
+    return [{ text: label.replace("<title ", ""), title: titles[target], classNames: ["title"] }];
+  return [];
+}
+function tableRow(line, titles) {
+  const { classNames, cleanLine } = lineClasses(line, markupEmpty);
+  return {
+    classNames,
+    rowContent: (cleanLine.match(/\|.*?((?=\|)|$)/g) ?? []).map((cell) => {
+      const span2 = cell.match(/\|([bchr\d-]+)?/)?.[0].match(/-\d|\d/g);
+      const colSpan = span2?.filter((value2) => Number(value2) > 0)[0];
+      const rowSpan = span2?.filter((value2) => Number(value2) < 0)[0];
+      const classes = {
+        b: "bold",
+        c: "center",
+        h: "background",
+        r: "right"
+      };
+      return {
+        colSpan: colSpan ? Number(colSpan) : void 0,
+        rowSpan: rowSpan ? -Number(rowSpan) : void 0,
+        classNames: cell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => classes[char]).map((char) => classes[char]),
+        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles).flatMap(
+          (part) => {
+            if (!part.text?.trim() && !part.classNames?.some((name) => typeof name === "string"))
+              return [];
+            return [{ text: part.text, classNames: part.classNames, title: part.title }];
+          }
+        )
+      };
+    })
+  };
+}
+function parseLines(text, titles, groupInlinePvp = false) {
+  const blocks = weaponSectionHeadings(text).match(/(< table [^]+?\n<\$>\n?)|(.+\n?|\n)/g) ?? [];
+  return blocks.flatMap((block) => {
+    block = block.trimEnd();
+    if (block.startsWith("< table ")) {
+      const rows = block.split("\n");
+      if (rows.length < 3) return [];
+      const names = rows[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((name) => markupTableClasses.includes(name));
+      return [
+        {
+          table: rows.slice(1, -1).map((row) => tableRow(row, titles)),
+          classNames: [...names ?? [], "table"],
+          isFormula: names?.includes("formula")
+        }
+      ];
+    }
+    if (!block.trim()) return [{ classNames: ["spacer"] }];
+    const { classNames, cleanLine } = lineClasses(block, parserLineClasses);
+    return [
+      {
+        classNames,
+        linesContent: spans(
+          trimMarked(cleanLine, !block.includes("<breakSpaces/>")),
+          titles,
+          groupInlinePvp
+        )
+      }
+    ];
+  });
+}
+var parserColors, parserLineClasses, elements;
+var init_lines = __esm({
+  "packages/core/src/markup/lines.ts"() {
+    "use strict";
+    init_elementTags();
+    init_syntax();
+    init_weaponHeadings();
+    init_inlineTokens();
+    parserColors = markupColors.filter((name) => name !== "exotic");
+    parserLineClasses = markupLineClasses.filter((name) => name !== "exotic");
+    elements = new Set(elementTagNames);
+  }
+});
+
+// packages/core/src/markup/arithmetic.ts
+function evaluateExpression(expression) {
+  const source = expression.match(
+    /(-?\d+(\.\d+)?)(\s{0,9}[+\-/*]\s{0,9}(-?\d+(\.\d+)?)){0,99}/
+  )?.[0];
+  if (!source) return expression;
+  const tokens = source.match(/-?\d+(?:\.\d+)?|[+*/-]/g) ?? [];
+  let index = 0;
+  function number5() {
+    return Number(tokens[index++]);
+  }
+  function product() {
+    let value3 = number5();
+    while (tokens[index] === "*" || tokens[index] === "/") {
+      const operator = tokens[index++];
+      const right = number5();
+      value3 = operator === "*" ? value3 * right : value3 / right;
+    }
+    return value3;
+  }
+  let value2 = product();
+  while (index < tokens.length) {
+    const operator = tokens[index];
+    if (operator.startsWith("-") && operator.length > 1) value2 += product();
+    else {
+      index++;
+      const right = product();
+      value2 = operator === "+" ? value2 + right : value2 - right;
+    }
+  }
+  if (!Number.isFinite(value2)) return String(value2);
+  const [coefficient, exponent = "0"] = String(value2).split("e");
+  const shifted = Math.round(Number(`${coefficient}e${Number(exponent) + 2}`));
+  const [rounded, roundedExponent = "0"] = String(shifted).split("e");
+  return String(Number(`${rounded}e${Number(roundedExponent) - 2}`));
+}
+function evaluateMarkupMath(text) {
+  if (!text.includes("${")) return text;
+  let result = "";
+  let at = 0;
+  let from = -1;
+  for (const { 0: delimiter, index } of text.matchAll(/\$\{|[}\r\n\u2028\u2029]/g)) {
+    if (delimiter === "${") {
+      if (from < 0) from = index;
+    } else if (delimiter !== "}") {
+      from = -1;
+    } else if (from >= 0 && index > from + 2) {
+      result += text.slice(at, from) + evaluateExpression(text.slice(from, index + 1));
+      at = index + 1;
+      from = -1;
+    }
+  }
+  return result + text.slice(at);
+}
+var init_arithmetic = __esm({
+  "packages/core/src/markup/arithmetic.ts"() {
+    "use strict";
+  }
+});
+
+// packages/core/src/markup/numberFormat.ts
+function formatNumbers(text, lang = "en") {
+  if (!commaLanguages.has(lang) || !/[.,]/.test(text)) return text;
+  let output2 = "", at = 0;
+  for (const slot of numberSlots(text)) {
+    if (slot.kind === "M") continue;
+    const value2 = slot.value.replace(
+      /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g,
+      (number5) => number5.replaceAll(",", "").replace(".", ",")
+    );
+    output2 += text.slice(at, slot.from) + value2;
+    at = slot.to;
+  }
+  return output2 + text.slice(at);
+}
+var commaLanguages;
+var init_numberFormat = __esm({
+  "packages/core/src/markup/numberFormat.ts"() {
+    "use strict";
+    init_numberSlots();
+    commaLanguages = /* @__PURE__ */ new Set(["de", "es", "fr", "it", "pl", "pt-br", "ru"]);
   }
 });
 
@@ -21074,15 +21470,18 @@ function markupImports(text) {
   ];
 }
 function markupConditionMatches(text, keyword) {
-  return [...text.matchAll(new RegExp(`^${keyword} \\([\\s\\S]*?\\n\\)$`, "gm"))];
+  return Array.from(markupBlocks(text, new RegExp(`^${keyword} \\(`, "gm")), ({ from, to }) => {
+    const match = [text.slice(from, to)];
+    return Object.assign(match, { index: from, input: text, groups: void 0 });
+  });
 }
 function normalizeMarkupWhitespace(text) {
   return text.replace(unusedMarkup.blanks, "\n\n").trim();
 }
 function removeUnusedText(text, removeTitles = true) {
-  text = removeMarkupComments(text).replace(unusedMarkup.hidden, "").replace(unusedMarkup.exportOpen, "").replace(unusedMarkup.enhancedOpen, "");
+  text = removeMarkupBlocks(removeMarkupComments(text), hiddenExportBlockOpen).replace(unusedMarkup.exportOpen, "").replace(unusedMarkup.enhancedOpen, "");
   if (removeTitles) {
-    text = text.replace(unusedMarkup.titles, "").replace(unusedMarkup.close, "");
+    text = removeMarkupBlocks(text, unusedTitleBlockOpen).replace(unusedMarkup.close, "");
   }
   return normalizeMarkupWhitespace(text.replace(unusedMarkup.variables, ""));
 }
@@ -21182,13 +21581,24 @@ function nativeRemove(pieces, pattern, keepPrefix = 0) {
   output2.push(...nativeSlice(pieces, at, source.length));
   return output2;
 }
+function nativeRemoveBlocks(pieces, opener) {
+  const output2 = [];
+  const source = nativeStructure(pieces);
+  let at = 0;
+  for (const { from, to } of markupBlocks(source, opener)) {
+    output2.push(...nativeSlice(pieces, at, from));
+    at = to;
+  }
+  output2.push(...nativeSlice(pieces, at, source.length));
+  return output2;
+}
 function cleanNative(pieces, removeTitles = true) {
   pieces = nativeKeep(pieces, markupCommentContext(nativeStructure(pieces)).offsets);
-  for (const pattern of [unusedMarkup.hidden, unusedMarkup.exportOpen, unusedMarkup.enhancedOpen])
+  pieces = nativeRemoveBlocks(pieces, hiddenExportBlockOpen);
+  for (const pattern of [unusedMarkup.exportOpen, unusedMarkup.enhancedOpen])
     pieces = nativeRemove(pieces, pattern);
   if (removeTitles)
-    for (const pattern of [unusedMarkup.titles, unusedMarkup.close])
-      pieces = nativeRemove(pieces, pattern);
+    pieces = nativeRemove(nativeRemoveBlocks(pieces, unusedTitleBlockOpen), unusedMarkup.close);
   pieces = nativeRemove(pieces, unusedMarkup.variables);
   pieces = nativeRemove(pieces, unusedMarkup.blanks, 2);
   const source = nativeStructure(pieces);
@@ -21248,7 +21658,7 @@ function prepareNativePieces(pieces, globals) {
 }
 function prepareNativeTitle(pieces, globals) {
   return formatNumbers(
-    renderNative(cleanNative(prepareNativePieces(pieces, globals))),
+    renderEnhancedArrow(renderNative(cleanNative(prepareNativePieces(pieces, globals)))),
     globals.lang
   );
 }
@@ -21259,14 +21669,10 @@ function prepareNativeDocument(text, globals) {
   const titles = /* @__PURE__ */ Object.create(null);
   const nativeTitles = /* @__PURE__ */ Object.create(null);
   const globalTitles = extractBlocks(globals.titles, "title");
-  for (const match of source.matchAll(/^title [A-z0-9 ]+ \([^]*?\n\)$/gm)) {
-    const firstLine = match[0].indexOf("\n");
-    const name = match[0].slice(0, firstLine).replace(/title|\(.*/gi, "").trim();
-    const body = nativeSlice(
-      titlePieces,
-      match.index + firstLine + 1,
-      match.index + match[0].length - 2
-    );
+  for (const { from, to } of markupBlocks(source, titleBlockOpen)) {
+    const firstLine = source.indexOf("\n", from);
+    const name = source.slice(from, firstLine).replace(/title|\(.*/gi, "").trim();
+    const body = nativeSlice(titlePieces, firstLine + 1, to - 2);
     titles[name] = renderNative(body);
     if (!Object.hasOwn(globalTitles, name) && body.some((piece) => typeof piece !== "string"))
       nativeTitles[name] = body;
@@ -21279,9 +21685,9 @@ function prepareNativeDocument(text, globals) {
 }
 function prepareMarkup(text, globals, diagnostics, onCondition) {
   text = lowerDelimitedMarkup(text);
-  if (globals.variables.includes("#{") || globals.variables.includes("<enhanced/>"))
+  if (globals.variables.includes("#{"))
     globals = { ...globals, variables: lowerDelimitedMarkup(globals.variables) };
-  if (globals.titles.includes("#{") || globals.titles.includes("<enhanced/>"))
+  if (globals.titles.includes("#{"))
     globals = { ...globals, titles: lowerDelimitedMarkup(globals.titles) };
   text = resolveImports(text, globals, diagnostics);
   const nativePairs = text.includes("{{") || globals.variables.includes("{{") || globals.titles.includes("{{");
@@ -21294,11 +21700,17 @@ function prepareMarkup(text, globals, diagnostics, onCondition) {
   }
   for (const [keyword, type] of markupConditions) {
     const matches = markupConditionMatches(text, keyword);
-    for (const match of matches) onCondition?.(keyword, match[0]);
+    for (const [block] of matches) onCondition?.(keyword, block);
     if (matches.length && globals.type !== type) {
-      for (const match of matches.reverse())
-        text = text.slice(0, match.index) + text.slice(match.index + match[0].length);
-      if (keyword === "enhanced") text = text.replaceAll("#e", "");
+      let at = 0;
+      let kept = "";
+      for (const match of matches) {
+        kept += text.slice(at, match.index);
+        at = match.index + match[0].length;
+      }
+      text = kept + text.slice(at);
+      if (keyword === "enhanced")
+        text = text.replaceAll("#e", "").replaceAll(enhancedArrowMarkup, "");
     }
   }
   let native;
@@ -21306,11 +21718,22 @@ function prepareMarkup(text, globals, diagnostics, onCondition) {
     native = prepareNativeDocument(text, globals);
     text = native.text;
   } else {
+    let variables;
+    const unchanged = /* @__PURE__ */ new Set();
     for (const variable of markupVariableReferences(text)) {
-      const variables = { ...extractVariables(text), ...extractVariables(globals.variables) };
+      variables ??= { ...extractVariables(text), ...extractVariables(globals.variables) };
       globals.onVariable?.(variable.slice(1));
       const value2 = variables[variable.slice(1)];
-      if (value2 !== void 0) text = text.replaceAll(variable, value2);
+      if (value2 !== void 0 && !unchanged.has(variable)) {
+        const updated = text.replaceAll(variable, value2);
+        if (updated === text) {
+          unchanged.add(variable);
+        } else {
+          text = updated;
+          variables = void 0;
+          unchanged.clear();
+        }
+      }
     }
     text = evaluateMarkupMath(text);
   }
@@ -21319,7 +21742,7 @@ function prepareMarkup(text, globals, diagnostics, onCondition) {
     diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
   }
   return {
-    text: formatNumbers(cleanText, globals.lang),
+    text: formatNumbers(renderEnhancedArrow(cleanText), globals.lang),
     nativeTitles: native?.nativeTitles,
     // Title bodies are prepared independently; shared titles still contain unevaluated maths.
     titles: native?.titles ?? {
@@ -21345,10 +21768,8 @@ var init_prepare = __esm({
       ["exotic perk", "Weapon Perk Exotic"]
     ];
     unusedMarkup = {
-      hidden: /^export hidden .* \([^]*?\n\)$/gm,
       exportOpen: /^export .* \( *$\n/gm,
       enhancedOpen: /^enhanced \($\n/gm,
-      titles: /\n?^title .+ \([^]*?\n\)$/gm,
       close: /\n^\) *$/gm,
       variables: /^var .* = .+$\n?/gm,
       blanks: /\n\n\n+/gm
@@ -21358,6 +21779,187 @@ var init_prepare = __esm({
     nativeSource = (pieces) => pieces.map((piece) => typeof piece === "string" ? piece : pairSource(piece)).join("");
     nativeStructure = (pieces) => pieces.map((piece) => typeof piece === "string" ? piece : "\uFFFC".repeat(pieceLength(piece))).join("");
     renderNative = (pieces) => pieces.map((piece) => typeof piece === "string" ? piece : piece.rendered).join("");
+  }
+});
+
+// packages/core/src/markup/numberSlots.ts
+function numberProse(text) {
+  if (!text.includes("\r") && !text.includes("//") && !text.includes("/*")) return text;
+  const { comments } = markupCommentContext(text);
+  if (!comments.length) return text.replace(/\r/g, " ");
+  const chars = text.split("");
+  for (const { from, to } of comments)
+    for (let at = from; at < to; at++) if (chars[at] !== "\n") chars[at] = " ";
+  return chars.join("").replace(/\r/g, " ");
+}
+function numberMathRanges(text) {
+  if (!text.includes("${")) return [];
+  const refs = new Map(variableReferences(text).map((ref) => [ref.from, ref.to]));
+  const closes = new Int32Array(text.length + 1).fill(-1);
+  let rawClose = -1;
+  for (let at = text.length - 1; at >= 0; at--) {
+    if (text[at] === "}") {
+      rawClose = closes[at] = at;
+    } else if (text[at] !== "\n") {
+      const after = refs.get(at) ?? (rawClose >= 0 && text.startsWith("#{=", at) ? rawClose + 1 : at + 1);
+      closes[at] = closes[after];
+    }
+  }
+  const ranges = [];
+  for (let from = text.indexOf("${"); from >= 0; from = text.indexOf("${", from + 2)) {
+    const close = closes[from + 2];
+    if (close >= 0) ranges.push({ from, to: close + 1 });
+  }
+  return ranges;
+}
+function numberTargetRanges(line, inline = markupInlineRanges(line)) {
+  return inline.flatMap((range) => {
+    const token = line.slice(range.from, range.to);
+    if (!/^<(?:link|title|formula) /.test(token)) return [];
+    const target = markupTargetRange(token);
+    return target ? [{ from: range.from + target.from, to: range.from + target.to }] : [];
+  });
+}
+function numberTemplate(text, slots = numberSlots(text)) {
+  let result = "", at = 0;
+  for (const slot of slots) {
+    result += text.slice(at, slot.from).replaceAll("", "") + "" + slot.kind;
+    at = slot.to;
+  }
+  return result + text.slice(at).replaceAll("", "");
+}
+function numberSlots(text, hash2) {
+  if (hash2 !== void 0 && hash2 >= 1 && hash2 <= 3) return [];
+  const prose = numberProse(text);
+  const slots = [];
+  let offset = 0, inTable = false;
+  let block = "", nearestHeading = "";
+  const parents = [];
+  for (const [lineNo, line] of prose.split("\n").entries()) {
+    const base = offset;
+    offset += line.length + 1;
+    const trimmed = line.trim();
+    if (numberBlockOpen.test(trimmed)) {
+      parents.push({ block, heading: nearestHeading });
+      block = trimmed.toLowerCase().replace(/\s+/g, " ");
+      nearestHeading = "";
+      continue;
+    }
+    if (/^\)\s*$/.test(trimmed)) {
+      const parent = parents.pop();
+      block = parent?.block ?? "";
+      nearestHeading = parent?.heading ?? "";
+      continue;
+    }
+    if (/^< table\b/.test(trimmed)) inTable = true;
+    if (/^<\$>/.test(trimmed)) {
+      inTable = false;
+      continue;
+    }
+    if (/^import\b/.test(trimmed) || /^<\$\$>/.test(trimmed) || /^<\/weapons\b/.test(trimmed))
+      continue;
+    const isHeading = heading(trimmed);
+    const scope = JSON.stringify([block, nearestHeading]);
+    const skip = /^<\s.*>\s*$/.test(trimmed);
+    const inlineRanges = markupInlineRanges(line);
+    const excluded = [...variableReferences(line), ...numberTargetRanges(line, inlineRanges)];
+    for (const tag of line.matchAll(/<\/?[a-zA-Z_]+[0-9]*(?=[\s/>])/g))
+      excluded.push({ from: tag.index, to: tag.index + tag[0].length });
+    if (inTable)
+      for (const mod of line.matchAll(/\|[bchr\d-]+/g))
+        excluded.push({ from: mod.index, to: mod.index + mod[0].length });
+    const coverage = excluded.length ? new Int32Array(line.length + 1) : void 0;
+    if (coverage) {
+      for (const { from, to } of excluded) {
+        coverage[from]++;
+        coverage[to]--;
+      }
+      for (let at = 1; at < line.length; at++) coverage[at] += coverage[at - 1];
+    }
+    const math = new Map(numberMathRanges(line).map((range) => [range.from, range.to]));
+    const pairs = scanBaseEnhanced(line).pairs;
+    const inline = inlineRanges.filter(
+      (range) => /^<pv[ep] /.test(line.slice(range.from, range.to))
+    );
+    const start = /^\s*var [a-zA-Z0-9]+ = /.exec(line)?.[0].length ?? 0;
+    const lineStart = slots.length;
+    for (let at = start; !skip && at < line.length; ) {
+      if (coverage?.[at]) {
+        at++;
+        continue;
+      }
+      let kind2 = "N", to = math.get(at);
+      if (to !== void 0) kind2 = "M";
+      else {
+        const previous = line[at - 1] ?? "";
+        const before = line[at - 2] ?? "";
+        if (!/[0-9+-]/.test(line[at]) || /[\p{L}\p{N}_.#]/u.test(previous) && !(previous === "x" && !/[\p{L}\p{N}_]/u.test(before))) {
+          at++;
+          continue;
+        }
+        stack.lastIndex = number4.lastIndex = at;
+        const stacked = inTable ? null : stack.exec(line);
+        const match = stacked ?? number4.exec(line);
+        if (!match) {
+          at++;
+          continue;
+        }
+        to = at + match[0].length;
+        if (!unitAfter.test(line.slice(to)) || line[to] === "." && /\d/.test(line[to + 1] ?? "")) {
+          at = to;
+          continue;
+        }
+        if (stacked) kind2 = "S";
+      }
+      let arm = "";
+      for (const range of inline)
+        if (contains(range, at)) arm += line.slice(range.from + 1, range.from + 4);
+      for (const pair2 of pairs)
+        if (contains(pair2, at))
+          arm += at < pair2.from + 2 + pair2.base.length ? "/base" : "/enhanced";
+      if (inTable) arm += `/cell${line.slice(0, at).split("|").length - 1}`;
+      slots.push({
+        kind: kind2,
+        value: text.slice(base + at, base + to),
+        from: base + at,
+        to: base + to,
+        line: lineNo,
+        scope: scope + arm
+      });
+      at = to;
+    }
+    if (isHeading) {
+      const local = slots.slice(lineStart).map((slot) => ({ ...slot, from: slot.from - base, to: slot.to - base }));
+      nearestHeading = numberTemplate(line, local).toLowerCase().replace(/\s+/g, " ").trim();
+    }
+  }
+  return slots;
+}
+var digits, number4, stack, unitAfter, contains, numberBlockOpen, heading;
+var init_numberSlots = __esm({
+  "packages/core/src/markup/numberSlots.ts"() {
+    "use strict";
+    init_braces();
+    init_lines();
+    init_inlineTokens();
+    init_prepare();
+    init_baseEnhanced();
+    digits = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\??`;
+    number4 = new RegExp(`[-+]?${digits}`, "y");
+    stack = new RegExp(`[-+]?${digits}%?(?: ?\\| ?(?:${digits}%?|\u2026|\\.\\.\\.|\\?))+`, "y");
+    unitAfter = /^(?:%|x\b|×|ms\b|s\b|m\b|HP\b|hp\b|k\b|\+|[^\p{L}\p{N}_]|$)/u;
+    contains = (range, at) => at >= range.from && at < range.to;
+    numberBlockOpen = /^(?:(?:title|export)\b.*\(|(?:enhanced|catalyst|exotic perk) \()\s*$/;
+    heading = (line) => /^<\s.*>\s*$/.test(line) || /:\s*$/.test(line);
+  }
+});
+
+// packages/core/src/numbers/identity.ts
+var init_identity = __esm({
+  "packages/core/src/numbers/identity.ts"() {
+    "use strict";
+    init_braces();
+    init_numberSlots();
   }
 });
 
@@ -21462,16 +22064,20 @@ function variableReferences(text, offset = 0) {
   return found;
 }
 function lowerDelimitedMarkup(text) {
-  if (!text.includes("#{") && !text.includes(enhancedArrowMarkup)) return text;
+  return lowerReferences(text, false);
+}
+function lowerReferences(text, historicalArrow) {
+  if (!text.includes("#{") && !(historicalArrow && text.includes(enhancedArrowMarkup))) return text;
+  const pattern = historicalArrow ? historicalDelimited : delimited;
   const lines2 = text.split("\n");
   let changed = false;
   for (let index = 0; index < lines2.length; index++) {
     const line = lines2[index];
-    if (!line.includes("#{") && !line.includes(enhancedArrowMarkup)) continue;
+    if (!line.includes("#{") && !(historicalArrow && line.includes(enhancedArrowMarkup))) continue;
     const declarations = [];
     let out = "";
     let at = 0;
-    for (const match of line.matchAll(delimited)) {
+    for (const match of line.matchAll(pattern)) {
       if (match.index < at) continue;
       const legacy = match[1] === void 0 ? legacyEnhancedArrow : `#${match[1]}`;
       const end = match.index + match[0].length;
@@ -21492,11 +22098,14 @@ function lowerDelimitedMarkup(text) {
   }
   return changed ? lines2.join("\n") : text;
 }
+function renderEnhancedArrow(text) {
+  return text.replaceAll(enhancedArrowMarkup, enhancedArrowGlyph);
+}
 function lowerConsumerMarkup(text, arrow) {
   const lowered = lowerDelimitedMarkup(lowerElementTags(lowerExoticMarkup(text)));
   return arrow ? lowered.replaceAll("<arrow/>", arrow === "legacy" ? "\u{1F81A}" : "\u2192") : lowered;
 }
-var enhancedArrowMarkup, legacyEnhancedArrow, exoticTagPattern, commentsOrCR, variableReferencePattern, holderName, delimited;
+var enhancedArrowMarkup, enhancedArrowGlyph, legacyEnhancedArrow, exoticTagPattern, commentsOrCR, variableReferencePattern, holderName, delimited, historicalDelimited;
 var init_braces = __esm({
   "packages/core/src/markup/braces.ts"() {
     "use strict";
@@ -21504,453 +22113,14 @@ var init_braces = __esm({
     init_comments();
     init_map();
     enhancedArrowMarkup = "<enhanced/>";
+    enhancedArrowGlyph = "\u{1F845}";
     legacyEnhancedArrow = "#e";
     exoticTagPattern = /<exotic(?= |\/>)/g;
     commentsOrCR = /\/\*|\/\/|\r/;
     variableReferencePattern = /#\{([a-zA-Z0-9]+)\}|#([a-zA-Z0-9]+)/g;
     holderName = (word) => `Zb${word.length}w${word}`;
-    delimited = /#\{([a-zA-Z0-9]+)\}|<enhanced\/>/g;
-  }
-});
-
-// packages/core/src/markup/weaponHeadings.ts
-function weaponSectionHeadings(text) {
-  return text.replace(/\r/g, "").split("\n").map((line) => {
-    const header = line.match(/^\s*<weapons(?:\s+(.*?))?\s*>\s*$/i) ?? line.match(/^\s*<\s*(?:weapon type\s*)?\((.*?)\)\s*>\s*$/);
-    if (header) {
-      const label = (header[1] || "Weapons").split(",").map((name) => {
-        const clean = name.trim();
-        return clean.toLowerCase() === "other" ? "Other weapons" : Object.hasOwn(legacyNames2, clean.toLowerCase()) ? legacyNames2[clean.toLowerCase()] : clean;
-      }).join(", ");
-      return `<bold ${label} />`;
-    }
-    if (/^\s*(<\/weapons\s*>|<\$\$>)\s*$/i.test(line)) return "";
-    return line;
-  }).join("\n");
-}
-var legacyNames2;
-var init_weaponHeadings = __esm({
-  "packages/core/src/markup/weaponHeadings.ts"() {
-    "use strict";
-    legacyNames2 = {
-      ar: "Auto Rifle",
-      bow: "Combat Bow",
-      fusion: "Fusion Rifle",
-      gl: "Grenade Launcher",
-      hc: "Hand Cannon",
-      "heavy gl": "Heavy Grenade Launcher",
-      lfr: "Linear Fusion Rifle",
-      lmg: "Machine Gun",
-      pulse: "Pulse Rifle",
-      rocket: "Rocket Launcher",
-      scout: "Scout Rifle",
-      smg: "Submachine Gun",
-      sniper: "Sniper Rifle",
-      trace: "Trace Rifle"
-    };
-  }
-});
-
-// packages/core/src/markup/lines.ts
-function lineClasses(line, allowed2, offsets) {
-  const classNames = allowed2.filter((name) => line.includes(`<${name}/>`));
-  let cleanLine = line;
-  for (const name of classNames) {
-    const marker2 = `<${name}/>`;
-    const index = cleanLine.indexOf(marker2);
-    if (index !== -1) {
-      cleanLine = cleanLine.slice(0, index) + cleanLine.slice(index + marker2.length);
-      offsets?.splice(index, marker2.length);
-    }
-  }
-  return {
-    classNames,
-    cleanLine
-  };
-}
-function markupInlineRanges(line) {
-  if (!line.includes("<")) return [];
-  return [markupLineClasses, markupEmpty, []].flatMap((allowed2) => {
-    if (!allowed2.some((name) => line.includes(`<${name}/>`)))
-      return [...line.matchAll(new RegExp(sourceInlineToken, "g"))].map((match) => ({
-        from: match.index,
-        to: match.index + match[0].length
-      }));
-    const offsets = Array.from({ length: line.length }, (_, index) => index);
-    const { cleanLine } = lineClasses(line, allowed2, offsets);
-    return [...cleanLine.matchAll(new RegExp(sourceInlineToken, "g"))].map((match) => ({
-      from: offsets[match.index],
-      to: offsets[match.index + match[0].length - 1] + 1
-    }));
-  });
-}
-function markupStrayTags(text) {
-  const stray = [];
-  for (const line of weaponSectionHeadings(text).split("\n")) {
-    if (line.startsWith("< table ") || line.startsWith("<$>")) continue;
-    for (const segment of line.split(new RegExp(`(${inlineToken.source})`, "g"))) {
-      const tags = segment.match(/<\w+/g) ?? [];
-      const isToken = new RegExp(`^${inlineToken.source}$`).test(segment);
-      const wrapper2 = /^<(\w+)(?: |\/>)/.exec(segment)?.[1] ?? "";
-      const arrows = isToken && [...parserColors, "background"].includes(wrapper2) && segment.endsWith(" />") ? segment.match(/<arrow\/>/g)?.length ?? 0 : 0;
-      if (tags.length > (isToken ? 1 + arrows : 0)) stray.push(tags[0]);
-      else if (isToken && wrapper2 && ![...parserColors, ...markupIcons, ...markupEmpty, "link", "title"].includes(wrapper2))
-        stray.push(tags[0]);
-    }
-  }
-  return stray;
-}
-function trimMarked(text, start = true) {
-  if (!text.includes(elementTextOpen) && !text.includes(elementTextClose))
-    return start ? text.trim() : text.trimEnd();
-  const end = /[\s\uE000\uE001]*$/.exec(text)[0];
-  text = text.slice(0, text.length - end.length) + end.replace(/\s/g, "");
-  if (!start) return text;
-  const lead = /^[\s\uE000\uE001]*/.exec(text)[0];
-  return lead.replace(/\s/g, "") + text.slice(lead.length);
-}
-function markersPair(parts) {
-  let open2 = false;
-  for (const part of parts) {
-    if (part === elementTextOpen) {
-      if (open2) return false;
-      open2 = true;
-    } else if (part === elementTextClose) {
-      if (!open2) return false;
-      open2 = false;
-    }
-  }
-  return !open2;
-}
-function spans(line, titles) {
-  const parts = line.split(markedPart);
-  const tinting = parts.length > 1 && markersPair(parts);
-  let tint;
-  let lead = -1;
-  let closed;
-  const out = [];
-  const space = (span2) => span2.text !== void 0 && !span2.classNames && !span2.text.trim();
-  for (const part of parts) {
-    if (!part) continue;
-    if (part === elementTextOpen) {
-      if (!tinting) continue;
-      closed = void 0;
-      let at = out.length - 1;
-      while (at >= 0 && space(out[at])) at--;
-      const icon = out[at];
-      const element = icon && icon.text === void 0 ? icon.classNames?.[0] : void 0;
-      tint = element && elements.has(element) ? element : void 0;
-      lead = tint ? at + 1 : -1;
-      continue;
-    }
-    if (part === elementTextClose) {
-      const last = out.at(-1);
-      closed = tint && last?.classNames?.[0] === "elementText" ? last : void 0;
-      tint = void 0;
-      lead = -1;
-      continue;
-    }
-    const text = part.replace(elementTextMarkers, "");
-    if (!text) continue;
-    for (const span2 of lineSpans(text, titles)) {
-      if (tint && span2.text !== void 0 && !span2.classNames) {
-        const spaces = lead >= 0 ? out.splice(lead).map((s) => s.text).join("") : "";
-        lead = -1;
-        out.push({ text: spaces + span2.text, classNames: ["elementText", tint] });
-      } else if (closed && space(span2)) {
-        closed.text += span2.text;
-      } else {
-        lead = -1;
-        out.push(span2);
-      }
-      closed = void 0;
-    }
-  }
-  return out;
-}
-function lineSpans(text, titles) {
-  if (text === "\u{1F845}") return [{ text, classNames: ["enhancedArrow"] }];
-  const wrapper2 = text.match(/<\w+/)?.[0].slice(1);
-  if (wrapper2 === void 0) return [{ text }];
-  if ([...parserColors, "background", "bold"].includes(wrapper2)) {
-    const inner = text.replace(new RegExp(`^<${wrapper2} | />$`, "g"), "");
-    if (inner.includes("<arrow/>"))
-      return inner.split(/(<arrow\/>)/).filter(Boolean).map(
-        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"] } : { text: part, classNames: [wrapper2] }
-      );
-    return [{ text: text.replace(new RegExp(`<${wrapper2} | />`, "g"), ""), classNames: [wrapper2] }];
-  }
-  if ([...markupIcons, ...markupEmpty].includes(wrapper2)) return [{ classNames: [wrapper2] }];
-  const target = text.match(/\[.+\]/)?.[0].replace(/\[|\]/g, "");
-  const label = text.replace(/ \[.+\] \/>/g, "");
-  if (!target || !label) return [];
-  if (wrapper2 === "link")
-    return [{ text: label.replace("<link ", ""), link: target, classNames: ["link"] }];
-  if (wrapper2 === "title")
-    return [{ text: label.replace("<title ", ""), title: titles[target], classNames: ["title"] }];
-  return [];
-}
-function tableRow(line, titles) {
-  const { classNames, cleanLine } = lineClasses(line, markupEmpty);
-  return {
-    classNames,
-    rowContent: (cleanLine.match(/\|.*?((?=\|)|$)/g) ?? []).map((cell) => {
-      const span2 = cell.match(/\|([bchr\d-]+)?/)?.[0].match(/-\d|\d/g);
-      const colSpan = span2?.filter((value2) => Number(value2) > 0)[0];
-      const rowSpan = span2?.filter((value2) => Number(value2) < 0)[0];
-      const classes = {
-        b: "bold",
-        c: "center",
-        h: "background",
-        r: "right"
-      };
-      return {
-        colSpan: colSpan ? Number(colSpan) : void 0,
-        rowSpan: rowSpan ? -Number(rowSpan) : void 0,
-        classNames: cell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => classes[char]).map((char) => classes[char]),
-        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles).flatMap(
-          (part) => {
-            if (!part.text?.trim() && !part.classNames?.some((name) => typeof name === "string"))
-              return [];
-            return [{ text: part.text, classNames: part.classNames, title: part.title }];
-          }
-        )
-      };
-    })
-  };
-}
-function parseLines(text, titles) {
-  const blocks = weaponSectionHeadings(text).match(/(< table [^]+?\n<\$>\n?)|(.+\n?|\n)/g) ?? [];
-  return blocks.flatMap((block) => {
-    block = block.trimEnd();
-    if (block.startsWith("< table ")) {
-      const rows = block.split("\n");
-      if (rows.length < 3) return [];
-      const names = rows[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((name) => markupTableClasses.includes(name));
-      return [
-        {
-          table: rows.slice(1, -1).map((row) => tableRow(row, titles)),
-          classNames: [...names ?? [], "table"],
-          isFormula: names?.includes("formula")
-        }
-      ];
-    }
-    if (!block.trim()) return [{ classNames: ["spacer"] }];
-    const { classNames, cleanLine } = lineClasses(block, parserLineClasses);
-    return [
-      {
-        classNames,
-        linesContent: spans(trimMarked(cleanLine, !block.includes("<breakSpaces/>")), titles)
-      }
-    ];
-  });
-}
-var inlineToken, sourceInlineToken, parserColors, parserLineClasses, elements, markedPart;
-var init_lines = __esm({
-  "packages/core/src/markup/lines.ts"() {
-    "use strict";
-    init_elementTags();
-    init_syntax();
-    init_weaponHeadings();
-    inlineToken = /<(?:blue|green|purple|yellow|center|bold|pve|pvp|background) (?:(?:<arrow\/>)|[^<>])*? \/>|<.+?\/>/;
-    sourceInlineToken = /<(?:blue|green|purple|yellow|exotic|center|bold|pve|pvp|background) (?:(?:<arrow\/>)|[^<>])*? \/>|<.+?\/>/;
-    parserColors = markupColors.filter((name) => name !== "exotic");
-    parserLineClasses = markupLineClasses.filter((name) => name !== "exotic");
-    elements = new Set(elementTagNames);
-    markedPart = new RegExp(`(${inlineToken.source}|\u{1F845}|[\uE000\uE001])`, "g");
-  }
-});
-
-// packages/core/src/markup/numberSlots.ts
-function numberProse(text) {
-  if (!text.includes("\r") && !text.includes("//") && !text.includes("/*")) return text;
-  const { comments } = markupCommentContext(text);
-  if (!comments.length) return text.replace(/\r/g, " ");
-  const chars = text.split("");
-  for (const { from, to } of comments)
-    for (let at = from; at < to; at++) if (chars[at] !== "\n") chars[at] = " ";
-  return chars.join("").replace(/\r/g, " ");
-}
-function numberMathRanges(text) {
-  if (!text.includes("${")) return [];
-  const refs = new Map(variableReferences(text).map((ref) => [ref.from, ref.to]));
-  const ranges = [];
-  for (let from = text.indexOf("${"); from >= 0; from = text.indexOf("${", from + 2)) {
-    let at = from + 2;
-    for (; at < text.length && text[at] !== "\n" && text[at] !== "}"; at++) {
-      const end = refs.get(at);
-      if (end !== void 0) at = end - 1;
-      else if (text.startsWith("#{=", at)) {
-        const end2 = text.indexOf("}", at + 3);
-        if (end2 >= 0) at = end2;
-      }
-    }
-    if (text[at] === "}") ranges.push({ from, to: at + 1 });
-  }
-  return ranges;
-}
-function numberTargetRanges(line, inline = markupInlineRanges(line)) {
-  return inline.flatMap((range) => {
-    const token = line.slice(range.from, range.to);
-    if (!/^<(?:link|title|formula) /.test(token)) return [];
-    const target = /\[.+\]/.exec(token);
-    return target ? [{ from: range.from + target.index, to: range.from + target.index + target[0].length }] : [];
-  });
-}
-function numberTemplate(text, slots = numberSlots(text)) {
-  let result = "", at = 0;
-  for (const slot of slots) {
-    result += text.slice(at, slot.from).replaceAll("", "") + "" + slot.kind;
-    at = slot.to;
-  }
-  return result + text.slice(at).replaceAll("", "");
-}
-function numberSlots(text, hash2) {
-  if (hash2 !== void 0 && hash2 >= 1 && hash2 <= 3) return [];
-  const prose = numberProse(text);
-  const slots = [];
-  let offset = 0, inTable = false;
-  let block = "", nearestHeading = "";
-  const parents = [];
-  for (const [lineNo, line] of prose.split("\n").entries()) {
-    const base = offset;
-    offset += line.length + 1;
-    const trimmed = line.trim();
-    if (numberBlockOpen.test(trimmed)) {
-      parents.push({ block, heading: nearestHeading });
-      block = trimmed.toLowerCase().replace(/\s+/g, " ");
-      nearestHeading = "";
-      continue;
-    }
-    if (/^\)\s*$/.test(trimmed)) {
-      const parent = parents.pop();
-      block = parent?.block ?? "";
-      nearestHeading = parent?.heading ?? "";
-      continue;
-    }
-    if (/^< table\b/.test(trimmed)) inTable = true;
-    if (/^<\$>/.test(trimmed)) {
-      inTable = false;
-      continue;
-    }
-    if (/^import\b/.test(trimmed) || /^<\$\$>/.test(trimmed) || /^<\/weapons\b/.test(trimmed))
-      continue;
-    const isHeading = heading(trimmed);
-    const scope = JSON.stringify([block, nearestHeading]);
-    const skip = /^<\s.*>\s*$/.test(trimmed);
-    const inlineRanges = markupInlineRanges(line);
-    const excluded = [...variableReferences(line), ...numberTargetRanges(line, inlineRanges)];
-    for (const tag of line.matchAll(/<\/?[a-zA-Z_]+[0-9]*(?=[\s/>])/g))
-      excluded.push({ from: tag.index, to: tag.index + tag[0].length });
-    if (inTable)
-      for (const mod of line.matchAll(/\|[bchr\d-]+/g))
-        excluded.push({ from: mod.index, to: mod.index + mod[0].length });
-    const math = new Map(numberMathRanges(line).map((range) => [range.from, range.to]));
-    const pairs = scanBaseEnhanced(line).pairs;
-    const inline = inlineRanges.filter(
-      (range) => /^<pv[ep] /.test(line.slice(range.from, range.to))
-    );
-    const start = /^\s*var [a-zA-Z0-9]+ = /.exec(line)?.[0].length ?? 0;
-    const lineStart = slots.length;
-    for (let at = start; !skip && at < line.length; ) {
-      if (excluded.some((range) => contains(range, at))) {
-        at++;
-        continue;
-      }
-      let kind2 = "N", to = math.get(at);
-      if (to !== void 0) kind2 = "M";
-      else {
-        const previous = line[at - 1] ?? "";
-        const before = line[at - 2] ?? "";
-        if (!/[0-9+-]/.test(line[at]) || /[\p{L}\p{N}_.#]/u.test(previous) && !(previous === "x" && !/[\p{L}\p{N}_]/u.test(before))) {
-          at++;
-          continue;
-        }
-        stack.lastIndex = number4.lastIndex = at;
-        const stacked = inTable ? null : stack.exec(line);
-        const match = stacked ?? number4.exec(line);
-        if (!match) {
-          at++;
-          continue;
-        }
-        to = at + match[0].length;
-        if (!unitAfter.test(line.slice(to)) || line[to] === "." && /\d/.test(line[to + 1] ?? "")) {
-          at = to;
-          continue;
-        }
-        if (stacked) kind2 = "S";
-      }
-      let arm = "";
-      for (const range of inline)
-        if (contains(range, at)) arm += line.slice(range.from + 1, range.from + 4);
-      for (const pair2 of pairs)
-        if (contains(pair2, at))
-          arm += at < pair2.from + 2 + pair2.base.length ? "/base" : "/enhanced";
-      if (inTable) arm += `/cell${line.slice(0, at).split("|").length - 1}`;
-      slots.push({
-        kind: kind2,
-        value: text.slice(base + at, base + to),
-        from: base + at,
-        to: base + to,
-        line: lineNo,
-        scope: scope + arm
-      });
-      at = to;
-    }
-    if (isHeading) {
-      const local = slots.slice(lineStart).map((slot) => ({ ...slot, from: slot.from - base, to: slot.to - base }));
-      nearestHeading = numberTemplate(line, local).toLowerCase().replace(/\s+/g, " ").trim();
-    }
-  }
-  return slots;
-}
-var digits, number4, stack, unitAfter, contains, numberBlockOpen, heading;
-var init_numberSlots = __esm({
-  "packages/core/src/markup/numberSlots.ts"() {
-    "use strict";
-    init_braces();
-    init_lines();
-    init_prepare();
-    init_baseEnhanced();
-    digits = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\??`;
-    number4 = new RegExp(`[-+]?${digits}`, "y");
-    stack = new RegExp(`[-+]?${digits}%?(?: ?\\| ?(?:${digits}%?|\u2026|\\.\\.\\.|\\?))+`, "y");
-    unitAfter = /^(?:%|x\b|×|ms\b|s\b|m\b|HP\b|hp\b|k\b|\+|[^\p{L}\p{N}_]|$)/u;
-    contains = (range, at) => at >= range.from && at < range.to;
-    numberBlockOpen = /^(?:(?:title|export)\b.*\(|(?:enhanced|catalyst|exotic perk) \()\s*$/;
-    heading = (line) => /^<\s.*>\s*$/.test(line) || /:\s*$/.test(line);
-  }
-});
-
-// packages/core/src/markup/numberFormat.ts
-function formatNumbers(text, lang = "en") {
-  if (!commaLanguages.has(lang) || !/[.,]/.test(text)) return text;
-  let output2 = "", at = 0;
-  for (const slot of numberSlots(text)) {
-    if (slot.kind === "M") continue;
-    const value2 = slot.value.replace(
-      /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g,
-      (number5) => number5.replaceAll(",", "").replace(".", ",")
-    );
-    output2 += text.slice(at, slot.from) + value2;
-    at = slot.to;
-  }
-  return output2 + text.slice(at);
-}
-var commaLanguages;
-var init_numberFormat = __esm({
-  "packages/core/src/markup/numberFormat.ts"() {
-    "use strict";
-    init_numberSlots();
-    commaLanguages = /* @__PURE__ */ new Set(["de", "es", "fr", "it", "pl", "pt-br", "ru"]);
-  }
-});
-
-// packages/core/src/contentHash.ts
-var init_contentHash = __esm({
-  "packages/core/src/contentHash.ts"() {
-    "use strict";
-    init_schemas3();
+    delimited = /#\{([a-zA-Z0-9]+)\}/g;
+    historicalDelimited = /#\{([a-zA-Z0-9]+)\}|<enhanced\/>/g;
   }
 });
 
@@ -22715,499 +22885,37 @@ var validateOutputReferences = (database) => {
   }
 };
 
-// packages/export/src/converter/converterFunctions/extractTitles.ts
-var extractTitles = (description) => {
-  if (!description) return {};
-  const titles = description.match(/^title [A-z0-9 ]+ \([^]*?\n\)$/gm);
-  if (titles === null) return {};
-  return titles.reduce((acc, titleText) => {
-    const lines2 = titleText.split("\n");
-    const titleName = lines2[0].replace(/title|\(.*/gi, "").trim();
-    lines2.splice(0, 1);
-    lines2.splice(-1, 1);
-    acc[titleName] = lines2.join("\n");
-    return acc;
-  }, {});
-};
+// packages/core/src/index.ts
+init_languages();
+init_legacy();
+init_schemas3();
+init_contentHash();
 
-// packages/export/src/converter/helpers.ts
-var unsafeKeys = /* @__PURE__ */ new Set(["__proto__", "constructor", "prototype"]);
-var pick = (object2, keys) => {
-  const result = {};
-  if (object2 == null) return result;
-  const source = Object(object2);
-  for (const key of keys) {
-    if (unsafeKeys.has(key) || !(key in source)) continue;
-    result[key] = source[key];
-  }
-  return result;
-};
-var pullInPlace = (array2, drop2) => {
-  let write = 0;
-  for (let read = 0; read < array2.length; read++) {
-    const value2 = array2[read];
-    if (!drop2(value2)) array2[write++] = value2;
-  }
-  array2.length = write;
-  return array2;
-};
-var isNullish = (value2) => value2 === void 0 || value2 === null;
-var isNullishOrNaN = (value2) => isNullish(value2) || Number.isNaN(value2);
-var isEmptyObject = (value2) => {
-  if (Array.isArray(value2)) return value2.length === 0;
-  if (value2 instanceof Map || value2 instanceof Set) return value2.size === 0;
-  for (const key in value2) if (Object.prototype.hasOwnProperty.call(value2, key)) return false;
-  return true;
-};
-function cleanObject(dirtyObject, allowMutations = false) {
-  const obj = allowMutations ? dirtyObject : structuredClone(dirtyObject);
-  const remover = (obj2) => {
-    for (const key in obj2) {
-      if (Array.isArray(obj2[key])) {
-        obj2[key] = pullInPlace(obj2[key], isNullishOrNaN);
-      }
-      if (isNullish(obj2[key])) delete obj2[key];
-      if (Number.isNaN(obj2[key])) delete obj2[key];
-      if (!obj2[key] || typeof obj2[key] !== "object") continue;
-      remover(obj2[key]);
-      if (isEmptyObject(obj2[key])) delete obj2[key];
-    }
-    if (Array.isArray(obj2)) return pullInPlace(obj2, (value2) => value2 === void 0);
-    return obj2;
-  };
-  return remover(obj);
-}
-function customJsonStringify(object2, properties, spaces = 1) {
-  const string4 = JSON.stringify(object2, void 0, spaces);
-  const regex = new RegExp(`"(${properties.join("|")})"\\s*:\\s*\\[([^]+?)\\]`, "g");
-  return string4.replace(regex, (match) => match.replaceAll("\n", "").replace(/  +/g, " "));
-}
+// packages/core/src/aliases.ts
+init_zod();
+init_legacy();
+var aliasesSchema = external_exports.record(
+  external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
+  external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
+);
 
-// packages/export/src/converter/converterFunctions/getDataFromPerk.ts
-var getDataFromPerk = (perk, filters) => {
-  const getFromPerk = ["hash", "name", "itemHash", "itemName", "editor"];
-  Object.entries(filters).forEach(([filterName, value2]) => {
-    if (value2 && typeof value2 === "boolean") {
-      getFromPerk.push(filterName);
-    }
-  });
-  const newPerk = pick(perk, getFromPerk);
-  const filteredDescriptionLanguages = pick(newPerk.editor, filters.languages || []);
-  const filteredUpdateTrackerLanguages = pick(newPerk.updateTracker?.descriptions, filters.languages || []);
-  const updateTracker = {
-    descriptions: filteredUpdateTrackerLanguages,
-    stats: filters.stats ? newPerk.updateTracker?.stats : void 0
-  };
-  return {
-    ...newPerk,
-    editor: filteredDescriptionLanguages,
-    updateTracker: filters.updateTracker ? updateTracker : void 0
-  };
-};
+// packages/core/src/publishableHash.ts
+init_contentHash();
 
-// packages/export/src/converter/converterFunctions/loadVariables.ts
-var getVariables = (description) => {
-  const variables = description.match(/^var [a-zA-Z0-9]+ = .+$/gm);
-  if (variables === null) return;
-  return variables.reduce((acc, variableText) => {
-    const varName = variableText.match(/(?<=var )[a-zA-Z0-9]+(?= = )/)?.[0].trim();
-    const varValue = variableText.match(/(?<=var [a-zA-Z0-9]+ = ).+/)?.[0].trim();
-    if (!varName || !varValue) return acc;
-    if (varValue === "empty") {
-      acc[varName] = "";
-      return acc;
-    }
-    acc[varName] = varValue;
-    return acc;
-  }, {});
-};
-var loadVariables = (descriptionData) => {
-  const { language, descriptionString, database } = descriptionData;
-  let description = descriptionString;
-  const getVariablesNames = (description2) => {
-    return description2.match(/#[a-zA-Z0-9]+/g) || [];
-  };
-  const replaceVariables = (variablesInDescription) => {
-    variablesInDescription.forEach((variableName) => {
-      const cleanVariableName = variableName.replace("#", "");
-      const variables = {
-        ...getVariables(description),
-        ...getVariables(database[2].editor[language]?.main || ""),
-        ...getVariables(database[2].editor[language]?.secondary || "")
-      };
-      if (variables[cleanVariableName] === void 0) return;
-      description = description.replaceAll(variableName, variables[cleanVariableName]);
-    });
-  };
-  replaceVariables(getVariablesNames(description));
-  return description;
-};
+// packages/core/src/exportLegacy.ts
+init_baseEnhanced();
+init_braces();
+init_languages();
+init_schemas3();
 
-// packages/export/src/converter/weaponTypeNames.ts
-var weaponTypeNames = [
-  "Auto Rifle",
-  "Combat Bow",
-  "Fusion Rifle",
-  "Glaive",
-  "Grenade Launcher",
-  "Hand Cannon",
-  "Linear Fusion Rifle",
-  "Machine Gun",
-  "Pulse Rifle",
-  "Rocket Launcher",
-  "Scout Rifle",
-  "Shotgun",
-  "Sidearm",
-  "Sniper Rifle",
-  "Submachine Gun",
-  "Sword",
-  "Trace Rifle"
-];
-var weaponTypeExtraTags = ["Grenade", "Melee", "Super", "Heavy Grenade Launcher"];
-var allWeaponTypeNames = [...weaponTypeNames, ...weaponTypeExtraTags];
-var legacyWeaponTypeNames = {
-  ar: "Auto Rifle",
-  bow: "Combat Bow",
-  fusion: "Fusion Rifle",
-  gl: "Grenade Launcher",
-  hc: "Hand Cannon",
-  "heavy gl": "Heavy Grenade Launcher",
-  lfr: "Linear Fusion Rifle",
-  lmg: "Machine Gun",
-  pulse: "Pulse Rifle",
-  rocket: "Rocket Launcher",
-  scout: "Scout Rifle",
-  smg: "Submachine Gun",
-  sniper: "Sniper Rifle",
-  trace: "Trace Rifle"
-};
-var canonicalByLowercase = new Map(allWeaponTypeNames.map((name) => [name.toLowerCase(), name]));
-var canonicalWeaponType = (name, legacy = false) => {
-  const key = name.trim().replace(/\s+/g, " ").toLowerCase();
-  return canonicalByLowercase.get(key) ?? (legacy ? legacyWeaponTypeNames[key] : void 0);
-};
-var legacyNames = weaponTypes.map((legacyName) => ({ legacyName, name: canonicalWeaponType(legacyName, true) }));
+// packages/core/src/validation/index.ts
+init_languages();
 
-// packages/export/src/converter/converterFunctions/math.ts
-init_arithmetic();
-init_numberFormat();
-var doMath = (description, language = "en") => formatNumbers(evaluateMarkupMath(description), language);
-
-// packages/export/src/converter/converterFunctions/loadExports.ts
-var getExports = (description) => {
-  const exported = description.match(/^export [A-z0-9 ]+ \([\s\S]*?\n\)$/gm);
-  if (exported === null) return /* @__PURE__ */ new Map();
-  return exported.reduce((acc, exportText) => {
-    const lines2 = exportText.split("\n");
-    const exportName = lines2[0].replace(/export|hidden|\(.*/gi, "").trim();
-    lines2.splice(0, 1);
-    lines2.splice(-1, 1);
-    acc.set(exportName, lines2.join("\n"));
-    return acc;
-  }, /* @__PURE__ */ new Map());
-};
-var loadExports = (descriptionData) => {
-  const { descriptionString, editorType, language, hash: hash2, database } = descriptionData;
-  const importLanguage = database[hash2]?.editor[language]?.englishFallback ? "en" : language;
-  let description = descriptionString;
-  const getImports = (descriptionString2) => {
-    if (!descriptionString2.includes("import")) return null;
-    const imports = [
-      ...descriptionString2.match(/^import [A-z0-9 ]+? from (\d+|global) *?$/gm) || [],
-      ...descriptionString2.match(/^import self *?$/gm) || []
-    ];
-    return imports.flatMap((importLine) => {
-      const importSelf = importLine.includes("import self");
-      if (importSelf) {
-        return {
-          line: importLine,
-          name: "self",
-          from: ""
-        };
-      }
-      const name = importLine.match(/(?<=import) .+ (?=from)/)?.[0].trim();
-      const from = importLine.match(/(?<=from) (\d+|global)/)?.[0].trim();
-      if (name === void 0 || from === void 0) return [];
-      return {
-        line: importLine,
-        name: importLine.match(/(?<=import) .+ (?=from)/)?.[0].trim() || "",
-        from: importLine.match(/(?<=from) (\d+|global)/)?.[0].trim() || ""
-      };
-    });
-  };
-  const replaceImports = (importsInDescription) => {
-    importsInDescription.forEach(({ line, name, from }) => {
-      const editorToImportFrom = editorType === "main" ? "secondary" : "main";
-      if (name === "self") {
-        const imported2 = database[hash2]?.editor[language]?.[editorToImportFrom];
-        if (imported2 === void 0) throw new Error(`Missing self import for ${hash2}/${language}/${editorToImportFrom}`);
-        description = description.replace(line, () => imported2.trim());
-        return;
-      }
-      if (name === "main" || name === "secondary") {
-        const imported2 = database[from]?.editor[importLanguage]?.[name];
-        if (imported2 === void 0) throw new Error(`Missing import ${name} from ${from} for ${hash2}/${language}`);
-        description = description.replace(line, () => imported2);
-        return;
-      }
-      if (from === "global") {
-        const globalExports = new Map([
-          ...getExports(database[1]?.editor[language]?.main || ""),
-          ...getExports(database[1]?.editor[language]?.secondary || "")
-        ]);
-        const imported2 = globalExports.get(name);
-        if (imported2 === void 0) throw new Error(`Missing global export ${name} for ${hash2}/${language}`);
-        description = description.replace(line, () => imported2);
-        return;
-      }
-      const imported = getExports(database[from]?.editor[importLanguage]?.[editorToImportFrom] || "").get(name);
-      if (imported === void 0) throw new Error(`Missing export ${name} from ${from} for ${hash2}/${language}`);
-      description = description.replace(line, () => imported);
-    });
-  };
-  for (let i = 0; i < 5; i++) {
-    const importsFound = getImports(description);
-    if (importsFound === null) break;
-    replaceImports(importsFound);
-  }
-  if (getImports(description)?.length) throw new Error(`Unresolved or cyclic imports for ${hash2}/${language} after 5 passes`);
-  return description;
-};
-
-// packages/export/src/converter/converterFunctions/removePerkSpecificText.ts
-var removePerkSpecificText = (description, perkType) => {
-  const enhancedExports = description.match(/^enhanced \([\s\S]*?\n\)$/gm);
-  if (enhancedExports && perkType !== "Weapon Trait Enhanced") {
-    enhancedExports.forEach((enhancedExport) => {
-      description = description.replace(enhancedExport, "");
-    });
-    description = description.replaceAll("#e", "");
-  }
-  const catalystExports = description.match(/^catalyst \([\s\S]*?\n\)$/gm);
-  if (catalystExports && perkType !== "Weapon Catalyst Exotic") {
-    catalystExports.forEach((catalystExport) => {
-      description = description.replace(catalystExport, "");
-    });
-  }
-  const exoticPerkExports = description.match(/^exotic perk \([\s\S]*?\n\)$/gm);
-  if (exoticPerkExports && perkType !== "Weapon Perk Exotic") {
-    exoticPerkExports.forEach((exoticPerkExport) => {
-      description = description.replace(exoticPerkExport, "");
-    });
-  }
-  return description;
-};
-
-// packages/export/src/converter/converterFunctions/removeUnusedText.ts
-var removeUnusedText2 = (description, removeTitle = true) => {
-  description = description.replace(/\r/g, "");
-  description = description.replace(/\/\*[^]*\*\/\n?/g, "");
-  description = description.replace(/^ *?\/\/.*$\n?| +\/\/.*$/gm, "");
-  description = description.replace(/^export hidden .* \([^]*?\n\)$/gm, "");
-  description = description.replace(/^export .* \( *$\n/gm, "");
-  description = description.replace(/^enhanced \($\n/gm, "");
-  if (removeTitle) {
-    description = description.replace(/\n?^title .+ \([^]*?\n\)$/gm, "");
-    description = description.replace(/\n^\) *$/gm, "");
-  }
-  description = description.replace(/^var .* = .+$\n?/gm, "");
-  description = description.replace(/\n\n\n+/gm, "\n\n");
-  return description.trim();
-};
-
-// packages/export/src/converter/converterFunctions/extractClassesFromLine.ts
-var getLineClasses = (line, classNamesArray) => {
-  const classNames = classNamesArray.flatMap((className) => {
-    const updatedClassName = `<${className}/>`;
-    if (line.match(new RegExp(updatedClassName)) === null) return [];
-    return className;
-  });
-  const cleanLine = classNames.reduce((acc, className) => {
-    acc = acc.replace(new RegExp(`<${className}/>`), "");
-    return acc;
-  }, line);
-  return {
-    classNames,
-    cleanLine
-  };
-};
-
-// packages/export/src/converter/converterFunctions/lineConverter.ts
-var convertLinesContent = (line, tiles) => {
-  const splittedLine = line.split(/(<(?:blue|green|purple|yellow|center|bold|pve|pvp|background) (?:(?:<arrow\/>)|[^<>])*? \/>|<.+?\/>|🡅)/g).filter((line2) => line2 !== "");
-  return splittedLine.reduce((acc, text) => {
-    if (text === "<arrow/>") {
-      acc.push({ classNames: ["arrow"] });
-      return acc;
-    }
-    if (text === "\u{1F845}") {
-      acc.push({
-        text: "\u{1F845}",
-        classNames: ["enhancedArrow"]
-      });
-      return acc;
-    }
-    const wrappersName = text.match(/<\w+/)?.[0].replace("<", "");
-    if (wrappersName === void 0) {
-      acc.push({
-        text
-      });
-      return acc;
-    }
-    const { empty: empty2, withText } = classNameList;
-    if (withText.includes(wrappersName)) {
-      if (text.includes("<arrow/>")) {
-        const inner = text.replace(new RegExp(`^<${wrappersName} | />$`, "g"), "");
-        for (const part of inner.split(/(<arrow\/>)/).filter(Boolean))
-          acc.push(part === "<arrow/>" ? { classNames: [wrappersName, "arrow"] } : { text: part, classNames: [wrappersName] });
-      } else acc.push({
-        text: text.replace(new RegExp(`<${wrappersName} | />`, "g"), ""),
-        classNames: [wrappersName]
-      });
-      return acc;
-    }
-    if (empty2.includes(wrappersName)) {
-      acc.push({
-        classNames: [wrappersName]
-      });
-      return acc;
-    }
-    const wrapperContent = text.match(/\[.+\]/)?.[0].replace(/\[|\]/g, "");
-    const wrapperText = text.replace(/ \[.+\] \/>/g, "");
-    if (!wrapperContent || !wrapperText) return acc;
-    if (wrappersName === "link") {
-      acc.push({
-        text: wrapperText.replace("<link ", ""),
-        link: wrapperContent,
-        classNames: ["link"]
-      });
-      return acc;
-    }
-    if (wrappersName === "formula") {
-      acc.push({
-        text: wrapperText.replace(/<formula ?/, ""),
-        formula: wrapperContent,
-        classNames: ["formula"]
-      });
-      return acc;
-    }
-    if (wrappersName === "title") {
-      acc.push({
-        text: wrapperText.replace("<title ", ""),
-        title: tiles[wrapperContent],
-        classNames: ["title"]
-      });
-      return acc;
-    }
-    return acc;
-  }, []);
-};
-
-// packages/export/src/converter/converterFunctions/splitTable.ts
-var splitTable = (line, title) => {
-  const { classNames, cleanLine } = getLineClasses(line, classNameList.empty);
-  const splittedLine = cleanLine.match(/\|.*?((?=\|)|$)/g) || [];
-  return {
-    classNames,
-    rowContent: splittedLine.map((tableCell) => {
-      const cellSpan = tableCell.match(/\|([bchr\d-]+)?/)?.[0]?.match(/-\d|\d/g);
-      const colSpan = cellSpan?.filter((number5) => Number(number5) > 0)[0];
-      const rowSpan = cellSpan?.filter((number5) => Number(number5) < 0)[0];
-      const inCellClasses = {
-        b: "bold",
-        c: "center",
-        h: "background",
-        r: "right"
-      };
-      const cellClassNames = tableCell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => inCellClasses[char] !== void 0).map((c) => inCellClasses[c]);
-      tableCell = tableCell.replace(/\|[bchr\d-]+|\|/, "").trim();
-      const convertCellContent = convertLinesContent(tableCell, title);
-      const cleanedCell = convertCellContent.flatMap((span2) => {
-        if ((span2.text === void 0 || span2.text.trim() === "") && (span2.classNames === void 0 || !span2.classNames?.some((className) => typeof className === "string")))
-          return [];
-        return {
-          text: span2.text,
-          classNames: span2.classNames,
-          formula: span2.formula,
-          title: span2.title
-        };
-      });
-      return {
-        colSpan: colSpan ? Number(colSpan) : void 0,
-        rowSpan: rowSpan ? Number(rowSpan) * -1 : void 0,
-        classNames: cellClassNames,
-        cellContent: cleanedCell
-      };
-    })
-  };
-};
-
-// packages/export/src/converter/converterFunctions/separateTableWeaponType.ts
-var legacyNames3 = {
-  ar: "Auto Rifle",
-  bow: "Combat Bow",
-  fusion: "Fusion Rifle",
-  gl: "Grenade Launcher",
-  hc: "Hand Cannon",
-  "heavy gl": "Heavy Grenade Launcher",
-  lfr: "Linear Fusion Rifle",
-  lmg: "Machine Gun",
-  pulse: "Pulse Rifle",
-  rocket: "Rocket Launcher",
-  scout: "Scout Rifle",
-  smg: "Submachine Gun",
-  sniper: "Sniper Rifle",
-  trace: "Trace Rifle"
-};
-var separateTableWeaponType = (description, titles) => {
-  const ordinary = description.replace(/\r/g, "").split("\n").map((line) => {
-    const header = line.match(/^\s*<weapons(?:\s+(.*?))?\s*>\s*$/i) ?? line.match(/^\s*<\s*(?:weapon type\s*)?\((.*?)\)\s*>\s*$/);
-    if (header) {
-      const label = (header[1] || "Weapons").split(",").map((name) => {
-        const clean = name.trim();
-        const key = clean.toLowerCase();
-        return key === "other" ? "Other weapons" : Object.hasOwn(legacyNames3, key) ? legacyNames3[key] : clean;
-      }).join(", ");
-      return `<bold ${label} />`;
-    }
-    if (/^\s*(<\/weapons\s*>|<\$\$>)\s*$/i.test(line)) return "";
-    return line;
-  }).join("\n");
-  return separateBlocks(ordinary, titles);
-};
-var separateBlocks = (description, titles) => {
-  const splittedDescription = description.match(/(< table [^]+?\n<\$>\n?|< weapon type [^]+?\n<\$\$>\n?)|(.+\n?|\n)/g)?.map((l) => l.trimEnd());
-  if (!splittedDescription) return;
-  return splittedDescription.reduce((acc, description2) => {
-    if (description2.startsWith("< table ")) {
-      const tableLines = description2.split("\n");
-      if (tableLines.length < 3) return acc;
-      tableLines.splice(-1);
-      const firstLine = tableLines.splice(0, 1);
-      const tableClasses = classNameList.table;
-      const tableClassNames = firstLine[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((string4) => tableClasses.includes(string4));
-      acc.push({
-        table: tableLines.flatMap((line) => splitTable(line, titles)),
-        classNames: [...tableClassNames || [], "table"],
-        isFormula: tableClassNames?.includes("formula")
-      });
-      return acc;
-    }
-    if (description2.trim() === "") {
-      acc.push({
-        classNames: ["spacer"]
-      });
-      return acc;
-    }
-    const { classNames, cleanLine } = getLineClasses(description2, classNameList.line);
-    const breakSpaces = description2.includes("<breakSpaces/>");
-    acc.push({
-      classNames,
-      linesContent: convertLinesContent(breakSpaces ? cleanLine.trimEnd() : cleanLine.trim(), titles)
-    });
-    return acc;
-  }, []);
-};
+// packages/core/src/markup/index.ts
+init_syntax();
+init_lines();
+init_inlineTokens();
+init_prepare();
 
 // packages/core/src/markup/parse.ts
 init_braces();
@@ -23436,1169 +23144,15 @@ function parseWith(text, globals, lower2, numbered = false, indexed = false) {
         diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
       }
     }
-    titles[name] = parseLines(format(tidy(body)), {});
-  }
-  return { lines: parseLines(format(tidy(prepared.text)), titles), diagnostics };
-}
-
-// packages/export/src/converter/descriptionConverter.ts
-var numberLanguage = ({ database, hash: hash2, language }) => database[hash2].editor[language]?.englishFallback ? "en" : language;
-var nativeDescription = (descriptionData, description) => {
-  const { database, hash: hash2, language } = descriptionData;
-  const importLanguage = numberLanguage(descriptionData);
-  const library = (id) => {
-    const text = database[id]?.editor[language];
-    return [text?.main, text?.secondary].filter(Boolean).join("\n");
-  };
-  const variables = library(2);
-  const titles = library(3);
-  let native = [description, variables, titles].some((source) => source.includes("{{"));
-  const imports = new Proxy(/* @__PURE__ */ Object.create(null), {
-    get(_target, key) {
-      const source = typeof key === "string" ? database[key]?.editor[importLanguage]?.main : void 0;
-      if (source?.includes("{")) native = true;
-      return source;
-    }
-  });
-  const parsed = parseMarkup(description, {
-    variables,
-    titles,
-    imports,
-    type: database[hash2].type,
-    lang: numberLanguage(descriptionData)
-  });
-  if (!native) return void 0;
-  const error62 = parsed.diagnostics.find((diagnostic) => diagnostic.severity === "error");
-  if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
-  return parsed.lines;
-};
-var prepareDescription = (descriptionData, imported) => {
-  const { language, hash: hash2, database } = descriptionData;
-  let description = imported ?? loadExports(descriptionData);
-  description = removePerkSpecificText(description, database[hash2].type);
-  description = loadVariables({ ...descriptionData, descriptionString: description });
-  const titles = extractTitles(removeUnusedText2(description, false));
-  description = doMath(description, numberLanguage(descriptionData));
-  return {
-    preparedDescription: removeUnusedText2(description.trim()),
-    titles: {
-      ...titles,
-      ...extractTitles(database[3].editor[language]?.main),
-      ...extractTitles(database[3].editor[language]?.secondary)
-    }
-  };
-};
-var convertDescription = (descriptionData) => {
-  const imported = loadExports(descriptionData);
-  const native = nativeDescription(descriptionData, imported);
-  if (native !== void 0) return { lines: native.length ? native : void 0, native: true };
-  const { preparedDescription, titles } = prepareDescription(descriptionData, imported);
-  const convertedTitles = Object.entries(titles || {}).reduce(
-    (acc, [titleName, titleContent]) => {
-      const { preparedDescription: preparedDescription2 } = prepareDescription({ ...descriptionData, descriptionString: titleContent });
-      const convertedTitles2 = separateTableWeaponType(preparedDescription2, {});
-      if (convertedTitles2) acc[titleName] = convertedTitles2;
-      return acc;
-    },
-    {}
-  );
-  return { lines: separateTableWeaponType(preparedDescription, convertedTitles), native: false };
-};
-var descriptionConverter = (descriptionData) => convertDescription(descriptionData).lines;
-
-// packages/export/src/converter/descriptionFilter.ts
-var cleanDescription = (obj, converterType) => {
-  const { getFromDescription, enhancedArrowReplacement } = getSettings(converterType);
-  const remover = (obj2) => {
-    if (converterType === "dim" && obj2?.classNames?.includes("prismatic")) {
-      obj2.text = prismaticAssets.dim + (obj2.text || "");
-      obj2.classNames = obj2.classNames.filter((name) => name !== "prismatic");
-    }
-    for (const key in obj2) {
-      if (key === "text") {
-        if (enhancedArrowReplacement !== void 0 && obj2[key] === "\u{1F845}") {
-          obj2[key] = enhancedArrowReplacement;
-          continue;
-        }
-        if (obj2.classNames?.includes("pvp") && !getFromDescription.includeClassNames?.includes("pvp")) {
-          const pvpText = obj2[key].match(/\[.+?\]/g)?.[0].replace(/\[|\]/g, "");
-          if (pvpText === null) continue;
-          obj2[key] = obj2[key].replace(pvpText, `PVP: ${pvpText}`);
-          continue;
-        }
-      }
-      if (key === "classNames") {
-        obj2[key] = obj2[key]?.filter((className) => {
-          return getFromDescription.includeClassNames?.includes(className);
-        });
-        continue;
-      }
-      if (!getFromDescription.link && key === "link") {
-        delete obj2[key];
-        continue;
-      }
-      if (!getFromDescription.title && key === "title") {
-        delete obj2[key];
-        continue;
-      }
-      if (!getFromDescription.table && key === "table") {
-        delete obj2[key];
-        continue;
-      }
-      if (obj2[key]?.hasOwnProperty("formula") || obj2[key]?.hasOwnProperty("isFormula")) {
-        if (!getFromDescription.formula) {
-          delete obj2[key];
-          continue;
-        }
-      }
-      if (!obj2[key] || typeof obj2[key] !== "object") continue;
-      remover(obj2[key]);
-    }
-    return obj2;
-  };
-  return remover(obj);
-};
-var descriptionToString = (description, converterType) => {
-  const options = getSettings(converterType).toStringConverterOptions;
-  return description?.reduce((acc, line) => {
-    if (line.classNames?.includes("spacer")) return acc = acc + "\n";
-    const newLine = line.linesContent?.reduce((acc2, linesContent) => {
-      if (linesContent.link && options?.link) {
-        const [textStart, textEnd, linkStat, linkEnd] = options.link;
-        acc2 = acc2 + `${textStart}${linesContent.text}${textEnd}${linkStat}${linesContent.link}${linkEnd}`;
-        return acc2;
-      }
-      if (linesContent.classNames && linesContent.classNames?.length !== 0 && options?.classNames) {
-        const newText = linesContent.classNames.reduce((acc3, className) => {
-          if (className === void 0) return acc3;
-          const [classNameStart, classNameEnd] = options.classNames?.[className] || ["", ""];
-          acc3 = acc3 + `${classNameStart}${linesContent.text || ""}${classNameEnd}`;
-          return acc3;
-        }, "");
-        acc2 = acc2 + newText;
-        return acc2;
-      }
-      acc2 = acc2 + linesContent.text;
-      return acc2;
-    }, "");
-    if (line.classNames && line.classNames?.length !== 0 && options?.classNames) {
-      const lineWithClassNames = line.classNames.reduce((acc2, className) => {
-        if (className === void 0) return acc2;
-        const [classNameStart, classNameEnd] = options.classNames?.[className] || [
-          "",
-          ""
-        ];
-        acc2 = acc2 + `${classNameStart}${newLine}${classNameEnd}`;
-        return acc2;
-      }, "");
-      acc = acc + "\n" + lineWithClassNames;
-      return acc;
-    }
-    acc = acc + "\n" + newLine;
-    return acc;
-  }, "").trim();
-};
-var normalizeLegacySections = (lines2) => {
-  if (!lines2) return lines2;
-  let previousSection;
-  return lines2.flatMap((line) => {
-    const { weaponTypes: weaponTypes3, weaponBlock, weaponOther, ...body } = line;
-    const label = weaponOther ? "Other" : weaponTypes3?.filter(Boolean).join(", ");
-    const section = label ? `${weaponBlock ?? ""}:${label}` : void 0;
-    const heading2 = section && section !== previousSection ? [{ linesContent: [{ text: `${label}:` }] }] : [];
-    previousSection = section;
-    body.linesContent?.forEach((content) => {
-      content.title = normalizeLegacySections(content.title);
-    });
-    body.table?.forEach((row) => row.rowContent?.forEach((cell) => cell.cellContent?.forEach((content) => {
-      content.title = normalizeLegacySections(content.title);
-    })));
-    return [...heading2, body];
-  });
-};
-var descriptionFilter = (description, converterType) => {
-  const { toStringConverterOptions } = getSettings(converterType);
-  const newDescription = cleanObject(cleanDescription(normalizeLegacySections(description), converterType));
-  let removeSpacer = true;
-  const finalDescription = newDescription?.reduceRight((acc, line) => {
-    if (line.classNames?.includes("spacer") && removeSpacer) return acc;
-    removeSpacer = false;
-    acc.unshift(line);
-    return acc;
-  }, []);
-  if (!toStringConverterOptions) return finalDescription;
-  return descriptionToString(finalDescription, converterType);
-};
-
-// packages/export/src/converter/publisher.ts
-var databaseConverter = (converterType, database, identical) => {
-  const settings = getSettings(converterType);
-  validateReferences(database);
-  const lookup = expandAliases(database);
-  const references = {};
-  const variants = {};
-  const newDatabase = {};
-  for (const [hash2, rawPerk] of Object.entries(database)) {
-    const aliasOutput = isAliasStub(rawPerk) ? getAliasOutput(settings, rawPerk) : "copy";
-    const perk = lookup[hash2];
-    if (aliasOutput === "skip" || perk === void 0) continue;
-    if (Number(hash2) < 50) continue;
-    const editorDescription = perk.editor.en?.main.trim() || "";
-    if (editorDescription === "") continue;
-    if (!settings.optional && identical.has(hash2)) continue;
-    if (isAliasStub(rawPerk) && aliasOutput === "reference") {
-      references[hash2] = { hash: rawPerk.hash, aliasOf: rawPerk.aliasOf };
-    }
-    const cleanPerk = getDataFromPerk(perk, settings.getFromPerk);
-    const descriptions = Object.entries(cleanPerk.editor).reduce(
-      (acc, [language, descriptions2]) => {
-        const descriptionData = {
-          database: lookup,
-          descriptionString: descriptions2[settings.editor],
-          editorType: settings.editor,
-          hash: cleanPerk.hash,
-          language
-        };
-        const convertedDescription = descriptionConverter(descriptionData);
-        if (convertedDescription) {
-          acc[language] = descriptionFilter(convertedDescription, converterType);
-        }
-        return acc;
-      },
-      {}
-    );
-    const { editor, ...withoutEditor } = cleanPerk;
-    const convertedPerk = {
-      ...withoutEditor,
-      descriptions
-    };
-    if (references[hash2]) {
-      variants[hash2] = convertedPerk;
-    } else newDatabase[hash2] = convertedPerk;
-  }
-  for (const [hash2, reference] of Object.entries(references)) {
-    const target = newDatabase[reference.aliasOf];
-    if (target === void 0) continue;
-    const variant = variants[hash2];
-    newDatabase[hash2] = JSON.stringify(variant.descriptions) !== JSON.stringify(target.descriptions) ? variant : reference;
-  }
-  const output2 = cleanObject(newDatabase);
-  validateOutputReferences(output2);
-  return output2;
-};
-
-// packages/export/src/elementTags.ts
-init_braces();
-function lowerInput(input2, arrow, elementTags = false) {
-  const lower2 = (text) => elementTags ? lowerDelimitedMarkup(lowerExoticMarkup(text)) : lowerConsumerMarkup(text, arrow);
-  let perks;
-  for (const [hash2, perk] of Object.entries(input2.perks)) {
-    if (!("editor" in perk) || !perk.editor) continue;
-    let editor;
-    for (const [language, text] of Object.entries(perk.editor)) {
-      if (!text) continue;
-      if (text.main.includes("#{=") || text.secondary.includes("#{="))
-        throw new Error(`Unresolved number token in ${hash2}/${language}`);
-      const main = lower2(text.main);
-      const secondary = lower2(text.secondary);
-      if (main === text.main && secondary === text.secondary) continue;
-      editor ??= { ...perk.editor };
-      editor[language] = { ...text, main, secondary };
-    }
-    if (!editor) continue;
-    perks ??= { ...input2.perks };
-    perks[hash2] = { ...perk, editor };
-  }
-  return perks ? { ...input2, perks } : input2;
-}
-
-// packages/core/src/setBonus.ts
-var setBonusCategoryId = "armor-set-bonus";
-var setBonusLegacyType = "Armor Set Bonus";
-var isSetBonusType = (type) => type === setBonusCategoryId || type === setBonusLegacyType;
-
-// packages/export/src/setBonus.ts
-function withSetBonusType(perks) {
-  let renamed;
-  for (const [hash2, perk] of Object.entries(perks)) {
-    const type = perk.type;
-    if (type === setBonusLegacyType || !isSetBonusType(type)) continue;
-    renamed ??= { ...perks };
-    renamed[hash2] = { ...perk, type: setBonusLegacyType };
-  }
-  return renamed ?? perks;
-}
-var isSetBonusPerk = (perk) => isSetBonusType(perk?.type);
-
-// packages/export/src/legacy.ts
-var legacyPresets = [
-  "clarity",
-  "dim",
-  "crayon",
-  "foundry",
-  "lightGG",
-  "braytech",
-  "vaultZero",
-  "clarityV2"
-];
-var deployedLegacyPresets = legacyPresets.filter(
-  (preset) => preset !== "clarityV2"
-);
-var legacyFileName = (preset) => `${preset}.json`;
-var encoder = new TextEncoder();
-var isLegacyPreset = (preset) => legacyPresets.includes(preset) && Object.hasOwn(converterSettings, preset);
-function bungieIdentical(input2, inventoryItem, sandboxPerk) {
-  const lookup = expandAliases(lowerInput(input2).perks);
-  const hashes = [];
-  for (const hash2 of Object.keys(input2.perks)) {
-    const perk = lookup[hash2];
-    if (perk === void 0) continue;
-    const english = perk.editor.en?.main.trim() || "";
-    if (english === inventoryItem[hash2]?.displayProperties?.description || isSetBonusPerk(perk) && english === sandboxPerk?.[hash2]?.displayProperties?.description) {
-      hashes.push(hash2);
-    }
-  }
-  return hashes;
-}
-function buildLegacy(input2, preset, options = {}) {
-  if (!isLegacyPreset(preset)) throw new Error(`Unknown legacy preset: ${String(preset)}`);
-  const identical = new Set([...options.identical ?? []].map(String));
-  const output2 = databaseConverter(
-    preset,
-    withSetBonusType(
-      lowerInput(
-        input2,
-        preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
-      ).perks
-    ),
-    identical
-  );
-  const text = customJsonStringify(output2, ["stat", "multiplier", "weaponTypes", "classNames"]);
-  return encoder.encode(text);
-}
-function nextVersions(previous) {
-  if (typeof previous?.descriptions !== "number" || !Number.isFinite(previous.descriptions)) {
-    throw new Error('versions.json needs a numeric "descriptions" value');
-  }
-  const value2 = {
-    ...previous,
-    descriptions: Number((previous.descriptions * 1e4 + 1).toFixed(4)) / 1e4
-  };
-  return { value: value2, bytes: encoder.encode(JSON.stringify(value2, null, 1)) };
-}
-function buildAllLegacy(input2, previousVersions, options = {}) {
-  const versions = nextVersions(previousVersions);
-  const identical = [...options.identical ?? []];
-  const files = (options.presets ?? deployedLegacyPresets).map((preset) => {
-    const name = legacyFileName(preset);
-    try {
-      return { preset, name, ok: true, bytes: buildLegacy(input2, preset, { identical }) };
-    } catch (error62) {
-      return {
-        preset,
-        name,
-        ok: false,
-        error: error62 instanceof Error ? error62 : new Error(String(error62))
-      };
-    }
-  });
-  return { files, versions: { name: "versions.json", ...versions } };
-}
-
-// packages/export/src/v2/vocabulary.ts
-var configSchemaVersion = 1;
-var configurableFormatVersion = 2;
-var supportedFormatVersions = [1, configurableFormatVersion];
-var currentFileFormatVersion = (preset, version2) => version2 === 1 && styles.some((style) => style === preset) ? configurableFormatVersion : version2;
-var styles = ["structured", "markdown", "discord", "plain"];
-var shapes = ["lines", "text"];
-var exportLanguages = [
-  "en",
-  "de",
-  "fr",
-  "it",
-  "pl",
-  "ru",
-  "es",
-  "es-mx",
-  "ko",
-  "pt-br",
-  "ja",
-  "zh-cht",
-  "zh-chs"
-];
-var itemKeys = [
-  "name",
-  "itemHash",
-  "itemName",
-  "category",
-  "edited",
-  "editedBy",
-  "references"
-];
-var languageFilesModes = ["combined", "perLanguage"];
-var iconSymbols = [
-  "kinetic",
-  "arc",
-  "solar",
-  "stasis",
-  "void",
-  "strand",
-  "prismatic",
-  "heavy",
-  "primary",
-  "special",
-  "barrier",
-  "overload",
-  "unstoppable",
-  "hunter",
-  "titan",
-  "warlock"
-];
-var symbolIds = [
-  ...iconSymbols,
-  "arrow",
-  "enhancedArrow",
-  "bold",
-  "exotic",
-  "pve",
-  "pvp",
-  "elementText"
-];
-var configLimits = {
-  files: 3,
-  /** Active files plus retained entries (spec section 3, "Workload bounds"). */
-  urlSlots: 6,
-  retainedPerFile: 2,
-  string: 64,
-  categories: 64
-};
-var idPattern = /^[a-z][a-z0-9-]{1,31}$/;
-var reservedIds = /* @__PURE__ */ new Set([
-  "_build",
-  "changelog",
-  "index",
-  "api",
-  "assets",
-  "well-known",
-  "reference"
-]);
-var isValidId = (id) => idPattern.test(id) && !reservedIds.has(id) && !/^v\d+$/.test(id);
-var isLegacyFile = (file2) => legacyPresets.includes(file2.preset);
-var isPerLanguage = (file2) => !isLegacyFile(file2) && file2.data.languageFiles === "perLanguage";
-var filePath = (projectId, file2) => `${projectId}/v${file2.formatVersion}/${file2.id}${file2.data?.languageFiles === "perLanguage" ? "" : ".json"}`;
-function fileUrls(projectId, file2) {
-  const key = filePath(projectId, file2);
-  if (isLegacyFile(file2)) return [{ path: key, languages: [...exportLanguages] }];
-  const languages3 = exportLanguages.filter((language) => file2.data.languages.includes(language));
-  return isPerLanguage(file2) ? languages3.map((language) => ({ path: `${key}/${language}.json`, languages: [language] })) : [{ path: key, languages: languages3 }];
-}
-
-// packages/core/src/markup/showcase.ts
-var showcaseId = "-1";
-var showcaseName = "Feature showcase";
-var showcaseText = `var e = \u{1F845}
-var stacks = 3
-var optional = empty
-title Showcase (
-This text is the note: apps show it on hover or tap.
-)
-<bold Bold /> marks key words and <exotic Exotic /> marks Exotic names.
-<bold/>A bold line is bold from start to end.
-<pve 30% /> <pvp [15%] /> pairs a PvE value with its PvP value.
-Lasts 11 <pvp [7.5] /> seconds: the bracketed value applies in PvP.
-<pve 10|20|30 /> lists one value per stack.
-30%<arrow/>33% marks a value that changes.
-{{Base perks get this line; Enhanced perks get their own.}{Enhanced perks get this line; base perks get their own.}}
-Variables and math arrive worked out: #stacks stacks, \${#stacks * 10}%, #{stacks}x.#optional
-<title Notes [Showcase] /> carry extra text for a word.
-<link Links [https://d2clarity.com] /> open a web page.
-
-export Showcase (
-\u2022 Bullets start list lines.
-\u2022 The gap above this list is a spacer line.
-)
-<kinetic/>Kinetic <arc/>Arc <solar/>Solar <void/>Void <stasis/>Stasis <strand/>Strand <prismatic/>Prismatic
-<primary/>Primary <special/>Special <heavy/>Heavy
-<barrier/>Barrier <overload/>Overload <unstoppable/>Unstoppable
-<hunter/>Hunter <titan/>Titan <warlock/>Warlock
-Element words come with their element, to draw as its icon or tint: <kinetic Kinetic />, <arc Jolt />, <solar Scorch />, <void Volatile />, <stasis Slow />, <strand Sever />, <prismatic Transcendence />.
-enhanced (
-var d = 5
-<enhanced/>\${10+#{d}}% is an enhanced value: only Enhanced perks have this line.
-)
-// Comments and variables are for editors: no file contains them.
-/* A block comment. */`;
-var showcaseGlobals = {
-  variables: "",
-  titles: "",
-  type: "Weapon Trait Enhanced"
-};
-
-// packages/export/src/v2/compile.ts
-init_braces();
-
-// packages/export/src/v2/transform.ts
-init_elementTags();
-var emptyNotes = () => ({
-  unchosen: /* @__PURE__ */ new Set(),
-  retired: /* @__PURE__ */ new Set(),
-  tables: 0
-});
-var isSymbol = (name) => symbolIds.includes(name);
-function ruleFor(name, format, notes) {
-  if (!isSymbol(name)) {
-    notes.retired.add(name);
-    return void 0;
-  }
-  const rule = format.symbols[name] ?? (name === "arrow" ? { mode: "keep" } : void 0);
-  if (!rule) notes.unchosen.add(name);
-  return rule;
-}
-var unique = (names) => [
-  ...new Set(
-    (names ?? []).filter((name) => typeof name === "string").map((name) => name === "yellow" ? "exotic" : name)
-  )
-];
-function span(input2, context) {
-  const { format, shape } = context;
-  const text = input2.text ?? "";
-  const names = unique(input2.classNames);
-  const tint = names.includes("elementText") ? names.find((name) => elementTagNames.includes(name)) : void 0;
-  if (tint) names.splice(names.indexOf(tint), 1);
-  if (names.includes("arrow")) names.unshift(...names.splice(names.indexOf("arrow"), 1));
-  if (names.includes("link") && input2.link !== void 0) {
-    const rule = format.links;
-    if (rule.mode === "keep" && shape === "lines")
-      return [{ text, link: input2.link, classNames: ["link"] }];
-    if (rule.mode === "replace") {
-      const [before, after, linkBefore, linkAfter] = rule.pattern;
-      return [{ text: `${before}${text}${after}${linkBefore}${input2.link}${linkAfter}` }];
-    }
-    return [{ text }];
-  }
-  if (names.includes("title")) {
-    const rule = format.titles;
-    if (rule.mode === "keep" && shape === "lines" && input2.title) {
-      const title = lines(input2.title, context);
-      return [title.length ? { text, title, classNames: ["title"] } : { text }];
-    }
-    if (rule.mode === "inline" && input2.title) {
-      const [before, after, innerBefore, innerAfter] = rule.pattern;
-      const body = lines(input2.title, context).flatMap((line, index) => [
-        ...index ? [{ text: " " }] : [],
-        ...(line.linesContent ?? []).map(
-          (part) => line.classNames ? { ...part, classNames: unique([...part.classNames ?? [], ...line.classNames]) } : part
-        )
-      ]);
-      return [{ text: `${before}${text}${after}${innerBefore}` }, ...body, { text: innerAfter }];
-    }
-    return [{ text }];
-  }
-  let out = input2.text === void 0 ? {} : { text };
-  for (const name of names) {
-    const rule = name === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? { mode: "replace", before: "\u2192", after: "" } : ruleFor(name, format, context.notes);
-    if (rule?.mode === "keep" && shape === "lines") {
-      out = { ...out, classNames: [...out.classNames ?? [], name] };
-    } else if (rule?.mode === "replace") {
-      const inner = name === "enhancedArrow" ? "" : out.text ?? "";
-      out = { ...out, text: `${rule.before}${inner}${rule.after}` };
-    } else if (name === "enhancedArrow") {
-      out = { ...out };
-      delete out.text;
-    }
-  }
-  if (tint && out.classNames?.includes("elementText")) out.classNames.push(tint);
-  return out.text === void 0 && !out.classNames ? [] : [out];
-}
-function compact(spans2) {
-  const output2 = [];
-  for (const part of spans2) {
-    const plain = Object.keys(part).length === 1 && part.text !== void 0;
-    if (plain && part.text === "") continue;
-    const last = output2[output2.length - 1];
-    if (plain && last && Object.keys(last).length === 1 && last.text !== void 0) {
-      last.text += part.text;
-    } else output2.push(plain ? { text: part.text } : part);
-  }
-  return output2;
-}
-function lines(input2, context) {
-  const output2 = [];
-  for (const line of input2) {
-    if (line.table) {
-      context.notes.tables++;
-      continue;
-    }
-    const names = unique(line.classNames);
-    if (names.includes("spacer")) {
-      if (context.format.spacer === "keep") output2.push({ classNames: ["spacer"] });
-      continue;
-    }
-    let parts = line.linesContent ?? [];
-    const arrowRule = context.format.symbols.arrow ?? (context.shape === "text" ? { mode: "replace", before: "\u2192", after: "" } : { mode: "keep" });
-    if (arrowRule.mode !== "keep" && parts.some((part) => part.classNames?.includes("arrow"))) {
-      const joined = [];
-      for (const input3 of parts) {
-        const arrow = input3.classNames?.includes("arrow");
-        if (arrow && arrowRule.mode === "drop") continue;
-        const part = arrow ? {
-          ...input3,
-          text: arrowRule.mode === "replace" ? arrowRule.before + arrowRule.after : "",
-          classNames: input3.classNames?.filter((name) => name !== "arrow")
-        } : input3;
-        const last = joined.at(-1);
-        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
-          joined[joined.length - 1] = { ...last, text: last.text + part.text };
-        else joined.push(part);
-      }
-      parts = joined;
-    }
-    let content = parts.flatMap((part) => span(part, context));
-    const classNames = [];
-    for (const name of names) {
-      const rule = ruleFor(name, context.format, context.notes);
-      if (rule?.mode === "keep" && context.shape === "lines") classNames.push(name);
-      else if (rule?.mode === "replace")
-        content = [{ text: rule.before }, ...content, { text: rule.after }];
-    }
-    content = compact(content);
-    if (!content.length) continue;
-    output2.push(
-      classNames.length ? { classNames, linesContent: content } : { linesContent: content }
-    );
-  }
-  const isSpacer = (line) => line?.classNames?.[0] === "spacer" && !line.linesContent;
-  while (isSpacer(output2[0])) output2.shift();
-  while (isSpacer(output2[output2.length - 1])) output2.pop();
-  return output2;
-}
-function renderText(input2, separator = "\n") {
-  return input2.map((line) => (line.linesContent ?? []).map((part) => part.text ?? "").join("")).join(separator).trim();
-}
-var iconNames = /* @__PURE__ */ new Set([...iconSymbols, "arrow", "enhancedArrow"]);
-function toPart(span2) {
-  const names = (span2.classNames ?? []).filter((name) => name !== "link" && name !== "title");
-  let element;
-  if (names.includes("elementText")) {
-    const last = names[names.length - 1];
-    if (elementTagNames.includes(last)) element = names.pop();
-    names.splice(names.indexOf("elementText"), 1);
-  }
-  const icon = names.find((name) => iconNames.has(name));
-  const style = names.filter((name) => name !== icon);
-  return {
-    ...icon ? { icon } : {},
-    ...span2.text !== void 0 ? { text: span2.text } : {},
-    ...style.length ? { style } : {},
-    ...element ? { element } : {},
-    ...span2.link !== void 0 ? { link: span2.link } : {},
-    ...span2.title ? { note: toLines(span2.title) } : {}
-  };
-}
-function toLines(input2) {
-  return input2.map(
-    (line) => line.classNames?.[0] === "spacer" && !line.linesContent ? { spacer: true } : {
-      ...line.classNames ? { style: line.classNames } : {},
-      parts: (line.linesContent ?? []).map(toPart)
-    }
-  );
-}
-function transform2(input2, format, shape, notes) {
-  const output2 = lines(input2, { format, shape, notes });
-  return shape === "lines" ? toLines(output2) : renderText(output2);
-}
-
-// packages/export/src/v2/compile.ts
-var compileStages = [
-  "resolve",
-  "select-rows",
-  "select-keys",
-  "references",
-  "transform",
-  "encode",
-  "serialise"
-];
-var encoder2 = new TextEncoder();
-function compile2(input2, file2, options) {
-  input2 = lowerInput(input2, void 0, !isLegacyFile(file2) && file2.format.elementTags);
-  if (isLegacyFile(file2)) {
-    const bytes = buildLegacy(input2, file2.preset, {
-      identical: options.identical,
-      arrowFallback: file2.arrowFallback
-    });
-    return {
-      stages: compileStages,
-      ran: ["resolve", "select-rows", "references", "serialise"],
-      legacy: true,
-      bytes,
-      notices: []
-    };
-  }
-  if (file2.formatVersion !== configurableFormatVersion)
-    throw new Error("Unsupported configurable file format");
-  return compileStyle(input2, file2, options);
-}
-var standsIn = (perk, language, rows) => rows[language] === void 0 || perk.editor[language]?.englishFallback === true;
-function globalsOf(lookup, language) {
-  const imports = /* @__PURE__ */ Object.create(null);
-  for (const [hash2, perk] of Object.entries(lookup))
-    imports[hash2] = perk.editor[language]?.main ?? "";
-  return { variables: imports[2] ?? "", titles: imports[3] ?? "", imports };
-}
-function globalsForCell(globals, language, englishFallback) {
-  const lang = englishFallback ? "en" : language;
-  return { ...globals.get(language), imports: globals.get(lang).imports, lang };
-}
-function readFormatV2Lines(text, globals, hash2, language) {
-  const { lines: lines2, diagnostics } = parseMarkup(text, globals);
-  const error62 = diagnostics.find((diagnostic) => diagnostic.severity === "error");
-  if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
-  return lines2;
-}
-function compileStyle(input2, file2, options) {
-  const { data, format, shape } = file2;
-  const notices = [];
-  const ran = [];
-  validateReferences(input2.perks);
-  const lookup = expandAliases(input2.perks);
-  const languages3 = exportLanguages.filter((language) => data.languages.includes(language));
-  const perLanguage = isPerLanguage(file2);
-  const resolving = perLanguage ? exportLanguages.filter((language) => language === "en" || languages3.includes(language)) : languages3;
-  const globals = new Map(
-    [.../* @__PURE__ */ new Set(["en", ...resolving])].map((language) => [
-      language,
-      globalsOf(lookup, language)
-    ])
-  );
-  const resolved = /* @__PURE__ */ new Map();
-  const resolve = (hash2, perk) => {
-    let rows = resolved.get(hash2);
-    if (rows) return rows;
-    rows = {};
-    for (const language of resolving) {
-      const cell = perk.editor[language];
-      if (cell === void 0) continue;
-      const markupGlobals = {
-        ...globalsForCell(globals, language, cell.englishFallback),
-        type: perk.type
-      };
-      const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
-      if (lines2.length) rows[language] = lines2;
-    }
-    resolved.set(hash2, rows);
-    return rows;
-  };
-  ran.push("resolve");
-  const identical = new Set([...options.identical ?? []].map(String));
-  const knownCategories = new Set(options.catalog.categories.map((category) => category.id));
-  const categories = new Set(data.categories);
-  const sandbox = new Set(data.sandboxPerks);
-  const uncategorised = [];
-  const selected = [];
-  const categoryOf = /* @__PURE__ */ new Map();
-  for (const [hash2, raw] of Object.entries(input2.perks)) {
-    const perk = lookup[hash2];
-    if (perk === void 0 || Number(hash2) < 50) continue;
-    if ((perk.editor.en?.main.trim() ?? "") === "") continue;
-    if (!data.bungieIdentical && identical.has(hash2)) continue;
-    const alias = isAliasStub(raw) ? raw : void 0;
-    if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
-    const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
-    const category = options.catalog.items[owner]?.categoryId;
-    if (category === void 0 || !knownCategories.has(category)) {
-      uncategorised.push(Number(hash2));
-      continue;
-    }
-    if (!(alias?.aliasKind === "sandbox" ? sandbox : categories).has(category)) continue;
-    const rows = resolve(hash2, perk);
-    if (perLanguage ? !languages3.every((language) => rows[language] ?? rows.en) : !languages3.some((language) => rows[language]))
-      continue;
-    selected.push(hash2);
-    categoryOf.set(hash2, category);
-  }
-  if (uncategorised.length)
-    notices.push({ kind: "uncategorised", hashes: uncategorised.sort((a, b) => a - b) });
-  ran.push("select-rows");
-  const keys = new Set(data.keys);
-  const picked = /* @__PURE__ */ new Map();
-  for (const hash2 of selected) {
-    const perk = lookup[hash2];
-    const item = {};
-    if (keys.has("name") && perk.name) item.name = perk.name;
-    if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
-    if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
-    if (keys.has("category")) item.category = categoryOf.get(hash2);
-    if (keys.has("references") && perk.associated?.length) item.references = [...perk.associated];
-    picked.set(hash2, item);
-  }
-  const editedOf = (hash2, source) => {
-    const tracker = lookup[hash2].updateTracker?.descriptions[source];
-    if (!tracker) return void 0;
-    const edit = {};
-    if (keys.has("edited") && tracker.lastUpdate)
-      edit.at = new Date(tracker.lastUpdate).toISOString();
-    if (keys.has("editedBy") && tracker.updatedBy) edit.by = tracker.updatedBy;
-    return Object.keys(edit).length ? edit : void 0;
-  };
-  ran.push("select-keys");
-  const inFile = new Set(selected.map(Number));
-  for (const item of picked.values()) {
-    if (!item.references) continue;
-    const kept = item.references.filter((target) => inFile.has(target));
-    if (kept.length) item.references = kept;
-    else delete item.references;
-  }
-  ran.push("references");
-  const notes = emptyNotes();
-  const transformed = /* @__PURE__ */ new Map();
-  const textOf = (hash2, language) => {
-    const key = `${hash2}
-${language}`;
-    if (!transformed.has(key))
-      transformed.set(key, transform2(resolved.get(hash2)[language], format, shape, notes));
-    return transformed.get(key);
-  };
-  let showcase;
-  if (data.includeShowcase) {
-    const { lines: lines2, diagnostics } = parseMarkup(
-      format.elementTags ? showcaseText : lowerConsumerMarkup(showcaseText),
-      showcaseGlobals
-    );
-    if (diagnostics.length) throw new Error("Invalid built-in showcase markup");
-    showcase = transform2(lines2, format, shape, notes);
-  }
-  const expand = (outputLanguages) => {
-    const expanded = {};
-    for (const hash2 of selected) {
-      const rows = resolved.get(hash2);
-      const descriptions = {};
-      const edited = {};
-      for (const language of outputLanguages) {
-        const own2 = rows[language] !== void 0;
-        if (!own2 && !perLanguage) continue;
-        descriptions[language] = textOf(hash2, own2 ? language : "en");
-        const englishStandIn = perLanguage && language !== "en" && standsIn(lookup[hash2], language, rows);
-        const source = englishStandIn ? "en" : language;
-        const edit = editedOf(hash2, source);
-        if (edit) edited[source] = edit;
-        else if (englishStandIn && (keys.has("edited") || keys.has("editedBy"))) edited.en = {};
-      }
-      const { references, ...item } = picked.get(hash2);
-      expanded[hash2] = {
-        hash: Number(hash2),
-        ...item,
-        ...Object.keys(edited).length ? { edited } : {},
-        ...references ? { references } : {},
-        descriptions
-      };
-    }
-    if (showcase !== void 0)
-      expanded[showcaseId] = {
-        hash: Number(showcaseId),
-        ...keys.has("name") ? { name: showcaseName } : {},
-        descriptions: Object.fromEntries(outputLanguages.map((language) => [language, showcase]))
-      };
-    return expanded;
-  };
-  const expandedOutputs = (perLanguage ? languages3.map((language) => [language]) : [languages3]).map(
-    (outputLanguages) => ({ languages: outputLanguages, expanded: expand(outputLanguages) })
-  );
-  if (notes.unchosen.size)
-    notices.push({ kind: "unchosen-symbol", symbols: [...notes.unchosen].sort() });
-  if (notes.retired.size)
-    notices.push({ kind: "retired-markup", classNames: [...notes.retired].sort() });
-  if (notes.tables) notices.push({ kind: "tables-dropped", count: notes.tables });
-  ran.push("transform");
-  const encoded = expandedOutputs.map((output2) => ({
-    ...output2,
-    file: encodeV2(output2.expanded, { shape, languages: output2.languages })
-  }));
-  ran.push("encode");
-  const outputs = encoded.map((output2) => {
-    validateV2(output2.file);
-    return { ...output2, bytes: encoder2.encode(JSON.stringify(output2.file)) };
-  });
-  ran.push("serialise");
-  const [first] = outputs;
-  return {
-    stages: compileStages,
-    ran,
-    legacy: false,
-    outputs,
-    expanded: first.expanded,
-    file: first.file,
-    bytes: first.bytes,
-    notices
-  };
-}
-function encodeV2(expanded, header) {
-  const descriptions = [];
-  const index = /* @__PURE__ */ new Map();
-  const perks = {};
-  for (const [hash2, item] of Object.entries(expanded)) {
-    const { descriptions: own2, ...keys } = item;
-    delete keys.hash;
-    const key = JSON.stringify(own2);
-    let description = index.get(key);
-    if (description === void 0) {
-      description = descriptions.push(own2) - 1;
-      index.set(key, description);
-    }
-    perks[hash2] = { ...keys, description };
+    titles[name] = parseLines(format(tidy(body)), {}, globals.groupInlinePvp);
   }
   return {
-    format: configurableFormatVersion,
-    shape: header.shape,
-    languages: [...header.languages],
-    descriptions,
-    perks
+    lines: parseLines(format(tidy(prepared.text)), titles, globals.groupInlinePvp),
+    diagnostics
   };
 }
-function validateV2(file2) {
-  if (file2.format !== configurableFormatVersion || !Array.isArray(file2.descriptions) || !file2.perks)
-    throw new Error("Not a format v2 file");
-  for (const [hash2, perk] of Object.entries(file2.perks)) {
-    if (!Number.isInteger(perk.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
-      throw new Error(`Perk ${hash2} points at missing description ${perk.description}`);
-    for (const target of perk.references ?? [])
-      if (!Object.hasOwn(file2.perks, String(target)))
-        throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
-  }
-}
-
-// packages/export/src/v2/styles.ts
-var keep = { mode: "keep" };
-var drop = { mode: "drop" };
-var replace = (before, after = "") => ({ mode: "replace", before, after });
-var iconWords = {
-  kinetic: "[Kinetic]",
-  arc: "[Arc]",
-  solar: "[Solar]",
-  stasis: "[Stasis]",
-  void: "[Void]",
-  strand: "[Strand]",
-  prismatic: "[Prismatic]",
-  heavy: "[Heavy]",
-  primary: "[Primary]",
-  special: "[Special]",
-  barrier: "[Barrier]",
-  overload: "[Overload]",
-  unstoppable: "[Unstoppable]",
-  hunter: "[Hunter]",
-  titan: "[Titan]",
-  warlock: "[Warlock]"
-};
-var every = (rule) => Object.fromEntries(symbolIds.map((symbol2) => [symbol2, rule(symbol2)]));
-var markdownSymbols = (icons) => every((symbol2) => {
-  if (iconSymbols.includes(symbol2))
-    return icons === "words" ? replace(iconWords[symbol2]) : drop;
-  if (symbol2 === "arrow") return replace("\u2192");
-  if (symbol2 === "bold") return replace("**", "**");
-  if (symbol2 === "enhancedArrow") return replace("[enh]");
-  return drop;
-});
-var styleShapes = {
-  structured: "lines",
-  markdown: "text",
-  discord: "text",
-  plain: "text"
-};
-var styleFormats = {
-  structured: {
-    symbols: every(() => keep),
-    titles: { mode: "keep" },
-    links: { mode: "keep" },
-    elementTags: true,
-    spacer: "keep"
-  },
-  markdown: {
-    symbols: markdownSymbols("words"),
-    titles: { mode: "drop" },
-    links: { mode: "replace", pattern: ["[", "]", "(", ")"] },
-    elementTags: true,
-    spacer: "keep"
-  },
-  discord: {
-    symbols: markdownSymbols("drop"),
-    titles: { mode: "drop" },
-    links: { mode: "replace", pattern: ["[", "]", "(", ")"] },
-    elementTags: true,
-    spacer: "keep"
-  },
-  plain: {
-    symbols: { ...every(() => drop), arrow: replace("\u2192") },
-    titles: { mode: "drop" },
-    links: { mode: "drop" },
-    elementTags: true,
-    spacer: "keep"
-  }
-};
-var defaultData = () => ({
-  categories: [],
-  sandboxPerks: [],
-  frameAliases: true,
-  languages: ["en"],
-  languageFiles: "combined",
-  keys: ["name", "edited"],
-  bungieIdentical: false
-});
-function newStyleFile(id, style, data = defaultData(), shape = styleShapes[style]) {
-  const format = structuredClone(styleFormats[style]);
-  if (shape === "text") {
-    for (const symbol2 of symbolIds)
-      if (format.symbols[symbol2]?.mode === "keep")
-        format.symbols[symbol2] = symbol2 === "arrow" ? replace("\u2192") : drop;
-    if (format.titles.mode === "keep") format.titles = { mode: "drop" };
-    if (format.links.mode === "keep") format.links = { mode: "drop" };
-  }
-  return {
-    id,
-    formatVersion: configurableFormatVersion,
-    preset: style,
-    shape,
-    data: structuredClone(data),
-    format
-  };
-}
-
-// packages/export/src/v2/project.ts
-var fileStatus = {
-  built: "current",
-  carried: "stale",
-  frozen: "frozen"
-};
-function projectIndex(config2, built, notices = []) {
-  const files = [];
-  const add = (file2, until) => {
-    for (const { path, languages: languages3 } of fileUrls(config2.id, file2)) {
-      const url2 = built[path];
-      if (!url2) continue;
-      files.push({
-        id: file2.id,
-        format: file2.formatVersion,
-        path,
-        // The served bytes decide: carried bytes keep the languages of their last build.
-        languages: url2.languages ?? languages3,
-        sha256: url2.sha256,
-        bytes: url2.bytes,
-        updatedAt: url2.lastUpdate,
-        status: fileStatus[url2.outcome],
-        ...until ? { updatesUntil: until } : {}
-      });
-    }
-  };
-  for (const file2 of config2.files) add(file2);
-  for (const entry of config2.retained ?? []) add(entry.snapshot, entry.until);
-  return { project: config2.id, name: config2.name, files, notices: [...notices] };
-}
-
-// packages/export/decoder/decode-v2.mjs
-function decodeV2(file2) {
-  const decoded = {};
-  for (const [hash2, perk] of Object.entries(file2.perks)) {
-    const { description, ...keys } = perk;
-    const descriptions = file2.descriptions[description];
-    if (descriptions === void 0)
-      throw new Error(`Perk ${hash2} points at missing description ${description}`);
-    decoded[hash2] = { hash: Number(hash2), ...keys, descriptions };
-  }
-  return decoded;
-}
-
-// packages/export/src/v2/markers.ts
-var typeOf = (value2) => value2 === null ? "null" : Array.isArray(value2) ? "array" : typeof value2;
-function markerSet(file2, tokens = []) {
-  const markers = /* @__PURE__ */ new Set();
-  const used = /* @__PURE__ */ new Set();
-  const wanted = [...new Set(tokens.filter((token) => token.length > 0))];
-  const configurable = isConfigurableOutput(file2);
-  const classKeys = configurable ? ["style", "icon", "element"] : ["classNames"];
-  const visit2 = (value2, path, parentKey) => {
-    markers.add(`${path}:${typeOf(value2)}`);
-    if (typeof value2 === "string") {
-      for (const token of wanted) if (!used.has(token) && value2.includes(token)) used.add(token);
-      if (classKeys.includes(parentKey)) markers.add(`class ${path}=${value2}`);
-      return;
-    }
-    if (Array.isArray(value2)) {
-      for (const item of value2) visit2(item, `${path}[]`, parentKey);
-      return;
-    }
-    if (value2 && typeof value2 === "object") {
-      const wildcard = isDataKeyed(path, configurable);
-      for (const [key, child] of Object.entries(value2))
-        visit2(child, `${path}.${wildcard ? "*" : key}`, key);
-    }
-  };
-  visit2(file2, "$", "");
-  for (const token of used) markers.add(`token ${JSON.stringify(token)}`);
-  return [...markers].sort();
-}
-var isConfigurableOutput = (file2) => !!file2 && typeof file2 === "object" && "descriptions" in file2 && "perks" in file2;
-function isDataKeyed(path, configurable) {
-  if (configurable)
-    return path === "$.perks" || path === "$.descriptions[]" || path === "$.perks.*.edited";
-  return path === "$" || path === "$.*.descriptions";
-}
-function markerChange(baseline, current) {
-  const before = new Set(baseline);
-  const after = new Set(current);
-  const added = current.filter((marker2) => !before.has(marker2));
-  const removed = baseline.filter((marker2) => !after.has(marker2));
-  return added.length || removed.length ? { added, removed } : void 0;
-}
-function outputTokens(file2) {
-  if (isLegacyFile(file2)) {
-    const settings = converterSettings[file2.preset];
-    const options = settings?.toStringConverterOptions;
-    return [
-      ...Object.values(options?.classNames ?? {}).flatMap((pair2) => pair2 ?? []),
-      ...options?.title ?? [],
-      ...options?.link ?? [],
-      ...settings?.enhancedArrowReplacement ? [settings.enhancedArrowReplacement] : []
-    ];
-  }
-  const { symbols, titles, links } = file2.format;
-  return [
-    ...Object.values(symbols).flatMap(
-      (rule) => rule?.mode === "replace" ? [rule.before, rule.after] : []
-    ),
-    ...titles.mode === "inline" ? titles.pattern : [],
-    ...links.mode === "replace" ? links.pattern : []
-  ];
-}
-
-// packages/core/src/index.ts
-init_languages();
-init_legacy();
-init_schemas3();
-init_contentHash();
-
-// packages/core/src/aliases.ts
-init_zod();
-init_legacy();
-var aliasesSchema = external_exports.record(
-  external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
-  external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
-);
-
-// packages/core/src/publishableHash.ts
-init_contentHash();
-
-// packages/core/src/exportLegacy.ts
-init_baseEnhanced();
-init_braces();
-init_languages();
-init_schemas3();
-
-// packages/core/src/validation/index.ts
-init_languages();
 
 // packages/core/src/markup/index.ts
-init_syntax();
-init_lines();
-init_prepare();
 init_elementTags();
 init_braces();
 init_weaponHeadings();
@@ -24709,10 +23263,51 @@ var pair = new RegExp(String.raw`(?<![\w.])(${value}) +\[(${value})\]`, "g");
 var bareNumber = new RegExp(String.raw`^\s*(${value})\s*$`);
 var bracketed = new RegExp(String.raw`^\s*\[(${value})\]\s*$`);
 var valueList = new RegExp(String.raw`^\s*${value}(?:\s*,\s*${value}){1,}\s*$`);
-var iconNames2 = new Map(markupIcons.map((name) => [name.toLowerCase(), name]));
+var iconNames = new Map(markupIcons.map((name) => [name.toLowerCase(), name]));
 
 // packages/core/src/markup/index.ts
 init_baseEnhanced();
+
+// packages/core/src/markup/showcase.ts
+var showcaseId = "-1";
+var showcaseName = "Feature showcase";
+var showcaseText = `var e = \u{1F845}
+var stacks = 3
+var optional = empty
+title Showcase (
+This text is the note: apps show it on hover or tap.
+)
+<bold Bold /> marks key words and <exotic Exotic /> marks Exotic names.
+<bold/>A bold line is bold from start to end.
+<pve 30% /> <pvp [15%] /> pairs a PvE value with its PvP value.
+Lasts 11 <pvp [7.5] /> seconds: the bracketed value applies in PvP.
+<pve 10|20|30 /> lists one value per stack.
+30%<arrow/>33% marks a value that changes.
+{{Base perks get this line; Enhanced perks get their own.}{Enhanced perks get this line; base perks get their own.}}
+Variables and math arrive worked out: #stacks stacks, \${#stacks * 10}%, #{stacks}x.#optional
+<title Notes [Showcase] /> carry extra text for a word.
+<link Links [https://d2clarity.com] /> open a web page.
+
+export Showcase (
+\u2022 Bullets start list lines.
+\u2022 The gap above this list is a spacer line.
+)
+<kinetic/>Kinetic <arc/>Arc <solar/>Solar <void/>Void <stasis/>Stasis <strand/>Strand <prismatic/>Prismatic
+<primary/>Primary <special/>Special <heavy/>Heavy
+<barrier/>Barrier <overload/>Overload <unstoppable/>Unstoppable
+<hunter/>Hunter <titan/>Titan <warlock/>Warlock
+Element words come with their element, to draw as its icon or tint: <kinetic Kinetic />, <arc Jolt />, <solar Scorch />, <void Volatile />, <stasis Slow />, <strand Sever />, <prismatic Transcendence />.
+enhanced (
+var d = 5
+<enhanced/>\${10+#{d}}% is an enhanced value: only Enhanced perks have this line.
+)
+// Comments and variables are for editors: no file contains them.
+/* A block comment. */`;
+var showcaseGlobals = {
+  variables: "",
+  titles: "",
+  type: "Weapon Trait Enhanced"
+};
 
 // packages/core/src/validation/index.ts
 init_prepare();
@@ -25138,18 +23733,25 @@ init_zod();
 // packages/core/src/marks.ts
 init_zod();
 init_legacy();
+init_languages();
 var marksPath = "config/marks.json";
 var maxMarksBytes = 7e5;
 var maxMarkedEntries = 1500;
 var maxEntryMarks = 1500;
 var maxMarkNoteChars = 2e3;
 var markColours = ["neutral", "blue", "green", "amber", "red", "purple"];
+var markRoles = ["maintainer", "editor", "trial", "translator"];
+var markScope = external_exports.object({
+  roles: external_exports.array(external_exports.enum(markRoles)).max(markRoles.length).optional(),
+  languages: external_exports.array(langSchema).max(languages2.length).optional()
+}).strict().optional();
 var markIdSchema = external_exports.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
 var stamp = { by: external_exports.number().int().positive(), at: external_exports.string().datetime({ offset: true }) };
 var markTypeSchema = external_exports.object({
   id: markIdSchema,
   label: external_exports.string().trim().min(1).max(64),
   colour: external_exports.enum(markColours),
+  scope: markScope,
   ...stamp
 }).strict();
 var entryMarkSchema = external_exports.object({
@@ -25201,13 +23803,15 @@ var markActionSchema = external_exports.discriminatedUnion("action", [
     action: external_exports.literal("create-type"),
     id: markIdSchema,
     label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour
+    colour: markTypeSchema.shape.colour,
+    scope: markScope
   }).strict(),
   external_exports.object({
     action: external_exports.literal("edit-type"),
     id: markIdSchema,
     label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour
+    colour: markTypeSchema.shape.colour,
+    scope: markScope
   }).strict(),
   external_exports.object({ action: external_exports.literal("remove-type"), id: markIdSchema, force: external_exports.boolean().optional() }).strict(),
   external_exports.object({
@@ -25233,7 +23837,7 @@ var treeEntry = external_exports.object({
   oid: external_exports.string().regex(/^[0-9a-f]{40}$/)
 }).strict();
 var entriesSchema = external_exports.array(treeEntry);
-var encoder3 = new TextEncoder();
+var encoder = new TextEncoder();
 var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
@@ -26657,6 +25261,11 @@ var aliasProposalsSchema = external_exports.object({
   ).default([])
 }).strict();
 
+// packages/core/src/setBonus.ts
+var setBonusCategoryId = "armor-set-bonus";
+var setBonusLegacyType = "Armor Set Bonus";
+var isSetBonusType = (type) => type === setBonusCategoryId || type === setBonusLegacyType;
+
 // packages/core/src/reports/schemas.ts
 init_zod();
 init_languages();
@@ -26772,6 +25381,1644 @@ init_map();
 init_freeze();
 init_carry();
 init_numbers();
+
+// packages/export/src/converter/converterFunctions/extractTitles.ts
+var extractTitles = (description) => Object.assign({}, extractBlocks(description ?? "", "title"));
+
+// packages/export/src/converter/helpers.ts
+var unsafeKeys = /* @__PURE__ */ new Set(["__proto__", "constructor", "prototype"]);
+var pick2 = (object2, keys) => {
+  const result = {};
+  if (object2 == null) return result;
+  const source = Object(object2);
+  for (const key of keys) {
+    if (unsafeKeys.has(key) || !(key in source)) continue;
+    result[key] = source[key];
+  }
+  return result;
+};
+var pullInPlace = (array2, drop2) => {
+  let write = 0;
+  for (let read = 0; read < array2.length; read++) {
+    const value2 = array2[read];
+    if (!drop2(value2)) array2[write++] = value2;
+  }
+  array2.length = write;
+  return array2;
+};
+var isNullish = (value2) => value2 === void 0 || value2 === null;
+var isNullishOrNaN = (value2) => isNullish(value2) || Number.isNaN(value2);
+var isEmptyObject = (value2) => {
+  if (Array.isArray(value2)) return value2.length === 0;
+  if (value2 instanceof Map || value2 instanceof Set) return value2.size === 0;
+  for (const key in value2) if (Object.prototype.hasOwnProperty.call(value2, key)) return false;
+  return true;
+};
+function cleanObject(dirtyObject, allowMutations = false) {
+  const obj = allowMutations ? dirtyObject : structuredClone(dirtyObject);
+  const remover = (obj2) => {
+    for (const key in obj2) {
+      if (Array.isArray(obj2[key])) {
+        obj2[key] = pullInPlace(obj2[key], isNullishOrNaN);
+      }
+      if (isNullish(obj2[key])) delete obj2[key];
+      if (Number.isNaN(obj2[key])) delete obj2[key];
+      if (!obj2[key] || typeof obj2[key] !== "object") continue;
+      remover(obj2[key]);
+      if (isEmptyObject(obj2[key])) delete obj2[key];
+    }
+    if (Array.isArray(obj2)) return pullInPlace(obj2, (value2) => value2 === void 0);
+    return obj2;
+  };
+  return remover(obj);
+}
+function customJsonStringify(object2, properties, spaces = 1) {
+  const string4 = JSON.stringify(object2, void 0, spaces);
+  const regex = new RegExp(`"(${properties.join("|")})"\\s*:\\s*\\[([^]+?)\\]`, "g");
+  return string4.replace(regex, (match) => match.replaceAll("\n", "").replace(/  +/g, " "));
+}
+
+// packages/export/src/converter/converterFunctions/getDataFromPerk.ts
+var getDataFromPerk = (perk, filters) => {
+  const getFromPerk = ["hash", "name", "itemHash", "itemName", "editor"];
+  Object.entries(filters).forEach(([filterName, value2]) => {
+    if (value2 && typeof value2 === "boolean") {
+      getFromPerk.push(filterName);
+    }
+  });
+  const newPerk = pick2(perk, getFromPerk);
+  const filteredDescriptionLanguages = pick2(newPerk.editor, filters.languages || []);
+  const filteredUpdateTrackerLanguages = pick2(newPerk.updateTracker?.descriptions, filters.languages || []);
+  const updateTracker = {
+    descriptions: filteredUpdateTrackerLanguages,
+    stats: filters.stats ? newPerk.updateTracker?.stats : void 0
+  };
+  return {
+    ...newPerk,
+    editor: filteredDescriptionLanguages,
+    updateTracker: filters.updateTracker ? updateTracker : void 0
+  };
+};
+
+// packages/export/src/converter/converterFunctions/loadVariables.ts
+var getVariables = (description) => {
+  const variables = description.match(/^var [a-zA-Z0-9]+ = .+$/gm);
+  if (variables === null) return;
+  return variables.reduce((acc, variableText) => {
+    const varName = variableText.match(/(?<=var )[a-zA-Z0-9]+(?= = )/)?.[0].trim();
+    const varValue = variableText.match(/(?<=var [a-zA-Z0-9]+ = ).+/)?.[0].trim();
+    if (!varName || !varValue) return acc;
+    if (varValue === "empty") {
+      acc[varName] = "";
+      return acc;
+    }
+    acc[varName] = varValue;
+    return acc;
+  }, {});
+};
+var loadVariables = (descriptionData) => {
+  const { language, descriptionString, database } = descriptionData;
+  let description = descriptionString;
+  const getVariablesNames = (description2) => {
+    return description2.match(/#[a-zA-Z0-9]+/g) || [];
+  };
+  const replaceVariables = (variablesInDescription) => {
+    const globalVariables = {
+      ...getVariables(database[2].editor[language]?.main || ""),
+      ...getVariables(database[2].editor[language]?.secondary || "")
+    };
+    let variables = { ...getVariables(description), ...globalVariables };
+    const unchanged = /* @__PURE__ */ new Set();
+    variablesInDescription.forEach((variableName) => {
+      const cleanVariableName = variableName.replace("#", "");
+      if (variables[cleanVariableName] === void 0 || unchanged.has(variableName)) return;
+      const updated = description.replaceAll(variableName, variables[cleanVariableName]);
+      if (updated === description) {
+        unchanged.add(variableName);
+      } else {
+        description = updated;
+        variables = { ...getVariables(description), ...globalVariables };
+        unchanged.clear();
+      }
+    });
+  };
+  const names = getVariablesNames(description);
+  if (names.length) replaceVariables(names);
+  return description;
+};
+
+// packages/export/src/converter/weaponTypeNames.ts
+var weaponTypeNames = [
+  "Auto Rifle",
+  "Combat Bow",
+  "Fusion Rifle",
+  "Glaive",
+  "Grenade Launcher",
+  "Hand Cannon",
+  "Linear Fusion Rifle",
+  "Machine Gun",
+  "Pulse Rifle",
+  "Rocket Launcher",
+  "Scout Rifle",
+  "Shotgun",
+  "Sidearm",
+  "Sniper Rifle",
+  "Submachine Gun",
+  "Sword",
+  "Trace Rifle"
+];
+var weaponTypeExtraTags = ["Grenade", "Melee", "Super", "Heavy Grenade Launcher"];
+var allWeaponTypeNames = [...weaponTypeNames, ...weaponTypeExtraTags];
+var legacyWeaponTypeNames = {
+  ar: "Auto Rifle",
+  bow: "Combat Bow",
+  fusion: "Fusion Rifle",
+  gl: "Grenade Launcher",
+  hc: "Hand Cannon",
+  "heavy gl": "Heavy Grenade Launcher",
+  lfr: "Linear Fusion Rifle",
+  lmg: "Machine Gun",
+  pulse: "Pulse Rifle",
+  rocket: "Rocket Launcher",
+  scout: "Scout Rifle",
+  smg: "Submachine Gun",
+  sniper: "Sniper Rifle",
+  trace: "Trace Rifle"
+};
+var canonicalByLowercase = new Map(allWeaponTypeNames.map((name) => [name.toLowerCase(), name]));
+var canonicalWeaponType = (name, legacy = false) => {
+  const key = name.trim().replace(/\s+/g, " ").toLowerCase();
+  return canonicalByLowercase.get(key) ?? (legacy ? legacyWeaponTypeNames[key] : void 0);
+};
+var legacyNames2 = weaponTypes.map((legacyName) => ({ legacyName, name: canonicalWeaponType(legacyName, true) }));
+
+// packages/export/src/converter/converterFunctions/math.ts
+init_arithmetic();
+init_numberFormat();
+var doMath = (description, language = "en") => formatNumbers(evaluateMarkupMath(description), language);
+
+// packages/export/src/converter/converterFunctions/loadExports.ts
+var getExports = (description) => new Map(Object.entries(extractBlocks(description, "export")));
+var loadExports = (descriptionData) => {
+  const { descriptionString, editorType, language, hash: hash2, database } = descriptionData;
+  const importLanguage = database[hash2]?.editor[language]?.englishFallback ? "en" : language;
+  let description = descriptionString;
+  const getImports = (descriptionString2) => {
+    if (!descriptionString2.includes("import")) return null;
+    const imports = [
+      ...descriptionString2.match(/^import [A-z0-9 ]+? from (\d+|global) *?$/gm) || [],
+      ...descriptionString2.match(/^import self *?$/gm) || []
+    ];
+    return imports.flatMap((importLine) => {
+      const importSelf = importLine.includes("import self");
+      if (importSelf) {
+        return {
+          line: importLine,
+          name: "self",
+          from: ""
+        };
+      }
+      const name = importLine.match(/(?<=import) .+ (?=from)/)?.[0].trim();
+      const from = importLine.match(/(?<=from) (\d+|global)/)?.[0].trim();
+      if (name === void 0 || from === void 0) return [];
+      return {
+        line: importLine,
+        name: importLine.match(/(?<=import) .+ (?=from)/)?.[0].trim() || "",
+        from: importLine.match(/(?<=from) (\d+|global)/)?.[0].trim() || ""
+      };
+    });
+  };
+  const replaceImports = (importsInDescription) => {
+    importsInDescription.forEach(({ line, name, from }) => {
+      const editorToImportFrom = editorType === "main" ? "secondary" : "main";
+      if (name === "self") {
+        const imported2 = database[hash2]?.editor[language]?.[editorToImportFrom];
+        if (imported2 === void 0) throw new Error(`Missing self import for ${hash2}/${language}/${editorToImportFrom}`);
+        description = description.replace(line, () => imported2.trim());
+        return;
+      }
+      if (name === "main" || name === "secondary") {
+        const imported2 = database[from]?.editor[importLanguage]?.[name];
+        if (imported2 === void 0) throw new Error(`Missing import ${name} from ${from} for ${hash2}/${language}`);
+        description = description.replace(line, () => imported2);
+        return;
+      }
+      if (from === "global") {
+        const globalExports = new Map([
+          ...getExports(database[1]?.editor[language]?.main || ""),
+          ...getExports(database[1]?.editor[language]?.secondary || "")
+        ]);
+        const imported2 = globalExports.get(name);
+        if (imported2 === void 0) throw new Error(`Missing global export ${name} for ${hash2}/${language}`);
+        description = description.replace(line, () => imported2);
+        return;
+      }
+      const imported = getExports(database[from]?.editor[importLanguage]?.[editorToImportFrom] || "").get(name);
+      if (imported === void 0) throw new Error(`Missing export ${name} from ${from} for ${hash2}/${language}`);
+      description = description.replace(line, () => imported);
+    });
+  };
+  for (let i = 0; i < 5; i++) {
+    const importsFound = getImports(description);
+    if (importsFound === null) break;
+    replaceImports(importsFound);
+  }
+  if (getImports(description)?.length) throw new Error(`Unresolved or cyclic imports for ${hash2}/${language} after 5 passes`);
+  return description;
+};
+
+// packages/export/src/converter/converterFunctions/removePerkSpecificText.ts
+init_braces();
+var removePerkSpecificText = (description, perkType) => {
+  const enhancedExports = description.match(/^enhanced \([\s\S]*?\n\)$/gm);
+  if (enhancedExports && perkType !== "Weapon Trait Enhanced") {
+    enhancedExports.forEach((enhancedExport) => {
+      description = description.replace(enhancedExport, "");
+    });
+    description = description.replaceAll("#e", "").replaceAll(enhancedArrowMarkup, "");
+  }
+  const catalystExports = description.match(/^catalyst \([\s\S]*?\n\)$/gm);
+  if (catalystExports && perkType !== "Weapon Catalyst Exotic") {
+    catalystExports.forEach((catalystExport) => {
+      description = description.replace(catalystExport, "");
+    });
+  }
+  const exoticPerkExports = description.match(/^exotic perk \([\s\S]*?\n\)$/gm);
+  if (exoticPerkExports && perkType !== "Weapon Perk Exotic") {
+    exoticPerkExports.forEach((exoticPerkExport) => {
+      description = description.replace(exoticPerkExport, "");
+    });
+  }
+  return description;
+};
+
+// packages/export/src/converter/converterFunctions/extractClassesFromLine.ts
+var getLineClasses = (line, classNamesArray) => {
+  const classNames = classNamesArray.flatMap((className) => {
+    const updatedClassName = `<${className}/>`;
+    if (line.match(new RegExp(updatedClassName)) === null) return [];
+    return className;
+  });
+  const cleanLine = classNames.reduce((acc, className) => {
+    acc = acc.replace(new RegExp(`<${className}/>`), "");
+    return acc;
+  }, line);
+  return {
+    classNames,
+    cleanLine
+  };
+};
+
+// packages/export/src/converter/converterFunctions/lineConverter.ts
+var convertLinesContent = (line, tiles) => {
+  const splittedLine = markupInlineParts(line, "legacy").map((part) => part.text);
+  return splittedLine.reduce((acc, text) => {
+    if (text === "<arrow/>") {
+      acc.push({ classNames: ["arrow"] });
+      return acc;
+    }
+    if (text === "\u{1F845}") {
+      acc.push({
+        text: "\u{1F845}",
+        classNames: ["enhancedArrow"]
+      });
+      return acc;
+    }
+    const wrappersName = text.match(/<\w+/)?.[0].replace("<", "");
+    if (wrappersName === void 0) {
+      acc.push({
+        text
+      });
+      return acc;
+    }
+    const { empty: empty2, withText } = classNameList;
+    if (withText.includes(wrappersName)) {
+      if (text.includes("<arrow/>")) {
+        const inner = text.replace(new RegExp(`^<${wrappersName} | />$`, "g"), "");
+        for (const part of inner.split(/(<arrow\/>)/).filter(Boolean))
+          acc.push(part === "<arrow/>" ? { classNames: [wrappersName, "arrow"] } : { text: part, classNames: [wrappersName] });
+      } else acc.push({
+        text: text.replace(new RegExp(`<${wrappersName} | />`, "g"), ""),
+        classNames: [wrappersName]
+      });
+      return acc;
+    }
+    if (empty2.includes(wrappersName)) {
+      acc.push({
+        classNames: [wrappersName]
+      });
+      return acc;
+    }
+    const { target: wrapperContent, label: wrapperText } = markupTargetAndLabel(text);
+    if (!wrapperContent || !wrapperText) return acc;
+    if (wrappersName === "link") {
+      acc.push({
+        text: wrapperText.replace("<link ", ""),
+        link: wrapperContent,
+        classNames: ["link"]
+      });
+      return acc;
+    }
+    if (wrappersName === "formula") {
+      acc.push({
+        text: wrapperText.replace(/<formula ?/, ""),
+        formula: wrapperContent,
+        classNames: ["formula"]
+      });
+      return acc;
+    }
+    if (wrappersName === "title") {
+      acc.push({
+        text: wrapperText.replace("<title ", ""),
+        title: tiles[wrapperContent],
+        classNames: ["title"]
+      });
+      return acc;
+    }
+    return acc;
+  }, []);
+};
+
+// packages/export/src/converter/converterFunctions/splitTable.ts
+var splitTable = (line, title) => {
+  const { classNames, cleanLine } = getLineClasses(line, classNameList.empty);
+  const splittedLine = cleanLine.match(/\|.*?((?=\|)|$)/g) || [];
+  return {
+    classNames,
+    rowContent: splittedLine.map((tableCell) => {
+      const cellSpan = tableCell.match(/\|([bchr\d-]+)?/)?.[0]?.match(/-\d|\d/g);
+      const colSpan = cellSpan?.filter((number5) => Number(number5) > 0)[0];
+      const rowSpan = cellSpan?.filter((number5) => Number(number5) < 0)[0];
+      const inCellClasses = {
+        b: "bold",
+        c: "center",
+        h: "background",
+        r: "right"
+      };
+      const cellClassNames = tableCell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => inCellClasses[char] !== void 0).map((c) => inCellClasses[c]);
+      tableCell = tableCell.replace(/\|[bchr\d-]+|\|/, "").trim();
+      const convertCellContent = convertLinesContent(tableCell, title);
+      const cleanedCell = convertCellContent.flatMap((span2) => {
+        if ((span2.text === void 0 || span2.text.trim() === "") && (span2.classNames === void 0 || !span2.classNames?.some((className) => typeof className === "string")))
+          return [];
+        return {
+          text: span2.text,
+          classNames: span2.classNames,
+          formula: span2.formula,
+          title: span2.title
+        };
+      });
+      return {
+        colSpan: colSpan ? Number(colSpan) : void 0,
+        rowSpan: rowSpan ? Number(rowSpan) * -1 : void 0,
+        classNames: cellClassNames,
+        cellContent: cleanedCell
+      };
+    })
+  };
+};
+
+// packages/export/src/converter/converterFunctions/separateTableWeaponType.ts
+var legacyNames3 = {
+  ar: "Auto Rifle",
+  bow: "Combat Bow",
+  fusion: "Fusion Rifle",
+  gl: "Grenade Launcher",
+  hc: "Hand Cannon",
+  "heavy gl": "Heavy Grenade Launcher",
+  lfr: "Linear Fusion Rifle",
+  lmg: "Machine Gun",
+  pulse: "Pulse Rifle",
+  rocket: "Rocket Launcher",
+  scout: "Scout Rifle",
+  smg: "Submachine Gun",
+  sniper: "Sniper Rifle",
+  trace: "Trace Rifle"
+};
+var separateTableWeaponType = (description, titles) => {
+  const ordinary = description.replace(/\r/g, "").split("\n").map((line) => {
+    const header = line.match(/^\s*<weapons(?:\s+(.*?))?\s*>\s*$/i) ?? line.match(/^\s*<\s*(?:weapon type\s*)?\((.*?)\)\s*>\s*$/);
+    if (header) {
+      const label = (header[1] || "Weapons").split(",").map((name) => {
+        const clean = name.trim();
+        const key = clean.toLowerCase();
+        return key === "other" ? "Other weapons" : Object.hasOwn(legacyNames3, key) ? legacyNames3[key] : clean;
+      }).join(", ");
+      return `<bold ${label} />`;
+    }
+    if (/^\s*(<\/weapons\s*>|<\$\$>)\s*$/i.test(line)) return "";
+    return line;
+  }).join("\n");
+  return separateBlocks(ordinary, titles);
+};
+var separateBlocks = (description, titles) => {
+  const splittedDescription = description.match(/(< table [^]+?\n<\$>\n?|< weapon type [^]+?\n<\$\$>\n?)|(.+\n?|\n)/g)?.map((l) => l.trimEnd());
+  if (!splittedDescription) return;
+  return splittedDescription.reduce((acc, description2) => {
+    if (description2.startsWith("< table ")) {
+      const tableLines = description2.split("\n");
+      if (tableLines.length < 3) return acc;
+      tableLines.splice(-1);
+      const firstLine = tableLines.splice(0, 1);
+      const tableClasses = classNameList.table;
+      const tableClassNames = firstLine[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((string4) => tableClasses.includes(string4));
+      acc.push({
+        table: tableLines.flatMap((line) => splitTable(line, titles)),
+        classNames: [...tableClassNames || [], "table"],
+        isFormula: tableClassNames?.includes("formula")
+      });
+      return acc;
+    }
+    if (description2.trim() === "") {
+      acc.push({
+        classNames: ["spacer"]
+      });
+      return acc;
+    }
+    const { classNames, cleanLine } = getLineClasses(description2, classNameList.line);
+    const breakSpaces = description2.includes("<breakSpaces/>");
+    acc.push({
+      classNames,
+      linesContent: convertLinesContent(breakSpaces ? cleanLine.trimEnd() : cleanLine.trim(), titles)
+    });
+    return acc;
+  }, []);
+};
+
+// packages/export/src/converter/descriptionConverter.ts
+init_braces();
+var numberLanguage = ({ database, hash: hash2, language }) => database[hash2].editor[language]?.englishFallback ? "en" : language;
+var nativeDescription = (descriptionData, description) => {
+  const { database, hash: hash2, language } = descriptionData;
+  const importLanguage = numberLanguage(descriptionData);
+  const library = (id) => {
+    const text = database[id]?.editor[language];
+    return [text?.main, text?.secondary].filter(Boolean).join("\n");
+  };
+  const variables = library(2);
+  const titles = library(3);
+  let native = [description, variables, titles].some((source) => source.includes("{{"));
+  const imports = new Proxy(/* @__PURE__ */ Object.create(null), {
+    get(_target, key) {
+      const source = typeof key === "string" ? database[key]?.editor[importLanguage]?.main : void 0;
+      if (source?.includes("{")) native = true;
+      return source;
+    }
+  });
+  const parsed = parseMarkup(description, {
+    variables,
+    titles,
+    imports,
+    type: database[hash2].type,
+    lang: numberLanguage(descriptionData)
+  });
+  if (!native) return void 0;
+  const error62 = parsed.diagnostics.find((diagnostic) => diagnostic.severity === "error");
+  if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
+  return parsed.lines;
+};
+var prepareDescription = (descriptionData, imported) => {
+  const { language, hash: hash2, database } = descriptionData;
+  let description = imported ?? loadExports(descriptionData);
+  description = removePerkSpecificText(description, database[hash2].type);
+  description = renderEnhancedArrow(loadVariables({ ...descriptionData, descriptionString: description }));
+  const titles = extractTitles(removeUnusedText(description, false));
+  description = doMath(description, numberLanguage(descriptionData));
+  return {
+    preparedDescription: removeUnusedText(description.trim()),
+    titles: {
+      ...titles,
+      ...extractTitles(database[3].editor[language]?.main),
+      ...extractTitles(database[3].editor[language]?.secondary)
+    }
+  };
+};
+var convertDescription = (descriptionData) => {
+  const imported = loadExports(descriptionData);
+  const native = nativeDescription(descriptionData, imported);
+  if (native !== void 0) return { lines: native.length ? native : void 0, native: true };
+  const { preparedDescription, titles } = prepareDescription(descriptionData, imported);
+  const convertedTitles = Object.entries(titles || {}).reduce(
+    (acc, [titleName, titleContent]) => {
+      const { preparedDescription: preparedDescription2 } = prepareDescription({ ...descriptionData, descriptionString: titleContent });
+      const convertedTitles2 = separateTableWeaponType(preparedDescription2, {});
+      if (convertedTitles2) acc[titleName] = convertedTitles2;
+      return acc;
+    },
+    {}
+  );
+  return { lines: separateTableWeaponType(preparedDescription, convertedTitles), native: false };
+};
+var descriptionConverter = (descriptionData) => convertDescription(descriptionData).lines;
+
+// packages/export/src/converter/descriptionFilter.ts
+var cleanDescription = (obj, converterType) => {
+  const { getFromDescription, enhancedArrowReplacement } = getSettings(converterType);
+  const remover = (obj2) => {
+    if (converterType === "dim" && obj2?.classNames?.includes("prismatic")) {
+      obj2.text = prismaticAssets.dim + (obj2.text || "");
+      obj2.classNames = obj2.classNames.filter((name) => name !== "prismatic");
+    }
+    for (const key in obj2) {
+      if (key === "text") {
+        if (enhancedArrowReplacement !== void 0 && obj2[key] === "\u{1F845}") {
+          obj2[key] = enhancedArrowReplacement;
+          continue;
+        }
+        if (obj2.classNames?.includes("pvp") && !getFromDescription.includeClassNames?.includes("pvp")) {
+          const pvpText = obj2[key].match(/\[.+?\]/g)?.[0].replace(/\[|\]/g, "");
+          if (pvpText === null) continue;
+          obj2[key] = obj2[key].replace(pvpText, `PVP: ${pvpText}`);
+          continue;
+        }
+      }
+      if (key === "classNames") {
+        obj2[key] = obj2[key]?.filter((className) => {
+          return getFromDescription.includeClassNames?.includes(className);
+        });
+        continue;
+      }
+      if (!getFromDescription.link && key === "link") {
+        delete obj2[key];
+        continue;
+      }
+      if (!getFromDescription.title && key === "title") {
+        delete obj2[key];
+        continue;
+      }
+      if (!getFromDescription.table && key === "table") {
+        delete obj2[key];
+        continue;
+      }
+      if (obj2[key]?.hasOwnProperty("formula") || obj2[key]?.hasOwnProperty("isFormula")) {
+        if (!getFromDescription.formula) {
+          delete obj2[key];
+          continue;
+        }
+      }
+      if (!obj2[key] || typeof obj2[key] !== "object") continue;
+      remover(obj2[key]);
+    }
+    return obj2;
+  };
+  return remover(obj);
+};
+var descriptionToString = (description, converterType) => {
+  const options = getSettings(converterType).toStringConverterOptions;
+  return description?.reduce((acc, line) => {
+    if (line.classNames?.includes("spacer")) return acc = acc + "\n";
+    const newLine = line.linesContent?.reduce((acc2, linesContent) => {
+      if (linesContent.link && options?.link) {
+        const [textStart, textEnd, linkStat, linkEnd] = options.link;
+        acc2 = acc2 + `${textStart}${linesContent.text}${textEnd}${linkStat}${linesContent.link}${linkEnd}`;
+        return acc2;
+      }
+      if (linesContent.classNames && linesContent.classNames?.length !== 0 && options?.classNames) {
+        const newText = linesContent.classNames.reduce((acc3, className) => {
+          if (className === void 0) return acc3;
+          const [classNameStart, classNameEnd] = options.classNames?.[className] || ["", ""];
+          acc3 = acc3 + `${classNameStart}${linesContent.text || ""}${classNameEnd}`;
+          return acc3;
+        }, "");
+        acc2 = acc2 + newText;
+        return acc2;
+      }
+      acc2 = acc2 + linesContent.text;
+      return acc2;
+    }, "");
+    if (line.classNames && line.classNames?.length !== 0 && options?.classNames) {
+      const lineWithClassNames = line.classNames.reduce((acc2, className) => {
+        if (className === void 0) return acc2;
+        const [classNameStart, classNameEnd] = options.classNames?.[className] || [
+          "",
+          ""
+        ];
+        acc2 = acc2 + `${classNameStart}${newLine}${classNameEnd}`;
+        return acc2;
+      }, "");
+      acc = acc + "\n" + lineWithClassNames;
+      return acc;
+    }
+    acc = acc + "\n" + newLine;
+    return acc;
+  }, "").trim();
+};
+var normalizeLegacySections = (lines2) => {
+  if (!lines2) return lines2;
+  let previousSection;
+  return lines2.flatMap((line) => {
+    const { weaponTypes: weaponTypes3, weaponBlock, weaponOther, ...body } = line;
+    const label = weaponOther ? "Other" : weaponTypes3?.filter(Boolean).join(", ");
+    const section = label ? `${weaponBlock ?? ""}:${label}` : void 0;
+    const heading2 = section && section !== previousSection ? [{ linesContent: [{ text: `${label}:` }] }] : [];
+    previousSection = section;
+    body.linesContent?.forEach((content) => {
+      content.title = normalizeLegacySections(content.title);
+    });
+    body.table?.forEach((row) => row.rowContent?.forEach((cell) => cell.cellContent?.forEach((content) => {
+      content.title = normalizeLegacySections(content.title);
+    })));
+    return [...heading2, body];
+  });
+};
+var descriptionFilter = (description, converterType) => {
+  const { toStringConverterOptions } = getSettings(converterType);
+  const newDescription = cleanObject(cleanDescription(normalizeLegacySections(description), converterType));
+  let removeSpacer = true;
+  const finalDescription = newDescription?.reduceRight((acc, line) => {
+    if (line.classNames?.includes("spacer") && removeSpacer) return acc;
+    removeSpacer = false;
+    acc.unshift(line);
+    return acc;
+  }, []);
+  if (!toStringConverterOptions) return finalDescription;
+  return descriptionToString(finalDescription, converterType);
+};
+
+// packages/export/src/converter/publisher.ts
+var databaseConverter = (converterType, database, identical) => {
+  const settings = getSettings(converterType);
+  validateReferences(database);
+  const lookup = expandAliases(database);
+  const references = {};
+  const variants = {};
+  const newDatabase = {};
+  for (const [hash2, rawPerk] of Object.entries(database)) {
+    const aliasOutput = isAliasStub(rawPerk) ? getAliasOutput(settings, rawPerk) : "copy";
+    const perk = lookup[hash2];
+    if (aliasOutput === "skip" || perk === void 0) continue;
+    if (Number(hash2) < 50) continue;
+    const editorDescription = perk.editor.en?.main.trim() || "";
+    if (editorDescription === "") continue;
+    if (!settings.optional && identical.has(hash2)) continue;
+    if (isAliasStub(rawPerk) && aliasOutput === "reference") {
+      references[hash2] = { hash: rawPerk.hash, aliasOf: rawPerk.aliasOf };
+    }
+    const cleanPerk = getDataFromPerk(perk, settings.getFromPerk);
+    const descriptions = Object.entries(cleanPerk.editor).reduce(
+      (acc, [language, descriptions2]) => {
+        const descriptionData = {
+          database: lookup,
+          descriptionString: descriptions2[settings.editor],
+          editorType: settings.editor,
+          hash: cleanPerk.hash,
+          language
+        };
+        const convertedDescription = descriptionConverter(descriptionData);
+        if (convertedDescription) {
+          acc[language] = descriptionFilter(convertedDescription, converterType);
+        }
+        return acc;
+      },
+      {}
+    );
+    const { editor, ...withoutEditor } = cleanPerk;
+    const convertedPerk = {
+      ...withoutEditor,
+      descriptions
+    };
+    if (references[hash2]) {
+      variants[hash2] = convertedPerk;
+    } else newDatabase[hash2] = convertedPerk;
+  }
+  for (const [hash2, reference] of Object.entries(references)) {
+    const target = newDatabase[reference.aliasOf];
+    if (target === void 0) continue;
+    const variant = variants[hash2];
+    newDatabase[hash2] = JSON.stringify(variant.descriptions) !== JSON.stringify(target.descriptions) ? variant : reference;
+  }
+  const output2 = cleanObject(newDatabase);
+  validateOutputReferences(output2);
+  return output2;
+};
+
+// packages/export/src/elementTags.ts
+init_braces();
+function lowerInput(input2, arrow, elementTags = false) {
+  const lower2 = (text) => elementTags ? lowerDelimitedMarkup(lowerExoticMarkup(text)) : lowerConsumerMarkup(text, arrow);
+  let perks;
+  for (const [hash2, perk] of Object.entries(input2.perks)) {
+    if (!("editor" in perk) || !perk.editor) continue;
+    let editor;
+    for (const [language, text] of Object.entries(perk.editor)) {
+      if (!text) continue;
+      if (text.main.includes("#{=") || text.secondary.includes("#{="))
+        throw new Error(`Unresolved number token in ${hash2}/${language}`);
+      const main = lower2(text.main);
+      const secondary = lower2(text.secondary);
+      if (main === text.main && secondary === text.secondary) continue;
+      editor ??= { ...perk.editor };
+      editor[language] = { ...text, main, secondary };
+    }
+    if (!editor) continue;
+    perks ??= { ...input2.perks };
+    perks[hash2] = { ...perk, editor };
+  }
+  return perks ? { ...input2, perks } : input2;
+}
+
+// packages/export/src/setBonus.ts
+function withSetBonusType(perks) {
+  let renamed;
+  for (const [hash2, perk] of Object.entries(perks)) {
+    const type = perk.type;
+    if (type === setBonusLegacyType || !isSetBonusType(type)) continue;
+    renamed ??= { ...perks };
+    renamed[hash2] = { ...perk, type: setBonusLegacyType };
+  }
+  return renamed ?? perks;
+}
+var isSetBonusPerk = (perk) => isSetBonusType(perk?.type);
+
+// packages/export/src/legacy.ts
+var legacyPresets = [
+  "clarity",
+  "dim",
+  "crayon",
+  "foundry",
+  "lightGG",
+  "braytech",
+  "vaultZero",
+  "clarityV2"
+];
+var deployedLegacyPresets = legacyPresets.filter(
+  (preset) => preset !== "clarityV2"
+);
+var legacyFileName = (preset) => `${preset}.json`;
+var encoder2 = new TextEncoder();
+var isLegacyPreset = (preset) => legacyPresets.includes(preset) && Object.hasOwn(converterSettings, preset);
+function bungieIdentical(input2, inventoryItem, sandboxPerk) {
+  const lookup = expandAliases(lowerInput(input2).perks);
+  const hashes = [];
+  for (const hash2 of Object.keys(input2.perks)) {
+    const perk = lookup[hash2];
+    if (perk === void 0) continue;
+    const english = perk.editor.en?.main.trim() || "";
+    if (english === inventoryItem[hash2]?.displayProperties?.description || isSetBonusPerk(perk) && english === sandboxPerk?.[hash2]?.displayProperties?.description) {
+      hashes.push(hash2);
+    }
+  }
+  return hashes;
+}
+function buildLegacy(input2, preset, options = {}) {
+  if (!isLegacyPreset(preset)) throw new Error(`Unknown legacy preset: ${String(preset)}`);
+  const identical = new Set([...options.identical ?? []].map(String));
+  const output2 = databaseConverter(
+    preset,
+    withSetBonusType(
+      lowerInput(
+        input2,
+        preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
+      ).perks
+    ),
+    identical
+  );
+  const text = customJsonStringify(output2, ["stat", "multiplier", "weaponTypes", "classNames"]);
+  return encoder2.encode(text);
+}
+function nextVersions(previous) {
+  if (typeof previous?.descriptions !== "number" || !Number.isFinite(previous.descriptions)) {
+    throw new Error('versions.json needs a numeric "descriptions" value');
+  }
+  const value2 = {
+    ...previous,
+    descriptions: Number((previous.descriptions * 1e4 + 1).toFixed(4)) / 1e4
+  };
+  return { value: value2, bytes: encoder2.encode(JSON.stringify(value2, null, 1)) };
+}
+function buildAllLegacy(input2, previousVersions, options = {}) {
+  const versions = nextVersions(previousVersions);
+  const identical = [...options.identical ?? []];
+  const files = (options.presets ?? deployedLegacyPresets).map((preset) => {
+    const name = legacyFileName(preset);
+    try {
+      return { preset, name, ok: true, bytes: buildLegacy(input2, preset, { identical }) };
+    } catch (error62) {
+      return {
+        preset,
+        name,
+        ok: false,
+        error: error62 instanceof Error ? error62 : new Error(String(error62))
+      };
+    }
+  });
+  return { files, versions: { name: "versions.json", ...versions } };
+}
+
+// packages/export/src/v2/vocabulary.ts
+var configSchemaVersion = 1;
+var configurableFormatVersion = 2;
+var supportedFormatVersions = [1, configurableFormatVersion];
+var currentFileFormatVersion = (preset, version2) => version2 === 1 && (preset === "discord" || styles.some((style) => style === preset)) ? configurableFormatVersion : version2;
+var styles = ["structured", "markdown", "plain"];
+var currentStyle = (preset) => preset === "discord" ? "markdown" : preset;
+var shapes = ["lines", "text"];
+var exportLanguages = [
+  "en",
+  "de",
+  "fr",
+  "it",
+  "pl",
+  "ru",
+  "es",
+  "es-mx",
+  "ko",
+  "pt-br",
+  "ja",
+  "zh-cht",
+  "zh-chs"
+];
+var itemKeys = [
+  "name",
+  "itemHash",
+  "itemName",
+  "category",
+  "edited",
+  "editedBy",
+  "references"
+];
+var languageFilesModes = ["combined", "perLanguage"];
+var iconSymbols = [
+  "kinetic",
+  "arc",
+  "solar",
+  "stasis",
+  "void",
+  "strand",
+  "prismatic",
+  "heavy",
+  "primary",
+  "special",
+  "barrier",
+  "overload",
+  "unstoppable",
+  "hunter",
+  "titan",
+  "warlock"
+];
+var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
+var symbolIds = [
+  ...glyphSymbols,
+  "bold",
+  "exotic",
+  "pve",
+  "pvp",
+  "elementText"
+];
+var isGlyphSymbol = (name) => glyphSymbols.includes(name);
+var configLimits = {
+  files: 3,
+  /** Active files plus retained entries (spec section 3, "Workload bounds"). */
+  urlSlots: 6,
+  retainedPerFile: 2,
+  string: 64,
+  categories: 64
+};
+var idPattern = /^[a-z][a-z0-9-]{1,31}$/;
+var reservedIds = /* @__PURE__ */ new Set([
+  "_build",
+  "changelog",
+  "index",
+  "api",
+  "assets",
+  "well-known",
+  "reference"
+]);
+var isValidId = (id) => idPattern.test(id) && !reservedIds.has(id) && !/^v\d+$/.test(id);
+var isLegacyFile = (file2) => legacyPresets.includes(file2.preset);
+var isPerLanguage = (file2) => !isLegacyFile(file2) && file2.data.languageFiles === "perLanguage";
+var filePath = (projectId, file2) => `${projectId}/v${file2.formatVersion}/${file2.id}${file2.data?.languageFiles === "perLanguage" ? "" : ".json"}`;
+function fileUrls(projectId, file2) {
+  const key = filePath(projectId, file2);
+  if (isLegacyFile(file2)) return [{ path: key, languages: [...exportLanguages] }];
+  const languages3 = exportLanguages.filter((language) => file2.data.languages.includes(language));
+  return isPerLanguage(file2) ? languages3.map((language) => ({ path: `${key}/${language}.json`, languages: [language] })) : [{ path: key, languages: languages3 }];
+}
+
+// packages/export/src/v2/compile.ts
+init_braces();
+
+// packages/export/src/v2/categories.ts
+var isSandboxItem = (item) => item.definitionType === "DestinySandboxPerkDefinition" || isSetBonusType(item.categoryId);
+function categoryAvailability(catalog, perks) {
+  const result = new Map(
+    catalog.categories.map(({ id }) => [
+      id,
+      { id, inventoryItems: false, sandboxPerks: false, empty: true }
+    ])
+  );
+  for (const item of Object.values(catalog.items)) {
+    if (!item) continue;
+    const category = result.get(item.categoryId);
+    if (!category) continue;
+    if (isSandboxItem(item)) category.sandboxPerks = true;
+    else {
+      category.inventoryItems = true;
+      if (item.sandboxPerkHashes?.length) category.sandboxPerks = true;
+    }
+  }
+  for (const [hash2, raw] of Object.entries(perks)) {
+    if (Number(hash2) < 50) continue;
+    const alias = isAliasStub(raw) ? raw : void 0;
+    const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
+    const item = catalog.items[owner];
+    if (!item) continue;
+    const category = result.get(item.categoryId);
+    if (!category) continue;
+    if (alias?.aliasKind === "sandbox") category.sandboxPerks = true;
+    const source = alias ? perks[alias.aliasOf] : raw;
+    if (source && !isAliasStub(source) && source.editor.en?.main.trim()) category.empty = false;
+  }
+  return [...result.values()];
+}
+
+// packages/export/src/v2/transform.ts
+init_elementTags();
+var emptyNotes = () => ({
+  unchosen: /* @__PURE__ */ new Set(),
+  retired: /* @__PURE__ */ new Set(),
+  tables: 0
+});
+var isSymbol = (name) => symbolIds.includes(name);
+function ruleFor(name, format, notes) {
+  if (!isSymbol(name)) {
+    notes.retired.add(name);
+    return void 0;
+  }
+  const rule = format.symbols[name] ?? (name === "arrow" ? { mode: "keep" } : void 0);
+  if (!rule) notes.unchosen.add(name);
+  return rule;
+}
+var unique = (names) => [
+  ...new Set(
+    (names ?? []).filter((name) => typeof name === "string").map((name) => name === "yellow" ? "exotic" : name)
+  )
+];
+var replaceArrow = { mode: "replace", text: "\u2192" };
+var glyphText = (rule) => rule.text ?? (rule.before ?? "") + (rule.after ?? "");
+function rebracket(parts, rule) {
+  let first = 0;
+  const leadingArrow = parts[0]?.classNames?.includes("enhancedArrow");
+  if (leadingArrow) {
+    first++;
+    while (parts[first]?.text?.trim() === "") first++;
+  }
+  const last = parts.length - 1;
+  const start = parts[first]?.text;
+  const end = parts[last]?.text;
+  if (start === void 0 || end === void 0) return void 0;
+  const prefix = leadingArrow ? /^\s*/ : /^🡅\s*/;
+  const offset = prefix.exec(start)?.[0].length ?? 0;
+  if (start[offset] !== "[" || !end.endsWith("]")) return void 0;
+  const open2 = (rule.before ?? "") + (rule.open ?? "[");
+  const close = (rule.close ?? "]") + (rule.after ?? "");
+  const leading = start.slice(0, offset) + open2;
+  const result = [...parts];
+  if (first === last) {
+    result[first] = { ...parts[first], text: leading + start.slice(offset + 1, -1) + close };
+  } else {
+    result[first] = { ...parts[first], text: leading + start.slice(offset + 1) };
+    result[last] = { ...parts[last], text: end.slice(0, -1) + close };
+  }
+  return result;
+}
+function inlinePvpBrackets(parts, rule) {
+  const result = [];
+  for (let first = 0; first < parts.length; first++) {
+    const part = parts[first];
+    if (!part.classNames?.includes("pvp")) {
+      result.push(part);
+      continue;
+    }
+    let last = first;
+    const tag = part.pvpTag;
+    while (tag && parts[last + 1]?.pvpTag === tag) last++;
+    const run = parts.slice(first, last + 1);
+    result.push(...rebracket(run, rule) ?? run);
+    first = last;
+  }
+  return result;
+}
+function span(input2, context) {
+  const { format, shape } = context;
+  const text = input2.text ?? "";
+  const names = unique(input2.classNames);
+  const tint = names.includes("elementText") ? names.find((name) => elementTagNames.includes(name)) : void 0;
+  if (tint) names.splice(names.indexOf(tint), 1);
+  if (names.includes("arrow")) names.unshift(...names.splice(names.indexOf("arrow"), 1));
+  if (names.includes("link") && input2.link !== void 0) {
+    const rule = format.links;
+    if (rule.mode === "keep" && shape === "lines")
+      return [{ text, link: input2.link, classNames: ["link"] }];
+    if (rule.mode === "replace") {
+      const [before, after, linkBefore, linkAfter] = rule.pattern;
+      return [{ text: `${before}${text}${after}${linkBefore}${input2.link}${linkAfter}` }];
+    }
+    return [{ text }];
+  }
+  if (names.includes("title")) {
+    const rule = format.titles;
+    if (rule.mode === "keep" && shape === "lines" && input2.title) {
+      const title = lines(input2.title, context);
+      return [title.length ? { text, title, classNames: ["title"] } : { text }];
+    }
+    if (rule.mode === "inline" && input2.title) {
+      const [before, after, innerBefore, innerAfter] = rule.pattern;
+      const body = lines(input2.title, context).flatMap((line, index) => [
+        ...index ? [{ text: " " }] : [],
+        ...(line.linesContent ?? []).map(
+          (part) => line.classNames ? { ...part, classNames: unique([...part.classNames ?? [], ...line.classNames]) } : part
+        )
+      ]);
+      return [{ text: `${before}${text}${after}${innerBefore}` }, ...body, { text: innerAfter }];
+    }
+    return [{ text }];
+  }
+  let out = input2.text === void 0 ? {} : { text };
+  for (const name of names) {
+    const rule = name === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? replaceArrow : ruleFor(name, format, context.notes);
+    if (rule?.mode === "keep" && shape === "lines") {
+      out = { ...out, classNames: [...out.classNames ?? [], name] };
+    } else if (rule?.mode === "replace") {
+      out = {
+        ...out,
+        text: isGlyphSymbol(name) ? glyphText(rule) : (rule.before ?? "") + (out.text ?? "") + (rule.after ?? "")
+      };
+    } else if (name === "enhancedArrow") {
+      out = { ...out };
+      delete out.text;
+    }
+  }
+  if (tint && out.classNames?.includes("elementText")) out.classNames.push(tint);
+  return out.text === void 0 && !out.classNames ? [] : [out];
+}
+function compact(spans2) {
+  const output2 = [];
+  for (const part of spans2) {
+    const plain = Object.keys(part).length === 1 && part.text !== void 0;
+    if (plain && part.text === "") continue;
+    const last = output2[output2.length - 1];
+    if (plain && last && Object.keys(last).length === 1 && last.text !== void 0) {
+      last.text += part.text;
+    } else output2.push(plain ? { text: part.text } : part);
+  }
+  return output2;
+}
+function lines(input2, context) {
+  const output2 = [];
+  for (const line of input2) {
+    if (line.table) {
+      context.notes.tables++;
+      continue;
+    }
+    const names = unique(line.classNames);
+    if (names.includes("spacer")) {
+      if (context.format.spacer === "keep") output2.push({ classNames: ["spacer"] });
+      continue;
+    }
+    let parts = line.linesContent ?? [];
+    const brackets = context.format.pvpBrackets;
+    if (brackets) {
+      const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
+      parts = wholeLine ?? inlinePvpBrackets(parts, brackets);
+    }
+    const arrowRule = context.format.symbols.arrow ?? (context.shape === "text" ? replaceArrow : { mode: "keep" });
+    if (arrowRule.mode !== "keep" && parts.some((part) => part.classNames?.includes("arrow"))) {
+      const joined = [];
+      for (const input3 of parts) {
+        const arrow = input3.classNames?.includes("arrow");
+        if (arrow && arrowRule.mode === "drop") continue;
+        const part = arrow ? {
+          ...input3,
+          text: arrowRule.mode === "replace" ? glyphText(arrowRule) : "",
+          classNames: input3.classNames?.filter((name) => name !== "arrow")
+        } : input3;
+        const last = joined.at(-1);
+        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
+          joined[joined.length - 1] = { ...last, text: last.text + part.text };
+        else joined.push(part);
+      }
+      parts = joined;
+    }
+    let content = parts.flatMap((part) => span(part, context));
+    const classNames = [];
+    for (const name of names) {
+      const rule = ruleFor(name, context.format, context.notes);
+      if (rule?.mode === "keep" && context.shape === "lines") classNames.push(name);
+      else if (rule?.mode === "replace")
+        content = [{ text: rule.before ?? "" }, ...content, { text: rule.after ?? "" }];
+    }
+    content = compact(content);
+    if (!content.length) continue;
+    output2.push(
+      classNames.length ? { classNames, linesContent: content } : { linesContent: content }
+    );
+  }
+  const isSpacer = (line) => line?.classNames?.[0] === "spacer" && !line.linesContent;
+  while (isSpacer(output2[0])) output2.shift();
+  while (isSpacer(output2[output2.length - 1])) output2.pop();
+  return output2;
+}
+function renderText(input2, separator = "\n") {
+  return input2.map((line) => (line.linesContent ?? []).map((part) => part.text ?? "").join("")).join(separator).trim();
+}
+var iconNames2 = new Set(glyphSymbols);
+function toPart(span2) {
+  const names = (span2.classNames ?? []).filter((name) => name !== "link" && name !== "title");
+  let element;
+  if (names.includes("elementText")) {
+    const last = names[names.length - 1];
+    if (elementTagNames.includes(last)) element = names.pop();
+    names.splice(names.indexOf("elementText"), 1);
+  }
+  const icon = names.find((name) => iconNames2.has(name));
+  const style = names.filter((name) => name !== icon);
+  return {
+    ...icon ? { icon } : {},
+    ...span2.text !== void 0 ? { text: span2.text } : {},
+    ...style.length ? { style } : {},
+    ...element ? { element } : {},
+    ...span2.link !== void 0 ? { link: span2.link } : {},
+    ...span2.title ? { note: toLines(span2.title) } : {}
+  };
+}
+function toLines(input2) {
+  return input2.map(
+    (line) => line.classNames?.[0] === "spacer" && !line.linesContent ? { spacer: true } : {
+      ...line.classNames ? { style: line.classNames } : {},
+      parts: (line.linesContent ?? []).map(toPart)
+    }
+  );
+}
+function transform2(input2, format, shape, notes) {
+  const output2 = lines(input2, { format, shape, notes });
+  return shape === "lines" ? toLines(output2) : renderText(output2);
+}
+
+// packages/export/src/v2/compile.ts
+var compileStages = [
+  "resolve",
+  "select-rows",
+  "select-keys",
+  "references",
+  "transform",
+  "encode",
+  "serialise"
+];
+var encoder3 = new TextEncoder();
+function compile2(input2, file2, options) {
+  input2 = lowerInput(input2, void 0, !isLegacyFile(file2) && file2.format.elementTags);
+  if (isLegacyFile(file2)) {
+    const bytes = buildLegacy(input2, file2.preset, {
+      identical: options.identical,
+      arrowFallback: file2.arrowFallback
+    });
+    return {
+      stages: compileStages,
+      ran: ["resolve", "select-rows", "references", "serialise"],
+      legacy: true,
+      bytes,
+      notices: []
+    };
+  }
+  if (file2.formatVersion !== configurableFormatVersion)
+    throw new Error("Unsupported configurable file format");
+  return compileStyle(input2, file2, options);
+}
+var standsIn = (perk, language, rows) => rows[language] === void 0 || perk.editor[language]?.englishFallback === true;
+function globalsOf(lookup, language) {
+  const imports = /* @__PURE__ */ Object.create(null);
+  for (const [hash2, perk] of Object.entries(lookup))
+    imports[hash2] = perk.editor[language]?.main ?? "";
+  return { variables: imports[2] ?? "", titles: imports[3] ?? "", imports };
+}
+function globalsForCell(globals, language, englishFallback) {
+  const lang = englishFallback ? "en" : language;
+  return { ...globals.get(language), imports: globals.get(lang).imports, lang };
+}
+function readFormatV2Lines(text, globals, hash2, language) {
+  const { lines: lines2, diagnostics } = parseMarkup(text, globals);
+  const error62 = diagnostics.find((diagnostic) => diagnostic.severity === "error");
+  if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
+  return lines2;
+}
+function compileStyle(input2, file2, options) {
+  const { data, format, shape } = file2;
+  const groupInlinePvp = format.pvpBrackets !== void 0;
+  const notices = [];
+  const ran = [];
+  validateReferences(input2.perks);
+  const lookup = expandAliases(input2.perks);
+  const languages3 = exportLanguages.filter((language) => data.languages.includes(language));
+  const perLanguage = isPerLanguage(file2);
+  const resolving = perLanguage ? exportLanguages.filter((language) => language === "en" || languages3.includes(language)) : languages3;
+  const globals = new Map(
+    [.../* @__PURE__ */ new Set(["en", ...resolving])].map((language) => [
+      language,
+      globalsOf(lookup, language)
+    ])
+  );
+  const resolved = /* @__PURE__ */ new Map();
+  const resolve = (hash2, perk) => {
+    let rows = resolved.get(hash2);
+    if (rows) return rows;
+    rows = {};
+    for (const language of resolving) {
+      const cell = perk.editor[language];
+      if (cell === void 0) continue;
+      const markupGlobals = {
+        ...globalsForCell(globals, language, cell.englishFallback),
+        type: perk.type,
+        groupInlinePvp
+      };
+      const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
+      if (lines2.length) rows[language] = lines2;
+    }
+    resolved.set(hash2, rows);
+    return rows;
+  };
+  ran.push("resolve");
+  const identical = new Set([...options.identical ?? []].map(String));
+  const knownCategories = new Set(options.catalog.categories.map((category) => category.id));
+  const categories = new Set(data.categories);
+  const sandbox = new Set(data.sandboxPerks);
+  const uncategorised = [];
+  const selected = [];
+  const categoryOf = /* @__PURE__ */ new Map();
+  for (const [hash2, raw] of Object.entries(input2.perks)) {
+    const perk = lookup[hash2];
+    if (perk === void 0 || Number(hash2) < 50) continue;
+    if ((perk.editor.en?.main.trim() ?? "") === "") continue;
+    if (!data.bungieIdentical && identical.has(hash2)) continue;
+    const alias = isAliasStub(raw) ? raw : void 0;
+    if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
+    const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
+    const item = options.catalog.items[owner];
+    if (!item || !knownCategories.has(item.categoryId)) {
+      uncategorised.push(Number(hash2));
+      continue;
+    }
+    const category = item.categoryId;
+    if (alias?.aliasKind === "sandbox") {
+      if (!sandbox.has(category)) continue;
+    } else if (!categories.has(category) && !(sandbox.has(category) && isSandboxItem(item))) {
+      continue;
+    }
+    const rows = resolve(hash2, perk);
+    if (perLanguage ? !languages3.every((language) => rows[language] ?? rows.en) : !languages3.some((language) => rows[language]))
+      continue;
+    selected.push(hash2);
+    categoryOf.set(hash2, category);
+  }
+  if (uncategorised.length)
+    notices.push({ kind: "uncategorised", hashes: uncategorised.sort((a, b) => a - b) });
+  ran.push("select-rows");
+  const keys = new Set(data.keys);
+  const picked = /* @__PURE__ */ new Map();
+  for (const hash2 of selected) {
+    const perk = lookup[hash2];
+    const item = {};
+    if (keys.has("name") && perk.name) item.name = perk.name;
+    if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
+    if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
+    if (keys.has("category")) item.category = categoryOf.get(hash2);
+    if (keys.has("references") && perk.associated?.length) item.references = [...perk.associated];
+    picked.set(hash2, item);
+  }
+  const editedOf = (hash2, source) => {
+    const tracker = lookup[hash2].updateTracker?.descriptions[source];
+    if (!tracker) return void 0;
+    const edit = {};
+    if (keys.has("edited") && tracker.lastUpdate)
+      edit.at = new Date(tracker.lastUpdate).toISOString();
+    if (keys.has("editedBy") && tracker.updatedBy) edit.by = tracker.updatedBy;
+    return Object.keys(edit).length ? edit : void 0;
+  };
+  ran.push("select-keys");
+  const inFile = new Set(selected.map(Number));
+  for (const item of picked.values()) {
+    if (!item.references) continue;
+    const kept = item.references.filter((target) => inFile.has(target));
+    if (kept.length) item.references = kept;
+    else delete item.references;
+  }
+  ran.push("references");
+  const notes = emptyNotes();
+  const transformed = /* @__PURE__ */ new Map();
+  const textOf = (hash2, language) => {
+    const key = `${hash2}
+${language}`;
+    if (!transformed.has(key))
+      transformed.set(key, transform2(resolved.get(hash2)[language], format, shape, notes));
+    return transformed.get(key);
+  };
+  let showcase;
+  if (data.includeShowcase) {
+    const { lines: lines2, diagnostics } = parseMarkup(
+      format.elementTags ? showcaseText : lowerConsumerMarkup(showcaseText),
+      { ...showcaseGlobals, groupInlinePvp }
+    );
+    if (diagnostics.length) throw new Error("Invalid built-in showcase markup");
+    showcase = transform2(lines2, format, shape, notes);
+  }
+  const expand = (outputLanguages) => {
+    const expanded = {};
+    for (const hash2 of selected) {
+      const rows = resolved.get(hash2);
+      const descriptions = {};
+      const edited = {};
+      for (const language of outputLanguages) {
+        const own2 = rows[language] !== void 0;
+        if (!own2 && !perLanguage) continue;
+        descriptions[language] = textOf(hash2, own2 ? language : "en");
+        const englishStandIn = perLanguage && language !== "en" && standsIn(lookup[hash2], language, rows);
+        const source = englishStandIn ? "en" : language;
+        const edit = editedOf(hash2, source);
+        if (edit) edited[source] = edit;
+        else if (englishStandIn && (keys.has("edited") || keys.has("editedBy"))) edited.en = {};
+      }
+      const { references, ...item } = picked.get(hash2);
+      expanded[hash2] = {
+        hash: Number(hash2),
+        ...item,
+        ...Object.keys(edited).length ? { edited } : {},
+        ...references ? { references } : {},
+        descriptions
+      };
+    }
+    if (showcase !== void 0)
+      expanded[showcaseId] = {
+        hash: Number(showcaseId),
+        ...keys.has("name") ? { name: showcaseName } : {},
+        descriptions: Object.fromEntries(outputLanguages.map((language) => [language, showcase]))
+      };
+    return expanded;
+  };
+  const expandedOutputs = (perLanguage ? languages3.map((language) => [language]) : [languages3]).map(
+    (outputLanguages) => ({ languages: outputLanguages, expanded: expand(outputLanguages) })
+  );
+  if (notes.unchosen.size)
+    notices.push({ kind: "unchosen-symbol", symbols: [...notes.unchosen].sort() });
+  if (notes.retired.size)
+    notices.push({ kind: "retired-markup", classNames: [...notes.retired].sort() });
+  if (notes.tables) notices.push({ kind: "tables-dropped", count: notes.tables });
+  ran.push("transform");
+  const encoded = expandedOutputs.map((output2) => ({
+    ...output2,
+    file: encodeV2(output2.expanded, { shape, languages: output2.languages })
+  }));
+  ran.push("encode");
+  const outputs = encoded.map((output2) => {
+    validateV2(output2.file);
+    return { ...output2, bytes: encoder3.encode(JSON.stringify(output2.file)) };
+  });
+  ran.push("serialise");
+  const [first] = outputs;
+  return {
+    stages: compileStages,
+    ran,
+    legacy: false,
+    outputs,
+    expanded: first.expanded,
+    file: first.file,
+    bytes: first.bytes,
+    notices
+  };
+}
+function encodeV2(expanded, header) {
+  const descriptions = [];
+  const index = /* @__PURE__ */ new Map();
+  const perks = {};
+  for (const [hash2, item] of Object.entries(expanded)) {
+    const { descriptions: own2, ...keys } = item;
+    delete keys.hash;
+    const key = JSON.stringify(own2);
+    let description = index.get(key);
+    if (description === void 0) {
+      description = descriptions.push(own2) - 1;
+      index.set(key, description);
+    }
+    perks[hash2] = { ...keys, description };
+  }
+  return {
+    format: configurableFormatVersion,
+    shape: header.shape,
+    languages: [...header.languages],
+    descriptions,
+    perks
+  };
+}
+function validateV2(file2) {
+  if (file2.format !== configurableFormatVersion || !Array.isArray(file2.descriptions) || !file2.perks)
+    throw new Error("Not a format v2 file");
+  for (const [hash2, perk] of Object.entries(file2.perks)) {
+    if (!Number.isInteger(perk.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
+      throw new Error(`Perk ${hash2} points at missing description ${perk.description}`);
+    for (const target of perk.references ?? [])
+      if (!Object.hasOwn(file2.perks, String(target)))
+        throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
+  }
+}
+
+// packages/export/src/v2/styles.ts
+var keep = { mode: "keep" };
+var drop = { mode: "drop" };
+var replace = (text) => ({ mode: "replace", text });
+var wrap = (before, after) => ({ mode: "replace", before, after });
+var iconWords = {
+  kinetic: "[Kinetic]",
+  arc: "[Arc]",
+  solar: "[Solar]",
+  stasis: "[Stasis]",
+  void: "[Void]",
+  strand: "[Strand]",
+  prismatic: "[Prismatic]",
+  heavy: "[Heavy]",
+  primary: "[Primary]",
+  special: "[Special]",
+  barrier: "[Barrier]",
+  overload: "[Overload]",
+  unstoppable: "[Unstoppable]",
+  hunter: "[Hunter]",
+  titan: "[Titan]",
+  warlock: "[Warlock]"
+};
+var every = (rule) => Object.fromEntries(symbolIds.map((symbol2) => [symbol2, rule(symbol2)]));
+var markdown = {
+  symbols: every((symbol2) => {
+    if (Object.hasOwn(iconWords, symbol2))
+      return replace(iconWords[symbol2]);
+    if (symbol2 === "arrow") return replace("\u2192");
+    if (symbol2 === "bold") return wrap("**", "**");
+    if (symbol2 === "enhancedArrow") return replace("[enh]");
+    if (symbol2 === "elementText") return wrap("*", "*");
+    return drop;
+  }),
+  titles: { mode: "drop" },
+  links: { mode: "replace", pattern: ["[", "]", "(<", ">)"] },
+  elementTags: true,
+  spacer: "keep"
+};
+var styleShapes = {
+  structured: "lines",
+  markdown: "text",
+  plain: "text"
+};
+var styleFormats = {
+  structured: {
+    symbols: every(() => keep),
+    titles: { mode: "keep" },
+    links: { mode: "keep" },
+    elementTags: true,
+    spacer: "keep"
+  },
+  markdown,
+  plain: {
+    symbols: { ...every(() => drop), arrow: replace("\u2192") },
+    titles: { mode: "drop" },
+    links: { mode: "drop" },
+    elementTags: true,
+    spacer: "keep"
+  }
+};
+var defaultData = () => ({
+  categories: [],
+  sandboxPerks: [],
+  frameAliases: true,
+  languages: ["en"],
+  languageFiles: "combined",
+  keys: ["name", "edited"],
+  bungieIdentical: false
+});
+function newStyleFile(id, style, data = defaultData(), shape = styleShapes[style]) {
+  const format = structuredClone(styleFormats[style]);
+  if (shape === "text") {
+    for (const symbol2 of symbolIds)
+      if (format.symbols[symbol2]?.mode === "keep")
+        format.symbols[symbol2] = symbol2 === "arrow" ? replace("\u2192") : drop;
+    if (format.titles.mode === "keep") format.titles = { mode: "drop" };
+    if (format.links.mode === "keep") format.links = { mode: "drop" };
+  }
+  return {
+    id,
+    formatVersion: configurableFormatVersion,
+    preset: style,
+    shape,
+    data: structuredClone(data),
+    format
+  };
+}
+
+// packages/export/src/v2/project.ts
+var fileStatus = {
+  built: "current",
+  carried: "stale",
+  frozen: "frozen"
+};
+function projectIndex(config2, built, notices = []) {
+  const files = [];
+  const add = (file2, until) => {
+    for (const { path, languages: languages3 } of fileUrls(config2.id, file2)) {
+      const url2 = built[path];
+      if (!url2) continue;
+      files.push({
+        id: file2.id,
+        format: file2.formatVersion,
+        path,
+        // The served bytes decide: carried bytes keep the languages of their last build.
+        languages: url2.languages ?? languages3,
+        sha256: url2.sha256,
+        bytes: url2.bytes,
+        updatedAt: url2.lastUpdate,
+        status: fileStatus[url2.outcome],
+        ...until ? { updatesUntil: until } : {}
+      });
+    }
+  };
+  for (const file2 of config2.files) add(file2);
+  for (const entry of config2.retained ?? []) add(entry.snapshot, entry.until);
+  return { project: config2.id, name: config2.name, files, notices: [...notices] };
+}
+
+// packages/export/decoder/decode-v2.mjs
+function decodeV2(file2) {
+  const decoded = {};
+  for (const [hash2, perk] of Object.entries(file2.perks)) {
+    const { description, ...keys } = perk;
+    const descriptions = file2.descriptions[description];
+    if (descriptions === void 0)
+      throw new Error(`Perk ${hash2} points at missing description ${description}`);
+    decoded[hash2] = { hash: Number(hash2), ...keys, descriptions };
+  }
+  return decoded;
+}
+
+// packages/export/src/v2/markers.ts
+var typeOf = (value2) => value2 === null ? "null" : Array.isArray(value2) ? "array" : typeof value2;
+function markerSet(file2, tokens = []) {
+  const markers = /* @__PURE__ */ new Set();
+  const used = /* @__PURE__ */ new Set();
+  const wanted = [...new Set(tokens.filter((token) => token.length > 0))];
+  const configurable = isConfigurableOutput(file2);
+  const classKeys = configurable ? ["style", "icon", "element"] : ["classNames"];
+  const visit2 = (value2, path, parentKey) => {
+    markers.add(`${path}:${typeOf(value2)}`);
+    if (typeof value2 === "string") {
+      for (const token of wanted) if (!used.has(token) && value2.includes(token)) used.add(token);
+      if (classKeys.includes(parentKey)) markers.add(`class ${path}=${value2}`);
+      return;
+    }
+    if (Array.isArray(value2)) {
+      for (const item of value2) visit2(item, `${path}[]`, parentKey);
+      return;
+    }
+    if (value2 && typeof value2 === "object") {
+      const wildcard = isDataKeyed(path, configurable);
+      for (const [key, child] of Object.entries(value2))
+        visit2(child, `${path}.${wildcard ? "*" : key}`, key);
+    }
+  };
+  visit2(file2, "$", "");
+  for (const token of used) markers.add(`token ${JSON.stringify(token)}`);
+  return [...markers].sort();
+}
+var isConfigurableOutput = (file2) => !!file2 && typeof file2 === "object" && "descriptions" in file2 && "perks" in file2;
+function isDataKeyed(path, configurable) {
+  if (configurable)
+    return path === "$.perks" || path === "$.descriptions[]" || path === "$.perks.*.edited";
+  return path === "$" || path === "$.*.descriptions";
+}
+function markerChange(baseline, current) {
+  const before = new Set(baseline);
+  const after = new Set(current);
+  const added = current.filter((marker2) => !before.has(marker2));
+  const removed = baseline.filter((marker2) => !after.has(marker2));
+  return added.length || removed.length ? { added, removed } : void 0;
+}
+function outputTokens(file2) {
+  if (isLegacyFile(file2)) {
+    const settings = converterSettings[file2.preset];
+    const options = settings?.toStringConverterOptions;
+    return [
+      ...Object.values(options?.classNames ?? {}).flatMap((pair2) => pair2 ?? []),
+      ...options?.title ?? [],
+      ...options?.link ?? [],
+      ...settings?.enhancedArrowReplacement ? [settings.enhancedArrowReplacement] : []
+    ];
+  }
+  const { symbols, titles, links, pvpBrackets } = file2.format;
+  return [
+    ...Object.values(symbols).flatMap((rule) => {
+      if (rule?.mode !== "replace") return [];
+      const { text, before, after, legacySplit } = rule;
+      if (text === void 0) return [before ?? "", after ?? ""];
+      return legacySplit === void 0 ? [text] : [text.slice(0, legacySplit), text.slice(legacySplit)];
+    }),
+    ...Object.values(pvpBrackets ?? {}).filter((token) => token !== void 0),
+    ...titles.mode === "inline" ? titles.pattern : [],
+    ...links.mode === "replace" ? links.pattern : []
+  ];
+}
 
 // packages/export/src/provesInPlace.ts
 function readerInputs(input2) {
@@ -26918,12 +27165,14 @@ export {
   buildAllLegacy,
   buildLegacy,
   bungieIdentical,
+  categoryAvailability,
   compile2 as compile,
   compileStages,
   configLimits,
   configSchemaVersion,
   configurableFormatVersion,
   currentFileFormatVersion,
+  currentStyle,
   decodeV2 as decodeV1,
   decodeV2,
   defaultData,
@@ -26933,8 +27182,10 @@ export {
   filePath,
   fileStatus,
   fileUrls,
+  glyphSymbols,
   iconSymbols,
   idPattern,
+  isGlyphSymbol,
   isLegacyFile,
   isPerLanguage,
   isValidId,
