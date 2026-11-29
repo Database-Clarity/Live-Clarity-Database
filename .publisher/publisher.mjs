@@ -27280,6 +27280,20 @@ async function publishableHash(tooltip, aliases = {}) {
   const digest6 = await globalThis.crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest6), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
+async function legacyPublishableHash(tooltip) {
+  const parsed = tooltipSchema.parse(tooltip);
+  const bytes = new TextEncoder().encode(
+    stableStringify({
+      text: Object.fromEntries(
+        Object.entries(parsed.text).map(([language, value2]) => [language, value2.text])
+      ),
+      associated: parsed.associated,
+      custom: parsed.custom
+    })
+  );
+  const digest6 = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest6), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
 
 // packages/core/src/index.ts
 init_publishRequest();
@@ -36973,9 +36987,7 @@ var NamedPartRefusal = class extends ConsumerOutputRejected {
   outcomes;
 };
 var sha2565 = (text) => createHash7("sha256").update(text).digest("hex");
-function uploadStampHashes(entries, pushed, neutral) {
-  return entries.filter(({ hash: hash2, digest: digest6 }) => !neutral?.has(hash2) && pushed[hash2] !== digest6).map(({ hash: hash2 }) => hash2);
-}
+var aliasUploadStampCapability = "aliasUploadStampV1";
 var removalMarker = (hash2) => sha2565(inactiveRemovalInput(hash2));
 var Publisher = class _Publisher {
   constructor(git, options, translationWork) {
@@ -36995,6 +37007,62 @@ var Publisher = class _Publisher {
   }
   read(tree, path) {
     return tree[path] ? JSON.parse(this.git.blob(tree[path])) : void 0;
+  }
+  /** The stamp decision is shared by inspection, publication, and frozen receipt verification. */
+  async uploadStampHashes(tree, entries, documents, baseline, exported, neutral) {
+    const pushed = pushedSchema.parse(this.read(tree, "live/pushed.json"));
+    const changed = entries.filter(
+      ({ hash: hash2, digest: digest6 }) => !neutral?.has(hash2) && pushed[hash2] !== digest6
+    );
+    const pin = this.read(tree, ".publisher/PIN");
+    if (!Array.isArray(pin?.capabilities) || !pin.capabilities.includes(aliasUploadStampCapability))
+      return changed.map(({ hash: hash2 }) => hash2);
+    const byHash = new Map(documents.map((tooltip) => [tooltip.hash, tooltip]));
+    let liveAliases;
+    const aliasOnly = async (hash2, digest6) => {
+      const marker2 = pushed[hash2];
+      const before = baseline.perks[hash2];
+      const after = exported[hash2];
+      if (!marker2 || !before || !("editor" in before) || !after || !("editor" in after) || digest6 === removalMarker(hash2))
+        return false;
+      const document = byHash.get(hash2);
+      const input2 = publishableHashInput(document);
+      const bare = sha2565(input2);
+      if (marker2 !== bare) {
+        try {
+          if (marker2 === sha2565(
+            publishableHashInput(document, liveAliases ??= liveTranslationAliases(baseline))
+          ))
+            return true;
+        } catch {
+          liveAliases = {};
+        }
+      }
+      if (digest6 === bare) return false;
+      const path = `live/tooltips/${hash2}.json`;
+      let snapshot;
+      try {
+        if (tree[path]) {
+          snapshot = tooltipSchema.parse(this.read(tree, path));
+          if (snapshot.hash !== hash2 || publishableHashInput(snapshot) !== input2) return false;
+        }
+      } catch {
+        return false;
+      }
+      if (snapshot && marker2 === bare) return true;
+      const main2 = (editor) => Object.fromEntries(
+        Object.entries(editor).map(([lang, { main: main3, englishFallback }]) => [
+          lang,
+          [markupFingerprintText(main3), !!englishFallback]
+        ])
+      );
+      return stableStringify(main2(before.editor)) === stableStringify(main2(after.editor)) && (marker2 === bare || !!snapshot && marker2 === await legacyPublishableHash(snapshot));
+    };
+    const stamps = [];
+    for (const { hash: hash2, digest: digest6 } of changed) {
+      if (!await aliasOnly(hash2, digest6)) stamps.push(hash2);
+    }
+    return stamps;
   }
   writeBlob(bytes) {
     return this.git.writeBlob(bytes);
@@ -38111,7 +38179,16 @@ var Publisher = class _Publisher {
         );
       }
       const output2 = this.publicationOutput(inPlace, exported);
-      if (stableStringify(output2.exported) !== stableStringify(receipt.exported) || stableStringify(output2.inPlace) !== stableStringify(receipt.inPlace) || stableStringify(uploadStampHashes(receipt.entries, pushed, neutral)) !== stableStringify(receipt.changed))
+      if (stableStringify(output2.exported) !== stableStringify(receipt.exported) || stableStringify(output2.inPlace) !== stableStringify(receipt.inPlace) || stableStringify(
+        await verifier.uploadStampHashes(
+          frozen,
+          receipt.entries,
+          documents,
+          inPlace.baseline,
+          output2.exported,
+          neutral
+        )
+      ) !== stableStringify(receipt.changed))
         throw new Error("Publication receipt export or upload markers differ from its snapshots");
       return inPlace;
     } catch (error62) {
@@ -38910,7 +38987,6 @@ var Publisher = class _Publisher {
             );
             return;
           }
-          const pushed = pushedSchema.parse(this.read(tree, "live/pushed.json"));
           const r2 = {
             opId,
             requestBlob: blob,
@@ -38923,7 +38999,14 @@ var Publisher = class _Publisher {
             outcome: "published",
             entries,
             exported: checked.exported,
-            changed: uploadStampHashes(entries, pushed, neutral),
+            changed: await this.uploadStampHashes(
+              tree,
+              entries,
+              tooltips,
+              inPlace.baseline,
+              checked.exported,
+              neutral
+            ),
             requester: push.requester,
             intentDigest: push.intentDigest,
             inPlace: checked.inPlace,
@@ -39317,7 +39400,13 @@ var Publisher = class _Publisher {
       entries,
       now: checked.now,
       exported: checked.exported,
-      changed: uploadStampHashes(entries, pushed),
+      changed: await this.uploadStampHashes(
+        tree,
+        entries,
+        tooltips,
+        inPlace.baseline,
+        checked.exported
+      ),
       inPlace: checked.inPlace
     };
   }
