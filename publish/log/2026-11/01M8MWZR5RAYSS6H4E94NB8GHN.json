@@ -1,0 +1,30 @@
+{
+  "request": {
+    "payload": "{\"createdAt\":\"2026-11-30T00:17:00.788Z\",\"dataBranch\":\"editor-data\",\"expected\":{\"122204356\":\"c012c26c51f02e183aa3c421f9e5e83b85f7cd0d3b997518fb134b6431aabd40\",\"1497627200\":\"2949f4ad2519053eb17f9b1ed3635c2749b6a823bcee4a71c58aaad4c9680dab\",\"1791833453\":\"01e889aa014521f993921d607d21eeb3561d3bd19c666db8a2d186f52e5b53e4\",\"2978966579\":\"729fb5c4212a81a6be46ee44e8ffd20c1f05fbcdb779062178b365ba8726f81f\",\"3018257738\":\"e036d824d6e8d562d336ad1c9786d252b503fa53bbdf3d1a20ac693b355de085\",\"31057037\":\"b6fa47c1b0db9287a8bee4a51272630749b9324c51287af3b9029492a568ca54\",\"3252937884\":\"fd0421c4d74cf6762cad18fea8b09a7679067ae55c3351dcf1e739fa0178ad80\",\"3425386926\":\"4d6e412675b5303fd109d3cf8fe24e3df23d5273b805b174530ff605f9447a3e\",\"3551326236\":\"6c360a6ab901dcb63754e025ecf97849d49acaf6b9cd2fb3524e593fff10bfee\",\"3673922083\":\"c8e42b6c4c7df7ef64c72ac67cdce47aa78a16017c4cf531aa026635d48bf23b\",\"3764420437\":\"bd675c084d479e9c5387187d88daf551cfec563162f1c5b902a38b3c82337726\",\"469285294\":\"bff3a9a8833c5c7ccb19139e2f4896009e91ca6e36faa1b4671d95951fcd922b\",\"555281244\":\"4574c7332aa424d8b25e37f4bc853ff5d76e50596897f73461a0e24c663c210c\",\"843406310\":\"227b1c7d848de51e14a463bbbd2439cec486ceb5ea421b8e0836aefb13706935\"},\"hashes\":[3673922083,3252937884,3764420437,2978966579,555281244,3425386926,469285294,122204356,3551326236,3018257738,843406310,31057037,1497627200,1791833453],\"impact\":\"inspect\",\"intentDigest\":\"e2e58c259978cb4f7d08233f124657560867de1c9135ae6666b71d7e8ddb92e2\",\"kind\":\"push\",\"liveBranch\":\"converter-v2-test\",\"opId\":\"01M8MWZR5RAYSS6H4E94NB8GHN\",\"repo\":\"Database-Clarity/Live-Clarity-Database\",\"requester\":{\"id\":117818418,\"login\":\"StardustD2\"},\"selection\":\"whole\"}",
+    "sig": "YvMAVlRaSdWQCIcuen8Bm2OnVuhgAZPXpJrKJJCqT4myRZHt/LFrVu4B1ZquecB/8AUr3dVkWOPt4nMOjwclCw=="
+  },
+  "intentDigest": "e2e58c259978cb4f7d08233f124657560867de1c9135ae6666b71d7e8ddb92e2",
+  "candidateCommit": null,
+  "result": {
+    "status": "rejected",
+    "error": "ConsumerOutputRejected: Carrion Munitions (base) and Carrion Munitions (enhanced) must publish together.",
+    "enhancedPairRefusal": true,
+    "held": [
+      {
+        "hash": 3018257738,
+        "code": "refused",
+        "reason": "Carrion Munitions (base) and Carrion Munitions (enhanced) must publish together."
+      }
+    ]
+  },
+  "liveCommit": null,
+  "recordCommit": null,
+  "pins": {
+    "publisherSha": "8e12ba34d8b5db7e884c55905dccf7d01d1c180d",
+    "generatorSha": "3779235e24ad326594c44ece7258dc84a0b3fdeb"
+  },
+  "runUrl": "https://github.com/Database-Clarity/Live-Clarity-Database/actions/workflows/pipeline.yml",
+  "times": {
+    "now": 1795997858397
+  }
+}
