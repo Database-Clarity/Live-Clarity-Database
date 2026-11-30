@@ -20879,7 +20879,7 @@ function hasTooltipText(tooltip) {
 function isTextlessDescription(tooltip) {
   return tooltip.hash > 3 && !hasTooltipText(tooltip);
 }
-var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, permissionsSchema, pushedSchema;
+var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, worklistRolesSchema, permissionsSchema, pushedSchema;
 var init_schemas3 = __esm({
   "packages/core/src/schemas.ts"() {
     "use strict";
@@ -20954,6 +20954,7 @@ var init_schemas3 = __esm({
             message: "Number maps belong only to tooltip English."
           });
     });
+    worklistRolesSchema = external_exports.array(external_exports.enum(["editor", "trial", "translator"])).refine((roles) => new Set(roles).size === roles.length, "Duplicate role");
     permissionsSchema = external_exports.object({
       users: external_exports.record(
         external_exports.string().regex(/^[1-9]\d*$/),
@@ -20983,7 +20984,20 @@ var init_schemas3 = __esm({
           login: external_exports.string().min(1).max(39),
           projects: external_exports.array(external_exports.string().regex(/^[a-z][a-z0-9-]{1,31}$/)).min(1).max(40).refine((list) => new Set(list).size === list.length, "Duplicate project")
         }).strict()
-      ).optional()
+      ).optional(),
+      /**
+       * Built-in worklist visibility (PRODUCT "Custom worklists", "Team page design"): the roles
+       * besides maintainers that see each shared built-in worklist. Maintainers always see every
+       * one, so they are never listed. Optional and additive: a file without it, or without a key,
+       * uses `defaultWorklistRoles`. "Trial editor changes" is fixed (maintainers and editors).
+       */
+      worklists: external_exports.object({
+        drafts: worklistRolesSchema.optional(),
+        parity: worklistRolesSchema.refine(
+          (roles) => !roles.includes("translator"),
+          "Translators cannot see Compendium parity"
+        ).optional()
+      }).strict().optional()
     }).strict();
     pushedSchema = external_exports.record(
       external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
