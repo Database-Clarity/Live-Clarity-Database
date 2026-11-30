@@ -20520,9 +20520,59 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/categoryKeys.ts
+var renamedCategoryKeys, current, historical, currentCategoryKey, historicalCategoryKey, isHistoryOnlyCategory;
+var init_categoryKeys = __esm({
+  "packages/core/src/categoryKeys.ts"() {
+    "use strict";
+    renamedCategoryKeys = {
+      "weapon-trait-enhanced": "enhanced-weapon-trait",
+      "weapon-trait-exotic": "exotic-weapon-trait",
+      "weapon-trait-enhanced-exotic": "enhanced-exotic-weapon-perk",
+      "weapon-trait-origin": "origin-trait",
+      "weapon-trait-origin-enhanced": "enhanced-origin-trait",
+      "weapon-trait-origin-exotic": "exotic-origin-trait",
+      "weapon-trait-origin-enhanced-exotic": "enhanced-exotic-origin-trait",
+      "weapon-frame-enhanced": "enhanced-frame",
+      "weapon-frame-exotic": "exotic-frame",
+      "weapon-frame-enhanced-exotic": "enhanced-exotic-frame",
+      "weapon-catalyst-exotic": "exotic-catalyst",
+      "weapon-mod-enhanced": "enhanced-weapon-mod",
+      "weapon-mod-enhanced-exotic": "enhanced-exotic-weapon-mod",
+      "weapon-perk": "weapon-part",
+      "weapon-perk-enhanced": "enhanced-weapon-part",
+      "weapon-perk-exotic": "exotic-weapon-part",
+      "weapon-perk-enhanced-exotic": "enhanced-exotic-weapon-part",
+      "weapon-attachment": "stat-only-part",
+      "attachment-effect": "part-with-effects",
+      "armor-trait-exotic": "exotic-armor",
+      "armor-trait-exotic-class-item": "exotic-class-item",
+      "armor-mod-general": "armor-mod",
+      "armor-mod-stat": "stat-only-armor-mod",
+      "armor-mod-combat": "combat-mod",
+      "armor-mod-activity": "activity-mod",
+      "armor-mod-seasonal": "artifact-perk",
+      "subclass-fragment": "fragment",
+      "subclass-aspect": "aspect",
+      "subclass-super": "super",
+      "subclass-grenade": "grenade-ability",
+      "subclass-melee": "melee-ability",
+      "subclass-class": "class-ability",
+      "subclass-movement": "movement-ability",
+      verbs: "keyword"
+    };
+    current = new Map(Object.entries(renamedCategoryKeys));
+    historical = new Map([...current].map(([before, after]) => [after, before]));
+    currentCategoryKey = (id) => current.get(id) ?? id;
+    historicalCategoryKey = (id) => historical.get(id) ?? id;
+    isHistoryOnlyCategory = (id) => currentCategoryKey(id) === "combat-mod";
+  }
+});
+
 // packages/core/src/markup/baseEnhanced.ts
 function isEnhancedOriginCategory(categoryId) {
-  return categoryId === "weapon-trait-origin-enhanced" || categoryId === "weapon-trait-origin-enhanced-exotic";
+  const id = historicalCategoryKey(categoryId ?? "");
+  return id === "weapon-trait-origin-enhanced" || id === "weapon-trait-origin-enhanced-exotic";
 }
 function markupTypeFor(type, isEnhancedOrigin) {
   return isEnhancedOrigin ? enhancedMarkupType : type;
@@ -20583,6 +20633,7 @@ var enhancedMarkupType, baseEnhancedMessage, baseEnhancedPublishMessage, unfinis
 var init_baseEnhanced = __esm({
   "packages/core/src/markup/baseEnhanced.ts"() {
     "use strict";
+    init_categoryKeys();
     enhancedMarkupType = "Weapon Trait Enhanced";
     baseEnhancedMessage = "Use {{base}{enhanced}} with two nonempty inline arms on one line; pairs cannot nest.";
     baseEnhancedPublishMessage = "Base/enhanced markup needs the new converter; it can be pushed after cut-over";
@@ -20753,6 +20804,74 @@ var init_types = __esm({
   }
 });
 
+// packages/core/src/aliases.ts
+function resolveAlias(hash2, aliases) {
+  const seen = /* @__PURE__ */ new Set();
+  while (aliases[hash2]) {
+    if (seen.has(hash2)) throw new Error(`Cyclic tooltip alias at ${hash2}`);
+    seen.add(hash2);
+    hash2 = aliases[hash2].to;
+  }
+  return hash2;
+}
+function incomingAliases(hash2, aliases) {
+  let index = incomingIndexes.get(aliases);
+  if (!index) {
+    index = /* @__PURE__ */ new Map();
+    for (const [alias, { kind: kind2 }] of Object.entries(aliases)) {
+      const target = resolveAlias(Number(alias), aliases);
+      const list = index.get(target);
+      if (list) list.push([Number(alias), kind2]);
+      else index.set(target, [[Number(alias), kind2]]);
+    }
+    for (const list of index.values()) list.sort((x, y) => x[0] - y[0]);
+    incomingIndexes.set(aliases, index);
+  }
+  return index.get(hash2) ?? [];
+}
+var aliasesSchema, incomingIndexes;
+var init_aliases = __esm({
+  "packages/core/src/aliases.ts"() {
+    "use strict";
+    init_zod();
+    init_legacy();
+    aliasesSchema = external_exports.record(
+      external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
+      external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
+    );
+    incomingIndexes = /* @__PURE__ */ new WeakMap();
+  }
+});
+
+// packages/core/src/associations.ts
+function projectAssociations(associated, aliases = {}) {
+  const seen = /* @__PURE__ */ new Set();
+  const projected = [];
+  for (const entry of associated) {
+    const hash2 = resolveAlias(entry.hash, aliases);
+    if (seen.has(hash2)) continue;
+    seen.add(hash2);
+    projected.push({ hash: hash2, kind: entry.kind });
+  }
+  return projected.some(({ kind: kind2 }) => kind2 === "key-context") ? projected : projected.map(associationHash);
+}
+var associationKindSchema, associationEntrySchema, associationSchema, associationHash;
+var init_associations = __esm({
+  "packages/core/src/associations.ts"() {
+    "use strict";
+    init_zod();
+    init_aliases();
+    init_legacy();
+    associationKindSchema = external_exports.enum(["key-context", "related"]);
+    associationEntrySchema = external_exports.object({ hash: hashSchema, kind: associationKindSchema.default("related") }).strict();
+    associationSchema = external_exports.union([
+      associationEntrySchema,
+      hashSchema.transform((hash2) => ({ hash: hash2, kind: "related" }))
+    ]);
+    associationHash = (entry) => typeof entry === "number" ? entry : entry.hash;
+  }
+});
+
 // packages/core/src/schemas.ts
 function hasTooltipText(tooltip) {
   return Object.values(tooltip.text).some((entry) => entry?.text.trim());
@@ -20768,6 +20887,7 @@ var init_schemas3 = __esm({
     init_legacy();
     init_languages();
     init_types();
+    init_associations();
     timestampSchema = external_exports.string().datetime({ offset: true });
     numberId = external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER);
     numberMapSchema = external_exports.object({
@@ -20804,7 +20924,10 @@ var init_schemas3 = __esm({
       hash: hashSchema,
       custom: external_exports.object({ name: external_exports.string(), categoryId: external_exports.string() }).strict().optional(),
       text: external_exports.partialRecord(langSchema, langTextSchema),
-      associated: external_exports.array(hashSchema).refine((values) => new Set(values).size === values.length, "Associations must be unique"),
+      associated: external_exports.array(associationSchema).refine(
+        (values) => new Set(values.map(({ hash: hash2 }) => hash2)).size === values.length,
+        "Associations must be unique"
+      ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
         description: external_exports.string(),
@@ -20885,6 +21008,7 @@ function stableStringify(value2) {
 var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
+    init_associations();
     init_schemas3();
   }
 });
@@ -23270,8 +23394,10 @@ var init_carry = __esm({
 });
 
 // packages/core/src/merge3.ts
-function merge3(base, head, next) {
-  for (const value2 of [base, head, next]) tooltipSchema.parse(value2);
+function merge3(baseInput, headInput, nextInput) {
+  const base = tooltipSchema.parse(baseInput);
+  const head = tooltipSchema.parse(headInput);
+  const next = tooltipSchema.parse(nextInput);
   if (base.hash !== head.hash || base.hash !== next.hash) {
     throw new Error("Cannot merge different tooltip hashes");
   }
@@ -23327,19 +23453,32 @@ function merge3(base, head, next) {
     );
     if (value2 !== void 0) text[language] = value2;
   }
-  const original = new Set(base.associated);
-  const theirs = new Set(head.associated);
-  const mine = new Set(next.associated);
-  const members3 = new Set(
-    [...original, ...theirs, ...mine].filter(
-      (hash2) => original.has(hash2) ? theirs.has(hash2) && mine.has(hash2) : theirs.has(hash2) || mine.has(hash2)
-    )
-  );
+  const original = new Map(base.associated.map(({ hash: hash2, kind: kind2 }) => [hash2, kind2]));
+  const theirs = new Map(head.associated.map(({ hash: hash2, kind: kind2 }) => [hash2, kind2]));
+  const mine = new Map(next.associated.map(({ hash: hash2, kind: kind2 }) => [hash2, kind2]));
   const sameOrder = (a, b) => a.length === b.length && a.every((hash2, index) => hash2 === b[index]);
-  const associated = sameOrder(head.associated, base.associated) ? next.associated.filter((hash2) => members3.has(hash2)) : sameOrder(next.associated, base.associated) ? head.associated.filter((hash2) => members3.has(hash2)) : [
-    ...next.associated.filter((hash2) => members3.has(hash2)),
-    ...head.associated.filter((hash2) => members3.has(hash2) && !mine.has(hash2))
-  ];
+  const baseOrder = [...original.keys()];
+  const headOrder = [...theirs.keys()];
+  const nextOrder = [...mine.keys()];
+  const order = sameOrder(headOrder, baseOrder) ? nextOrder : sameOrder(nextOrder, baseOrder) ? headOrder : [...nextOrder, ...headOrder.filter((hash2) => !mine.has(hash2))];
+  const associated = [];
+  let associationClash = false;
+  for (const hash2 of /* @__PURE__ */ new Set([...order, ...baseOrder])) {
+    const baseKind = original.get(hash2);
+    const headKind = theirs.get(hash2);
+    const nextKind = mine.get(hash2);
+    const kind2 = headKind === baseKind ? nextKind : headKind;
+    if (headKind !== baseKind && nextKind !== baseKind && headKind !== nextKind)
+      associationClash = true;
+    if (kind2 !== void 0) associated.push({ hash: hash2, kind: kind2 });
+  }
+  if (associationClash)
+    conflicts.push({
+      field: "associated",
+      base: base.associated,
+      head: head.associated,
+      next: next.associated
+    });
   if (conflicts.length) return { ok: false, conflicts };
   return { ok: true, merged: tooltipSchema.parse({ ...merged, text, associated }) };
 }
@@ -23394,19 +23533,19 @@ function reconcileScheduledNumbers(base, source2, proposed, tooltip) {
   if (numbers) en.numbers = numbers;
   return { ok: true, tooltip: { ...tooltip, text: { ...tooltip.text, en } } };
 }
-function mergeChanged(base, current, proposed, changed, choices = {}, identityBase = base) {
-  let from = current;
-  let to = current;
+function mergeChanged(base, current2, proposed, changed, choices = {}, identityBase = base) {
+  let from = current2;
+  let to = current2;
   for (const field of changed) {
     const choice = choices[field] ?? (isTranslationField(field) ? "upcoming" : void 0);
     if (choice === "current") continue;
-    if (choice === void 0 && !sameFieldValue(field, fieldValue(base, field), fieldValue(current, field)))
+    if (choice === void 0 && !sameFieldValue(field, fieldValue(base, field), fieldValue(current2, field)))
       from = withField(from, base, field);
     to = withField(to, proposed, field);
   }
-  const result = merge3(from, current, to);
+  const result = merge3(from, current2, to);
   if (!result.ok) return result;
-  const transfer = reconcileScheduledNumbers(identityBase, current, proposed, result.merged);
+  const transfer = reconcileScheduledNumbers(identityBase, current2, proposed, result.merged);
   if (!transfer.ok)
     return {
       ok: false,
@@ -23414,7 +23553,7 @@ function mergeChanged(base, current, proposed, changed, choices = {}, identityBa
       conflicts: [{ field: "text.en", base: void 0, head: void 0, next: transfer.reason }]
     };
   result.merged = transfer.tooltip;
-  const issues = validateNumberTooltip(result.merged, current);
+  const issues = validateNumberTooltip(result.merged, current2);
   if (issues.length)
     return {
       ok: false,
@@ -23428,11 +23567,11 @@ function mergeChanged(base, current, proposed, changed, choices = {}, identityBa
     };
   return result;
 }
-function activate({ base, current, proposed }) {
+function activate({ base, current: current2, proposed }) {
   const changed = changedFields(base, proposed);
-  if (base === null !== (current === null)) return { ok: false, fields: [existsField], changed };
+  if (base === null !== (current2 === null)) return { ok: false, fields: [existsField], changed };
   const empty2 = { hash: proposed.hash, text: {}, associated: [] };
-  const result = mergeChanged(base ?? empty2, current ?? empty2, proposed, changed);
+  const result = mergeChanged(base ?? empty2, current2 ?? empty2, proposed, changed);
   if (!result.ok)
     return {
       ok: false,
@@ -23443,13 +23582,13 @@ function activate({ base, current, proposed }) {
   return {
     ok: true,
     tooltip: boundTranslationSources(result.merged),
-    created: current === null,
+    created: current2 === null,
     changed
   };
 }
 function resolveActivation({
   base,
-  current,
+  current: current2,
   proposed,
   choices
 }) {
@@ -23461,7 +23600,7 @@ function resolveActivation({
   for (const [field, choice] of Object.entries(choices))
     if (choice !== "upcoming" && choice !== "current")
       throw new Error(`Invalid choice for ${field}`);
-  if (base !== null && current === null) {
+  if (base !== null && current2 === null) {
     const choice = choices[existsField];
     if (!choice) return { ok: false, missing: [existsField] };
     if (choice === "current") return { ok: true, tooltip: null };
@@ -23475,7 +23614,7 @@ function resolveActivation({
   }
   if (choices[existsField]) throw new Error("No existence choice applies here");
   const from = base ?? { hash: proposed.hash, text: {}, associated: [] };
-  const result = mergeChanged(from, current ?? from, proposed, changed, choices);
+  const result = mergeChanged(from, current2 ?? from, proposed, changed, choices);
   if (!result.ok)
     return {
       ok: false,
@@ -23849,12 +23988,16 @@ function approvalInput(members3) {
     if (member.proposed.hash !== member.hash || member.base && member.base.hash !== member.hash)
       throw new Error(`Member ${member.hash} carries another hash`);
   }
+  const digestTooltip = (tooltip) => ({
+    ...tooltip,
+    associated: projectAssociations(tooltip.associated)
+  });
   return stableStringify({
     v: 1,
     members: sorted.map((member) => ({
       hash: member.hash,
-      base: member.base,
-      proposed: approvedProposal(member)
+      base: member.base && digestTooltip(member.base),
+      proposed: digestTooltip(approvedProposal(member))
     }))
   });
 }
@@ -23894,6 +24037,7 @@ var init_digest = __esm({
   "packages/core/src/schedule/digest.ts"() {
     "use strict";
     init_zod();
+    init_associations();
     init_contentHash();
     init_legacy();
     init_publishRequest();
@@ -23927,10 +24071,10 @@ var init_digest = __esm({
 function isContentChange(before, after) {
   return approvalInput(before) !== approvalInput(after);
 }
-function nextRevisions(current, contentChanged) {
+function nextRevisions(current2, contentChanged) {
   return {
-    revision: current.revision + 1,
-    contentRevision: current.contentRevision + (contentChanged ? 1 : 0)
+    revision: current2.revision + 1,
+    contentRevision: current2.contentRevision + (contentChanged ? 1 : 0)
   };
 }
 var initialRevisions;
@@ -23949,15 +24093,18 @@ function mergeAssociations(base, onto, proposed) {
     text: {},
     associated: tooltip.associated
   });
-  const result = merge3(only(base), only(onto), only(proposed));
-  if (!result.ok) throw new Error("Association merge cannot conflict");
-  return result.merged.associated;
+  return merge3(only(base), only(onto), only(proposed));
 }
 function compose(input2, boundSources = true) {
-  for (const tooltip of [input2.base, input2.proposed, input2.snapshot])
-    if (tooltip && tooltipSchema.parse(tooltip).hash !== input2.hash)
-      throw new Error(`Tooltip does not belong to member ${input2.hash}`);
-  return composeParsed(input2, boundSources);
+  return composeParsed(
+    {
+      ...input2,
+      base: input2.base && tooltipSchema.parse(input2.base),
+      proposed: tooltipSchema.parse(input2.proposed),
+      snapshot: input2.snapshot && tooltipSchema.parse(input2.snapshot)
+    },
+    boundSources
+  );
 }
 function composeParsed(input2, boundSources = true) {
   const { hash: hash2, base, proposed, pushed } = input2;
@@ -23970,8 +24117,17 @@ function composeParsed(input2, boundSources = true) {
   let unpublished = [];
   if (snapshot) {
     tooltip = snapshot;
-    for (const field of changed)
-      tooltip = field === "associated" && base ? { ...tooltip, associated: mergeAssociations(base, snapshot, proposed) } : withField(tooltip, proposed, field);
+    for (const field of changed) {
+      if (field === "associated" && base) {
+        const result = mergeAssociations(base, snapshot, proposed);
+        if (!result.ok)
+          return {
+            status: "stale",
+            reason: `Tooltip ${hash2} has conflicting association edits. Rebase the batch.`
+          };
+        tooltip = { ...tooltip, associated: result.merged.associated };
+      } else tooltip = withField(tooltip, proposed, field);
+    }
     unpublished = changed.filter(
       (field) => !(field === "associated" && base) && !sameFieldValue(
         field,
@@ -25243,89 +25399,29 @@ var getAliasOutput = (settings, stub) => {
   return stub.aliasKind === "frame" || stub.aliasKind === "name" ? "copy" : "skip";
 };
 
-// packages/export/src/converter/converterFunctions/validateReferences.ts
-var validateReferences = (database) => {
-  for (const hash2 of [1, 2, 3]) {
-    const perk = database[hash2];
-    if (!perk || isAliasStub(perk)) throw new Error(`Missing canonical reserved global ${hash2}`);
-  }
-  for (const [hash2, perk] of Object.entries(database)) {
-    if (isAliasStub(perk)) {
-      const target = database[perk.aliasOf];
-      if (!target || isAliasStub(target)) {
-        throw new Error(`Invalid alias ${hash2} -> ${perk.aliasOf}: target must be an existing canonical perk`);
-      }
-      continue;
-    }
-    for (const associated of perk.associated || []) {
-      const target = database[associated];
-      if (!target || isAliasStub(target) || associated === perk.hash) {
-        throw new Error(`Invalid association ${hash2} -> ${associated}: target must be another existing canonical perk`);
-      }
-    }
-  }
-};
-var validateOutputReferences = (database) => {
-  for (const [hash2, perk] of Object.entries(database)) {
-    const targets = "aliasOf" in perk ? [perk.aliasOf] : perk.associated || [];
-    for (const targetHash of targets) {
-      const target = database[targetHash];
-      if (!target || "aliasOf" in target || !target.descriptions) {
-        throw new Error(`Invalid output reference ${hash2} -> ${targetHash}: canonical target was filtered out`);
-      }
-    }
-  }
-};
-
 // packages/core/src/index.ts
 init_languages();
 init_legacy();
 init_schemas3();
+init_associations();
 init_contentHash();
 
-// packages/core/src/aliases.ts
-init_zod();
-init_legacy();
-var aliasesSchema = external_exports.record(
-  external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
-  external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
-);
-function resolveAlias(hash2, aliases) {
-  const seen = /* @__PURE__ */ new Set();
-  while (aliases[hash2]) {
-    if (seen.has(hash2)) throw new Error(`Cyclic tooltip alias at ${hash2}`);
-    seen.add(hash2);
-    hash2 = aliases[hash2].to;
-  }
-  return hash2;
-}
-var incomingIndexes = /* @__PURE__ */ new WeakMap();
-function incomingAliases(hash2, aliases) {
-  let index = incomingIndexes.get(aliases);
-  if (!index) {
-    index = /* @__PURE__ */ new Map();
-    for (const [alias, { kind: kind2 }] of Object.entries(aliases)) {
-      const target = resolveAlias(Number(alias), aliases);
-      const list = index.get(target);
-      if (list) list.push([Number(alias), kind2]);
-      else index.set(target, [[Number(alias), kind2]]);
-    }
-    for (const list of index.values()) list.sort((x, y) => x[0] - y[0]);
-    incomingIndexes.set(aliases, index);
-  }
-  return index.get(hash2) ?? [];
-}
-
 // packages/core/src/publishableHash.ts
+init_aliases();
+init_associations();
 init_contentHash();
 
 // packages/core/src/exportLegacy.ts
 init_baseEnhanced();
+init_categoryKeys();
 init_braces();
 init_languages();
 init_schemas3();
+init_aliases();
+init_associations();
 
 // packages/core/src/validation/index.ts
+init_aliases();
 init_languages();
 
 // packages/core/src/markup/index.ts
@@ -25717,12 +25813,12 @@ var markupSnippets = [
   },
   {
     id: "icon-word",
-    label: "Element icon and word",
-    group: "Icons",
+    label: "Element symbol and word",
+    group: "Symbols",
     template: "<{{1:solar}} {{2:Solar}} />",
     keywords: "element icon word arc solar void stasis strand prismatic kinetic",
     usage: /<(?:kinetic|arc|solar|void|stasis|strand|prismatic) /,
-    about: "An element icon with text tagged in its element.",
+    about: "An element symbol with text tagged in its element.",
     help: { example: "Applies <arc Jolt />." }
   },
   {
@@ -27105,8 +27201,8 @@ function mergeLivePerks(live, entries, picks, groups, removed) {
   }
   for (const key of picks?.keys ?? []) {
     if (Object.hasOwn(entries, key)) continue;
-    const current = merged[key];
-    if (isRecord(current) && !("aliasOf" in current)) continue;
+    const current2 = merged[key];
+    if (isRecord(current2) && !("aliasOf" in current2)) continue;
     const stub = aliasStub(key, picks.aliases, picks.catalog);
     const target = stub && merged[String(stub.aliasOf)];
     if (stub && isRecord(target) && !("aliasOf" in target)) merged[key] = stub;
@@ -27126,8 +27222,8 @@ function mergeLivePerks(live, entries, picks, groups, removed) {
       const target = stub && merged[String(stub.aliasOf)];
       if (stub && isRecord(target) && !("aliasOf" in target)) merged[key] = stub;
       else {
-        const current = merged[key];
-        if (groups.aliases[key]?.kind === "name" && isRecord(current) && !("aliasOf" in current))
+        const current2 = merged[key];
+        if (groups.aliases[key]?.kind === "name" && isRecord(current2) && !("aliasOf" in current2))
           throw new Error(`Publish canonical ${stub?.aliasOf} before grouping live tooltip ${key}`);
         delete merged[key];
       }
@@ -27191,7 +27287,8 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
               source2 = resolveGlobalsInPlace(resolved, "en", globals);
               options?.onGlobalsFallback?.(tooltip.hash, cause);
             }
-            if (holdNativeMarkup && source2.includes("{{")) throw new Error(baseEnhancedPublishMessage);
+            if (holdNativeMarkup && source2.includes("{{"))
+              throw new Error(baseEnhancedPublishMessage);
             if (options?.preserveGlobalReferencesForProof)
               source2 = protectCommentedGlobalImports(bindInPlaceLocalVariables(resolved, globals));
           } catch (cause) {
@@ -27215,11 +27312,12 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
       };
     }
     if (libraryText && !editor.en) editor.en = { main: libraryText, secondary: "" };
-    const facts = catalog?.[tooltip.hash] ?? (tooltip.custom ? { name: tooltip.custom.name, type: tooltip.custom.categoryId } : void 0);
+    const facts = catalog?.[tooltip.hash] ?? (tooltip.custom ? { name: tooltip.custom.name, type: historicalCategoryKey(tooltip.custom.categoryId) } : void 0);
     if (catalog && !facts) throw new Error(`Missing manifest facts for tooltip ${tooltip.hash}`);
-    const associated = [
-      ...new Set(tooltip.associated.map((hash2) => resolveAlias(hash2, aliases)))
-    ].filter((hash2) => hash2 !== tooltip.hash);
+    const associated = projectAssociations(
+      tooltip.associated.filter(({ hash: hash2 }) => resolveAlias(hash2, aliases) !== tooltip.hash),
+      aliases
+    );
     canonical[tooltip.hash] = entries[tooltip.hash] = {
       ...tooltip.legacy,
       ...exportFacts(facts),
@@ -27246,7 +27344,7 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
         if (canonical[target]) imports[alias] = imports[target] ?? "";
       }
       for (const entry of Object.values(canonical)) {
-        if (entry.associated?.some((hash2) => omitted.has(hash2)))
+        if (entry.associated?.some((target) => omitted.has(associationHash(target))))
           throw new Error(`Tooltip ${entry.hash} associates an empty tooltip`);
         const text = entry.editor[language]?.main;
         if (text === void 0) continue;
@@ -27280,6 +27378,8 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
 // packages/core/src/publishableHash.ts
 init_braces();
 init_schemas3();
+init_categoryKeys();
+var customFacts = (custom2) => custom2 && { ...custom2, categoryId: historicalCategoryKey(custom2.categoryId) };
 function publishableHashInput(tooltip, aliases = {}) {
   const parsed = tooltipSchema.parse(tooltip);
   const english = parsed.text.en;
@@ -27294,8 +27394,8 @@ function publishableHashInput(tooltip, aliases = {}) {
         markupFingerprintText(fallback.includes(language) && english ? english.text : value2.text)
       ])
     ),
-    associated: parsed.associated,
-    custom: parsed.custom,
+    associated: projectAssociations(parsed.associated),
+    custom: customFacts(parsed.custom),
     numbers: english?.numbers,
     ...fallback.length ? { fallback: fallback.sort() } : {},
     ...incoming.length ? { aliases: incoming } : {}
@@ -27313,8 +27413,8 @@ async function legacyPublishableHash(tooltip) {
       text: Object.fromEntries(
         Object.entries(parsed.text).map(([language, value2]) => [language, value2.text])
       ),
-      associated: parsed.associated,
-      custom: parsed.custom
+      associated: projectAssociations(parsed.associated),
+      custom: customFacts(parsed.custom)
     })
   );
   const digest6 = await globalThis.crypto.subtle.digest("SHA-256", bytes);
@@ -27750,6 +27850,7 @@ var exportEngineCapabilitiesPath = ".exports/capabilities.json";
 var testNativeBaseEnhancedCapability = "testNativeBaseEnhancedV1";
 var isNativeBaseEnhancedTestTarget = (repo2, branch) => repo2 === "Database-Clarity/Live-Clarity-Database" && branch === "converter-v2-test";
 var missingEnhancedEngineCapability = "The target converter is missing the native enhanced symbol engine capability. Install the compatible engine before publishing.";
+var missingDormantAssociationsEngineCapability = "Install the compatible export engine before publishing references.";
 var missingEnhancedOriginEngineCapability = "The target converter is missing enhanced origin variant support. Install the compatible engine before publishing.";
 function isRecord2(value2) {
   return typeof value2 === "object" && value2 !== null;
@@ -27774,6 +27875,9 @@ function engineSupportsNativeBaseEnhanced(record3, engineOid, pinOid) {
 function engineSupportsEnhancedOriginVariant(record3, engineOid, pinOid) {
   return engineSupports(record3, engineOid, pinOid, "enhancedOriginVariant");
 }
+function engineSupportsDormantAssociations(record3, engineOid, pinOid) {
+  return engineSupports(record3, engineOid, pinOid, "dormantAssociations");
+}
 function engineSupports(record3, engineOid, pinOid, feature) {
   if (!record3 || record3.length > 1024) return false;
   let capability;
@@ -27786,8 +27890,12 @@ function engineSupports(record3, engineOid, pinOid, feature) {
   return capability.version === 1 && capability[feature] === true && typeof capability.engineOid === "string" && typeof capability.pinOid === "string" && /^[a-f0-9]{40}$/.test(capability.engineOid) && /^[a-f0-9]{40}$/.test(capability.pinOid) && capability.engineOid === engineOid && capability.pinOid === pinOid;
 }
 
+// packages/core/src/index.ts
+init_aliases();
+
 // packages/core/src/sandboxPointers.ts
 init_zod();
+init_aliases();
 init_legacy();
 var sandboxPointersPath = "config/sandbox-pointers.json";
 var hashKey2 = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
@@ -27854,9 +27962,12 @@ function mergeSandboxPointers(aliases, conflicts, pointers) {
 
 // packages/core/src/inactiveMoves.ts
 init_zod();
+init_aliases();
+init_associations();
 init_contentHash();
 init_languages();
 init_braces();
+init_schemas3();
 var inactiveMovesPath = "config/inactive.json";
 var inactiveHashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var inactiveMovesSchema = external_exports.record(
@@ -27940,9 +28051,10 @@ function activeAliases(aliases, moves) {
   snapshots.set(moves, active);
   return active;
 }
-function exportWithInactiveMoves(tooltips, now, catalog, aliases = {}, moves = {}, options) {
+function exportWithInactiveMoves(inputs, now, catalog, aliases = {}, moves = {}, options) {
   if (!Object.keys(moves).some((hash2) => isMovedInactive(Number(hash2), moves)))
-    return exportLegacy(tooltips, now, catalog, aliases, options);
+    return exportLegacy(inputs, now, catalog, aliases, options);
+  const tooltips = inputs.map((input2) => tooltipSchema.parse(input2));
   for (const hash2 of [1, 2, 3])
     if (isMovedInactive(hash2, moves))
       throw new Error(
@@ -27963,7 +28075,7 @@ function exportWithInactiveMoves(tooltips, now, catalog, aliases = {}, moves = {
     for (const alias of Object.keys(aliases))
       imports[alias] = imports[resolveAlias(Number(alias), aliases)] ?? "";
     for (const tooltip of kept) {
-      for (const hash2 of tooltip.associated)
+      for (const { hash: hash2 } of tooltip.associated)
         if (isMovedInactive(resolveAlias(hash2, aliases), moves))
           throw new Error(
             `Tooltip ${tooltip.hash} associates ${removedKind(hash2, moves, aliases)} tooltip ${hash2}`
@@ -28040,13 +28152,16 @@ function applyInactiveLive(perks, moves, hashes, aliases, previous = perks) {
           imports[key] = imports[value2.aliasOf] ?? "";
       for (const [key, value2] of Object.entries(result)) {
         if (!record3(value2) || "aliasOf" in value2) continue;
-        if (Array.isArray(value2.associated)) {
-          for (const hash2 of value2.associated)
-            if (typeof hash2 === "number" && (removed.has(hash2) || removed.has(resolveAlias(hash2, liveAliases))))
+        if (Array.isArray(value2.associated))
+          for (const entry of value2.associated) {
+            const target = associationSchema.safeParse(entry);
+            if (!target.success) continue;
+            const { hash: hash2 } = target.data;
+            if (removed.has(hash2) || removed.has(resolveAlias(hash2, liveAliases)))
               throw new Error(
                 `Tooltip ${key} associates ${removedKind(hash2, moves, liveAliases)} tooltip ${hash2}`
               );
-        }
+          }
         const text = imports[key];
         if (!text) continue;
         const { reads } = validateTextWithReads(
@@ -28081,6 +28196,7 @@ init_model();
 
 // packages/core/src/globals/impactModel.ts
 init_zod();
+init_aliases();
 init_model();
 var globalReadSchema = external_exports.object({
   imports: external_exports.array(external_exports.object({ key: external_exports.string(), hash: external_exports.number().int().nonnegative() }).strict()),
@@ -28295,6 +28411,7 @@ function assertGlobalTransition(beforeInput, afterInput, tooltips) {
 }
 
 // packages/core/src/globals/impact.ts
+init_aliases();
 init_prepare();
 init_schemas3();
 init_model();
@@ -28611,6 +28728,8 @@ async function globalConfigIdentity(input2, expectedRawOid) {
 }
 
 // packages/core/src/status/index.ts
+init_aliases();
+init_categoryKeys();
 init_languages();
 init_map();
 function isTranslatable(tooltip, aliases = {}) {
@@ -28639,6 +28758,7 @@ function translationStateOf(tooltip, language) {
 init_types();
 
 // packages/core/src/compendium/config.ts
+init_categoryKeys();
 var glossary = {
   nameColumns: [1],
   descriptionColumns: [3],
@@ -29815,7 +29935,13 @@ init_braces();
 init_prepare();
 
 // packages/core/src/compendium/reviewed.ts
+init_aliases();
+init_categoryKeys();
 init_types();
+
+// packages/core/src/compendium/link.ts
+init_aliases();
+init_categoryKeys();
 
 // packages/core/src/compendium/guidance.ts
 init_zod();
@@ -29855,13 +29981,13 @@ var guidanceSchema = external_exports.object({
   categories: external_exports.record(external_exports.string(), guidanceCategorySchema)
 }).refine(
   (document) => Object.entries(document.categories).every(
-    ([id, category]) => id === category.id && category.count === category.hashes.length && new Set(category.hashes).size === category.hashes.length && Object.entries(category.references ?? {}).every(
+    ([id, category2]) => id === category2.id && category2.count === category2.hashes.length && new Set(category2.hashes).size === category2.hashes.length && Object.entries(category2.references ?? {}).every(
       ([hash2, reference]) => hash2 === String(reference.hash) && reference.categoryId === id
     )
   ),
   "Guidance category keys, counts and unique hashes must agree"
 ).refine((document) => {
-  const hashes = Object.values(document.categories).filter((category) => category.active).flatMap((category) => category.hashes);
+  const hashes = Object.values(document.categories).filter((category2) => category2.active).flatMap((category2) => category2.hashes);
   return new Set(hashes).size === hashes.length;
 }, "Active guidance categories must not overlap");
 var guidanceResponseSchema = external_exports.object({
@@ -29912,8 +30038,10 @@ var syncedSettingsSchema = external_exports.object({
 // packages/core/src/aliasGroups.ts
 init_zod();
 init_legacy();
+init_aliases();
 init_schemas3();
 init_contentHash();
+init_categoryKeys();
 
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
@@ -30024,11 +30152,12 @@ var aliasGroupsResponseSchema = external_exports.object({
   /** A removed member's stored document, when it has one. */
   tooltip: tooltipSchema.optional()
 }).strict();
-var enhanced = (item) => !exotic(item) && (item.isEnhanced ?? item.categoryId.includes("-enhanced"));
-var exotic = (item) => item.exotic ?? item.categoryId.endsWith("-exotic");
+var category = (item) => historicalCategoryKey(item.categoryId);
+var enhanced = (item) => !exotic(item) && (item.isEnhanced ?? category(item).includes("-enhanced"));
+var exotic = (item) => item.exotic ?? category(item).endsWith("-exotic");
 var name = (item) => item.name.trim().toLowerCase();
-var inScope = (item) => /^(weapon-(perk|trait|mod)|armor-mod|subclass)(-|$)/.test(item.categoryId);
-var subclass = (item) => /^subclass(-|$)/.test(item.categoryId);
+var inScope = (item) => /^(weapon-(perk|trait|mod)|armor-mod|subclass)(-|$)/.test(category(item));
+var subclass = (item) => /^subclass(-|$)/.test(category(item));
 var owns = (item, owner) => item.itemHash === owner || Boolean(item.owners?.includes(owner));
 var numbered = (item) => / (II|III|IV)$/.test(item.name);
 function aliasPairedBase(item, items, aliases) {
@@ -30036,7 +30165,7 @@ function aliasPairedBase(item, items, aliases) {
   if (item.baseHash !== void 0)
     return items[item.baseHash] && items[resolveAlias(item.baseHash, aliases)] ? item.baseHash : void 0;
   const candidates = Object.values(items).filter(
-    (base) => !enhanced(base) && !exotic(base) && inScope(base) && name(base) === name(item) && item.plugCategoryHash !== void 0 && base.plugCategoryHash === item.plugCategoryHash && base.categoryId === item.categoryId.replace(/-enhanced$/, "")
+    (base) => !enhanced(base) && !exotic(base) && inScope(base) && name(base) === name(item) && item.plugCategoryHash !== void 0 && base.plugCategoryHash === item.plugCategoryHash && category(base) === category(item).replace(/-enhanced$/, "")
   );
   const targets = new Set(candidates.map((base) => resolveAlias(base.hash, aliases)));
   const target = [...targets][0];
@@ -30057,13 +30186,13 @@ function effectiveAliases(generated, input2, items) {
       continue;
     }
     const exoticFrame = Boolean(
-      base && group.kind === "S" && base.categoryId === "weapon-frame-exotic" && frameOwner !== void 0 && owns(base, frameOwner) && !numbered(base)
+      base && group.kind === "S" && category(base) === "weapon-frame-exotic" && frameOwner !== void 0 && owns(base, frameOwner) && !numbered(base)
     );
     if (!base || !inScope(base) && !exoticFrame || generated[key]) {
       issues.push({ canonical, reason: "Canonical missing, excluded, or generated alias" });
       continue;
     }
-    if (name(base) !== group.basis.name.trim().toLowerCase() || base.categoryId !== group.basis.categoryId) {
+    if (name(base) !== group.basis.name.trim().toLowerCase() || category(base) !== historicalCategoryKey(group.basis.categoryId)) {
       issues.push({ canonical, reason: "Canonical no longer satisfies alias group basis" });
       continue;
     }
@@ -30075,7 +30204,7 @@ function effectiveAliases(generated, input2, items) {
         continue;
       }
       const item = items[hash2];
-      if (!item || !inScope(item) && !exoticFrame || (exoticFrame ? item.categoryId !== "weapon-frame-exotic" || !numbered(item) || frameOwner === void 0 || !owns(item, frameOwner) || item.name.replace(/ (II|III|IV)$/, "").trim().toLowerCase() !== name(base) : name(item) !== name(base)) || exotic(item) !== exotic(base) || enhanced(item) !== enhanced(base) || group.kind === "S" && (item.categoryId !== base.categoryId || !subclass(base) && (item.plugCategoryHash === void 0 || base.plugCategoryHash === void 0 || item.plugCategoryHash !== base.plugCategoryHash)) || subclass(base) && item.inGameDescription !== base.inGameDescription) {
+      if (!item || !inScope(item) && !exoticFrame || (exoticFrame ? category(item) !== "weapon-frame-exotic" || !numbered(item) || frameOwner === void 0 || !owns(item, frameOwner) || item.name.replace(/ (II|III|IV)$/, "").trim().toLowerCase() !== name(base) : name(item) !== name(base)) || exotic(item) !== exotic(base) || enhanced(item) !== enhanced(base) || group.kind === "S" && (category(item) !== category(base) || !subclass(base) && (item.plugCategoryHash === void 0 || base.plugCategoryHash === void 0 || item.plugCategoryHash !== base.plugCategoryHash)) || subclass(base) && item.inGameDescription !== base.inGameDescription) {
         issues.push({
           canonical,
           member: hash2,
@@ -30174,6 +30303,9 @@ var aliasProposalsSchema = external_exports.object({
     }).strict()
   ).default([])
 }).strict();
+
+// packages/core/src/index.ts
+init_categoryKeys();
 
 // packages/core/src/setBonus.ts
 var setBonusCategoryId = "armor-set-bonus";
@@ -30298,6 +30430,41 @@ init_freeze();
 init_carry();
 init_numbers();
 
+// packages/export/src/converter/converterFunctions/validateReferences.ts
+var validateReferences = (database) => {
+  for (const hash2 of [1, 2, 3]) {
+    const perk = database[hash2];
+    if (!perk || isAliasStub(perk)) throw new Error(`Missing canonical reserved global ${hash2}`);
+  }
+  for (const [hash2, perk] of Object.entries(database)) {
+    if (isAliasStub(perk)) {
+      const target = database[perk.aliasOf];
+      if (!target || isAliasStub(target)) {
+        throw new Error(`Invalid alias ${hash2} -> ${perk.aliasOf}: target must be an existing canonical perk`);
+      }
+      continue;
+    }
+    for (const entry of perk.associated || []) {
+      const associated = associationHash(entry);
+      const target = database[associated];
+      if (!target || isAliasStub(target) || associated === perk.hash) {
+        throw new Error(`Invalid association ${hash2} -> ${associated}: target must be another existing canonical perk`);
+      }
+    }
+  }
+};
+var validateOutputReferences = (database) => {
+  for (const [hash2, perk] of Object.entries(database)) {
+    const targets = "aliasOf" in perk ? [perk.aliasOf] : perk.associated || [];
+    for (const targetHash of targets) {
+      const target = database[targetHash];
+      if (!target || "aliasOf" in target || !target.descriptions) {
+        throw new Error(`Invalid output reference ${hash2} -> ${targetHash}: canonical target was filtered out`);
+      }
+    }
+  }
+};
+
 // packages/export/src/converter/converterFunctions/extractTitles.ts
 var extractTitles = (description) => Object.assign({}, extractBlocks(description ?? "", "title"));
 
@@ -30371,6 +30538,7 @@ var getDataFromPerk = (perk, filters) => {
   };
   return {
     ...newPerk,
+    ...filters.associated && perk.associated ? { associated: perk.associated.map(associationHash) } : {},
     editor: filteredDescriptionLanguages,
     updateTracker: filters.updateTracker ? updateTracker : void 0
   };
@@ -31006,6 +31174,14 @@ var databaseConverter = (converterType, database, identical) => {
     newDatabase[hash2] = JSON.stringify(variant.descriptions) !== JSON.stringify(target.descriptions) ? variant : reference;
   }
   const output2 = cleanObject(newDatabase);
+  if (settings.getFromPerk.associated) {
+    for (const row of Object.values(output2)) {
+      if (!row.associated) continue;
+      const associated = row.associated.filter((target) => Boolean(output2[target]?.descriptions));
+      if (associated.length) row.associated = associated;
+      else delete row.associated;
+    }
+  }
   validateOutputReferences(output2);
   return output2;
 };
@@ -31113,6 +31289,27 @@ function stampUploads(entries, changed, livePerks, now, uploader) {
     if (typeof lastUpload === "number") entry.lastUpload = lastUpload;
     if (typeof uploadedBy === "string") entry.uploadedBy = uploadedBy;
   }
+}
+
+// packages/core/src/associationPublication.ts
+init_aliases();
+function hasTypedAssociations(perks) {
+  return Object.values(perks).some((row) => {
+    const associated = row?.associated;
+    return Array.isArray(associated) && associated.some((entry) => typeof entry === "object" && entry !== null);
+  });
+}
+var dormantAssociationsCapability = "dormantAssociationsV1";
+function pinProjectsDormantAssociations(pin) {
+  const capabilities = pin?.capabilities;
+  return Array.isArray(capabilities) && capabilities.includes(dormantAssociationsCapability);
+}
+function publishedAssociationTarget(perks, hash2, aliases = {}) {
+  const row = perks[hash2];
+  const target = row ? "aliasOf" in row ? row.aliasOf : hash2 : resolveAlias(hash2, aliases);
+  const candidate = perks[target];
+  if (target >= 50 && candidate?.hash === target && "editor" in candidate && candidate.editor.en?.main.trim())
+    return target;
 }
 
 // apps/worker/src/globals/model.ts
@@ -31434,18 +31631,18 @@ function advisory(io, tree, path) {
   }
 }
 function editDue(io, tree, edit) {
-  const current = dueSchema.safeParse(advisory(io, tree, schedulePaths.due));
-  if (!current.success) return;
-  const next = dueSchema.safeParse({ entries: edit(current.data.entries) });
+  const current2 = dueSchema.safeParse(advisory(io, tree, schedulePaths.due));
+  if (!current2.success) return;
+  const next = dueSchema.safeParse({ entries: edit(current2.data.entries) });
   if (!next.success) return;
-  if (stableStringify(next.data) !== stableStringify(current.data))
+  if (stableStringify(next.data) !== stableStringify(current2.data))
     tree[schedulePaths.due] = io.writeBlob(json2(next.data));
 }
 function editIndex(io, tree, batch, hashes, at) {
-  const current = scheduleIndexSchema.safeParse(advisory(io, tree, schedulePaths.index));
-  if (!current.success) return;
+  const current2 = scheduleIndexSchema.safeParse(advisory(io, tree, schedulePaths.index));
+  if (!current2.success) return;
   const entry = scheduleIndexEntry(batch, hashes, at);
-  const batches = current.data.batches.some((b) => b.id === batch.id) ? current.data.batches.map((b) => b.id === batch.id ? entry : b) : [...current.data.batches, entry];
+  const batches = current2.data.batches.some((b) => b.id === batch.id) ? current2.data.batches.map((b) => b.id === batch.id ? entry : b) : [...current2.data.batches, entry];
   const terminal = batches.filter((b) => b.status === "published" || b.status === "cancelled").sort((a, b) => Date.parse(a.updatedAt) - Date.parse(b.updatedAt));
   const drop2 = new Set(
     terminal.slice(0, Math.max(0, terminal.length - scheduleLimits.indexTerminal)).map((b) => b.id)
@@ -31497,20 +31694,71 @@ var iconSymbols = [
   "warlock"
 ];
 var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
-var symbolIds = [
-  ...glyphSymbols,
-  "bold",
-  "exotic",
-  "pve",
-  "pvp",
-  "elementText"
-];
+var symbolIds = [...glyphSymbols, "bold", "exotic", "pve", "pvp", "elementText"];
 var isGlyphSymbol = (name2) => glyphSymbols.includes(name2);
 var isLegacyFile = (file2) => legacyPresets.includes(file2.preset);
 var isPerLanguage = (file2) => !isLegacyFile(file2) && file2.data.languageFiles === "perLanguage";
 
 // packages/export/src/v2/compile.ts
 init_braces();
+
+// packages/export/decoder/decode-v2.mjs
+function validateV2(file2, { source: source2 = "current" } = {}) {
+  if (source2 !== "current" && source2 !== "published-legacy" && source2 !== "published-reference")
+    throw new Error(`Unknown format v2 source: ${source2}`);
+  if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
+    throw new Error("Not a format v2 file");
+  let symbolKey = source2 === "published-legacy" ? "icon" : source2 === "current" ? "symbol" : void 0;
+  let contextPerk;
+  for (const [hash2, perk] of Object.entries(file2.perks)) {
+    if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
+      throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
+    if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
+      throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    const targets = /* @__PURE__ */ new Set();
+    for (const key of ["buildsOn", "references"]) {
+      if (!Object.hasOwn(perk, key)) continue;
+      if (key === "buildsOn") contextPerk ??= hash2;
+      const list = perk[key];
+      if (!Array.isArray(list) || !list.length)
+        throw new Error(`Perk ${hash2} has an invalid ${key} list`);
+      for (const target of list) {
+        if (!Number.isSafeInteger(target) || targets.has(target))
+          throw new Error(`Perk ${hash2} has an invalid ${key} target: ${target}`);
+        if (!Object.hasOwn(file2.perks, String(target)))
+          throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
+        targets.add(target);
+      }
+    }
+  }
+  const readSymbolKey = (key) => {
+    if (symbolKey !== void 0 && symbolKey !== key)
+      throw new Error(`Part key ${key} belongs to a different format v2 contract`);
+    symbolKey = key;
+  };
+  for (const description of file2.descriptions) {
+    for (const value2 of Object.values(description)) {
+      if (file2.shape === "lines") validateLines(value2, readSymbolKey);
+      else if (typeof value2 !== "string") throw new Error("Invalid format v2 text description");
+    }
+  }
+  if (symbolKey === "icon" && contextPerk !== void 0)
+    throw new Error(`Perk ${contextPerk} has association keys from a different format v2 contract`);
+  return symbolKey;
+}
+function validateLines(lines2, readSymbolKey) {
+  if (!Array.isArray(lines2)) throw new Error("Invalid format v2 lines description");
+  for (const line of lines2) {
+    if ("spacer" in line && line.spacer === true && !Object.hasOwn(line, "parts")) continue;
+    if (!("parts" in line) || !Array.isArray(line.parts) || Object.hasOwn(line, "spacer"))
+      throw new Error("Invalid format v2 line");
+    for (const part of line.parts) {
+      if (Object.hasOwn(part, "icon")) readSymbolKey("icon");
+      if (Object.hasOwn(part, "symbol")) readSymbolKey("symbol");
+      if (part.note !== void 0) validateLines(part.note, readSymbolKey);
+    }
+  }
+}
 
 // packages/export/src/v2/categories.ts
 var isSandboxItem = (item) => item.definitionType === "DestinySandboxPerkDefinition" || isSetBonusType(item.categoryId);
@@ -31705,7 +31953,7 @@ function lines(input2, context2) {
 function renderText(input2, separator = "\n") {
   return input2.map((line) => (line.linesContent ?? []).map((part) => part.text ?? "").join("")).join(separator).trim();
 }
-var iconNames2 = new Set(glyphSymbols);
+var glyphNames = new Set(glyphSymbols);
 function toPart(span2) {
   const names = (span2.classNames ?? []).filter((name2) => name2 !== "link" && name2 !== "title");
   let element;
@@ -31714,10 +31962,10 @@ function toPart(span2) {
     if (elementTagNames.includes(last)) element = names.pop();
     names.splice(names.indexOf("elementText"), 1);
   }
-  const icon = names.find((name2) => iconNames2.has(name2));
-  const style = names.filter((name2) => name2 !== icon);
+  const symbol2 = names.find((name2) => glyphNames.has(name2));
+  const style = names.filter((name2) => name2 !== symbol2);
   return {
-    ...icon ? { icon } : {},
+    ...symbol2 ? { symbol: symbol2 } : {},
     ...span2.text !== void 0 ? { text: span2.text } : {},
     ...style.length ? { style } : {},
     ...element ? { element } : {},
@@ -31822,9 +32070,11 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("resolve");
   const identical = new Set([...options.identical ?? []].map(String));
-  const knownCategories = new Set(options.catalog.categories.map((category) => category.id));
-  const categories = new Set(data.categories);
-  const sandbox = new Set(data.sandboxPerks);
+  const knownCategories = new Set(
+    options.catalog.categories.map(({ id }) => currentCategoryKey(id))
+  );
+  const categories = new Set(data.categories.map(currentCategoryKey));
+  const sandbox = new Set(data.sandboxPerks.map(currentCategoryKey));
   const uncategorised = [];
   const selected = [];
   const categoryOf = /* @__PURE__ */ new Map();
@@ -31837,21 +32087,22 @@ function compileStyle(input2, file2, options) {
     if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
     const item = options.catalog.items[owner];
-    if (!item || !knownCategories.has(item.categoryId)) {
+    const category2 = item && currentCategoryKey(item.categoryId);
+    if (category2 && isHistoryOnlyCategory(category2)) continue;
+    if (!item || !category2 || !knownCategories.has(category2)) {
       uncategorised.push(Number(hash2));
       continue;
     }
-    const category = item.categoryId;
     if (alias?.aliasKind === "sandbox") {
-      if (!sandbox.has(category)) continue;
-    } else if (!categories.has(category) && !(sandbox.has(category) && isSandboxItem(item))) {
+      if (!sandbox.has(category2)) continue;
+    } else if (!categories.has(category2) && !(sandbox.has(category2) && isSandboxItem(item))) {
       continue;
     }
     const rows = resolve4(hash2, perk);
     if (perLanguage ? !languages3.every((language) => rows[language] ?? rows.en) : !languages3.some((language) => rows[language]))
       continue;
     selected.push(hash2);
-    categoryOf.set(hash2, category);
+    categoryOf.set(hash2, category2);
   }
   if (uncategorised.length)
     notices.push({ kind: "uncategorised", hashes: uncategorised.sort((a, b) => a - b) });
@@ -31865,7 +32116,6 @@ function compileStyle(input2, file2, options) {
     if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
     if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
     if (keys.has("category")) item.category = categoryOf.get(hash2);
-    if (keys.has("references") && perk.associated?.length) item.references = [...perk.associated];
     picked.set(hash2, item);
   }
   const editedOf = (hash2, source2) => {
@@ -31879,12 +32129,19 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("select-keys");
   const inFile = new Set(selected.map(Number));
-  for (const item of picked.values()) {
-    if (!item.references) continue;
-    const kept = item.references.filter((target) => inFile.has(target));
-    if (kept.length) item.references = kept;
-    else delete item.references;
-  }
+  if (keys.has("references"))
+    for (const [hash2, item] of picked) {
+      const buildsOn = [];
+      const references = [];
+      for (const entry of lookup[hash2].associated ?? []) {
+        const target = associationHash(entry);
+        if (!inFile.has(target)) continue;
+        if (typeof entry !== "number" && entry.kind === "key-context") buildsOn.push(target);
+        else references.push(target);
+      }
+      if (buildsOn.length) item.buildsOn = buildsOn;
+      if (references.length) item.references = references;
+    }
   ran.push("references");
   const notes = emptyNotes();
   const transformed = /* @__PURE__ */ new Map();
@@ -31920,11 +32177,12 @@ ${language}`;
         if (edit) edited[source2] = edit;
         else if (englishStandIn && (keys.has("edited") || keys.has("editedBy"))) edited.en = {};
       }
-      const { references, ...item } = picked.get(hash2);
+      const { buildsOn, references, ...item } = picked.get(hash2);
       expanded[hash2] = {
         hash: Number(hash2),
         ...item,
         ...Object.keys(edited).length ? { edited } : {},
+        ...buildsOn ? { buildsOn } : {},
         ...references ? { references } : {},
         descriptions
       };
@@ -31990,17 +32248,6 @@ function encodeV2(expanded, header) {
     descriptions,
     perks
   };
-}
-function validateV2(file2) {
-  if (file2.format !== configurableFormatVersion || !Array.isArray(file2.descriptions) || !file2.perks)
-    throw new Error("Not a format v2 file");
-  for (const [hash2, perk] of Object.entries(file2.perks)) {
-    if (!Number.isInteger(perk.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
-      throw new Error(`Perk ${hash2} points at missing description ${perk.description}`);
-    for (const target of perk.references ?? [])
-      if (!Object.hasOwn(file2.perks, String(target)))
-        throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
-  }
 }
 
 // packages/export/src/v2/styles.ts
@@ -32091,6 +32338,10 @@ function newStyleFile(id, style, data = defaultData(), shape = styleShapes[style
     format
   };
 }
+
+// packages/export/src/v2/markers.ts
+var categoryPath = "$.perks.*.category";
+var categoryValuePrefix = `value ${categoryPath}=`;
 
 // packages/export/src/provesInPlace.ts
 function readerInputs(input2) {
@@ -32243,29 +32494,53 @@ init_zod();
 import { createHash as createHash2 } from "node:crypto";
 
 // scripts/publisher/consumerOutput.ts
+function projectedAssociations(perks, source2, associated, aliases = {}) {
+  return projectAssociations(
+    associated.flatMap((entry) => {
+      const target = publishedAssociationTarget(perks, entry.hash, aliases);
+      return target === void 0 || target === source2 ? [] : [{ hash: target, kind: entry.kind }];
+    })
+  );
+}
+function setProjectedAssociations(perks, hash2, associated) {
+  const row = perks[hash2];
+  if (!row || !("editor" in row)) return;
+  if (sameAssociations(row.associated ?? [], associated)) return;
+  const changed = { ...row };
+  if (associated.length) changed.associated = associated;
+  else delete changed.associated;
+  perks[hash2] = changed;
+}
+function sameAssociations(before, after, compareKind = true) {
+  const kind2 = (entry) => typeof entry === "number" ? "related" : entry.kind;
+  return before.length === after.length && before.every((entry, index) => {
+    const next = after[index];
+    return associationHash(entry) === associationHash(next) && (!compareKind || kind2(entry) === kind2(next));
+  });
+}
 function preservePublishedConsumerData(previous, candidate) {
-  for (const [hash2, current] of Object.entries(candidate)) {
+  for (const [hash2, current2] of Object.entries(candidate)) {
     const old = previous[hash2];
-    if (!old || !("editor" in old) || !("editor" in current)) continue;
-    let output2 = current;
-    if (old !== current) {
-      const descriptions = current.updateTracker?.descriptions;
+    if (!old || !("editor" in old) || !("editor" in current2)) continue;
+    let output2 = current2;
+    if (old !== current2) {
+      const descriptions = current2.updateTracker?.descriptions;
       const credits = languages2.flatMap((language) => {
         const credit = old.updateTracker?.descriptions?.[language];
-        return credit && !old.editor[language] && !current.editor[language] && !descriptions?.[language] ? [[language, credit]] : [];
+        return credit && !old.editor[language] && !current2.editor[language] && !descriptions?.[language] ? [[language, credit]] : [];
       });
       if (credits.length)
         output2 = {
           ...output2,
           updateTracker: {
-            ...current.updateTracker,
+            ...current2.updateTracker,
             descriptions: { ...descriptions, ...Object.fromEntries(credits) }
           }
         };
     }
     for (const language of Object.keys(old.editor)) {
       const reader = old.editor[language];
-      const next = current.editor[language];
+      const next = current2.editor[language];
       if (!reader || !next || next.main !== reader.main || next.secondary !== reader.secondary || next.englishFallback !== reader.englishFallback)
         continue;
       const source2 = /^import secondary from (\d+) *$/.exec(reader.secondary)?.[1];
@@ -32283,7 +32558,7 @@ function preservePublishedConsumerData(previous, candidate) {
         };
       }
     }
-    if (output2 !== current) candidate[hash2] = output2;
+    if (output2 !== current2) candidate[hash2] = output2;
   }
   return candidate;
 }
@@ -32384,6 +32659,15 @@ function requireEnhancedEngine(repo2, tree) {
     tree[exportEnginePinPath]
   ))
     throw new Error(missingEnhancedEngineCapability);
+}
+function requireDormantAssociationsEngine(repo2, tree) {
+  const record3 = tree[exportEngineCapabilitiesPath];
+  if (!engineSupportsDormantAssociations(
+    record3 ? repo2.blob(record3) : void 0,
+    tree[exportEnginePath],
+    tree[exportEnginePinPath]
+  ))
+    throw new Error(missingDormantAssociationsEngineCapability);
 }
 function unloweredEntry(entries) {
   const strings = (value2) => typeof value2 === "string" ? [value2] : value2 && typeof value2 === "object" ? Object.values(value2).flatMap(strings) : [];
@@ -32574,6 +32858,7 @@ function provePublication(pub, tree, live, documents, aliases, moves, now, expor
     testNativeBaseEnhanced
   );
   const allMoves = { ...pub.movesAt(tree), ...moves };
+  const references = pinProjectsDormantAssociations(pub.read(tree, ".publisher/PIN")) ? documents : void 0;
   const merge2 = (entries) => {
     try {
       return pub.mergePublicationPerks(
@@ -32581,7 +32866,9 @@ function provePublication(pub, tree, live, documents, aliases, moves, now, expor
         live.perks,
         entries,
         hashes,
-        allMoves
+        allMoves,
+        live.perks,
+        references
       );
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
@@ -32819,9 +33106,9 @@ function assertHistoricalSecondaries(pub, tree, live, selected, language) {
       );
   }
 }
-function refillLanguage(current, approved) {
-  if (!current || !approved || current.secondary === current.main) return approved;
-  return { ...approved, secondary: current.secondary };
+function refillLanguage(current2, approved) {
+  if (!current2 || !approved || current2.secondary === current2.main) return approved;
+  return { ...approved, secondary: current2.secondary };
 }
 function withdrawalIssue(selected, previous, saved, published, documents, live) {
   if (!previous || previous.tombstone) return;
@@ -33296,7 +33583,7 @@ function neutralRenameHashes(pub, tree, entries, rewritten) {
     }).map(({ hash: hash2 }) => hash2)
   );
 }
-function bundleInPlaceReview(pub, tree, fence, current = new GlobalsPublisher(pub).documents(tree, "tooltips")) {
+function bundleInPlaceReview(pub, tree, fence, current2 = new GlobalsPublisher(pub).documents(tree, "tooltips")) {
   const live = pub.head(pub.options.liveBranch);
   if (!pub.git.ancestor(fence.migratedLive, live))
     throw new Error("LIVE has no in-place migration");
@@ -33311,7 +33598,7 @@ function bundleInPlaceReview(pub, tree, fence, current = new GlobalsPublisher(pu
       if (hash2) targets.add(Number(hash2));
     }
   };
-  for (const tooltip of Object.values(current))
+  for (const tooltip of Object.values(current2))
     for (const { text } of Object.values(tooltip.text)) collect(text);
   for (const row of Object.values(input2.perks))
     if ("editor" in row)
@@ -33386,7 +33673,7 @@ function bundleInPlaceReview(pub, tree, fence, current = new GlobalsPublisher(pu
   if (renames.length) {
     for (const document of publishedDocuments(pub, tree, input2, "review")) {
       const updated = rewriteTooltipGlobals(document, renames);
-      const saved2 = current[document.hash];
+      const saved2 = current2[document.hash];
       const clears = saved2 && withoutEnglish(saved2) && !withoutEnglish(document);
       if (updated !== document && !clears) rewritten.set(document.hash, updated);
     }
@@ -33413,6 +33700,7 @@ init_braces();
 init_languages();
 init_schemas3();
 init_contentHash();
+init_aliases();
 init_schemas4();
 
 // apps/worker/src/globals/handlers.ts
@@ -33523,18 +33811,14 @@ function checkEdit(access, base, next, inherited) {
   if (JSON.stringify(base?.archive) !== JSON.stringify(next.archive) && access.role !== "maintainer" && !(access.role === "editor" && base?.archive && !next.archive))
     throw new HttpError(403, "Archive changes require maintainer role");
   const categoryChanged = base?.custom?.categoryId !== next.custom?.categoryId;
-  const attachmentCategoryChange = [base?.custom?.categoryId, next.custom?.categoryId].some(
-    (category) => category === "weapon-attachment" || category === "attachment-effect"
-  );
+  const attachmentCategoryChange = [base?.custom?.categoryId, next.custom?.categoryId].map((id) => historicalCategoryKey(id ?? "")).some((category2) => category2 === "weapon-attachment" || category2 === "attachment-effect");
   if (categoryChanged && attachmentCategoryChange && !["editor", "maintainer"].includes(access.role))
     throw new HttpError(403, "Attachment category changes require editor role or higher");
   if (access.role === "translator") {
     const withoutAllowed = (value2) => ({
       ...value2,
       text: Object.fromEntries(
-        Object.entries(value2.text).filter(
-          ([lang]) => !canEditLanguage(access, lang)
-        )
+        Object.entries(value2.text).filter(([lang]) => !canEditLanguage(access, lang))
       )
     });
     const original = base;
@@ -33786,11 +34070,11 @@ var GlobalsPublisher = class _GlobalsPublisher {
     if (globalFileBytes(value2) > maximum) throw new Error("Global metadata exceeds its byte limit");
     tree[path] = this.git.writeBlob(json4(value2));
   }
-  async sources(tree, live, head, historical = false) {
+  async sources(tree, live, head, historical2 = false) {
     const pin = external_exports.object({ sourceSha: external_exports.string(), sha256: external_exports.string(), capabilities: external_exports.array(external_exports.string()) }).parse(this.read(tree, ".publisher/PIN"));
-    if (!historical && (pin.sourceSha !== this.options.publisherSha || pin.sha256 !== this.options.publisherDigest) || !pin.capabilities.includes("globalsRelease"))
+    if (!historical2 && (pin.sourceSha !== this.options.publisherSha || pin.sha256 !== this.options.publisherDigest) || !pin.capabilities.includes("globalsRelease"))
       throw new Error("Installed publisher lacks globalsRelease");
-    if (!historical && this.store(tree).aggregates.some((aggregate) => aggregate.document.hash === 1) && !pin.capabilities.includes("globalsExportsV1"))
+    if (!historical2 && this.store(tree).aggregates.some((aggregate) => aggregate.document.hash === 1) && !pin.capabilities.includes("globalsExportsV1"))
       throw new Error("Installed publisher lacks globalsExportsV1");
     const modes = this.git.treeModes?.(head ?? this.publisher.head(this.options.dataBranch)) ?? {};
     const config2 = pin.capabilities.includes(globalsConfigWithoutMarks) ? await globalConfigIdentity(
@@ -34065,7 +34349,7 @@ var GlobalsPublisher = class _GlobalsPublisher {
   }
   async intents(tree, head, live) {
     const seen = /* @__PURE__ */ new Set();
-    const current = await this.sources(tree, live, head);
+    const current2 = await this.sources(tree, live, head);
     for (const path of Object.keys(tree).filter((path2) => path2.startsWith("globals/intents/")).sort()) {
       const intent = intentSchema.parse(this.read(tree, path));
       const entryPath = globalsReleasePaths.entry(intent.globalId), entry = entrySchema2.parse(this.read(tree, entryPath));
@@ -34075,7 +34359,7 @@ var GlobalsPublisher = class _GlobalsPublisher {
         permissionsSchema.parse(this.read(tree, "config/permissions.json")).users
       ).find((user) => user.login === intent.by);
       const key = `${intent.globalId}:${intent.revision}`;
-      const accepted = !seen.has(key) && entry.revision === intent.revision && !entry.tombstone && claim2?.intentId === intent.id && !!access && ["editor", "maintainer"].includes(access.role) && this.git.ancestor(intent.expectedHead, head) && ["config", "live", "upcoming", "aliases", "generator", "fallback", "resolver"].every((key2) => current[key2] === intent.sources[key2]) && sameSources(
+      const accepted = !seen.has(key) && entry.revision === intent.revision && !entry.tombstone && claim2?.intentId === intent.id && !!access && ["editor", "maintainer"].includes(access.role) && this.git.ancestor(intent.expectedHead, head) && ["config", "live", "upcoming", "aliases", "generator", "fallback", "resolver"].every((key2) => current2[key2] === intent.sources[key2]) && sameSources(
         await this.historical(this.git.tree(intent.expectedHead), intent.sources).sources(
           this.git.tree(intent.expectedHead),
           intent.sources.live,
@@ -34520,16 +34804,16 @@ function validateBatchSave({
       }
       checkEnglishRevision(access, stored.proposed, proposed, false, Date.parse(now));
       const currentFile = files[input2.changes.length + index];
-      const current = currentFile ? tooltipSchema.parse(currentFile.value) : null;
-      if (current && current.hash !== change.hash)
+      const current2 = currentFile ? tooltipSchema.parse(currentFile.value) : null;
+      if (current2 && current2.hash !== change.hash)
         throw new HttpError(502, "Stored tooltip hash mismatch");
-      const projection = { base: stored.base, current, proposed };
+      const projection = { base: stored.base, current: current2, proposed };
       const activation = activate(projection);
       let english = activation.ok ? activation.tooltip.text.en : proposed.text.en;
       if (!activation.ok) {
         const choices = {};
         for (const field of activation.fields)
-          if (field !== "$exists" || stored.base !== null && current === null)
+          if (field !== "$exists" || stored.base !== null && current2 === null)
             choices[field] = "upcoming";
         for (let pass = 0; pass < 2; pass++) {
           const resolved = resolveActivation({ ...projection, choices });
@@ -34564,34 +34848,34 @@ function validateBatchSave({
       before.push(stored);
       written.push(member);
     } else {
-      const current = file2 ? tooltipSchema.parse(file2.value) : null;
-      if (current && current.hash !== change.hash)
+      const current2 = file2 ? tooltipSchema.parse(file2.value) : null;
+      if (current2 && current2.hash !== change.hash)
         throw new HttpError(502, "Stored tooltip hash mismatch");
-      if (!sameTooltip(change.base, current)) {
+      if (!sameTooltip(change.base, current2)) {
         conflicts.push({
           ...change,
-          head: current,
-          fields: change.base === null || current === null ? ["$exists"] : ["$base"]
+          head: current2,
+          fields: change.base === null || current2 === null ? ["$exists"] : ["$base"]
         });
         continue;
       }
-      checkEdit(access, current, change.next);
-      const changed = changedFields(current, change.next);
+      checkEdit(access, current2, change.next);
+      const changed = changedFields(current2, change.next);
       if (!changed.length) continue;
-      const proposed = overlay(current, change.next, changed);
+      const proposed = overlay(current2, change.next, changed);
       if (proposed.text.en) {
         const english = { ...proposed.text.en };
-        const numbers = current?.text.en?.text === english.text ? current.text.en.numbers : reconcileNumberMap(current?.text.en, english, proposed);
+        const numbers = current2?.text.en?.text === english.text ? current2.text.en.numbers : reconcileNumberMap(current2?.text.en, english, proposed);
         delete english.numbers;
         if (numbers) english.numbers = numbers;
         proposed.text.en = english;
       }
-      checkEnglishRevision(access, current, proposed, false, Date.parse(now));
-      checkTranslationStamps(current, proposed);
-      refuseUnlowerable(proposed, pin, "saved", current);
+      checkEnglishRevision(access, current2, proposed, false, Date.parse(now));
+      checkTranslationStamps(current2, proposed);
+      refuseUnlowerable(proposed, pin, "saved", current2);
       const member = batchMemberSchema.parse({
         hash: change.hash,
-        base: current,
+        base: current2,
         baseCommit: head,
         proposed,
         updatedAt: now,
@@ -34626,7 +34910,7 @@ function validateScheduleMembers(hashes, files, pushed, checkUnpublished = true)
     if (member.hash !== hash2) throw new HttpError(502, "Stored member hash mismatch");
     members3.push(member);
     if (conflictRaw) blocked.push({ hash: hash2, reason: "Resolve the batch activation first" });
-    const current = currentRaw ? tooltipSchema.parse(currentRaw.value) : null;
+    const current2 = currentRaw ? tooltipSchema.parse(currentRaw.value) : null;
     const snapshot = snapshotRaw ? tooltipSchema.parse(snapshotRaw.value) : null;
     snapshots.set(hash2, snapshot);
     const result = composeParsed({
@@ -34643,7 +34927,7 @@ function validateScheduleMembers(hashes, files, pushed, checkUnpublished = true)
     if (result.status === "overlay" && result.unpublished.length)
       unpublished.push({ hash: hash2, fields: result.unpublished });
     if (result.status === "whole") first.push(hash2);
-    const activation = activate({ base: member.base, current, proposed: member.proposed });
+    const activation = activate({ base: member.base, current: current2, proposed: member.proposed });
     if (!activation.ok)
       stale.push({
         hash: hash2,
@@ -35239,8 +35523,8 @@ var SchedulePreparer = class {
           next = { ...tree };
           await this.failure(next, batch, request, error62, checked);
         }
-        const current = batchSchema.parse(this.pub.read(tree, schedulePaths.batch(batch.id)));
-        if (!matchesPreparationFence(current, request)) continue;
+        const current2 = batchSchema.parse(this.pub.read(tree, schedulePaths.batch(batch.id)));
+        if (!matchesPreparationFence(current2, request)) continue;
         Object.assign(tree, next);
       }
       let recheckedReady = false;
@@ -35582,7 +35866,7 @@ async function verifyTranslationRevisions(change, head, merged, access, now, his
   }
   return { verified, marked: marked2, restored };
 }
-async function planSaveChanges(input2, access, current, saveAliases, exporterPin, now = Date.now(), revisionHistory, partTrailers) {
+async function planSaveChanges(input2, access, current2, saveAliases, exporterPin, now = Date.now(), revisionHistory, partTrailers) {
   const conflicts = [];
   const tooltips = [];
   const writes = {};
@@ -35603,7 +35887,7 @@ async function planSaveChanges(input2, access, current, saveAliases, exporterPin
         );
       }
       checkEdit(access, change.base, change.next);
-      const file2 = current[index];
+      const file2 = current2[index];
       const head = file2 ? tooltipSchema.parse(file2.value) : null;
       if (head && head.hash !== change.hash)
         throw new HttpError(502, "Stored tooltip hash mismatch");
@@ -35793,14 +36077,14 @@ async function drainCurrentSaves(pub) {
             throw new Error(
               "Installed publisher does not match the staged Current save capability"
             );
-          const current = input2.changes.map(({ hash: hash2 }) => {
+          const current2 = input2.changes.map(({ hash: hash2 }) => {
             const value2 = pub.read(tree, `tooltips/${hash2}.json`);
             return value2 === void 0 ? null : { value: value2 };
           });
           const validated = await planSaveChanges(
             input2,
             access,
-            current,
+            current2,
             pub.aliasesAt(tree),
             () => ({ value: pin }),
             now,
@@ -35877,7 +36161,7 @@ async function drainCurrentSaves(pub) {
 init_schedule();
 
 // apps/worker/src/baseEnhanced.ts
-async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], scope, { moves, removals, testNativeBaseEnhanced } = { moves: {} }) {
+async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], scope, { moves, removals, testNativeBaseEnhanced, projectDormantAssociations } = { moves: {} }) {
   const known = new Map(loaded.map((tooltip) => [tooltip.hash, tooltip]));
   const loadMissing = async (hashes) => {
     const missing = hashes.filter((hash2) => !known.has(hash2));
@@ -35942,7 +36226,7 @@ async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], sco
   }
   const targets = roots.flatMap((hash2) => {
     const root = resolveAlias(hash2, aliases);
-    return removals?.has(root) ? [] : known.get(root)?.associated ?? [];
+    return removals?.has(root) ? [] : known.get(root)?.associated.map(({ hash: hash3 }) => hash3) ?? [];
   });
   if (scope) aliases = scope.extend(targets);
   const associated = [...new Set(targets.map((hash2) => resolveAlias(hash2, aliases)))];
@@ -35950,10 +36234,19 @@ async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], sco
   const states = await loadedStates(associated);
   for (const hash2 of associated) {
     const target = known.get(hash2);
-    if (target && states.has(hash2))
+    const state = states.get(hash2)?.state;
+    if (state === "removal" || state && !projectDormantAssociations)
       throw new HttpError(422, `A selected tooltip associates cleared tooltip ${hash2}`);
-    if (target && isTextlessDescription(target))
-      throw new HttpError(422, `Tooltip ${hash2} has no text to publish`);
+    if (!projectDormantAssociations && target && isTextlessDescription(target)) {
+      const source2 = roots.map((root) => resolveAlias(root, aliases)).find(
+        (root) => known.get(root)?.associated.some((reference) => resolveAlias(reference.hash, aliases) === hash2)
+      );
+      throw new HttpError(
+        422,
+        `Tooltip ${source2} references tooltip ${hash2}, which has no text to publish`
+      );
+    }
+    if (projectDormantAssociations && !visited.has(hash2)) known.delete(hash2);
   }
   for (const hash2 of removals?.keys() ?? []) known.delete(hash2);
   for (const tooltip of known.values()) refuseReservedNames(tooltip);
@@ -35971,11 +36264,11 @@ function refuseHeldSetBonuses(tooltips, facts) {
 
 // apps/web/src/features/review/publishDependencies.ts
 var textIn = (tooltip, lang) => usesEnglishFallback(tooltip, lang) ? tooltip.text.en?.text : tooltip.text[lang]?.text;
-function tooltipReads(tooltips, aliases, readers, read, changes) {
+function tooltipReads(tooltips, aliases, readers, read, changes, readAssociations = true) {
   for (const tooltip of readers)
-    for (const hash2 of tooltip.associated) {
-      read(tooltip.hash, hash2, resolveAlias(hash2, aliases));
-    }
+    if (readAssociations)
+      for (const { hash: hash2 } of tooltip.associated)
+        read(tooltip.hash, hash2, resolveAlias(hash2, aliases));
   const saved = new Map(changes?.saved.map((tooltip) => [tooltip.hash, tooltip]));
   for (const lang of languages2) {
     const replacements = /* @__PURE__ */ new Map();
@@ -36034,12 +36327,19 @@ function tooltipReads(tooltips, aliases, readers, read, changes) {
     }
   }
 }
-function publishDependencies(tooltips, aliases, pending, selected, { moves = {}, published = {} } = {}) {
+function publishDependencies(tooltips, aliases, pending, selected, { moves = {}, published = {}, projectDormantAssociations = false } = {}) {
   const result = new Map(selected.map((t) => [t.hash, /* @__PURE__ */ new Set()]));
   const active = selected.filter((tooltip) => !isMovedInactive(tooltip.hash, moves));
-  tooltipReads(tooltips, aliases, active, (reader, _source, hash2) => {
-    if (pending.has(hash2)) result.get(reader).add(hash2);
-  });
+  tooltipReads(
+    tooltips,
+    aliases,
+    active,
+    (reader, _source, hash2) => {
+      if (pending.has(hash2)) result.get(reader).add(hash2);
+    },
+    void 0,
+    !projectDormantAssociations
+  );
   const removedBy = /* @__PURE__ */ new Map();
   for (const key of Object.keys(selectedInactiveMoves(moves, result.keys(), aliases))) {
     const hash2 = Number(key);
@@ -36203,11 +36503,19 @@ async function heldRows(inputs, payload) {
       const checked = await refuseBaseEnhanced(github, "", [root], aliases, [], void 0, {
         moves: stored,
         removals: new Map(removals),
-        testNativeBaseEnhanced: async () => inputs.testNativeBaseEnhanced === true
+        testNativeBaseEnhanced: async () => inputs.testNativeBaseEnhanced === true,
+        projectDormantAssociations: pinProjectsDormantAssociations(pin.value)
       });
       for (const checkedDocument of checked.values())
         refuseUnlowerable(checkedDocument, pin, "published");
       const own3 = checked.get(root);
+      if (own3 && inputs.checkAssociations) {
+        try {
+          inputs.checkAssociations(own3);
+        } catch (error62) {
+          throw new HttpError(422, message(error62));
+        }
+      }
       refuseHeldSetBonuses(own3 ? [own3] : []);
     } catch (error62) {
       if (!(error62 instanceof HttpError)) throw error62;
@@ -36275,7 +36583,7 @@ async function heldRows(inputs, payload) {
   }
   return [...held.values()].sort((a, b) => a.hash - b.hash);
 }
-function retainedReaders({ tree, aliases, moves }, document, kept, stays, saved) {
+function retainedReaders({ tree, aliases, moves, publishedAssociations }, document, kept, stays, saved) {
   const removals = new Set(kept.filter((hash2) => isMovedInactive(hash2, moves)));
   const dropped = /* @__PURE__ */ new Map();
   for (const hash2 of kept) {
@@ -36299,7 +36607,7 @@ function retainedReaders({ tree, aliases, moves }, document, kept, stays, saved)
     if (!Number.isInteger(reader) || !stays(reader)) continue;
     const live = document("live/tooltips", reader);
     if (!live) continue;
-    for (const hash2 of live.associated) {
+    for (const hash2 of publishedAssociations?.(reader) ?? live.associated.map((entry) => entry.hash)) {
       const target = resolveAlias(hash2, aliases);
       if (removals.has(target) && !refused.has(target))
         refused.set(
@@ -36355,7 +36663,13 @@ function selectedDependencies({ reader, tree, aliases, moves }, roots, saved) {
     aliases,
     new Set(roots.keys()),
     selected,
-    { moves, published }
+    {
+      moves,
+      published,
+      projectDormantAssociations: pinProjectsDormantAssociations(
+        reader.read(tree, publisherPinPath)
+      )
+    }
   );
 }
 function keptPayload(payload, held, aliases) {
@@ -36707,17 +37021,17 @@ function context(pub, tree, live) {
         const filled = exportLegacy([projected], 0, void 0, {}, { globalsInPlace: options })[hash2];
         if (!filled || isLegacyAliasStub(filled))
           throw new Error(`Tooltip ${hash2} has no text to publish.`);
-        const current = liveEntry(input2, hash2);
+        const current2 = liveEntry(input2, hash2);
         next.perks[hash2] = setCell(
-          current,
+          current2,
           lang,
-          refillLanguage(current.editor[lang], filled.editor[lang]),
+          refillLanguage(current2.editor[lang], filled.editor[lang]),
           {
             value: entry ? filled.updateTracker?.descriptions[lang] : void 0
           }
         );
         changed.push(hash2);
-        if (Boolean(current.editor[lang]?.englishFallback) !== Boolean(filled.editor[lang]?.englishFallback)) {
+        if (Boolean(current2.editor[lang]?.englishFallback) !== Boolean(filled.editor[lang]?.englishFallback)) {
           refill(
             refillPublishedDocuments(
               input2,
@@ -37404,23 +37718,28 @@ var Publisher = class _Publisher {
     return keys.length ? { keys, aliases: this.aliasesAt(tree), catalog: this.options.facts } : void 0;
   }
   /** Check direct association targets at the drain snapshot, without walking their drafts. */
-  checkAssociatedDescriptions(tree, tooltips, aliases = this.options.aliases) {
+  checkAssociatedDescriptions(tree, tooltips, aliases = this.options.aliases, live) {
     const known = new Map(tooltips.map((tooltip) => [tooltip.hash, tooltip]));
     for (const tooltip of tooltips) {
-      for (const reference of tooltip.associated) {
+      for (const { hash: reference } of tooltip.associated) {
         const hash2 = resolveAlias(reference, aliases);
+        if (hash2 === tooltip.hash) continue;
         let target = known.get(hash2);
         if (!target) {
           const value2 = this.read(tree, `tooltips/${hash2}.json`);
-          if (value2 === void 0) continue;
-          target = tooltipSchema.parse(value2);
-          if (target.hash !== hash2) throw new Error("Stored association tooltip hash mismatch");
-          known.set(hash2, target);
+          if (value2 !== void 0) {
+            target = tooltipSchema.parse(value2);
+            if (target.hash !== hash2) throw new Error("Stored association tooltip hash mismatch");
+            known.set(hash2, target);
+          }
         }
-        if (this.clearedStates(tree, [target], this.movesAt(tree)).size)
+        const state = target && this.clearedStates(tree, [target], this.movesAt(tree)).get(hash2);
+        if (state === "removal" || state && !live)
           throw new Error(`Tooltip ${tooltip.hash} associates cleared tooltip ${hash2}`);
-        if (isTextlessDescription(target))
+        if (!live && target && isTextlessDescription(target))
           throw new Error(`Association ${tooltip.hash} -> ${hash2} has no text to publish`);
+        if (live && !this.options.facts[hash2] && !target?.custom && !live.perks[hash2])
+          throw new Error(`Tooltip ${tooltip.hash} associates unknown tooltip ${hash2}`);
       }
     }
   }
@@ -37636,22 +37955,98 @@ var Publisher = class _Publisher {
       return { c, r };
     }
   }
-  mergePublicationPerks(sourceTree, live, entries, hashes, moves = this.movesAt(sourceTree), publishedParent = live) {
+  mergePublicationPerks(sourceTree, live, entries, hashes, moves = this.movesAt(sourceTree), publishedParent = live, referenceDocuments) {
     const aliases = this.aliasesAt(sourceTree);
     const raw = this.read(sourceTree, aliasGroupsPath);
     const groups = raw === void 0 ? void 0 : { aliases, catalog: this.options.facts };
     const removed = raw === void 0 ? void 0 : aliasGroupsSchema.parse(raw).removed;
-    const merged = applyInactiveLive(
-      mergeLivePerks(live, entries, this.pickRecomputeAt(sourceTree), groups, removed),
+    const merged = mergeLivePerks(
+      live,
+      entries,
+      this.pickRecomputeAt(sourceTree),
+      groups,
+      removed
+    );
+    const projectSelected = (perks) => {
+      const active = activeAliases(aliases, moves);
+      for (const { hash: hash2, associated } of referenceDocuments ?? [])
+        if (Object.hasOwn(entries, hash2))
+          setProjectedAssociations(
+            perks,
+            hash2,
+            projectedAssociations(perks, hash2, associated, active)
+          );
+    };
+    if (referenceDocuments) projectSelected(merged);
+    const candidate = applyInactiveLive(
+      merged,
       moves,
       hashes,
       aliases,
       live
     );
-    return preservePublishedConsumerData(
-      publishedParent,
-      merged
+    if (referenceDocuments && candidate !== merged) projectSelected(candidate);
+    return preservePublishedConsumerData(publishedParent, candidate);
+  }
+  projectPublishedAssociations(source2, parent, before, after, selected) {
+    const snapshot = (hash2) => {
+      const value2 = this.read(source2, `live/tooltips/${hash2}.json`);
+      if (value2 === void 0) return;
+      const document = tooltipSchema.parse(value2);
+      if (document.hash !== hash2) throw new Error("Stored published tooltip hash mismatch");
+      return document;
+    };
+    const recorded = this.read(
+      source2,
+      translationRootsPath
     );
+    const bound = recorded?.destination === this.options.liveBranch && recorded.liveCommit === parent;
+    let newVisibleReference = false;
+    const selectedHashes = new Set(selected.map(({ hash: hash2 }) => hash2));
+    for (const document of selected) {
+      const { hash: hash2, associated } = document;
+      const old = before[hash2];
+      const next = after[hash2];
+      if (!next || !("editor" in next)) continue;
+      const previousRefs = old && "editor" in old ? old.associated ?? [] : [];
+      newVisibleReference ||= next.associated?.some(
+        (target) => !previousRefs.some((prior2) => associationHash(prior2) === associationHash(target))
+      ) ?? false;
+      if (!old || !("editor" in old)) continue;
+      if (!bound || !sameAssociations(old.associated ?? [], next.associated ?? [], false)) continue;
+      const prior = snapshot(hash2);
+      if (!prior || sameAssociations(prior.associated, associated)) continue;
+      if (stableStringify(prior.text) === stableStringify(document.text) && stableStringify(prior.custom ?? null) === stableStringify(document.custom ?? null)) {
+        const unstamped = { ...next, lastUpload: old.lastUpload, uploadedBy: old.uploadedBy };
+        after[hash2] = stableStringify(old) === stableStringify(unstamped) ? old : unstamped;
+      }
+    }
+    const targets = /* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(after)]);
+    if (![...targets].some(
+      (key) => publishedAssociationTarget(before, Number(key)) !== publishedAssociationTarget(after, Number(key))
+    ))
+      return newVisibleReference;
+    for (const [key, row] of Object.entries(after)) {
+      const hash2 = Number(key);
+      const prior = before[hash2];
+      if (selectedHashes.has(hash2) || !prior || !("editor" in prior) || !("editor" in row))
+        continue;
+      const associated = snapshot(hash2)?.associated;
+      if (!associated?.length) continue;
+      const visible = projectedAssociations(before, hash2, associated);
+      if (!sameAssociations(prior.associated ?? [], visible)) continue;
+      const next = projectedAssociations(after, hash2, associated);
+      if (sameAssociations(visible, next)) continue;
+      if (!bound)
+        throw new Error(
+          "Published reference snapshots do not match the current publication parent"
+        );
+      setProjectedAssociations(after, hash2, next);
+      newVisibleReference ||= next.some(
+        (target) => !visible.some((prior2) => associationHash(prior2) === associationHash(target))
+      );
+    }
+    return newVisibleReference;
   }
   impactScope(payload, receipt, bytes, pageDigests) {
     const tree = this.git.tree(receipt.sourceCommit);
@@ -37935,6 +38330,12 @@ var Publisher = class _Publisher {
       if (!r.translations && sourceTree[aliasGroupsPath] && r.generatorSha !== this.options.generatorSha)
         throw new Error("Generator revision differs from frozen alias-group receipt");
       const stored = this.movesAt(sourceTree);
+      const projectsDormant = pinProjectsDormantAssociations(
+        this.read(sourceTree, ".publisher/PIN")
+      );
+      const referenceDocuments = projectsDormant ? r.entries.map(
+        ({ tooltipBlob }) => tooltipSchema.parse(JSON.parse(this.git.blob(tooltipBlob)))
+      ) : void 0;
       const moves = this.movesWithCleared(
         sourceTree,
         r.entries.filter(
@@ -37953,8 +38354,21 @@ var Publisher = class _Publisher {
         entries,
         r.entries.map((e) => e.hash),
         moves,
-        live.perks
+        live.perks,
+        referenceDocuments
       );
+      const openedReferences = Boolean(
+        referenceDocuments?.length && this.projectPublishedAssociations(
+          sourceTree,
+          parent,
+          live.perks,
+          perks,
+          referenceDocuments
+        )
+      );
+      if (openedReferences || hasTypedAssociations(perks))
+        requireDormantAssociationsEngine(this.git, tree);
+      hasMoves ||= openedReferences;
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
     }
@@ -38193,6 +38607,7 @@ var Publisher = class _Publisher {
       return parsed.success && parsed.data.hash === hash2 ? [parsed.data] : [];
     });
     const moves = this.movesWithCleared(tree, documents);
+    const associationParent = pinProjectsDormantAssociations(this.read(tree, ".publisher/PIN")) ? liveGlobalsInput(this, live) : void 0;
     return heldRows(
       {
         reader: this,
@@ -38202,6 +38617,13 @@ var Publisher = class _Publisher {
         moves,
         facts: publisher.options.facts,
         testNativeBaseEnhanced: publisher.testNativeBaseEnhancedAt(tree, live),
+        ...associationParent && {
+          checkAssociations: (document) => publisher.checkAssociatedDescriptions(tree, [document], aliases, associationParent),
+          publishedAssociations: (hash2) => {
+            const row = associationParent.perks[hash2];
+            return row && "editor" in row ? (row.associated ?? []).map(associationHash) : [];
+          }
+        },
         digest: async (document, hash2) => {
           const digest6 = await inactivePublishableHash(document, aliases, moves);
           return this.reviewedEntries(
@@ -39038,11 +39460,11 @@ var Publisher = class _Publisher {
         throw new RefRace("Wait for the installed publisher to run");
     }
   }
-  partNames(previous, hashes, current = []) {
+  partNames(previous, hashes, current2 = []) {
     return [
       ...new Set(
         hashes.map(
-          (hash2) => current.find((tooltip) => tooltip.hash === hash2)?.custom?.name || this.read(previous, `tooltips/${hash2}.json`)?.custom?.name || this.options.facts[hash2]?.name || `Tooltip ${hash2}`
+          (hash2) => current2.find((tooltip) => tooltip.hash === hash2)?.custom?.name || this.read(previous, `tooltips/${hash2}.json`)?.custom?.name || this.options.facts[hash2]?.name || `Tooltip ${hash2}`
         )
       )
     ].join(", ");
@@ -39411,7 +39833,12 @@ var Publisher = class _Publisher {
         proposalRejected: true
       };
     try {
-      this.checkAssociatedDescriptions(tree, active, aliases);
+      this.checkAssociatedDescriptions(
+        tree,
+        active,
+        aliases,
+        pinProjectsDormantAssociations(this.read(tree, ".publisher/PIN")) ? inPlace.baseline : void 0
+      );
     } catch (error62) {
       return { error: String(error62), retryable: true };
     }
@@ -39602,9 +40029,9 @@ var Publisher = class _Publisher {
         if (tooltip.hash !== m.hash) throw new Error(`${path} carries another hash`);
         return tooltip;
       };
-      let current, snapshot;
+      let current2, snapshot;
       try {
-        current = stored(`tooltips/${m.hash}.json`);
+        current2 = stored(`tooltips/${m.hash}.json`);
         snapshot = stored(`live/tooltips/${m.hash}.json`);
       } catch (e) {
         return { failure: { status: "rejected", error: String(e) } };
@@ -39617,7 +40044,7 @@ var Publisher = class _Publisher {
         outcomes.push({ hash: m.hash, status: "stale", reason: unreviewedInactiveMessage });
         continue;
       }
-      const activation = activate({ base: m.base, current, proposed: m.proposed });
+      const activation = activate({ base: m.base, current: current2, proposed: m.proposed });
       if (!activation.ok) {
         outcomes.push({
           hash: m.hash,
@@ -39627,7 +40054,7 @@ var Publisher = class _Publisher {
         });
         continue;
       }
-      const composed = this.composeMember(m, snapshot, current, pushed[m.hash] !== void 0);
+      const composed = this.composeMember(m, snapshot, current2, pushed[m.hash] !== void 0);
       if (composed.status === "stale") {
         outcomes.push({ hash: m.hash, status: "stale", reason: composed.reason });
         continue;
@@ -39719,13 +40146,13 @@ var Publisher = class _Publisher {
    * English exactly as in activation. `current` is the
    * saved tooltip at the snapshot the claim validated (S, equal to S' outside schedule/).
    */
-  composeMember(m, snapshot, current, pushed) {
+  composeMember(m, snapshot, current2, pushed) {
     const result = compose(
       { hash: m.hash, base: m.base, proposed: m.proposed, snapshot, pushed },
       false
     );
     if (result.status === "stale") return result;
-    const activation = activate({ base: m.base, current, proposed: m.proposed });
+    const activation = activate({ base: m.base, current: current2, proposed: m.proposed });
     let tooltip = result.tooltip;
     if (activation.ok) {
       for (const field of result.changed)
@@ -39955,10 +40382,10 @@ var Publisher = class _Publisher {
     for (const m of members3) {
       const currentPath = `tooltips/${m.hash}.json`;
       const raw = this.read(tree, currentPath);
-      const current = raw === void 0 ? null : tooltipSchema.parse(raw);
-      const activation = activate({ base: m.base, current, proposed: m.proposed });
+      const current2 = raw === void 0 ? null : tooltipSchema.parse(raw);
+      const activation = activate({ base: m.base, current: current2, proposed: m.proposed });
       if (activation.ok) {
-        if (!current || stableStringify(current) !== stableStringify(activation.tooltip))
+        if (!current2 || stableStringify(current2) !== stableStringify(activation.tooltip))
           tree[currentPath] = this.git.writeBlob(json6(activation.tooltip));
         outcomes.push({ hash: m.hash, status: activation.created ? "created" : "activated" });
         continue;
@@ -39974,7 +40401,7 @@ var Publisher = class _Publisher {
         changed: activation.changed,
         base: m.base,
         proposed: m.proposed,
-        currentAtRecord: current
+        currentAtRecord: current2
       });
       tree[conflictPath] = this.git.writeBlob(json6(file2));
       outcomes.push({ hash: m.hash, status: "conflict", fields: activation.fields });
@@ -40018,9 +40445,9 @@ var Publisher = class _Publisher {
         return this.bundleAt(ref, old, scoped);
       } catch (error62) {
         if (!(error62 instanceof RefRace) || attempt === 2) throw error62;
-        const current = this.git.head(ref);
-        if (!current || current === old || old && !this.git.ancestor(old, current)) throw error62;
-        old = current;
+        const current2 = this.git.head(ref);
+        if (!current2 || current2 === old || old && !this.git.ancestor(old, current2)) throw error62;
+        old = current2;
       }
     }
   }
@@ -40518,9 +40945,9 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
         if (attempt === 2) throw error62;
         gitAt(cwd, ["fetch", "--no-tags", "origin", `+${bundleRef}:refs/publisher/bundle-base`]);
         gitAt(repo2.path, ["fetch", "--no-tags", cwd, "refs/publisher/bundle-base"]);
-        const current = repo2.git(["rev-parse", "--verify", "FETCH_HEAD"]).trim();
-        if (current === old || old && !repo2.ancestor(old, current)) throw error62;
-        repo2.cas(bundleRef, next, current);
+        const current2 = repo2.git(["rev-parse", "--verify", "FETCH_HEAD"]).trim();
+        if (current2 === old || old && !repo2.ancestor(old, current2)) throw error62;
+        repo2.cas(bundleRef, next, current2);
       }
     }
     if (mode === "translations" && !moved) return;
