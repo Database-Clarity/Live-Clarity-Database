@@ -1015,6 +1015,29 @@
       "inLiveDatabase": true,
       "uploadToLive": false
     },
+    "31057037": {
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": false,
+      "uploadToLive": false,
+      "updateTracker": {
+        "descriptions": {
+          "en": {
+            "lastUpdate": 1795657074208,
+            "updatedBy": "StardustD2"
+          }
+        }
+      },
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame",
+      "hash": 31057037,
+      "editor": {
+        "en": {
+          "main": "Fires a 3-round burst.",
+          "secondary": "Fires a 3-round burst."
+        }
+      }
+    },
     "31345821": {
       "name": "Sword Logic",
       "hash": 31345821,
@@ -7843,30 +7866,10 @@
     },
     "451371216": {
       "hash": 451371216,
-      "name": "Aggressive Frame",
-      "type": "Weapon Frame Enhanced",
-      "lastUpload": 1690634528031,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": false
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "453527127": {
       "hash": 453527127,
@@ -8267,31 +8270,27 @@
       "type": "Subclass Movement"
     },
     "469285294": {
-      "name": "Recombination",
-      "hash": 469285294,
-      "type": "Weapon Trait",
-      "editor": {
-        "en": {
-          "main": "Elemental Kills grant 1 Stack of Recombination even while the weapon is stowed. Maximum of #e${10/#d} stacks.\n\nEach Stack additively increases the damage of the next shot by <pve #e${10*#d}% /> <pvp [#e${5*#d}%] />, up to <pve 100% /> <pvp [50%] /> at ${10/#d} stacks.\n\nenhanced (\nvar d = 1.25\n#e Damage Buff ramps up 25% faster, reaching maximum strength 2 stacks sooner.\n)",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1766861044013,
-            "updatedBy": "Stardust"
+            "lastUpdate": 1795695232078,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 1709250734107,
-          "updatedBy": "Stardust"
         }
       },
-      "uploadedBy": "Stardust",
-      "lastUpload": 1766867819246,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Recombination",
+      "type": "Weapon Trait",
+      "hash": 469285294,
+      "editor": {
+        "en": {
+          "main": "Elemental Kills grant 1 Stack of Recombination even while the weapon is stowed. Maximum of <enhanced/>${10/#d} stacks.\n\nEach Stack additively increases the damage of the next shot by <enhanced/><pve ${10*#d}% /> <enhanced/><pvp [${5*#d}%] />, up to <pve 100% /> <pvp [50%] /> at <enhanced/>${10/#d} stacks.\n\nenhanced (\nvar d = 1.25\n<enhanced/> Damage Buff ramps up 25% faster, reaching maximum strength 2 stacks sooner.\n)",
+          "secondary": "Elemental Kills grant 1 Stack of Recombination even while the weapon is stowed. Maximum of <enhanced/>${10/#d} stacks.\n\nEach Stack additively increases the damage of the next shot by <enhanced/><pve ${10*#d}% /> <enhanced/><pvp [${5*#d}%] />, up to <pve 100% /> <pvp [50%] /> at <enhanced/>${10/#d} stacks.\n\nenhanced (\nvar d = 1.25\n<enhanced/> Damage Buff ramps up 25% faster, reaching maximum strength 2 stacks sooner.\n)"
+        }
+      }
     },
     "470163129": {
       "name": "Harvester Spike",
@@ -9647,31 +9646,27 @@
       "uploadToLive": false
     },
     "555281244": {
-      "name": "Precision Instrument",
-      "hash": 555281244,
-      "type": "Weapon Trait",
-      "editor": {
-        "en": {
-          "main": "Direct Weapon Hits grant a stack of Precision Instrument for 1.25 seconds (2.1 seconds on weapons with a Draw/Charge Time).\n\nMaximum of 6 stacks. Reloading the weapon (except on Bows) or missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 1.5? Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|... stacks:\n#e${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n#note\n\nvar note = (More precisely: #e${25*#d}% / 6 × <stacks>)\nenhanced (\nvar d = 1.2\nvar note = empty\n#e Precision Damage Buff is increased by 20%.\n)",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1767710814183,
-            "updatedBy": "Stardust"
+            "lastUpdate": 1795996443530,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 1701281011599,
-          "updatedBy": "Stardust"
         }
       },
-      "uploadedBy": "Stardust",
-      "lastUpload": 1767715813450,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Precision Instrument",
+      "type": "Weapon Trait",
+      "hash": 555281244,
+      "editor": {
+        "en": {
+          "main": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20%.\n)",
+          "secondary": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20%.\n)"
+        }
+      }
     },
     "557221067": {
       "name": "Killing Tally",
@@ -10417,6 +10412,11 @@
       },
       "uploadToLive": false,
       "inLiveDatabase": false
+    },
+    "602945154": {
+      "hash": 602945154,
+      "aliasOf": 31057037,
+      "aliasKind": "sandbox"
     },
     "608590131": {
       "hash": 608590131,
@@ -17619,30 +17619,10 @@
     },
     "1063261332": {
       "hash": 1063261332,
-      "name": "Aggressive Frame",
-      "type": "Weapon Frame Enhanced",
-      "lastUpload": 1690634528031,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": false
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "1064478151": {
       "uploadedBy": "StardustD2",
@@ -23417,6 +23397,11 @@
       "inLiveDatabase": true,
       "uploadToLive": false
     },
+    "1420593226": {
+      "hash": 1420593226,
+      "aliasOf": 1497627200,
+      "aliasKind": "sandbox"
+    },
     "1421772400": {
       "uploadedBy": "StardustD2",
       "lastUpload": 1794666470992,
@@ -24494,6 +24479,11 @@
       "uploadToLive": false,
       "inLiveDatabase": false
     },
+    "1492726186": {
+      "hash": 1492726186,
+      "aliasOf": 31057037,
+      "aliasKind": "sandbox"
+    },
     "1496699324": {
       "name": "Jade Rabbit Catalyst",
       "itemName": "The Jade Rabbit",
@@ -24524,33 +24514,29 @@
       "uploadToLive": false
     },
     "1497627200": {
-      "name": "Ergo Sum Catalyst",
-      "itemName": "Ergo Sum",
-      "hash": 1497627200,
-      "itemHash": 1681583613,
-      "type": "Weapon Catalyst Exotic",
-      "editor": {
-        "en": {
-          "main": "Generates <pve 3 /> <pvp [1] /> ammo from thin air upon dealing damage with your Prismatic grenade.",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1768673061392,
-            "updatedBy": "Hawkmoona"
+            "lastUpdate": 1795695232078,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
         }
       },
-      "uploadedBy": "Hawkmoona",
-      "lastUpload": 1768684436352,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Ergo Sum Catalyst",
+      "type": "Weapon Catalyst Exotic",
+      "itemHash": 1681583613,
+      "itemName": "Ergo Sum",
+      "hash": 1497627200,
+      "editor": {
+        "en": {
+          "main": "Generates <pve 3 /> <pvp [1] /> ammo from thin air upon dealing damage with your Prismatic grenade.\n\nDoes not trigger on every damage tick, averages 3-4 procs per Prismatic Grenade used.",
+          "secondary": "Generates <pve 3 /> <pvp [1] /> ammo from thin air upon dealing damage with your Prismatic grenade.\n\nDoes not trigger on every damage tick, averages 3-4 procs per Prismatic Grenade used."
+        }
+      }
     },
     "1498024248": {
       "hash": 1498024248,
@@ -26817,6 +26803,11 @@
       "uploadToLive": false,
       "inLiveDatabase": false
     },
+    "1638503362": {
+      "hash": 1638503362,
+      "aliasOf": 469285294,
+      "aliasKind": "sandbox"
+    },
     "1639399262": {
       "hash": 1639399262,
       "name": "Linear Compensator",
@@ -26985,30 +26976,10 @@
     },
     "1655963600": {
       "hash": 1655963600,
-      "name": "Aggressive Frame",
-      "type": "Weapon Frame Enhanced",
-      "lastUpload": 1690634528031,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": false
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "1656118680": {
       "hash": 1656118680,
@@ -29447,33 +29418,6 @@
       "inLiveDatabase": true,
       "uploadToLive": false
     },
-    "1791833453": {
-      "hash": 1791833453,
-      "name": "Extract Pattern",
-      "type": "Weapon Mod",
-      "lastUpload": 1677677992214,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": false
-    },
     "1793061910": {
       "hash": 1793061910,
       "aliasOf": 3223868800,
@@ -29512,6 +29456,13 @@
       "aliasKind": "name",
       "name": "Psychohack",
       "type": "Weapon Trait Enhanced"
+    },
+    "1795925907": {
+      "hash": 1795925907,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "1796628141": {
       "hash": 1796628141,
@@ -32059,6 +32010,13 @@
         }
       }
     },
+    "1938288214": {
+      "hash": 1938288214,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
+    },
     "1939153390": {
       "name": "Close Enough",
       "hash": 1939153390,
@@ -34123,6 +34081,11 @@
       "aliasOf": 2663272111,
       "aliasKind": "sandbox"
     },
+    "2070252610": {
+      "hash": 2070252610,
+      "aliasOf": 3551326236,
+      "aliasKind": "sandbox"
+    },
     "2073244114": {
       "name": "Lone Wolf",
       "hash": 2073244114,
@@ -35309,6 +35272,11 @@
       "aliasKind": "frame",
       "name": "Legacy PR-55 Frame",
       "type": "Weapon Frame Enhanced"
+    },
+    "2155329523": {
+      "hash": 2155329523,
+      "aliasOf": 3673922083,
+      "aliasKind": "sandbox"
     },
     "2157488734": {
       "hash": 2157488734,
@@ -39837,6 +39805,11 @@
       "inLiveDatabase": true,
       "uploadToLive": false
     },
+    "2458026953": {
+      "hash": 2458026953,
+      "aliasOf": 3764420437,
+      "aliasKind": "sandbox"
+    },
     "2458213969": {
       "name": "Multikill Clip",
       "hash": 2458213969,
@@ -40633,6 +40606,13 @@
       "hash": 2502493655,
       "aliasOf": 2284787283,
       "aliasKind": "sandbox"
+    },
+    "2503963990": {
+      "hash": 2503963990,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "2509860981": {
       "name": "Nadir Focus",
@@ -49718,30 +49698,10 @@
     },
     "3049431773": {
       "hash": 3049431773,
-      "name": "Aggressive Frame",
-      "type": "Weapon Frame Enhanced",
-      "lastUpload": 1690634528031,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": false
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "3050799639": {
       "name": "Offhand Strike",
@@ -54156,6 +54116,13 @@
       "aliasOf": 706527188,
       "aliasKind": "sandbox"
     },
+    "3387402995": {
+      "hash": 3387402995,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
+    },
     "3388322846": {
       "hash": 3388322846,
       "aliasOf": 1043703792,
@@ -54368,6 +54335,13 @@
         }
       }
     },
+    "3414419157": {
+      "hash": 3414419157,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
+    },
     "3415291596": {
       "hash": 3415291596,
       "name": "Relay Defender",
@@ -54579,31 +54553,27 @@
       "uploadToLive": false
     },
     "3425386926": {
-      "name": "Rampage",
-      "hash": 3425386926,
-      "type": "Weapon Trait",
-      "editor": {
-        "en": {
-          "main": "Weapon Kills grant a Stack of Rampage. Maximum of 3 Stacks.\n\nStacks expire one at a time every #e${4.5+#d} seconds.\n\nGrants a 10%|21%|33.1% damage increase at 1|2|3 Stacks.\n\nDoes not buff the Splash/Explosive damage elements of other perks.\n\nenhanced (\nvar d = 0.5\n#e Buff Duration is increased by 0.5 seconds.\n)",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1766862163449,
-            "updatedBy": "Stardust"
+            "lastUpdate": 1795996443530,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 1709250760874,
-          "updatedBy": "Stardust"
         }
       },
-      "uploadedBy": "Stardust",
-      "lastUpload": 1766867819246,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Rampage",
+      "type": "Weapon Trait",
+      "hash": 3425386926,
+      "editor": {
+        "en": {
+          "main": "Weapon Kills grant a stack of 'Rampage'. Maximum of 3 stacks. Stacks expire one at a time every <enhanced/>${4.5+#d} seconds.\n\nIncreases weapon damage by 11%|22%|33% at 1|2|3 stacks.\n\nDoes not buff the Splash/Explosive damage elements of other perks.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+          "secondary": "Weapon Kills grant a stack of 'Rampage'. Maximum of 3 stacks. Stacks expire one at a time every <enhanced/>${4.5+#d} seconds.\n\nIncreases weapon damage by 11%|22%|33% at 1|2|3 stacks.\n\nDoes not buff the Splash/Explosive damage elements of other perks.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)"
+        }
+      }
     },
     "3429800428": {
       "hash": 3429800428,
@@ -54914,6 +54884,13 @@
       "lastUpload": 1783935545841,
       "inLiveDatabase": true,
       "uploadToLive": false
+    },
+    "3449390870": {
+      "hash": 3449390870,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame"
     },
     "3454102905": {
       "name": "Problem Solver",
@@ -56241,30 +56218,10 @@
     },
     "3530948111": {
       "hash": 3530948111,
-      "name": "Aggressive Frame",
-      "type": "Weapon Frame",
-      "lastUpload": 1675798177540,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": true
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame"
     },
     "3531427692": {
       "hash": 3531427692,
@@ -56368,33 +56325,29 @@
       "uploadToLive": false
     },
     "3551326236": {
-      "name": "Rampage",
-      "itemName": "The Huckleberry",
-      "hash": 3551326236,
-      "itemHash": 2286143274,
-      "type": "Weapon Trait Exotic",
-      "editor": {
-        "en": {
-          "main": "This gun has a unique version of Rampage that deals more damage in PvE. \n\nKills grant one stack each. Maximum of 3 Stacks. Stacks expire one at a time every 4.5 seconds.\n\nBonus damage granted at 1|2|3 stacks:\n<pve PvE: 20%|41%|66% />\n<pvp PvP: 10%|21%|33.1% />",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1768611021082,
-            "updatedBy": "Hawkmoona"
+            "lastUpdate": 1795996443530,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
         }
       },
-      "uploadedBy": "Hawkmoona",
-      "lastUpload": 1768684436352,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Rampage",
+      "type": "Weapon Trait Exotic",
+      "itemHash": 2286143274,
+      "itemName": "The Huckleberry",
+      "hash": 3551326236,
+      "editor": {
+        "en": {
+          "main": "<yellow Huckleberry /> has a unique version of Rampage with a higher PvE damage buff.<bold/>\n\nWeapon Kills grant one stack of Rampage. Maximum of 3 stacks. Stacks expire one at a time every 4.5 seconds.\n\nEach stack increases weapon damage by <pve 22% /> <pvp [11%] />, up to <pve 66% /> <pvp [33%] /> at 3 stacks.",
+          "secondary": "<yellow Huckleberry /> has a unique version of Rampage with a higher PvE damage buff.<bold/>\n\nWeapon Kills grant one stack of Rampage. Maximum of 3 stacks. Stacks expire one at a time every 4.5 seconds.\n\nEach stack increases weapon damage by <pve 22% /> <pvp [11%] />, up to <pve 66% /> <pvp [33%] /> at 3 stacks."
+        }
+      }
     },
     "3551884421": {
       "name": "Edge of Concurrence",
@@ -56569,6 +56522,11 @@
     "3558172203": {
       "hash": 3558172203,
       "aliasOf": 3708227201,
+      "aliasKind": "sandbox"
+    },
+    "3562839833": {
+      "hash": 3562839833,
+      "aliasOf": 31057037,
       "aliasKind": "sandbox"
     },
     "3563868667": {
@@ -56852,6 +56810,13 @@
       },
       "uploadToLive": false,
       "inLiveDatabase": false
+    },
+    "3576895600": {
+      "hash": 3576895600,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "3581696649": {
       "name": "Strand Holster",
@@ -58241,31 +58206,27 @@
       "uploadToLive": false
     },
     "3673922083": {
-      "name": "Adagio",
-      "hash": 3673922083,
-      "type": "Weapon Trait",
-      "editor": {
-        "en": {
-          "main": "Weapon Kills grant the following for #e${7+#d} seconds:\n• 10 Range\n• 30% increased damage\n• 20% longer Firing Delay/Charge Time/Draw Time\n\nHand Cannons only recieve a 27% damage increase. Buff is removed on stow.\n\nenhanced (\nvar d = 1\n#e Buff duration is increased by 1 second.\n)",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796000703125,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1782527345597,
-            "updatedBy": "Hawkmoona"
+            "lastUpdate": 1795695232078,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 1701278860905,
-          "updatedBy": "Stardust"
         }
       },
-      "uploadedBy": "Hawkmoona",
-      "lastUpload": 1783446631691,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Adagio",
+      "type": "Weapon Trait",
+      "hash": 3673922083,
+      "editor": {
+        "en": {
+          "main": "Weapon Kills grant the following for <enhanced/>${7+#d} seconds:\n• 10 Range\n• 30% increased damage\n• 20% longer Firing Delay/Charge Time/Draw Time\n\nHand Cannons only recieve a 27% damage increase. Buff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+          "secondary": "Weapon Kills grant the following for <enhanced/>${7+#d} seconds:\n• 10 Range\n• 30% increased damage\n• 20% longer Firing Delay/Charge Time/Draw Time\n\nHand Cannons only recieve a 27% damage increase. Buff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)"
+        }
+      }
     },
     "3674673997": {
       "name": "Immovable Object",
@@ -59297,14 +59258,14 @@
     },
     "3764420437": {
       "uploadedBy": "StardustD2",
-      "lastUpload": 1795451740514,
+      "lastUpload": 1796000703125,
       "inLiveDatabase": true,
       "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1767496537458,
-            "updatedBy": "Hawkmoona"
+            "lastUpdate": 1795814212985,
+            "updatedBy": "StardustD2"
           }
         }
       },
@@ -59313,8 +59274,8 @@
       "hash": 3764420437,
       "editor": {
         "en": {
-          "main": "Damage against Elemental-Debuffed Targets is increased per unique debuff applied to the target.\n\nDamage increased is #e${10*#d}%|${20*#d}%|${30*#d}% at 1|2|3 Debuffs.\n\nenhanced (\nvar d = 1.1\n#e Damage buff is increased by 10% (e.g. 10%<arrow/>11%).\n)",
-          "secondary": "Damage against Elemental-Debuffed Targets is increased per unique debuff applied to the target.\n\nDamage increased is #e${10*#d}%|${20*#d}%|${30*#d}% at 1|2|3 Debuffs.\n\nenhanced (\nvar d = 1.1\n#e Damage buff is increased by 10% (e.g. 10%<arrow/>11%).\n)"
+          "main": "Damage against targets is increased by <enhanced/>${10*#d}%|${20*#d}%|${30*#d}% while 1|2|3+ unique elemental debuffs are applied to them.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Damage buff is increased by 10% (e.g. 10%<arrow/>11%).\n)",
+          "secondary": "Damage against targets is increased by <enhanced/>${10*#d}%|${20*#d}%|${30*#d}% while 1|2|3+ unique elemental debuffs are applied to them.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Damage buff is increased by 10% (e.g. 10%<arrow/>11%).\n)"
         }
       }
     },
@@ -65727,6 +65688,13 @@
       "uploadToLive": false,
       "inLiveDatabase": true
     },
+    "4193948962": {
+      "hash": 4193948962,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
+    },
     "4194622036": {
       "name": "Flow State",
       "hash": 4194622036,
@@ -66030,6 +65998,13 @@
       "lastUpload": 1709252348445,
       "inLiveDatabase": true,
       "uploadToLive": false
+    },
+    "4200880287": {
+      "hash": 4200880287,
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "4201007276": {
       "hash": 4201007276,
@@ -67722,30 +67697,10 @@
     },
     "4269485650": {
       "hash": 4269485650,
-      "name": "Aggressive Frame",
-      "type": "Weapon Frame Enhanced",
-      "lastUpload": 1690634528031,
-      "uploadedBy": "Stardust",
-      "editor": {
-        "en": {
-          "main": "",
-          "secondary": ""
-        }
-      },
-      "updateTracker": {
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
-        },
-        "descriptions": {
-          "en": {
-            "lastUpdate": 0,
-            "updatedBy": ""
-          }
-        }
-      },
-      "uploadToLive": false,
-      "inLiveDatabase": false
+      "aliasOf": 31057037,
+      "aliasKind": "frame",
+      "name": "Adaptive Burst",
+      "type": "Weapon Frame Enhanced"
     },
     "4270598587": {
       "hash": 4270598587,
