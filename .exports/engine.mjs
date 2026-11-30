@@ -20520,6 +20520,55 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/categoryKeys.ts
+var renamedCategoryKeys, current, historical, currentCategoryKey, historicalCategoryKey, isHistoryOnlyCategory;
+var init_categoryKeys = __esm({
+  "packages/core/src/categoryKeys.ts"() {
+    "use strict";
+    renamedCategoryKeys = {
+      "weapon-trait-enhanced": "enhanced-weapon-trait",
+      "weapon-trait-exotic": "exotic-weapon-trait",
+      "weapon-trait-enhanced-exotic": "enhanced-exotic-weapon-perk",
+      "weapon-trait-origin": "origin-trait",
+      "weapon-trait-origin-enhanced": "enhanced-origin-trait",
+      "weapon-trait-origin-exotic": "exotic-origin-trait",
+      "weapon-trait-origin-enhanced-exotic": "enhanced-exotic-origin-trait",
+      "weapon-frame-enhanced": "enhanced-frame",
+      "weapon-frame-exotic": "exotic-frame",
+      "weapon-frame-enhanced-exotic": "enhanced-exotic-frame",
+      "weapon-catalyst-exotic": "exotic-catalyst",
+      "weapon-mod-enhanced": "enhanced-weapon-mod",
+      "weapon-mod-enhanced-exotic": "enhanced-exotic-weapon-mod",
+      "weapon-perk": "weapon-part",
+      "weapon-perk-enhanced": "enhanced-weapon-part",
+      "weapon-perk-exotic": "exotic-weapon-part",
+      "weapon-perk-enhanced-exotic": "enhanced-exotic-weapon-part",
+      "weapon-attachment": "stat-only-part",
+      "attachment-effect": "part-with-effects",
+      "armor-trait-exotic": "exotic-armor",
+      "armor-trait-exotic-class-item": "exotic-class-item",
+      "armor-mod-general": "armor-mod",
+      "armor-mod-stat": "stat-only-armor-mod",
+      "armor-mod-combat": "combat-mod",
+      "armor-mod-activity": "activity-mod",
+      "armor-mod-seasonal": "artifact-perk",
+      "subclass-fragment": "fragment",
+      "subclass-aspect": "aspect",
+      "subclass-super": "super",
+      "subclass-grenade": "grenade-ability",
+      "subclass-melee": "melee-ability",
+      "subclass-class": "class-ability",
+      "subclass-movement": "movement-ability",
+      verbs: "keyword"
+    };
+    current = new Map(Object.entries(renamedCategoryKeys));
+    historical = new Map([...current].map(([before, after]) => [after, before]));
+    currentCategoryKey = (id) => current.get(id) ?? id;
+    historicalCategoryKey = (id) => historical.get(id) ?? id;
+    isHistoryOnlyCategory = (id) => currentCategoryKey(id) === "combat-mod";
+  }
+});
+
 // packages/core/src/markup/baseEnhanced.ts
 function markupTypeFor(type, isEnhancedOrigin) {
   return isEnhancedOrigin ? enhancedMarkupType : type;
@@ -20580,6 +20629,7 @@ var enhancedMarkupType, baseEnhancedMessage;
 var init_baseEnhanced = __esm({
   "packages/core/src/markup/baseEnhanced.ts"() {
     "use strict";
+    init_categoryKeys();
     enhancedMarkupType = "Weapon Trait Enhanced";
     baseEnhancedMessage = "Use {{base}{enhanced}} with two nonempty inline arms on one line; pairs cannot nest.";
   }
@@ -20733,6 +20783,38 @@ var init_types = __esm({
   }
 });
 
+// packages/core/src/aliases.ts
+var aliasesSchema;
+var init_aliases = __esm({
+  "packages/core/src/aliases.ts"() {
+    "use strict";
+    init_zod();
+    init_legacy();
+    aliasesSchema = external_exports.record(
+      external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
+      external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
+    );
+  }
+});
+
+// packages/core/src/associations.ts
+var associationKindSchema, associationEntrySchema, associationSchema, associationHash;
+var init_associations = __esm({
+  "packages/core/src/associations.ts"() {
+    "use strict";
+    init_zod();
+    init_aliases();
+    init_legacy();
+    associationKindSchema = external_exports.enum(["key-context", "related"]);
+    associationEntrySchema = external_exports.object({ hash: hashSchema, kind: associationKindSchema.default("related") }).strict();
+    associationSchema = external_exports.union([
+      associationEntrySchema,
+      hashSchema.transform((hash2) => ({ hash: hash2, kind: "related" }))
+    ]);
+    associationHash = (entry) => typeof entry === "number" ? entry : entry.hash;
+  }
+});
+
 // packages/core/src/schemas.ts
 var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, permissionsSchema, pushedSchema;
 var init_schemas3 = __esm({
@@ -20742,6 +20824,7 @@ var init_schemas3 = __esm({
     init_legacy();
     init_languages();
     init_types();
+    init_associations();
     timestampSchema = external_exports.string().datetime({ offset: true });
     numberId = external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER);
     numberMapSchema = external_exports.object({
@@ -20778,7 +20861,10 @@ var init_schemas3 = __esm({
       hash: hashSchema,
       custom: external_exports.object({ name: external_exports.string(), categoryId: external_exports.string() }).strict().optional(),
       text: external_exports.partialRecord(langSchema, langTextSchema),
-      associated: external_exports.array(hashSchema).refine((values) => new Set(values).size === values.length, "Associations must be unique"),
+      associated: external_exports.array(associationSchema).refine(
+        (values) => new Set(values.map(({ hash: hash2 }) => hash2)).size === values.length,
+        "Associations must be unique"
+      ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
         description: external_exports.string(),
@@ -20847,6 +20933,7 @@ var init_schemas3 = __esm({
 var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
+    init_associations();
     init_schemas3();
   }
 });
@@ -22936,64 +23023,29 @@ var getAliasOutput = (settings, stub) => {
   return stub.aliasKind === "frame" || stub.aliasKind === "name" ? "copy" : "skip";
 };
 
-// packages/export/src/converter/converterFunctions/validateReferences.ts
-var validateReferences = (database) => {
-  for (const hash2 of [1, 2, 3]) {
-    const perk = database[hash2];
-    if (!perk || isAliasStub(perk)) throw new Error(`Missing canonical reserved global ${hash2}`);
-  }
-  for (const [hash2, perk] of Object.entries(database)) {
-    if (isAliasStub(perk)) {
-      const target = database[perk.aliasOf];
-      if (!target || isAliasStub(target)) {
-        throw new Error(`Invalid alias ${hash2} -> ${perk.aliasOf}: target must be an existing canonical perk`);
-      }
-      continue;
-    }
-    for (const associated of perk.associated || []) {
-      const target = database[associated];
-      if (!target || isAliasStub(target) || associated === perk.hash) {
-        throw new Error(`Invalid association ${hash2} -> ${associated}: target must be another existing canonical perk`);
-      }
-    }
-  }
-};
-var validateOutputReferences = (database) => {
-  for (const [hash2, perk] of Object.entries(database)) {
-    const targets = "aliasOf" in perk ? [perk.aliasOf] : perk.associated || [];
-    for (const targetHash of targets) {
-      const target = database[targetHash];
-      if (!target || "aliasOf" in target || !target.descriptions) {
-        throw new Error(`Invalid output reference ${hash2} -> ${targetHash}: canonical target was filtered out`);
-      }
-    }
-  }
-};
-
 // packages/core/src/index.ts
 init_languages();
 init_legacy();
 init_schemas3();
+init_associations();
 init_contentHash();
 
-// packages/core/src/aliases.ts
-init_zod();
-init_legacy();
-var aliasesSchema = external_exports.record(
-  external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
-  external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
-);
-
 // packages/core/src/publishableHash.ts
+init_aliases();
+init_associations();
 init_contentHash();
 
 // packages/core/src/exportLegacy.ts
 init_baseEnhanced();
+init_categoryKeys();
 init_braces();
 init_languages();
 init_schemas3();
+init_aliases();
+init_associations();
 
 // packages/core/src/validation/index.ts
+init_aliases();
 init_languages();
 
 // packages/core/src/markup/index.ts
@@ -23508,6 +23560,7 @@ var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 // packages/core/src/publishableHash.ts
 init_braces();
 init_schemas3();
+init_categoryKeys();
 
 // packages/core/src/index.ts
 init_publishRequest();
@@ -23670,8 +23723,12 @@ init_legacy();
 init_languages();
 init_schemas3();
 
+// packages/core/src/index.ts
+init_aliases();
+
 // packages/core/src/sandboxPointers.ts
 init_zod();
+init_aliases();
 init_legacy();
 var hashKey2 = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var decided = {
@@ -23696,9 +23753,12 @@ var sandboxPickSchema = external_exports.union([
 
 // packages/core/src/inactiveMoves.ts
 init_zod();
+init_aliases();
+init_associations();
 init_contentHash();
 init_languages();
 init_braces();
+init_schemas3();
 var inactiveHashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var inactiveMovesSchema = external_exports.record(
   inactiveHashKey,
@@ -23721,6 +23781,7 @@ init_model();
 
 // packages/core/src/globals/impactModel.ts
 init_zod();
+init_aliases();
 init_model();
 var globalReadSchema = external_exports.object({
   imports: external_exports.array(external_exports.object({ key: external_exports.string(), hash: external_exports.number().int().nonnegative() }).strict()),
@@ -23771,6 +23832,7 @@ init_braces();
 init_map();
 
 // packages/core/src/globals/impact.ts
+init_aliases();
 init_prepare();
 init_schemas3();
 init_model();
@@ -23931,6 +23993,8 @@ var encoder = new TextEncoder();
 var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
+init_aliases();
+init_categoryKeys();
 init_languages();
 init_map();
 
@@ -23938,6 +24002,7 @@ init_map();
 init_types();
 
 // packages/core/src/compendium/config.ts
+init_categoryKeys();
 var glossary = {
   nameColumns: [1],
   descriptionColumns: [3],
@@ -25114,7 +25179,13 @@ init_braces();
 init_prepare();
 
 // packages/core/src/compendium/reviewed.ts
+init_aliases();
+init_categoryKeys();
 init_types();
+
+// packages/core/src/compendium/link.ts
+init_aliases();
+init_categoryKeys();
 
 // packages/core/src/compendium/guidance.ts
 init_zod();
@@ -25211,8 +25282,10 @@ var syncedSettingsSchema = external_exports.object({
 // packages/core/src/aliasGroups.ts
 init_zod();
 init_legacy();
+init_aliases();
 init_schemas3();
 init_contentHash();
+init_categoryKeys();
 
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
@@ -25351,6 +25424,9 @@ var aliasProposalsSchema = external_exports.object({
   ).default([])
 }).strict();
 
+// packages/core/src/index.ts
+init_categoryKeys();
+
 // packages/core/src/setBonus.ts
 var setBonusCategoryId = "armor-set-bonus";
 var setBonusLegacyType = "Armor Set Bonus";
@@ -25472,6 +25548,41 @@ init_freeze();
 init_carry();
 init_numbers();
 
+// packages/export/src/converter/converterFunctions/validateReferences.ts
+var validateReferences = (database) => {
+  for (const hash2 of [1, 2, 3]) {
+    const perk = database[hash2];
+    if (!perk || isAliasStub(perk)) throw new Error(`Missing canonical reserved global ${hash2}`);
+  }
+  for (const [hash2, perk] of Object.entries(database)) {
+    if (isAliasStub(perk)) {
+      const target = database[perk.aliasOf];
+      if (!target || isAliasStub(target)) {
+        throw new Error(`Invalid alias ${hash2} -> ${perk.aliasOf}: target must be an existing canonical perk`);
+      }
+      continue;
+    }
+    for (const entry of perk.associated || []) {
+      const associated = associationHash(entry);
+      const target = database[associated];
+      if (!target || isAliasStub(target) || associated === perk.hash) {
+        throw new Error(`Invalid association ${hash2} -> ${associated}: target must be another existing canonical perk`);
+      }
+    }
+  }
+};
+var validateOutputReferences = (database) => {
+  for (const [hash2, perk] of Object.entries(database)) {
+    const targets = "aliasOf" in perk ? [perk.aliasOf] : perk.associated || [];
+    for (const targetHash of targets) {
+      const target = database[targetHash];
+      if (!target || "aliasOf" in target || !target.descriptions) {
+        throw new Error(`Invalid output reference ${hash2} -> ${targetHash}: canonical target was filtered out`);
+      }
+    }
+  }
+};
+
 // packages/export/src/converter/converterFunctions/extractTitles.ts
 var extractTitles = (description) => Object.assign({}, extractBlocks(description ?? "", "title"));
 
@@ -25545,6 +25656,7 @@ var getDataFromPerk = (perk, filters) => {
   };
   return {
     ...newPerk,
+    ...filters.associated && perk.associated ? { associated: perk.associated.map(associationHash) } : {},
     editor: filteredDescriptionLanguages,
     updateTracker: filters.updateTracker ? updateTracker : void 0
   };
@@ -26180,6 +26292,14 @@ var databaseConverter = (converterType, database, identical) => {
     newDatabase[hash2] = JSON.stringify(variant.descriptions) !== JSON.stringify(target.descriptions) ? variant : reference;
   }
   const output2 = cleanObject(newDatabase);
+  if (settings.getFromPerk.associated) {
+    for (const row of Object.values(output2)) {
+      if (!row.associated) continue;
+      const associated = row.associated.filter((target) => Boolean(output2[target]?.descriptions));
+      if (associated.length) row.associated = associated;
+      else delete row.associated;
+    }
+  }
   validateOutputReferences(output2);
   return output2;
 };
@@ -26349,14 +26469,7 @@ var iconSymbols = [
   "warlock"
 ];
 var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
-var symbolIds = [
-  ...glyphSymbols,
-  "bold",
-  "exotic",
-  "pve",
-  "pvp",
-  "elementText"
-];
+var symbolIds = [...glyphSymbols, "bold", "exotic", "pve", "pvp", "elementText"];
 var isGlyphSymbol = (name) => glyphSymbols.includes(name);
 var configLimits = {
   files: 3,
@@ -26390,18 +26503,103 @@ function fileUrls(projectId, file2) {
 // packages/export/src/v2/compile.ts
 init_braces();
 
+// packages/export/decoder/decode-v2.mjs
+function decodeV2(file2, options) {
+  const symbolKey = validateV2(file2, options);
+  const descriptionsByIndex = symbolKey === "icon" && !options?.preserveSymbolKey && file2.shape === "lines" ? file2.descriptions.map(
+    (description) => Object.fromEntries(
+      Object.entries(description).map(([language, lines2]) => [
+        language,
+        Array.isArray(lines2) ? renameSymbols(lines2) : lines2
+      ])
+    )
+  ) : file2.descriptions;
+  const decoded = {};
+  for (const [hash2, perk] of Object.entries(file2.perks)) {
+    const { description, ...keys } = perk;
+    decoded[hash2] = { hash: Number(hash2), ...keys, descriptions: descriptionsByIndex[description] };
+  }
+  return decoded;
+}
+function renameSymbols(lines2) {
+  return lines2.map((line) => {
+    if ("spacer" in line) return line;
+    return {
+      ...line,
+      parts: line.parts.map(({ icon, note, ...part }) => ({
+        ...part,
+        ...icon !== void 0 ? { symbol: icon } : {},
+        ...note ? { note: renameSymbols(note) } : {}
+      }))
+    };
+  });
+}
+function validateV2(file2, { source = "current" } = {}) {
+  if (source !== "current" && source !== "published-legacy" && source !== "published-reference")
+    throw new Error(`Unknown format v2 source: ${source}`);
+  if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
+    throw new Error("Not a format v2 file");
+  let symbolKey = source === "published-legacy" ? "icon" : source === "current" ? "symbol" : void 0;
+  let contextPerk;
+  for (const [hash2, perk] of Object.entries(file2.perks)) {
+    if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
+      throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
+    if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
+      throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    const targets = /* @__PURE__ */ new Set();
+    for (const key of ["buildsOn", "references"]) {
+      if (!Object.hasOwn(perk, key)) continue;
+      if (key === "buildsOn") contextPerk ??= hash2;
+      const list = perk[key];
+      if (!Array.isArray(list) || !list.length)
+        throw new Error(`Perk ${hash2} has an invalid ${key} list`);
+      for (const target of list) {
+        if (!Number.isSafeInteger(target) || targets.has(target))
+          throw new Error(`Perk ${hash2} has an invalid ${key} target: ${target}`);
+        if (!Object.hasOwn(file2.perks, String(target)))
+          throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
+        targets.add(target);
+      }
+    }
+  }
+  const readSymbolKey = (key) => {
+    if (symbolKey !== void 0 && symbolKey !== key)
+      throw new Error(`Part key ${key} belongs to a different format v2 contract`);
+    symbolKey = key;
+  };
+  for (const description of file2.descriptions) {
+    for (const value2 of Object.values(description)) {
+      if (file2.shape === "lines") validateLines(value2, readSymbolKey);
+      else if (typeof value2 !== "string") throw new Error("Invalid format v2 text description");
+    }
+  }
+  if (symbolKey === "icon" && contextPerk !== void 0)
+    throw new Error(`Perk ${contextPerk} has association keys from a different format v2 contract`);
+  return symbolKey;
+}
+function validateLines(lines2, readSymbolKey) {
+  if (!Array.isArray(lines2)) throw new Error("Invalid format v2 lines description");
+  for (const line of lines2) {
+    if ("spacer" in line && line.spacer === true && !Object.hasOwn(line, "parts")) continue;
+    if (!("parts" in line) || !Array.isArray(line.parts) || Object.hasOwn(line, "spacer"))
+      throw new Error("Invalid format v2 line");
+    for (const part of line.parts) {
+      if (Object.hasOwn(part, "icon")) readSymbolKey("icon");
+      if (Object.hasOwn(part, "symbol")) readSymbolKey("symbol");
+      if (part.note !== void 0) validateLines(part.note, readSymbolKey);
+    }
+  }
+}
+
 // packages/export/src/v2/categories.ts
 var isSandboxItem = (item) => item.definitionType === "DestinySandboxPerkDefinition" || isSetBonusType(item.categoryId);
 function categoryAvailability(catalog, perks) {
   const result = new Map(
-    catalog.categories.map(({ id }) => [
-      id,
-      { id, inventoryItems: false, sandboxPerks: false, empty: true }
-    ])
+    catalog.categories.map(({ id }) => currentCategoryKey(id)).filter((id) => !isHistoryOnlyCategory(id)).map((id) => [id, { id, inventoryItems: false, sandboxPerks: false, empty: true }])
   );
   for (const item of Object.values(catalog.items)) {
     if (!item) continue;
-    const category = result.get(item.categoryId);
+    const category = result.get(currentCategoryKey(item.categoryId));
     if (!category) continue;
     if (isSandboxItem(item)) category.sandboxPerks = true;
     else {
@@ -26415,7 +26613,7 @@ function categoryAvailability(catalog, perks) {
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
     const item = catalog.items[owner];
     if (!item) continue;
-    const category = result.get(item.categoryId);
+    const category = result.get(currentCategoryKey(item.categoryId));
     if (!category) continue;
     if (alias?.aliasKind === "sandbox") category.sandboxPerks = true;
     const source = alias ? perks[alias.aliasOf] : raw;
@@ -26614,7 +26812,7 @@ function lines(input2, context) {
 function renderText(input2, separator = "\n") {
   return input2.map((line) => (line.linesContent ?? []).map((part) => part.text ?? "").join("")).join(separator).trim();
 }
-var iconNames2 = new Set(glyphSymbols);
+var glyphNames = new Set(glyphSymbols);
 function toPart(span2) {
   const names = (span2.classNames ?? []).filter((name) => name !== "link" && name !== "title");
   let element;
@@ -26623,10 +26821,10 @@ function toPart(span2) {
     if (elementTagNames.includes(last)) element = names.pop();
     names.splice(names.indexOf("elementText"), 1);
   }
-  const icon = names.find((name) => iconNames2.has(name));
-  const style = names.filter((name) => name !== icon);
+  const symbol2 = names.find((name) => glyphNames.has(name));
+  const style = names.filter((name) => name !== symbol2);
   return {
-    ...icon ? { icon } : {},
+    ...symbol2 ? { symbol: symbol2 } : {},
     ...span2.text !== void 0 ? { text: span2.text } : {},
     ...style.length ? { style } : {},
     ...element ? { element } : {},
@@ -26731,9 +26929,11 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("resolve");
   const identical = new Set([...options.identical ?? []].map(String));
-  const knownCategories = new Set(options.catalog.categories.map((category) => category.id));
-  const categories = new Set(data.categories);
-  const sandbox = new Set(data.sandboxPerks);
+  const knownCategories = new Set(
+    options.catalog.categories.map(({ id }) => currentCategoryKey(id))
+  );
+  const categories = new Set(data.categories.map(currentCategoryKey));
+  const sandbox = new Set(data.sandboxPerks.map(currentCategoryKey));
   const uncategorised = [];
   const selected = [];
   const categoryOf = /* @__PURE__ */ new Map();
@@ -26746,11 +26946,12 @@ function compileStyle(input2, file2, options) {
     if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
     const item = options.catalog.items[owner];
-    if (!item || !knownCategories.has(item.categoryId)) {
+    const category = item && currentCategoryKey(item.categoryId);
+    if (category && isHistoryOnlyCategory(category)) continue;
+    if (!item || !category || !knownCategories.has(category)) {
       uncategorised.push(Number(hash2));
       continue;
     }
-    const category = item.categoryId;
     if (alias?.aliasKind === "sandbox") {
       if (!sandbox.has(category)) continue;
     } else if (!categories.has(category) && !(sandbox.has(category) && isSandboxItem(item))) {
@@ -26774,7 +26975,6 @@ function compileStyle(input2, file2, options) {
     if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
     if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
     if (keys.has("category")) item.category = categoryOf.get(hash2);
-    if (keys.has("references") && perk.associated?.length) item.references = [...perk.associated];
     picked.set(hash2, item);
   }
   const editedOf = (hash2, source) => {
@@ -26788,12 +26988,19 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("select-keys");
   const inFile = new Set(selected.map(Number));
-  for (const item of picked.values()) {
-    if (!item.references) continue;
-    const kept = item.references.filter((target) => inFile.has(target));
-    if (kept.length) item.references = kept;
-    else delete item.references;
-  }
+  if (keys.has("references"))
+    for (const [hash2, item] of picked) {
+      const buildsOn = [];
+      const references = [];
+      for (const entry of lookup[hash2].associated ?? []) {
+        const target = associationHash(entry);
+        if (!inFile.has(target)) continue;
+        if (typeof entry !== "number" && entry.kind === "key-context") buildsOn.push(target);
+        else references.push(target);
+      }
+      if (buildsOn.length) item.buildsOn = buildsOn;
+      if (references.length) item.references = references;
+    }
   ran.push("references");
   const notes = emptyNotes();
   const transformed = /* @__PURE__ */ new Map();
@@ -26829,11 +27036,12 @@ ${language}`;
         if (edit) edited[source] = edit;
         else if (englishStandIn && (keys.has("edited") || keys.has("editedBy"))) edited.en = {};
       }
-      const { references, ...item } = picked.get(hash2);
+      const { buildsOn, references, ...item } = picked.get(hash2);
       expanded[hash2] = {
         hash: Number(hash2),
         ...item,
         ...Object.keys(edited).length ? { edited } : {},
+        ...buildsOn ? { buildsOn } : {},
         ...references ? { references } : {},
         descriptions
       };
@@ -26899,17 +27107,6 @@ function encodeV2(expanded, header) {
     descriptions,
     perks
   };
-}
-function validateV2(file2) {
-  if (file2.format !== configurableFormatVersion || !Array.isArray(file2.descriptions) || !file2.perks)
-    throw new Error("Not a format v2 file");
-  for (const [hash2, perk] of Object.entries(file2.perks)) {
-    if (!Number.isInteger(perk.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
-      throw new Error(`Perk ${hash2} points at missing description ${perk.description}`);
-    for (const target of perk.references ?? [])
-      if (!Object.hasOwn(file2.perks, String(target)))
-        throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
-  }
 }
 
 // packages/export/src/v2/styles.ts
@@ -27032,32 +27229,24 @@ function projectIndex(config2, built, notices = []) {
   return { project: config2.id, name: config2.name, files, notices: [...notices] };
 }
 
-// packages/export/decoder/decode-v2.mjs
-function decodeV2(file2) {
-  const decoded = {};
-  for (const [hash2, perk] of Object.entries(file2.perks)) {
-    const { description, ...keys } = perk;
-    const descriptions = file2.descriptions[description];
-    if (descriptions === void 0)
-      throw new Error(`Perk ${hash2} points at missing description ${description}`);
-    decoded[hash2] = { hash: Number(hash2), ...keys, descriptions };
-  }
-  return decoded;
-}
-
 // packages/export/src/v2/markers.ts
 var typeOf = (value2) => value2 === null ? "null" : Array.isArray(value2) ? "array" : typeof value2;
+var categoryPath = "$.perks.*.category";
+var categoryValuePrefix = `value ${categoryPath}=`;
+var categoryMarker = (key) => categoryValuePrefix + key;
+var isCategoryValueMarker = (marker2) => marker2.startsWith(categoryValuePrefix);
 function markerSet(file2, tokens = []) {
   const markers = /* @__PURE__ */ new Set();
   const used = /* @__PURE__ */ new Set();
   const wanted = [...new Set(tokens.filter((token) => token.length > 0))];
   const configurable = isConfigurableOutput(file2);
-  const classKeys = configurable ? ["style", "icon", "element"] : ["classNames"];
+  const classKeys = configurable ? ["style", "symbol", "icon", "element"] : ["classNames"];
   const visit2 = (value2, path, parentKey) => {
     markers.add(`${path}:${typeOf(value2)}`);
     if (typeof value2 === "string") {
       for (const token of wanted) if (!used.has(token) && value2.includes(token)) used.add(token);
       if (classKeys.includes(parentKey)) markers.add(`class ${path}=${value2}`);
+      if (configurable && path === categoryPath) markers.add(categoryMarker(value2));
       return;
     }
     if (Array.isArray(value2)) {
@@ -27080,11 +27269,19 @@ function isDataKeyed(path, configurable) {
     return path === "$.perks" || path === "$.descriptions[]" || path === "$.perks.*.edited";
   return path === "$" || path === "$.*.descriptions";
 }
-function markerChange(baseline, current) {
+function markerChange(baseline, current2) {
   const before = new Set(baseline);
-  const after = new Set(current);
-  const added = current.filter((marker2) => !before.has(marker2));
-  const removed = baseline.filter((marker2) => !after.has(marker2));
+  const after = new Set(current2);
+  const changed = (marker2, from, to) => {
+    if (from.has(marker2)) return false;
+    if (!isCategoryValueMarker(marker2)) return true;
+    const key = marker2.slice(categoryValuePrefix.length);
+    const historical2 = historicalCategoryKey(key);
+    const opposite = categoryMarker(historical2 === key ? currentCategoryKey(key) : historical2);
+    return from.has(opposite) && !to.has(opposite);
+  };
+  const added = current2.filter((marker2) => changed(marker2, before, after));
+  const removed = baseline.filter((marker2) => changed(marker2, after, before));
   return added.length || removed.length ? { added, removed } : void 0;
 }
 function outputTokens(file2) {
