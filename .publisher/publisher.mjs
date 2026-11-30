@@ -20520,7 +20520,92 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/markup/baseEnhanced.ts
+function isEnhancedOriginCategory(categoryId) {
+  return categoryId === "weapon-trait-origin-enhanced" || categoryId === "weapon-trait-origin-enhanced-exotic";
+}
+function markupTypeFor(type, isEnhancedOrigin) {
+  return isEnhancedOrigin ? enhancedMarkupType : type;
+}
+function scanBaseEnhanced(text, allowEmpty = false) {
+  const pairs = [];
+  const issues = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const from = text.indexOf("{{", cursor);
+    if (from < 0) break;
+    let pos = from + 2;
+    const braced = (at) => text[at - 1] === "#" ? /^\{(?:[a-zA-Z0-9]+|=[1-9]\d*)\}/.exec(text.slice(at))?.[0].length ?? 0 : 0;
+    const arm = () => {
+      const begin = pos;
+      while (pos < text.length && text[pos] !== "}" && !/[\r\n]/.test(text[pos])) {
+        if (text.startsWith("{{", pos)) return null;
+        if (text[pos] === "{") {
+          const variable = braced(pos);
+          if (variable) {
+            pos += variable;
+            continue;
+          }
+          if (text[pos - 1] !== "$") return null;
+          let end2 = pos + 1;
+          for (; ; ) {
+            if (end2 >= text.length || /[\r\n]/.test(text[end2])) return null;
+            if (text[end2] === "}") break;
+            if (text[end2] === "{") {
+              const inner = braced(end2);
+              if (!inner) return null;
+              end2 += inner;
+            } else end2++;
+          }
+          pos = end2 + 1;
+        } else pos++;
+      }
+      const value2 = text.slice(begin, pos);
+      return allowEmpty || value2.trim() ? value2 : null;
+    };
+    const base = arm();
+    if (base !== null && text.slice(pos, pos + 2) === "}{") {
+      pos += 2;
+      const enhanced2 = arm();
+      if (enhanced2 !== null && text.slice(pos, pos + 2) === "}}") {
+        cursor = pos + 2;
+        pairs.push({ from, to: cursor, base, enhanced: enhanced2 });
+        continue;
+      }
+    }
+    const end = text.indexOf("\n", from);
+    cursor = end < 0 ? text.length : end + 1;
+    issues.push({ from, to: end < 0 ? text.length : end });
+  }
+  return { pairs, issues };
+}
+var enhancedMarkupType, baseEnhancedMessage, baseEnhancedPublishMessage, unfinishedBaseEnhanced;
+var init_baseEnhanced = __esm({
+  "packages/core/src/markup/baseEnhanced.ts"() {
+    "use strict";
+    enhancedMarkupType = "Weapon Trait Enhanced";
+    baseEnhancedMessage = "Use {{base}{enhanced}} with two nonempty inline arms on one line; pairs cannot nest.";
+    baseEnhancedPublishMessage = "Base/enhanced markup needs the new converter; it can be pushed after cut-over";
+    unfinishedBaseEnhanced = (text) => scanBaseEnhanced(text).issues;
+  }
+});
+
 // packages/core/src/legacy.ts
+function withEnhancedOriginFact(facts, categoryId) {
+  return facts.type === "Weapon Trait Origin" && !facts.isEnhancedOrigin && isEnhancedOriginCategory(categoryId) ? { ...facts, isEnhancedOrigin: true } : facts;
+}
+function withEnhancedOriginFacts(facts, items) {
+  if (!items) return facts;
+  let result = facts;
+  for (const [hash2, row] of Object.entries(facts)) {
+    const next = withEnhancedOriginFact(row, items[hash2]?.categoryId);
+    if (next !== row) {
+      if (result === facts) result = { ...facts };
+      result[hash2] = next;
+    }
+  }
+  return result;
+}
 var hashSchema, trackerEntrySchema, legacyMetadataSchema, legacyPerkSchema, legacyDatabaseSchema;
 var init_legacy = __esm({
   "packages/core/src/legacy.ts"() {
@@ -20528,6 +20613,7 @@ var init_legacy = __esm({
     init_zod();
     init_languages();
     init_legacyStats();
+    init_baseEnhanced();
     hashSchema = external_exports.number().int().min(0).max(4294967295);
     trackerEntrySchema = external_exports.object({
       lastUpdate: external_exports.number().int().nonnegative(),
@@ -20546,6 +20632,7 @@ var init_legacy = __esm({
       hash: hashSchema,
       name: external_exports.string(),
       type: external_exports.string(),
+      isEnhancedOrigin: external_exports.literal(true).optional(),
       itemHash: hashSchema.optional(),
       itemName: external_exports.string().optional(),
       editor: external_exports.partialRecord(langSchema, external_exports.object({
@@ -20799,70 +20886,6 @@ var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
     init_schemas3();
-  }
-});
-
-// packages/core/src/markup/baseEnhanced.ts
-function scanBaseEnhanced(text, allowEmpty = false) {
-  const pairs = [];
-  const issues = [];
-  let cursor = 0;
-  while (cursor < text.length) {
-    const from = text.indexOf("{{", cursor);
-    if (from < 0) break;
-    let pos = from + 2;
-    const braced = (at) => text[at - 1] === "#" ? /^\{(?:[a-zA-Z0-9]+|=[1-9]\d*)\}/.exec(text.slice(at))?.[0].length ?? 0 : 0;
-    const arm = () => {
-      const begin = pos;
-      while (pos < text.length && text[pos] !== "}" && !/[\r\n]/.test(text[pos])) {
-        if (text.startsWith("{{", pos)) return null;
-        if (text[pos] === "{") {
-          const variable = braced(pos);
-          if (variable) {
-            pos += variable;
-            continue;
-          }
-          if (text[pos - 1] !== "$") return null;
-          let end2 = pos + 1;
-          for (; ; ) {
-            if (end2 >= text.length || /[\r\n]/.test(text[end2])) return null;
-            if (text[end2] === "}") break;
-            if (text[end2] === "{") {
-              const inner = braced(end2);
-              if (!inner) return null;
-              end2 += inner;
-            } else end2++;
-          }
-          pos = end2 + 1;
-        } else pos++;
-      }
-      const value2 = text.slice(begin, pos);
-      return allowEmpty || value2.trim() ? value2 : null;
-    };
-    const base = arm();
-    if (base !== null && text.slice(pos, pos + 2) === "}{") {
-      pos += 2;
-      const enhanced2 = arm();
-      if (enhanced2 !== null && text.slice(pos, pos + 2) === "}}") {
-        cursor = pos + 2;
-        pairs.push({ from, to: cursor, base, enhanced: enhanced2 });
-        continue;
-      }
-    }
-    const end = text.indexOf("\n", from);
-    cursor = end < 0 ? text.length : end + 1;
-    issues.push({ from, to: end < 0 ? text.length : end });
-  }
-  return { pairs, issues };
-}
-var enhancedMarkupType, baseEnhancedMessage, baseEnhancedPublishMessage, unfinishedBaseEnhanced;
-var init_baseEnhanced = __esm({
-  "packages/core/src/markup/baseEnhanced.ts"() {
-    "use strict";
-    enhancedMarkupType = "Weapon Trait Enhanced";
-    baseEnhancedMessage = "Use {{base}{enhanced}} with two nonempty inline arms on one line; pairs cannot nest.";
-    baseEnhancedPublishMessage = "Base/enhanced markup needs the new converter; it can be pushed after cut-over";
-    unfinishedBaseEnhanced = (text) => scanBaseEnhanced(text).issues;
   }
 });
 
@@ -25194,7 +25217,7 @@ var getSettings = (name2) => {
 };
 
 // packages/export/src/converter/converterFunctions/expandAliases.ts
-var factNames = ["name", "type", "itemHash", "itemName"];
+var factNames = ["name", "type", "itemHash", "itemName", "isEnhancedOrigin"];
 var isAliasStub = (perk) => "aliasOf" in perk;
 var expandAliases = (perks) => {
   const expanded = {};
@@ -27025,6 +27048,7 @@ function exportFacts(facts) {
   return {
     name: facts.name,
     type: facts.type,
+    ...facts.isEnhancedOrigin ? { isEnhancedOrigin: true } : {},
     ...facts.itemHash === void 0 ? {} : { itemHash: facts.itemHash },
     ...facts.itemName === void 0 ? {} : { itemName: facts.itemName }
   };
@@ -27118,6 +27142,7 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
   const entries = {};
   const canonical = {};
   const omitted = /* @__PURE__ */ new Set();
+  const holdNativeMarkup = !options?.preserveMarkupForPreview && !options?.testNativeBaseEnhanced;
   for (const input2 of tooltips) {
     const tooltip = tooltipSchema.parse(input2);
     const numberIssue = validateNumberTooltip(tooltip)[0];
@@ -27127,7 +27152,7 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
       omitted.add(tooltip.hash);
       continue;
     }
-    if (!options?.preserveMarkupForPreview && Object.values(tooltip.text).some((translation) => translation?.text.includes("{{"))) {
+    if (holdNativeMarkup && Object.values(tooltip.text).some((translation) => translation?.text.includes("{{"))) {
       throw new Error(baseEnhancedPublishMessage);
     }
     if (resolveAlias(tooltip.hash, aliases) !== tooltip.hash) {
@@ -27166,8 +27191,7 @@ function exportLegacy(tooltips, now, catalog, aliases = {}, options) {
               source2 = resolveGlobalsInPlace(resolved, "en", globals);
               options?.onGlobalsFallback?.(tooltip.hash, cause);
             }
-            if (!options?.preserveMarkupForPreview && source2.includes("{{"))
-              throw new Error(baseEnhancedPublishMessage);
+            if (holdNativeMarkup && source2.includes("{{")) throw new Error(baseEnhancedPublishMessage);
             if (options?.preserveGlobalReferencesForProof)
               source2 = protectCommentedGlobalImports(bindInPlaceLocalVariables(resolved, globals));
           } catch (cause) {
@@ -27301,6 +27325,9 @@ async function legacyPublishableHash(tooltip) {
 init_publishRequest();
 
 // packages/core/src/enhancedPairPublish.ts
+init_baseEnhanced();
+init_comments();
+init_syntax();
 var enhancedPublishPairs = [
   {
     name: "Adhesive Ordnance",
@@ -27318,8 +27345,34 @@ var enhancedPublishPairs = [
 function sharedEnhancedEnglish(pair2, english) {
   return english?.trim() === `import main from ${pair2.base}`;
 }
+function changedEnhancedVariantSource(base, liveBase) {
+  if (base === void 0 || liveBase === void 0) return false;
+  const variants = (english) => {
+    const source2 = removeMarkupComments(english);
+    const native = scanBaseEnhanced(source2);
+    if (native.issues.length) return;
+    return [
+      Array.from(
+        markupBlocks(source2, /^enhanced \($/gm),
+        ({ from, to }) => source2.slice(from, to).split("\n").map((line) => line.trim()).filter(Boolean).join("\n")
+      ),
+      native.pairs.map(({ base: base2, enhanced: enhanced2 }) => [base2.trim(), enhanced2.trim()])
+    ];
+  };
+  const next = variants(base);
+  if (!next?.some((parts) => parts.length)) return false;
+  return JSON.stringify(next) !== JSON.stringify(variants(liveBase));
+}
+function hasMovedBlock(pair2, base) {
+  if (base === void 0) return false;
+  const source2 = removeMarkupComments(base);
+  const moved = removeMarkupComments(pair2.movedBlock);
+  for (const { from, to } of markupBlocks(source2, /^enhanced \($/gm))
+    if (source2.slice(from, to) === moved) return true;
+  return false;
+}
 function switchingEnhancedPair(pair2, base, enhanced2, liveEnhanced) {
-  return !sharedEnhancedEnglish(pair2, liveEnhanced) && (sharedEnhancedEnglish(pair2, enhanced2) || !!base?.replaceAll("\r\n", "\n").includes(pair2.movedBlock));
+  return !sharedEnhancedEnglish(pair2, liveEnhanced) && (sharedEnhancedEnglish(pair2, enhanced2) || hasMovedBlock(pair2, base));
 }
 function splitComposedEnhancedPair(pair2, base, enhanced2, liveBase, liveEnhanced) {
   const baseMoved = switchingEnhancedPair(pair2, base, void 0, liveEnhanced);
@@ -27694,8 +27747,34 @@ init_schemas3();
 var exportEnginePath = ".exports/engine.mjs";
 var exportEnginePinPath = ".exports/PIN";
 var exportEngineCapabilitiesPath = ".exports/capabilities.json";
+var testNativeBaseEnhancedCapability = "testNativeBaseEnhancedV1";
+var isNativeBaseEnhancedTestTarget = (repo2, branch) => repo2 === "Database-Clarity/Live-Clarity-Database" && branch === "converter-v2-test";
 var missingEnhancedEngineCapability = "The target converter is missing the native enhanced symbol engine capability. Install the compatible engine before publishing.";
+var missingEnhancedOriginEngineCapability = "The target converter is missing enhanced origin variant support. Install the compatible engine before publishing.";
+function isRecord2(value2) {
+  return typeof value2 === "object" && value2 !== null;
+}
+function usesEnhancedOriginVariant(perks) {
+  return Object.values(perks).some((row) => {
+    if (!isRecord2(row) || row.isEnhancedOrigin !== true) return false;
+    const source2 = "aliasOf" in row ? (typeof row.aliasOf === "number" || typeof row.aliasOf === "string") && perks[row.aliasOf] : row;
+    return isRecord2(source2) && !("aliasOf" in source2) && isRecord2(source2.editor) && Object.values(source2.editor).some(
+      (cell) => isRecord2(cell) && [cell.main, cell.secondary].some(
+        (text) => typeof text === "string" && text.trim() !== ""
+      )
+    );
+  });
+}
 function engineSupportsEnhancedSymbol(record3, engineOid, pinOid) {
+  return engineSupports(record3, engineOid, pinOid, "enhancedSymbol");
+}
+function engineSupportsNativeBaseEnhanced(record3, engineOid, pinOid) {
+  return engineSupports(record3, engineOid, pinOid, "nativeBaseEnhanced");
+}
+function engineSupportsEnhancedOriginVariant(record3, engineOid, pinOid) {
+  return engineSupports(record3, engineOid, pinOid, "enhancedOriginVariant");
+}
+function engineSupports(record3, engineOid, pinOid, feature) {
   if (!record3 || record3.length > 1024) return false;
   let capability;
   try {
@@ -27704,7 +27783,7 @@ function engineSupportsEnhancedSymbol(record3, engineOid, pinOid) {
     return false;
   }
   if (!capability || typeof capability !== "object") return false;
-  return capability.version === 1 && capability.enhancedSymbol === true && typeof capability.engineOid === "string" && typeof capability.pinOid === "string" && /^[a-f0-9]{40}$/.test(capability.engineOid) && /^[a-f0-9]{40}$/.test(capability.pinOid) && capability.engineOid === engineOid && capability.pinOid === pinOid;
+  return capability.version === 1 && capability[feature] === true && typeof capability.engineOid === "string" && typeof capability.pinOid === "string" && /^[a-f0-9]{40}$/.test(capability.engineOid) && /^[a-f0-9]{40}$/.test(capability.pinOid) && capability.engineOid === engineOid && capability.pinOid === pinOid;
 }
 
 // packages/core/src/sandboxPointers.ts
@@ -30702,11 +30781,12 @@ var nativeDescription = (descriptionData, description) => {
       return source2;
     }
   });
+  const { type, isEnhancedOrigin } = database[hash2];
   const parsed = parseMarkup(description, {
     variables,
     titles,
     imports,
-    type: database[hash2].type,
+    type: markupTypeFor(type, isEnhancedOrigin),
     lang: numberLanguage(descriptionData)
   });
   if (!native) return void 0;
@@ -30717,7 +30797,8 @@ var nativeDescription = (descriptionData, description) => {
 var prepareDescription = (descriptionData, imported) => {
   const { language, hash: hash2, database } = descriptionData;
   let description = imported ?? loadExports(descriptionData);
-  description = removePerkSpecificText(description, database[hash2].type);
+  const { type, isEnhancedOrigin } = database[hash2];
+  description = removePerkSpecificText(description, markupTypeFor(type, isEnhancedOrigin));
   description = renderEnhancedArrow(loadVariables({ ...descriptionData, descriptionString: description }));
   const titles = extractTitles(removeUnusedText(description, false));
   description = doMath(description, numberLanguage(descriptionData));
@@ -31730,7 +31811,7 @@ function compileStyle(input2, file2, options) {
       if (cell === void 0) continue;
       const markupGlobals = {
         ...globalsForCell(globals, language, cell.englishFallback),
-        type: perk.type,
+        type: markupTypeFor(perk.type, perk.isEnhancedOrigin),
         groupInlinePvp
       };
       const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
@@ -32038,7 +32119,7 @@ function formatV2Lines(input2, hash2, language) {
     cell.main,
     {
       ...globalsForCell(input2.globals, language, cell.englishFallback),
-      type: row.type
+      type: markupTypeFor(row.type, row.isEnhancedOrigin)
     },
     hash2,
     language
@@ -32072,7 +32153,7 @@ function refusal(input2, after, hash2, language, part) {
         ...globals,
         titles,
         imports,
-        type: row.type,
+        type: markupTypeFor(row.type, row.isEnhancedOrigin),
         lang: cell.englishFallback ? "en" : language
       },
       names
@@ -32097,7 +32178,7 @@ function refusal(input2, after, hash2, language, part) {
         {
           ...globals,
           titles,
-          type: target.type,
+          type: markupTypeFor(target.type, target.isEnhancedOrigin),
           lang: editor.englishFallback ? "en" : language
         },
         names
@@ -32247,6 +32328,31 @@ function comparePublishImpact(convert, before, after, selected, resolveConsumer 
       }
     }
     return result;
+  }
+}
+function proveRewrittenEnhancedPairOutputs(convert, input2, pairs) {
+  const english = (value2) => {
+    if (typeof value2 === "string") return value2.trim();
+    if (value2 && typeof value2 === "object" && Object.keys(value2).length)
+      return JSON.stringify(value2);
+    return void 0;
+  };
+  for (const pair2 of pairs) {
+    const base = input2.perks[pair2.base];
+    const enhanced2 = input2.perks[pair2.enhanced];
+    if (!base || !("editor" in base) || !base.editor.en?.main || !enhanced2 || !("editor" in enhanced2) || !sharedEnhancedEnglish(pair2, enhanced2.editor.en?.main))
+      throw new Error(enhancedPairPublishMessage(pair2));
+  }
+  for (const preset of legacyPresets) {
+    const rows = JSON.parse(new TextDecoder().decode(convert(input2, preset)));
+    for (const pair2 of pairs) {
+      const base = english(rows[pair2.base]?.descriptions?.en);
+      const enhanced2 = english(rows[pair2.enhanced]?.descriptions?.en);
+      if (!base || !enhanced2 || base === enhanced2)
+        throw new Error(
+          `${enhancedPairPublishMessage(pair2)} Could not prove both versions in ${preset}.`
+        );
+    }
   }
 }
 function* compareConsumerRows(old, next) {
@@ -32441,7 +32547,7 @@ function publicationReaders(...inputs) {
 function affectedRows(before, after, roots) {
   return publicationReaders(before, after)(roots);
 }
-function provePublication(pub, tree, live, documents, aliases, moves, now, exported, options) {
+function provePublication(pub, tree, live, documents, aliases, moves, now, exported, options, testNativeBaseEnhanced = false) {
   assertInPlaceLibraries(live);
   const hashes = documents.map(({ hash: hash2 }) => hash2);
   const publishedOnly = { definitions: options.definitions };
@@ -32458,7 +32564,15 @@ function provePublication(pub, tree, live, documents, aliases, moves, now, expor
             `Tooltip ${entry.name || entry.hash} (${lang}) still reads shared text after export.`
           );
   }
-  const raw = exportGlobalsProof(documents, now, pub.options.facts, aliases, moves, options);
+  const raw = exportGlobalsProof(
+    documents,
+    now,
+    pub.options.facts,
+    aliases,
+    moves,
+    options,
+    testNativeBaseEnhanced
+  );
   const allMoves = { ...pub.movesAt(tree), ...moves };
   const merge2 = (entries) => {
     try {
@@ -32481,10 +32595,11 @@ function provePublication(pub, tree, live, documents, aliases, moves, now, expor
     hashes
   );
 }
-function exportGlobalsProof(documents, now, facts, aliases, moves, globalsInPlace) {
+function exportGlobalsProof(documents, now, facts, aliases, moves, globalsInPlace, testNativeBaseEnhanced = false) {
   return exportWithInactiveMoves(documents, now, facts, aliases, moves, {
     globalsInPlace,
-    preserveGlobalReferencesForProof: true
+    preserveGlobalReferencesForProof: true,
+    testNativeBaseEnhanced
   });
 }
 function proveInPlaceInputs(live, raw, after, options, hashes) {
@@ -32735,7 +32850,7 @@ function withdrawalIssue(selected, previous, saved, published, documents, live) 
   );
   if (dependency) return `${dependency.name} still uses ${selected.name}.`;
 }
-function selectedRelease(pub, tree, live, selection2, maintainer) {
+function selectedRelease(pub, tree, live, selection2, maintainer, testNativeBaseEnhanced = false) {
   const { published, saved } = inPlaceStores(pub, tree);
   if (!selection2.length)
     return {
@@ -32849,7 +32964,16 @@ function selectedRelease(pub, tree, live, selection2, maintainer) {
             }
           );
           try {
-            const filled = exportLegacy([doc], 0, void 0, {}, { globalsInPlace: priorOptions })[doc.hash];
+            const filled = exportLegacy(
+              [doc],
+              0,
+              void 0,
+              {},
+              {
+                globalsInPlace: priorOptions,
+                testNativeBaseEnhanced
+              }
+            )[doc.hash];
             if (!isLegacyAliasStub(filled) && filled.editor[lang]?.main === cell.main) continue;
           } catch {
           }
@@ -32945,17 +33069,43 @@ function selectedRelease(pub, tree, live, selection2, maintainer) {
     { definitions: options.definitions },
     source2
   );
-  const refills = refillPublishedDocuments(live, live, updatedDocs, oldOptions, publishedOptions);
+  const refills = refillPublishedDocuments(
+    live,
+    live,
+    updatedDocs,
+    oldOptions,
+    publishedOptions,
+    void 0,
+    testNativeBaseEnhanced
+  );
   return { options, published: { ...published, store: next }, refills, rewritten };
 }
-function refillPublishedDocuments(live, withAuthoredRows, documents, oldOptions, publishedOptions, language) {
+function refillPublishedDocuments(live, withAuthoredRows, documents, oldOptions, publishedOptions, language, testNativeBaseEnhanced = false) {
   const affected = [];
   const changedLanguages = /* @__PURE__ */ new Map();
   const refills = {};
   const expectedBefore = { ...live, perks: { ...live.perks } };
   for (const doc of documents) {
-    const old = exportLegacy([doc], 0, void 0, {}, { globalsInPlace: oldOptions })[doc.hash];
-    const filled = exportLegacy([doc], 0, void 0, {}, { globalsInPlace: publishedOptions })[doc.hash];
+    const old = exportLegacy(
+      [doc],
+      0,
+      void 0,
+      {},
+      {
+        globalsInPlace: oldOptions,
+        testNativeBaseEnhanced
+      }
+    )[doc.hash];
+    const filled = exportLegacy(
+      [doc],
+      0,
+      void 0,
+      {},
+      {
+        globalsInPlace: publishedOptions,
+        testNativeBaseEnhanced
+      }
+    )[doc.hash];
     if (isLegacyAliasStub(old) || isLegacyAliasStub(filled) || stableStringify(old.editor) === stableStringify(filled.editor))
       continue;
     const perk = live.perks[doc.hash];
@@ -32985,7 +33135,15 @@ function refillPublishedDocuments(live, withAuthoredRows, documents, oldOptions,
     const [drift] = provesInPlace(live, expectedBefore, affectedRows(live, expectedBefore, hashes));
     if (drift) throw new Error(drift.message);
     assertInPlaceDocuments(affected, publishedOptions);
-    const raw = exportGlobalsProof(affected, 0, void 0, {}, {}, publishedOptions);
+    const raw = exportGlobalsProof(
+      affected,
+      0,
+      void 0,
+      {},
+      {},
+      publishedOptions,
+      testNativeBaseEnhanced
+    );
     const rawPerks = { ...withAuthoredRows.perks };
     for (const { hash: hash2 } of affected) {
       const existing2 = rawPerks[hash2], source2 = raw[hash2];
@@ -33051,12 +33209,20 @@ function refillImportedTooltips(pub, tree, plan, documents, aliases, exported) {
     documents,
     aliases
   );
-  const refills = refillPublishedDocuments(plan.live, withAuthoredRows, snapshots, before, after);
+  const refills = refillPublishedDocuments(
+    plan.live,
+    withAuthoredRows,
+    snapshots,
+    before,
+    after,
+    void 0,
+    plan.testNativeBaseEnhanced
+  );
   Object.assign(plan.refills, refills);
   plan.live = { ...plan.live, perks: { ...plan.live.perks, ...refills } };
 }
-function planInPlaceRelease(pub, tree, live, selection2, maintainer, hasTooltipSelection = false, inspectRefusals = false) {
-  const plan = (items) => selectedRelease(pub, tree, live, items, maintainer);
+function planInPlaceRelease(pub, tree, live, selection2, maintainer, hasTooltipSelection = false, inspectRefusals = false, testNativeBaseEnhanced = false) {
+  const plan = (items) => selectedRelease(pub, tree, live, items, maintainer, testNativeBaseEnhanced);
   const refusals = [];
   try {
     return { ...plan(selection2), globals: selection2.map(({ id }) => id), refusals };
@@ -35711,7 +35877,7 @@ async function drainCurrentSaves(pub) {
 init_schedule();
 
 // apps/worker/src/baseEnhanced.ts
-async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], scope, { moves, removals } = { moves: {} }) {
+async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], scope, { moves, removals, testNativeBaseEnhanced } = { moves: {} }) {
   const known = new Map(loaded.map((tooltip) => [tooltip.hash, tooltip]));
   const loadMissing = async (hashes) => {
     const missing = hashes.filter((hash2) => !known.has(hash2));
@@ -35765,7 +35931,8 @@ async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], sco
       for (const translation of Object.values(tooltip.text)) {
         if (!translation) continue;
         const text = translation.text;
-        if (text.includes("{{")) throw new HttpError(422, baseEnhancedPublishMessage);
+        if (text.includes("{{") && !await testNativeBaseEnhanced?.())
+          throw new HttpError(422, baseEnhancedPublishMessage);
         for (const line of markupImports(text)) {
           const from = line.match(/ from (\d+|global) *$/)?.[1];
           if (from) pending.push(from === "global" ? 1 : Number(from));
@@ -35943,15 +36110,25 @@ function pairEnglish(reader, tree, prefix, hash2) {
 function switchingPair(reader, tree, pair2, proposed = []) {
   const english = (prefix, hash2) => pairEnglish(reader, tree, prefix, hash2);
   const live = english("live/tooltips", pair2.enhanced);
+  const base = english("tooltips", pair2.base);
   const proposedEnglish = (hash2) => proposed.find((tooltip) => tooltip.hash === hash2)?.text.en?.text;
-  return switchingEnhancedPair(
-    pair2,
-    english("tooltips", pair2.base),
-    english("tooltips", pair2.enhanced),
-    live
-  ) || switchingEnhancedPair(pair2, proposedEnglish(pair2.base), proposedEnglish(pair2.enhanced), live);
+  return switchingEnhancedPair(pair2, base, english("tooltips", pair2.enhanced), live) || switchingEnhancedPair(pair2, proposedEnglish(pair2.base), proposedEnglish(pair2.enhanced), live) || live !== void 0 && !sharedEnhancedEnglish(pair2, live) && [base, proposedEnglish(pair2.base)].some(
+    (source2) => changedEnhancedVariantSource(source2, english("live/tooltips", pair2.base))
+  );
 }
-function splitEnhancedPair(reader, tree, hashes, aliases, proposed) {
+function composedEnhancedPairRewrites(reader, tree, hashes, aliases, proposed) {
+  const selected = new Set(hashes.map((hash2) => resolveAlias(hash2, aliases)));
+  const english = (hash2) => proposed.find((tooltip) => tooltip.hash === hash2)?.text.en?.text;
+  return enhancedPublishPairs.filter((pair2) => {
+    if (!selected.has(pair2.base) || !selected.has(pair2.enhanced)) return false;
+    const base = english(pair2.base);
+    const enhanced2 = english(pair2.enhanced);
+    const liveBase = pairEnglish(reader, tree, "live/tooltips", pair2.base);
+    const liveEnhanced = pairEnglish(reader, tree, "live/tooltips", pair2.enhanced);
+    return liveEnhanced !== void 0 && !sharedEnhancedEnglish(pair2, liveEnhanced) && sharedEnhancedEnglish(pair2, enhanced2) && changedEnhancedVariantSource(base, liveBase) && splitComposedEnhancedPair(pair2, base, enhanced2, liveBase, liveEnhanced);
+  });
+}
+function splitEnhancedPair(reader, tree, hashes, aliases, proposed, rewrites = []) {
   const selected = new Set(hashes.map((hash2) => resolveAlias(hash2, aliases)));
   const split = enhancedPublishPairs.find((pair2) => {
     const hasBase = selected.has(pair2.base);
@@ -35960,13 +36137,13 @@ function splitEnhancedPair(reader, tree, hashes, aliases, proposed) {
     if (!switchingPair(reader, tree, pair2, proposed)) return false;
     if (!hasBase || !hasEnhanced) return true;
     const english = (hash2) => proposed?.find((tooltip) => tooltip.hash === hash2)?.text.en?.text;
-    return splitComposedEnhancedPair(
-      pair2,
-      english(pair2.base),
-      english(pair2.enhanced),
-      pairEnglish(reader, tree, "live/tooltips", pair2.base),
-      pairEnglish(reader, tree, "live/tooltips", pair2.enhanced)
-    );
+    const base = english(pair2.base);
+    const enhanced2 = english(pair2.enhanced);
+    const liveBase = pairEnglish(reader, tree, "live/tooltips", pair2.base);
+    const liveEnhanced = pairEnglish(reader, tree, "live/tooltips", pair2.enhanced);
+    if (base === void 0 || enhanced2 === void 0) return true;
+    if (rewrites.includes(pair2)) return false;
+    return !sharedEnhancedEnglish(pair2, enhanced2) && changedEnhancedVariantSource(base, liveBase) || splitComposedEnhancedPair(pair2, base, enhanced2, liveBase, liveEnhanced);
   });
   return split && {
     message: enhancedPairPublishMessage(split),
@@ -36025,7 +36202,8 @@ async function heldRows(inputs, payload) {
     try {
       const checked = await refuseBaseEnhanced(github, "", [root], aliases, [], void 0, {
         moves: stored,
-        removals: new Map(removals)
+        removals: new Map(removals),
+        testNativeBaseEnhanced: async () => inputs.testNativeBaseEnhanced === true
       });
       for (const checkedDocument of checked.values())
         refuseUnlowerable(checkedDocument, pin, "published");
@@ -36385,7 +36563,7 @@ function effectFacts(input2, hash2, lang, aliases, facts, lookup) {
       variables: lookup[2]?.editor[lang]?.main ?? "",
       titles: lookup[3]?.editor[lang]?.main ?? "",
       lang: language,
-      type: perk.type
+      type: markupTypeFor(perk.type, perk.isEnhancedOrigin)
     },
     String(hash2),
     lang
@@ -36954,6 +37132,8 @@ var ConsumerOutputRejected = class extends Error {
 };
 var ProposalOutputRejected = class extends ConsumerOutputRejected {
 };
+var MissingEnhancedOriginEngine = class extends ConsumerOutputRejected {
+};
 var ImpactCheckpointFailure = class extends Error {
 };
 var impactPageCheckpointSize = 32;
@@ -37008,6 +37188,8 @@ var Publisher = class _Publisher {
     this.git = git;
     this.options = options;
     this.translationWork = translationWork;
+    const facts = withEnhancedOriginFacts(options.facts, options.aliasFacts?.items);
+    if (facts !== options.facts) this.options = { ...options, facts };
   }
   git;
   options;
@@ -37566,6 +37748,29 @@ var Publisher = class _Publisher {
     }
     return rows.sort((a, b) => Number(b.disposition === "held") - Number(a.disposition === "held"));
   }
+  async installedPublishConverter(tree) {
+    const installed = tree[exportEnginePath];
+    if (!installed || !tree[exportEnginePinPath])
+      throw new ConsumerOutputRejected("Generated impact is unavailable for this publish target.");
+    const encoded = Buffer.from(this.git.blob(installed)).toString("base64");
+    return await import(`data:text/javascript;base64,${encoded}`);
+  }
+  reviewedPairRewrites(tree, live, hashes, aliases, tooltips) {
+    const rewrites = composedEnhancedPairRewrites(this, tree, hashes, aliases, tooltips);
+    return rewrites.length && this.testNativeBaseEnhancedAt(tree, live) ? rewrites : [];
+  }
+  async provePairRewrites(live, bytes, pairs) {
+    try {
+      const engine = await this.installedPublishConverter(this.git.tree(live));
+      proveRewrittenEnhancedPairOutputs(
+        engine.buildLegacy,
+        JSON.parse(bytes),
+        pairs
+      );
+    } catch (error62) {
+      throw new ConsumerOutputRejected(error62 instanceof Error ? error62.message : String(error62));
+    }
+  }
   async inspectPublishImpact(payload, r, bytes) {
     const tree = this.git.tree(r.liveParent);
     const disposition = this.impactDispositions(payload, r);
@@ -37573,13 +37778,7 @@ var Publisher = class _Publisher {
     const partial2 = held ? { held, kept: disposition.length - held } : void 0;
     const rows = [...disposition];
     if (partial2?.kept !== 0) {
-      const installed = tree[exportEnginePath];
-      if (!installed || !tree[exportEnginePinPath])
-        throw new ConsumerOutputRejected(
-          "Generated impact is unavailable for this publish target."
-        );
-      const encoded = Buffer.from(this.git.blob(installed)).toString("base64");
-      const engine = await import(`data:text/javascript;base64,${encoded}`);
+      const engine = await this.installedPublishConverter(tree);
       const before = this.read(tree, "liveDescriptions.json");
       const after = JSON.parse(bytes);
       const checkpoints = this.git.tree(r.sourceCommit);
@@ -37762,6 +37961,13 @@ var Publisher = class _Publisher {
     const merged = { ...live, perks };
     const bytes = r.translations && !Object.keys(entries).length ? this.git.blob(tree[translationLivePath]) : json6(merged);
     if (bytes.includes(enhancedArrowMarkup)) requireEnhancedEngine(this.git, tree);
+    if (usesEnhancedOriginVariant(perks)) this.requireEnhancedOriginEngine(tree);
+    if (bytes.includes("{{") && Object.values(perks).some(
+      (row) => "editor" in row && Object.values(row.editor).some(
+        (cell) => cell?.main.includes("{{") || cell?.secondary.includes("{{")
+      )
+    ) && !this.testNativeBaseEnhancedAt(this.git.tree(r.sourceCommit), parent))
+      throw new ConsumerOutputRejected(baseEnhancedPublishMessage);
     const { publisherSha, publisherDigest } = this.options;
     const pin = JSON.stringify([publisherSha, publisherDigest]);
     const presets = hasMoves ? [...deployedLegacyPresets, "clarityV2"] : deployedLegacyPresets;
@@ -37831,6 +38037,25 @@ var Publisher = class _Publisher {
       };
     }
     return candidate;
+  }
+  requireEnhancedOriginEngine(tree) {
+    const record3 = tree[exportEngineCapabilitiesPath];
+    if (!engineSupportsEnhancedOriginVariant(
+      record3 ? this.git.blob(record3) : void 0,
+      tree[exportEnginePath],
+      tree[exportEnginePinPath]
+    ))
+      throw new MissingEnhancedOriginEngine(missingEnhancedOriginEngineCapability);
+  }
+  verifyEnhancedOriginCandidate(receipt, candidate) {
+    const tree = this.git.tree(candidate);
+    const output2 = this.read(tree, "liveDescriptions.json");
+    if (!output2 || !usesEnhancedOriginVariant(output2.perks)) return;
+    const parents = this.git.commitParents(candidate);
+    if (parents.length !== 1 || parents[0] !== receipt.liveParent)
+      throw new ConsumerOutputRejected("Enhanced origin candidate does not match its LIVE parent.");
+    this.requireEnhancedOriginEngine(this.git.tree(receipt.liveParent));
+    this.requireEnhancedOriginEngine(tree);
   }
   sourceAdvance(source2, head, tree, opId, batch = false) {
     if (!this.git.ancestor(source2, head)) return "blocked";
@@ -37976,6 +38201,7 @@ var Publisher = class _Publisher {
         stored,
         moves,
         facts: publisher.options.facts,
+        testNativeBaseEnhanced: publisher.testNativeBaseEnhancedAt(tree, live),
         digest: async (document, hash2) => {
           const digest6 = await inactivePublishableHash(document, aliases, moves);
           return this.reviewedEntries(
@@ -38085,7 +38311,15 @@ var Publisher = class _Publisher {
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
     }
-    const composedPairError = splitEnhancedPair(this, frozen, signed.hashes, aliases, documents);
+    const rewrites = signed.kind === "push" ? this.reviewedPairRewrites(frozen, receipt.liveParent, signed.hashes, aliases, documents) : [];
+    const composedPairError = splitEnhancedPair(
+      this,
+      frozen,
+      signed.hashes,
+      aliases,
+      documents,
+      rewrites
+    );
     if (composedPairError) throw new ConsumerOutputRejected(composedPairError.message);
     if (signed.kind === "push") {
       this.assertRequestedDigests(
@@ -38166,10 +38400,10 @@ var Publisher = class _Publisher {
       const exported = exportWithInactiveMoves(
         publishable,
         receipt.now,
-        options.facts,
+        verifier.options.facts,
         aliases,
         selected,
-        { globalsInPlace }
+        { globalsInPlace, testNativeBaseEnhanced: inPlace.testNativeBaseEnhanced }
       );
       if (publishable.length) {
         refillImportedTooltips(
@@ -38189,7 +38423,8 @@ var Publisher = class _Publisher {
           selected,
           receipt.now,
           exported,
-          globalsInPlace
+          globalsInPlace,
+          inPlace.testNativeBaseEnhanced
         );
       }
       const output2 = this.publicationOutput(inPlace, exported);
@@ -38204,6 +38439,13 @@ var Publisher = class _Publisher {
         )
       ) !== stableStringify(receipt.changed))
         throw new Error("Publication receipt export or upload markers differ from its snapshots");
+      if (rewrites.length) {
+        const merged = verifier.merge(receipt.liveParent, receipt).bytes;
+        const stored = candidate && this.git.tree(candidate)["liveDescriptions.json"];
+        if (!stored || this.git.blob(stored) !== merged)
+          throw new Error("Stored candidate differs from its reviewed enhanced pair");
+        await verifier.provePairRewrites(receipt.liveParent, merged, rewrites);
+      }
       return inPlace;
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
@@ -38360,10 +38602,24 @@ var Publisher = class _Publisher {
     const p = paths2(opId);
     let inPlace;
     let scoped;
+    let checkedCandidate = false;
     for (let i = 0; i < 5; i++) {
       const h = this.head(this.options.dataBranch), tree = this.git.tree(h);
       requireGlobalsMode(this, tree);
       if (tree[p.log]) return;
+      if (receipt && candidate && !checkedCandidate) {
+        this.verifyEnhancedOriginCandidate(receipt, candidate);
+        checkedCandidate = true;
+      }
+      if (receipt && landing?.source === "observed") {
+        const live = this.head(this.options.liveBranch);
+        if (live !== candidate) {
+          const target = this.git.tree(live);
+          const output2 = this.read(target, "liveDescriptions.json");
+          if (output2 && usesEnhancedOriginVariant(output2.perks))
+            this.requireEnhancedOriginEngine(target);
+        }
+      }
       if (result?.checkpointFiles && Object.entries(result.checkpointFiles).some(([path, blob2]) => tree[path] !== blob2))
         throw new RefRace("Inspection pages changed before completion");
       if (receipt && !receipt.translations)
@@ -38976,7 +39232,15 @@ var Publisher = class _Publisher {
             (hash2) => push.expected[hash2],
             aliases
           );
-          const composedPairError = splitEnhancedPair(this, tree, push.hashes, aliases, tooltips);
+          const rewrites = this.reviewedPairRewrites(tree, live, push.hashes, aliases, tooltips);
+          const composedPairError = splitEnhancedPair(
+            this,
+            tree,
+            push.hashes,
+            aliases,
+            tooltips,
+            rewrites
+          );
           if (composedPairError) throw new EnhancedPairRefusal(composedPairError);
           const inPlace = this.inPlaceOptions(tree, push, live);
           const neutral = neutralRenameHashes(this, tree, entries, inPlace.rewritten);
@@ -39026,6 +39290,8 @@ var Publisher = class _Publisher {
             inPlace: checked.inPlace,
             ...held ? { held } : {}
           };
+          if (rewrites.length)
+            await this.provePairRewrites(live, this.merge(live, r2).bytes, rewrites);
           if (push.impact) {
             if (push.impact === "inspect") {
               let projection;
@@ -39033,7 +39299,7 @@ var Publisher = class _Publisher {
                 const bytes2 = r2.entries.length || r2.inPlace?.globals.length ? this.merge(live, r2).bytes : this.git.blob(this.git.tree(live)["liveDescriptions.json"]);
                 projection = await this.inspectPublishImpact(payload, r2, bytes2);
               } catch (error62) {
-                if (error62 instanceof RefRace || error62 instanceof SourceAdvanced || error62 instanceof ImpactCheckpointFailure)
+                if (error62 instanceof RefRace || error62 instanceof SourceAdvanced || error62 instanceof MissingEnhancedOriginEngine || error62 instanceof ImpactCheckpointFailure)
                   throw error62;
                 throw new ConsumerOutputRejected(
                   "Generated impact is unavailable for this publish target."
@@ -39151,7 +39417,7 @@ var Publisher = class _Publisher {
     }
     if (active.some((t) => !t.custom && !this.options.facts[t.hash]))
       return { error: "Missing generator facts", retryable: true };
-    if (active.some(
+    if (!inPlace.testNativeBaseEnhanced && active.some(
       (tooltip) => Object.values(tooltip.text).some((translation) => translation?.text.includes("{{"))
     ))
       return { error: baseEnhancedPublishMessage, proposalRejected: true };
@@ -39169,7 +39435,8 @@ var Publisher = class _Publisher {
       );
       assertInPlaceDocuments(active, globalsInPlace);
       exported = exportWithInactiveMoves(tooltips, now, this.options.facts, aliases, moves, {
-        globalsInPlace
+        globalsInPlace,
+        testNativeBaseEnhanced: inPlace.testNativeBaseEnhanced
       });
       if (tooltips.length) {
         refillImportedTooltips(
@@ -39189,7 +39456,8 @@ var Publisher = class _Publisher {
           moves,
           now,
           exported,
-          globalsInPlace
+          globalsInPlace,
+          inPlace.testNativeBaseEnhanced
         );
       }
     } catch (error62) {
@@ -39208,6 +39476,20 @@ var Publisher = class _Publisher {
       };
     return { now, ...this.publicationOutput(inPlace, exported) };
   }
+  testNativeBaseEnhancedAt(source2, live) {
+    const { repo: repo2, liveBranch: liveBranch2 } = this.options;
+    if (!isNativeBaseEnhancedTestTarget(repo2, liveBranch2)) return false;
+    const pin = this.read(source2, ".publisher/PIN");
+    if (!Array.isArray(pin?.capabilities) || !pin.capabilities.includes(testNativeBaseEnhancedCapability))
+      return false;
+    const tree = this.git.tree(live);
+    const record3 = tree[exportEngineCapabilitiesPath];
+    return engineSupportsNativeBaseEnhanced(
+      record3 ? this.git.blob(record3) : void 0,
+      tree[exportEnginePath],
+      tree[exportEnginePinPath]
+    );
+  }
   inPlaceOptions(tree, payload, live, checkInstalledPin = true) {
     try {
       const selection2 = payload.kind === "push" ? payload.globals ?? [] : [];
@@ -39222,6 +39504,7 @@ var Publisher = class _Publisher {
       const input2 = liveGlobalsInput(this, live);
       assertInPlaceLibraries(input2);
       const role = permissionsSchema.parse(this.read(tree, "config/permissions.json")).users[payload.requester.id]?.role;
+      const testNativeBaseEnhanced = this.testNativeBaseEnhancedAt(tree, live);
       const plan = planInPlaceRelease(
         this,
         tree,
@@ -39229,10 +39512,12 @@ var Publisher = class _Publisher {
         selection2,
         role === "maintainer",
         payload.hashes.length > 0,
-        payload.kind === "push" && !!payload.impact
+        payload.kind === "push" && !!payload.impact,
+        testNativeBaseEnhanced
       );
       return {
         ...plan,
+        testNativeBaseEnhanced,
         baseline: input2,
         live: { ...input2, perks: { ...input2.perks, ...plan.refills } }
       };
