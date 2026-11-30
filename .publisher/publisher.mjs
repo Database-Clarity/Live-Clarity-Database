@@ -25748,7 +25748,7 @@ function expandTemplate(template, replacement) {
   found.sort((a, b) => (a.number || 1e9) - (b.number || 1e9));
   return { text, stops: found.map(({ from, to }) => ({ from, to })) };
 }
-var markupSnippets = [
+var markupSnippetExamples = [
   {
     id: "editor-note",
     label: "Editor note",
@@ -25880,6 +25880,12 @@ var markupSnippets = [
     help: { example: "import main from 554409585", note: "Draws its text." }
   }
 ];
+var teamSnippetMetadata = new Map(
+  markupSnippetExamples.map(({ id, group, usage, block, wraps, fromSelection, about, help }) => [
+    `team:${id}`,
+    { id, group, usage, block, wraps, fromSelection, about, help }
+  ])
+);
 var markupTags = [
   {
     id: "tag:pve",
@@ -31505,7 +31511,7 @@ init_numberSlots();
 var snippetsPath = "config/snippets.json";
 var personalSnippetIdSchema = external_exports.string().regex(/^me:[a-zA-Z0-9-]{1,64}$/);
 var teamSnippetIdSchema = external_exports.string().regex(/^team:[a-zA-Z0-9-]{1,64}$/);
-var builtInLabels = new Set([...markupSnippets, ...markupTags].map((s) => s.label.toLowerCase()));
+var builtInLabels = new Set(markupTags.map((s) => s.label.toLowerCase()));
 builtInLabels.add(enhancedArrowMarkup);
 function snippetTemplateIssue(template) {
   if ((template.match(/</g)?.length ?? 0) > 100) return "Template allows at most 100 < characters";
@@ -31513,7 +31519,8 @@ function snippetTemplateIssue(template) {
     return "Template allows at most 100 variable references";
   if (/\s{41}/.test(template)) return "Template whitespace runs must be at most 40 characters";
   if (/\{\{(?:[1-9]\d*\}\}|0:)/.test(template)) return "Template fields use {{n:default}} or {{0}}";
-  const text = expandTemplate(template).text.trim();
+  const importSources = /^(import [^\r\n]+? from )\{\{[1-9]\d*:[^{}\r\n]+\}\}( *)$/gm;
+  const text = expandTemplate(template.replace(importSources, "$1global$2")).text.trim();
   if (variableReferences(text).length > 100)
     return "Template allows at most 100 variable references";
   if (/\s{41}/.test(text)) return "Template whitespace runs must be at most 40 characters";
@@ -31604,7 +31611,7 @@ function customSnippetScope(template) {
 }
 var teamSnippetsSchema = external_exports.object({
   v: external_exports.literal(1),
-  snippets: external_exports.array(storedTeamSnippetSchema).max(100).refine(
+  snippets: external_exports.array(storedTeamSnippetSchema).refine(
     (snippets) => new Set(snippets.map((s) => s.id)).size === snippets.length,
     "Duplicate snippet id"
   ).refine(
