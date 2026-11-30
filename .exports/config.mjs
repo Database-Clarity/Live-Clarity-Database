@@ -20422,11 +20422,11 @@ var init_zod = __esm({
 });
 
 // packages/core/src/languageCodes.ts
-var languages2;
+var languages;
 var init_languageCodes = __esm({
   "packages/core/src/languageCodes.ts"() {
     "use strict";
-    languages2 = [
+    languages = [
       "en",
       "de",
       "es",
@@ -20451,12 +20451,12 @@ var init_languages = __esm({
     "use strict";
     init_zod();
     init_languageCodes();
-    langSchema = external_exports.enum(languages2);
+    langSchema = external_exports.enum(languages);
   }
 });
 
 // packages/core/src/legacyStats.ts
-var statNames, weaponTypes2, modifiers, statSchema, legacyStatsSchema;
+var statNames, weaponTypes, modifiers, statSchema, legacyStatsSchema;
 var init_legacyStats = __esm({
   "packages/core/src/legacyStats.ts"() {
     "use strict";
@@ -20484,7 +20484,7 @@ var init_legacyStats = __esm({
       "Guard Endurance",
       "Guard Resistance"
     ];
-    weaponTypes2 = [
+    weaponTypes = [
       "AR",
       "Bow",
       "Fusion",
@@ -20512,7 +20512,7 @@ var init_legacyStats = __esm({
       stat: external_exports.array(external_exports.number().finite()).optional()
     }).strict();
     statSchema = external_exports.object({
-      weaponTypes: external_exports.array(external_exports.enum(weaponTypes2)).optional(),
+      weaponTypes: external_exports.array(external_exports.enum(weaponTypes)).optional(),
       active: modifiers.optional(),
       passive: modifiers.optional()
     }).strict();
@@ -20520,10 +20520,58 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/categoryKeys.ts
+var renamedCategoryKeys, current, historical, currentCategoryKey;
+var init_categoryKeys = __esm({
+  "packages/core/src/categoryKeys.ts"() {
+    "use strict";
+    renamedCategoryKeys = {
+      "weapon-trait-enhanced": "enhanced-weapon-trait",
+      "weapon-trait-exotic": "exotic-weapon-trait",
+      "weapon-trait-enhanced-exotic": "enhanced-exotic-weapon-perk",
+      "weapon-trait-origin": "origin-trait",
+      "weapon-trait-origin-enhanced": "enhanced-origin-trait",
+      "weapon-trait-origin-exotic": "exotic-origin-trait",
+      "weapon-trait-origin-enhanced-exotic": "enhanced-exotic-origin-trait",
+      "weapon-frame-enhanced": "enhanced-frame",
+      "weapon-frame-exotic": "exotic-frame",
+      "weapon-frame-enhanced-exotic": "enhanced-exotic-frame",
+      "weapon-catalyst-exotic": "exotic-catalyst",
+      "weapon-mod-enhanced": "enhanced-weapon-mod",
+      "weapon-mod-enhanced-exotic": "enhanced-exotic-weapon-mod",
+      "weapon-perk": "weapon-part",
+      "weapon-perk-enhanced": "enhanced-weapon-part",
+      "weapon-perk-exotic": "exotic-weapon-part",
+      "weapon-perk-enhanced-exotic": "enhanced-exotic-weapon-part",
+      "weapon-attachment": "stat-only-part",
+      "attachment-effect": "part-with-effects",
+      "armor-trait-exotic": "exotic-armor",
+      "armor-trait-exotic-class-item": "exotic-class-item",
+      "armor-mod-general": "armor-mod",
+      "armor-mod-stat": "stat-only-armor-mod",
+      "armor-mod-combat": "combat-mod",
+      "armor-mod-activity": "activity-mod",
+      "armor-mod-seasonal": "artifact-perk",
+      "subclass-fragment": "fragment",
+      "subclass-aspect": "aspect",
+      "subclass-super": "super",
+      "subclass-grenade": "grenade-ability",
+      "subclass-melee": "melee-ability",
+      "subclass-class": "class-ability",
+      "subclass-movement": "movement-ability",
+      verbs: "keyword"
+    };
+    current = new Map(Object.entries(renamedCategoryKeys));
+    historical = new Map([...current].map(([before, after]) => [after, before]));
+    currentCategoryKey = (id2) => current.get(id2) ?? id2;
+  }
+});
+
 // packages/core/src/markup/baseEnhanced.ts
 var init_baseEnhanced = __esm({
   "packages/core/src/markup/baseEnhanced.ts"() {
     "use strict";
+    init_categoryKeys();
   }
 });
 
@@ -20675,6 +20723,37 @@ var init_types = __esm({
   }
 });
 
+// packages/core/src/aliases.ts
+var aliasesSchema;
+var init_aliases = __esm({
+  "packages/core/src/aliases.ts"() {
+    "use strict";
+    init_zod();
+    init_legacy();
+    aliasesSchema = external_exports.record(
+      external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
+      external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
+    );
+  }
+});
+
+// packages/core/src/associations.ts
+var associationKindSchema, associationEntrySchema, associationSchema;
+var init_associations = __esm({
+  "packages/core/src/associations.ts"() {
+    "use strict";
+    init_zod();
+    init_aliases();
+    init_legacy();
+    associationKindSchema = external_exports.enum(["key-context", "related"]);
+    associationEntrySchema = external_exports.object({ hash: hashSchema, kind: associationKindSchema.default("related") }).strict();
+    associationSchema = external_exports.union([
+      associationEntrySchema,
+      hashSchema.transform((hash2) => ({ hash: hash2, kind: "related" }))
+    ]);
+  }
+});
+
 // packages/core/src/schemas.ts
 var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, permissionsSchema, pushedSchema;
 var init_schemas3 = __esm({
@@ -20684,6 +20763,7 @@ var init_schemas3 = __esm({
     init_legacy();
     init_languages();
     init_types();
+    init_associations();
     timestampSchema = external_exports.string().datetime({ offset: true });
     numberId = external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER);
     numberMapSchema = external_exports.object({
@@ -20720,7 +20800,10 @@ var init_schemas3 = __esm({
       hash: hashSchema,
       custom: external_exports.object({ name: external_exports.string(), categoryId: external_exports.string() }).strict().optional(),
       text: external_exports.partialRecord(langSchema, langTextSchema),
-      associated: external_exports.array(hashSchema).refine((values) => new Set(values).size === values.length, "Associations must be unique"),
+      associated: external_exports.array(associationSchema).refine(
+        (values) => new Set(values.map(({ hash: hash2 }) => hash2)).size === values.length,
+        "Associations must be unique"
+      ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
         description: external_exports.string(),
@@ -20789,6 +20872,7 @@ var init_schemas3 = __esm({
 var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
+    init_associations();
     init_schemas3();
   }
 });
@@ -21378,417 +21462,29 @@ var init_merge3 = __esm({
 // packages/export/src/v2/config.ts
 init_zod();
 
-// packages/export/src/converter/data.ts
-var weaponTypes = [
-  "AR",
-  "Bow",
-  "Fusion",
-  "GL",
-  "Glaive",
-  "HC",
-  "Heavy GL",
-  "LFR",
-  "LMG",
-  "Pulse",
-  "Rocket",
-  "Scout",
-  "Shotgun",
-  "Sidearm",
-  "SMG",
-  "Sniper",
-  "Sword",
-  "Trace",
-  // ---------
-  "Grenade",
-  "Melee",
-  "Super"
-];
-var languages = [
-  ["en", "English"],
-  ["de", "German - Deutsch"],
-  ["fr", "French - Fran\xE7ais"],
-  ["it", "Italian - Italiano"],
-  ["pl", "Polish - Polski"],
-  ["ru", "Russian - \u0420\u0443\u0441\u0441\u043A\u0438\u0439"],
-  ["es", "Spanish (Spain) - Espa\xF1ol (Espa\xF1a)"],
-  ["es-mx", "Spanish (Mexico) - Espa\xF1ol (M\xE9xico)"],
-  ["ko", "Korean - \uD55C\uAD6D\uC5B4"],
-  ["pt-br", "Portuguese (Brazil) - Portugu\xEAs (Brasil)"],
-  ["ja", "Japanese - \u65E5\u672C\u8A9E"],
-  ["zh-cht", "Chinese (Traditional) - \u7E41\u9AD4\u4E2D\u6587"],
-  ["zh-chs", "Chinese (Simplified) - \u7B80\u4F53\u4E2D\u6587"]
-];
-var languageKeys = languages.map((languageKey) => languageKey[0]);
-var textColoring = [
-  "blue",
-  "green",
-  "purple",
-  "yellow",
-  "center",
-  "bold",
-  "pve",
-  "pvp"
-];
-var images = [
-  "kinetic",
-  "arc",
-  "solar",
-  "stasis",
-  "void",
-  "strand",
-  "prismatic",
-  "heavy",
-  "primary",
-  "special",
-  "barrier",
-  "overload",
-  "unstoppable",
-  "hunter",
-  "titan",
-  "warlock"
-];
-var table = [
-  "background_1",
-  "background_2",
-  "centerTable",
-  "formula",
-  "wide"
-];
-var empty = ["background", "breakSpaces", "bold"];
-var classNameList = {
-  line: [...textColoring, ...empty],
-  withText: [...textColoring, "background", "bold"],
-  empty: [...images, ...empty],
-  withExtraFunctionality: ["link", "title", "formula"],
-  extra: ["arrow", "enhancedArrow", "spacer"],
-  table
-};
-var allClassNames = Object.values(classNameList).flat();
-
-// packages/export/src/converter/prismatic.ts
-var prismaticAssets = {
-  dim: "\u{F0156}",
-  vaultZero: "[Prismatic]",
-  braytech: null,
-  crayon: null
-};
-
-// packages/export/src/converter/converterSettings.ts
-var converterSettings = {
-  clarity: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: true,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: true,
-      link: true,
-      title: true,
-      table: true,
-      includeClassNames: void 0,
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "main",
-    optional: false
-  },
-  dim: {
-    getFromPerk: {
-      lastUpload: false,
-      stats: false,
-      type: false,
-      uploadedBy: false,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow", ...images],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: "",
-    aliases: "legacy",
-    editor: "secondary",
-    optional: false
-  },
-  crayon: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: true,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: [
-        "spacer",
-        "stasis",
-        "arc",
-        "solar",
-        "void",
-        "prismatic",
-        "primary",
-        "special",
-        "heavy",
-        "pve",
-        "pvp",
-        "background",
-        "bold"
-      ],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "secondary",
-    optional: true,
-    toStringConverterOptions: {
-      classNames: {
-        stasis: ["<:stasis:915198000727461909>", ""],
-        arc: ["<:arc:720178925317128243>", ""],
-        solar: ["<:solar:720178909361995786>", ""],
-        void: ["<:void:720178940240461864>", ""],
-        prismatic: [prismaticAssets.crayon ?? "", ""],
-        primary: ["<:primary:968793055677251604>", ""],
-        special: ["<:special:968793055631114330>", ""],
-        heavy: ["<:heavy:968793055652106320>", ""],
-        pve: ["<:pve:922884406073507930>", ""],
-        pvp: ["<:pvp:922884468275019856>", ""],
-        background: ["**", "**"],
-        bold: ["**", "**"]
-      },
-      link: ["[", "]", "(", ")"]
-    }
-  },
-  foundry: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: false,
-      type: true,
-      uploadedBy: true,
-      updateTracker: true,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: false,
-      title: false,
-      table: false,
-      includeClassNames: ["spacer", "breakSpaces", "enhancedArrow", ...images],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "secondary",
-    optional: false
-  },
-  lightGG: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: false,
-      type: false,
-      uploadedBy: false,
-      updateTracker: true,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow"],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "secondary",
-    optional: false
-  },
-  braytech: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: true,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: [
-        "solar",
-        "void",
-        "arc",
-        "stasis",
-        "strand",
-        "prismatic",
-        "primary",
-        "special",
-        "heavy",
-        "pve",
-        "pvp",
-        "background",
-        "spacer",
-        "bold"
-      ],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "main",
-    // copied from clarity but crayon used secondary ???
-    optional: false,
-    // same as above
-    toStringConverterOptions: {
-      classNames: {
-        solar: ["\uE140", ""],
-        void: ["\uE144", ""],
-        arc: ["\uE143", ""],
-        stasis: ["\uE139", ""],
-        strand: ["\uEF0E", ""],
-        prismatic: [prismaticAssets.braytech ?? "", ""],
-        primary: ["\uF106", ""],
-        special: ["\uF107", ""],
-        heavy: ["\uF108", ""],
-        titan: ["\uF110", ""],
-        hunter: ["\uF111", ""],
-        warlock: ["\uF112", ""],
-        bold: ["**", "**"]
-      },
-      link: ["[", "]", "(", ")"]
-    }
-  },
-  vaultZero: {
-    getFromPerk: {
-      lastUpload: false,
-      stats: true,
-      type: true,
-      uploadedBy: false,
-      updateTracker: false,
-      associated: false,
-      languages: ["en"]
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: [
-        "enhancedArrow",
-        "arc",
-        "solar",
-        "stasis",
-        "strand",
-        "void",
-        "prismatic",
-        "primary",
-        "special",
-        "heavy",
-        "barrier",
-        "overload",
-        "unstoppable",
-        "pve",
-        "pvp",
-        "bold"
-      ],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: "[enh]",
-    aliases: "legacy",
-    editor: "secondary",
-    optional: true,
-    toStringConverterOptions: {
-      classNames: {
-        arc: ["[Arc]", ""],
-        solar: ["[Solar]", ""],
-        stasis: ["[Stasis]", ""],
-        strand: ["[Strand]", ""],
-        void: ["[Void]", ""],
-        prismatic: [prismaticAssets.vaultZero, ""],
-        primary: ["[primary]", ""],
-        special: ["[special]", ""],
-        heavy: ["[heavy]", ""],
-        barrier: ["[barrier]", ""],
-        overload: ["[overload]", ""],
-        unstoppable: ["[unstoppable]", ""],
-        pve: ["[pve]", ""],
-        pvp: ["[pvp]", ""],
-        bold: ["**", "**"]
-      },
-      link: ["[", "]", "(", ")"]
-    }
-  },
-  // Output of the v2 editor: same as clarity, plus associations; stats are dropped because v2 data is stat-free
-  clarityV2: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: false,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: true,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: true,
-      link: true,
-      title: true,
-      table: true,
-      includeClassNames: void 0,
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "reference",
-    editor: "main",
-    optional: false
-  }
-};
-
 // packages/core/src/index.ts
 init_languages();
 init_legacy();
 init_schemas3();
+init_associations();
 init_contentHash();
 
-// packages/core/src/aliases.ts
-init_zod();
-init_legacy();
-var aliasesSchema = external_exports.record(
-  external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
-  external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
-);
-
 // packages/core/src/publishableHash.ts
+init_aliases();
+init_associations();
 init_contentHash();
 
 // packages/core/src/exportLegacy.ts
 init_baseEnhanced();
+init_categoryKeys();
 init_braces();
 init_languages();
 init_schemas3();
+init_aliases();
+init_associations();
 
 // packages/core/src/validation/index.ts
+init_aliases();
 init_languages();
 
 // packages/core/src/markup/index.ts
@@ -22013,6 +21709,7 @@ var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 // packages/core/src/publishableHash.ts
 init_braces();
 init_schemas3();
+init_categoryKeys();
 
 // packages/core/src/index.ts
 init_publishRequest();
@@ -22175,8 +21872,12 @@ init_legacy();
 init_languages();
 init_schemas3();
 
+// packages/core/src/index.ts
+init_aliases();
+
 // packages/core/src/sandboxPointers.ts
 init_zod();
+init_aliases();
 init_legacy();
 var hashKey2 = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var decided = {
@@ -22201,9 +21902,12 @@ var sandboxPickSchema = external_exports.union([
 
 // packages/core/src/inactiveMoves.ts
 init_zod();
+init_aliases();
+init_associations();
 init_contentHash();
 init_languages();
 init_braces();
+init_schemas3();
 var inactiveHashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var inactiveMovesSchema = external_exports.record(
   inactiveHashKey,
@@ -22226,6 +21930,7 @@ init_model();
 
 // packages/core/src/globals/impactModel.ts
 init_zod();
+init_aliases();
 init_model();
 var globalReadSchema = external_exports.object({
   imports: external_exports.array(external_exports.object({ key: external_exports.string(), hash: external_exports.number().int().nonnegative() }).strict()),
@@ -22276,6 +21981,7 @@ init_braces();
 init_map();
 
 // packages/core/src/globals/impact.ts
+init_aliases();
 init_prepare();
 init_schemas3();
 init_model();
@@ -22338,7 +22044,7 @@ var markColours = ["neutral", "blue", "green", "amber", "red", "purple"];
 var markRoles = ["maintainer", "editor", "trial", "translator"];
 var markScope = external_exports.object({
   roles: external_exports.array(external_exports.enum(markRoles)).max(markRoles.length).optional(),
-  languages: external_exports.array(langSchema).max(languages2.length).optional()
+  languages: external_exports.array(langSchema).max(languages.length).optional()
 }).strict().optional();
 var markIdSchema = external_exports.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
 var stamp = { by: external_exports.number().int().positive(), at: external_exports.string().datetime({ offset: true }) };
@@ -22436,6 +22142,8 @@ var encoder = new TextEncoder();
 var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
+init_aliases();
+init_categoryKeys();
 init_languages();
 init_map();
 
@@ -22443,6 +22151,7 @@ init_map();
 init_types();
 
 // packages/core/src/compendium/config.ts
+init_categoryKeys();
 var glossary = {
   nameColumns: [1],
   descriptionColumns: [3],
@@ -23619,7 +23328,13 @@ init_braces();
 init_prepare();
 
 // packages/core/src/compendium/reviewed.ts
+init_aliases();
+init_categoryKeys();
 init_types();
+
+// packages/core/src/compendium/link.ts
+init_aliases();
+init_categoryKeys();
 
 // packages/core/src/compendium/guidance.ts
 init_zod();
@@ -23716,8 +23431,10 @@ var syncedSettingsSchema = external_exports.object({
 // packages/core/src/aliasGroups.ts
 init_zod();
 init_legacy();
+init_aliases();
 init_schemas3();
 init_contentHash();
+init_categoryKeys();
 
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
@@ -23856,6 +23573,9 @@ var aliasProposalsSchema = external_exports.object({
   ).default([])
 }).strict();
 
+// packages/core/src/index.ts
+init_categoryKeys();
+
 // packages/core/src/reports/schemas.ts
 init_zod();
 init_languages();
@@ -23972,6 +23692,393 @@ init_freeze();
 init_carry();
 init_numbers();
 
+// packages/export/src/converter/data.ts
+var weaponTypes2 = [
+  "AR",
+  "Bow",
+  "Fusion",
+  "GL",
+  "Glaive",
+  "HC",
+  "Heavy GL",
+  "LFR",
+  "LMG",
+  "Pulse",
+  "Rocket",
+  "Scout",
+  "Shotgun",
+  "Sidearm",
+  "SMG",
+  "Sniper",
+  "Sword",
+  "Trace",
+  // ---------
+  "Grenade",
+  "Melee",
+  "Super"
+];
+var languages2 = [
+  ["en", "English"],
+  ["de", "German - Deutsch"],
+  ["fr", "French - Fran\xE7ais"],
+  ["it", "Italian - Italiano"],
+  ["pl", "Polish - Polski"],
+  ["ru", "Russian - \u0420\u0443\u0441\u0441\u043A\u0438\u0439"],
+  ["es", "Spanish (Spain) - Espa\xF1ol (Espa\xF1a)"],
+  ["es-mx", "Spanish (Mexico) - Espa\xF1ol (M\xE9xico)"],
+  ["ko", "Korean - \uD55C\uAD6D\uC5B4"],
+  ["pt-br", "Portuguese (Brazil) - Portugu\xEAs (Brasil)"],
+  ["ja", "Japanese - \u65E5\u672C\u8A9E"],
+  ["zh-cht", "Chinese (Traditional) - \u7E41\u9AD4\u4E2D\u6587"],
+  ["zh-chs", "Chinese (Simplified) - \u7B80\u4F53\u4E2D\u6587"]
+];
+var languageKeys = languages2.map((languageKey) => languageKey[0]);
+var textColoring = [
+  "blue",
+  "green",
+  "purple",
+  "yellow",
+  "center",
+  "bold",
+  "pve",
+  "pvp"
+];
+var images = [
+  "kinetic",
+  "arc",
+  "solar",
+  "stasis",
+  "void",
+  "strand",
+  "prismatic",
+  "heavy",
+  "primary",
+  "special",
+  "barrier",
+  "overload",
+  "unstoppable",
+  "hunter",
+  "titan",
+  "warlock"
+];
+var table = [
+  "background_1",
+  "background_2",
+  "centerTable",
+  "formula",
+  "wide"
+];
+var empty = ["background", "breakSpaces", "bold"];
+var classNameList = {
+  line: [...textColoring, ...empty],
+  withText: [...textColoring, "background", "bold"],
+  empty: [...images, ...empty],
+  withExtraFunctionality: ["link", "title", "formula"],
+  extra: ["arrow", "enhancedArrow", "spacer"],
+  table
+};
+var allClassNames = Object.values(classNameList).flat();
+
+// packages/export/src/converter/prismatic.ts
+var prismaticAssets = {
+  dim: "\u{F0156}",
+  vaultZero: "[Prismatic]",
+  braytech: null,
+  crayon: null
+};
+
+// packages/export/src/converter/converterSettings.ts
+var converterSettings = {
+  clarity: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: true,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: true,
+      link: true,
+      title: true,
+      table: true,
+      includeClassNames: void 0,
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "main",
+    optional: false
+  },
+  dim: {
+    getFromPerk: {
+      lastUpload: false,
+      stats: false,
+      type: false,
+      uploadedBy: false,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow", ...images],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: "",
+    aliases: "legacy",
+    editor: "secondary",
+    optional: false
+  },
+  crayon: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: true,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: [
+        "spacer",
+        "stasis",
+        "arc",
+        "solar",
+        "void",
+        "prismatic",
+        "primary",
+        "special",
+        "heavy",
+        "pve",
+        "pvp",
+        "background",
+        "bold"
+      ],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "secondary",
+    optional: true,
+    toStringConverterOptions: {
+      classNames: {
+        stasis: ["<:stasis:915198000727461909>", ""],
+        arc: ["<:arc:720178925317128243>", ""],
+        solar: ["<:solar:720178909361995786>", ""],
+        void: ["<:void:720178940240461864>", ""],
+        prismatic: [prismaticAssets.crayon ?? "", ""],
+        primary: ["<:primary:968793055677251604>", ""],
+        special: ["<:special:968793055631114330>", ""],
+        heavy: ["<:heavy:968793055652106320>", ""],
+        pve: ["<:pve:922884406073507930>", ""],
+        pvp: ["<:pvp:922884468275019856>", ""],
+        background: ["**", "**"],
+        bold: ["**", "**"]
+      },
+      link: ["[", "]", "(", ")"]
+    }
+  },
+  foundry: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: false,
+      type: true,
+      uploadedBy: true,
+      updateTracker: true,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: false,
+      title: false,
+      table: false,
+      includeClassNames: ["spacer", "breakSpaces", "enhancedArrow", ...images],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "secondary",
+    optional: false
+  },
+  lightGG: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: false,
+      type: false,
+      uploadedBy: false,
+      updateTracker: true,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow"],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "secondary",
+    optional: false
+  },
+  braytech: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: true,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: [
+        "solar",
+        "void",
+        "arc",
+        "stasis",
+        "strand",
+        "prismatic",
+        "primary",
+        "special",
+        "heavy",
+        "pve",
+        "pvp",
+        "background",
+        "spacer",
+        "bold"
+      ],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "main",
+    // copied from clarity but crayon used secondary ???
+    optional: false,
+    // same as above
+    toStringConverterOptions: {
+      classNames: {
+        solar: ["\uE140", ""],
+        void: ["\uE144", ""],
+        arc: ["\uE143", ""],
+        stasis: ["\uE139", ""],
+        strand: ["\uEF0E", ""],
+        prismatic: [prismaticAssets.braytech ?? "", ""],
+        primary: ["\uF106", ""],
+        special: ["\uF107", ""],
+        heavy: ["\uF108", ""],
+        titan: ["\uF110", ""],
+        hunter: ["\uF111", ""],
+        warlock: ["\uF112", ""],
+        bold: ["**", "**"]
+      },
+      link: ["[", "]", "(", ")"]
+    }
+  },
+  vaultZero: {
+    getFromPerk: {
+      lastUpload: false,
+      stats: true,
+      type: true,
+      uploadedBy: false,
+      updateTracker: false,
+      associated: false,
+      languages: ["en"]
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: [
+        "enhancedArrow",
+        "arc",
+        "solar",
+        "stasis",
+        "strand",
+        "void",
+        "prismatic",
+        "primary",
+        "special",
+        "heavy",
+        "barrier",
+        "overload",
+        "unstoppable",
+        "pve",
+        "pvp",
+        "bold"
+      ],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: "[enh]",
+    aliases: "legacy",
+    editor: "secondary",
+    optional: true,
+    toStringConverterOptions: {
+      classNames: {
+        arc: ["[Arc]", ""],
+        solar: ["[Solar]", ""],
+        stasis: ["[Stasis]", ""],
+        strand: ["[Strand]", ""],
+        void: ["[Void]", ""],
+        prismatic: [prismaticAssets.vaultZero, ""],
+        primary: ["[primary]", ""],
+        special: ["[special]", ""],
+        heavy: ["[heavy]", ""],
+        barrier: ["[barrier]", ""],
+        overload: ["[overload]", ""],
+        unstoppable: ["[unstoppable]", ""],
+        pve: ["[pve]", ""],
+        pvp: ["[pvp]", ""],
+        bold: ["**", "**"]
+      },
+      link: ["[", "]", "(", ")"]
+    }
+  },
+  // Output of the v2 editor: same as clarity, plus associations; stats are dropped because v2 data is stat-free
+  clarityV2: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: false,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: true,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: true,
+      link: true,
+      title: true,
+      table: true,
+      includeClassNames: void 0,
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "reference",
+    editor: "main",
+    optional: false
+  }
+};
+
 // packages/export/src/converter/weaponTypeNames.ts
 var weaponTypeNames = [
   "Auto Rifle",
@@ -24015,7 +24122,7 @@ var canonicalWeaponType = (name, legacy = false) => {
   const key = name.trim().replace(/\s+/g, " ").toLowerCase();
   return canonicalByLowercase.get(key) ?? (legacy ? legacyWeaponTypeNames[key] : void 0);
 };
-var legacyNames = weaponTypes.map((legacyName) => ({ legacyName, name: canonicalWeaponType(legacyName, true) }));
+var legacyNames = weaponTypes2.map((legacyName) => ({ legacyName, name: canonicalWeaponType(legacyName, true) }));
 
 // packages/export/src/converter/converterFunctions/math.ts
 init_arithmetic();
@@ -24098,14 +24205,7 @@ var iconSymbols = [
   "warlock"
 ];
 var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
-var symbolIds = [
-  ...glyphSymbols,
-  "bold",
-  "exotic",
-  "pve",
-  "pvp",
-  "elementText"
-];
+var symbolIds = [...glyphSymbols, "bold", "exotic", "pve", "pvp", "elementText"];
 var isGlyphSymbol = (name) => glyphSymbols.includes(name);
 var configLimits = {
   files: 3,
@@ -24451,11 +24551,11 @@ function immutableChanges(previous, next, { maintainer = false, now } = {}) {
   return problems;
 }
 function unknownCategories(config2, categoryIds) {
-  const known = new Set(categoryIds);
+  const known = new Set(Array.from(categoryIds, currentCategoryKey));
   const named = config2.files.flatMap(
     (file2) => isLegacyFile(file2) ? [] : [...file2.data.categories, ...file2.data.sandboxPerks]
   );
-  return [...new Set(named)].filter((category) => !known.has(category)).sort();
+  return [...new Set(named)].filter((category) => !known.has(currentCategoryKey(category))).sort();
 }
 export {
   configLimits,

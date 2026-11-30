@@ -20422,11 +20422,11 @@ var init_zod = __esm({
 });
 
 // packages/core/src/languageCodes.ts
-var languages2;
+var languages;
 var init_languageCodes = __esm({
   "packages/core/src/languageCodes.ts"() {
     "use strict";
-    languages2 = [
+    languages = [
       "en",
       "de",
       "es",
@@ -20451,12 +20451,12 @@ var init_languages = __esm({
     "use strict";
     init_zod();
     init_languageCodes();
-    langSchema = external_exports.enum(languages2);
+    langSchema = external_exports.enum(languages);
   }
 });
 
 // packages/core/src/legacyStats.ts
-var statNames, weaponTypes2, modifiers, statSchema, legacyStatsSchema;
+var statNames, weaponTypes, modifiers, statSchema, legacyStatsSchema;
 var init_legacyStats = __esm({
   "packages/core/src/legacyStats.ts"() {
     "use strict";
@@ -20484,7 +20484,7 @@ var init_legacyStats = __esm({
       "Guard Endurance",
       "Guard Resistance"
     ];
-    weaponTypes2 = [
+    weaponTypes = [
       "AR",
       "Bow",
       "Fusion",
@@ -20512,7 +20512,7 @@ var init_legacyStats = __esm({
       stat: external_exports.array(external_exports.number().finite()).optional()
     }).strict();
     statSchema = external_exports.object({
-      weaponTypes: external_exports.array(external_exports.enum(weaponTypes2)).optional(),
+      weaponTypes: external_exports.array(external_exports.enum(weaponTypes)).optional(),
       active: modifiers.optional(),
       passive: modifiers.optional()
     }).strict();
@@ -20520,10 +20520,59 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/categoryKeys.ts
+var renamedCategoryKeys, current, historical, currentCategoryKey, historicalCategoryKey;
+var init_categoryKeys = __esm({
+  "packages/core/src/categoryKeys.ts"() {
+    "use strict";
+    renamedCategoryKeys = {
+      "weapon-trait-enhanced": "enhanced-weapon-trait",
+      "weapon-trait-exotic": "exotic-weapon-trait",
+      "weapon-trait-enhanced-exotic": "enhanced-exotic-weapon-perk",
+      "weapon-trait-origin": "origin-trait",
+      "weapon-trait-origin-enhanced": "enhanced-origin-trait",
+      "weapon-trait-origin-exotic": "exotic-origin-trait",
+      "weapon-trait-origin-enhanced-exotic": "enhanced-exotic-origin-trait",
+      "weapon-frame-enhanced": "enhanced-frame",
+      "weapon-frame-exotic": "exotic-frame",
+      "weapon-frame-enhanced-exotic": "enhanced-exotic-frame",
+      "weapon-catalyst-exotic": "exotic-catalyst",
+      "weapon-mod-enhanced": "enhanced-weapon-mod",
+      "weapon-mod-enhanced-exotic": "enhanced-exotic-weapon-mod",
+      "weapon-perk": "weapon-part",
+      "weapon-perk-enhanced": "enhanced-weapon-part",
+      "weapon-perk-exotic": "exotic-weapon-part",
+      "weapon-perk-enhanced-exotic": "enhanced-exotic-weapon-part",
+      "weapon-attachment": "stat-only-part",
+      "attachment-effect": "part-with-effects",
+      "armor-trait-exotic": "exotic-armor",
+      "armor-trait-exotic-class-item": "exotic-class-item",
+      "armor-mod-general": "armor-mod",
+      "armor-mod-stat": "stat-only-armor-mod",
+      "armor-mod-combat": "combat-mod",
+      "armor-mod-activity": "activity-mod",
+      "armor-mod-seasonal": "artifact-perk",
+      "subclass-fragment": "fragment",
+      "subclass-aspect": "aspect",
+      "subclass-super": "super",
+      "subclass-grenade": "grenade-ability",
+      "subclass-melee": "melee-ability",
+      "subclass-class": "class-ability",
+      "subclass-movement": "movement-ability",
+      verbs: "keyword"
+    };
+    current = new Map(Object.entries(renamedCategoryKeys));
+    historical = new Map([...current].map(([before, after]) => [after, before]));
+    currentCategoryKey = (id) => current.get(id) ?? id;
+    historicalCategoryKey = (id) => historical.get(id) ?? id;
+  }
+});
+
 // packages/core/src/markup/baseEnhanced.ts
 var init_baseEnhanced = __esm({
   "packages/core/src/markup/baseEnhanced.ts"() {
     "use strict";
+    init_categoryKeys();
   }
 });
 
@@ -20675,6 +20724,37 @@ var init_types = __esm({
   }
 });
 
+// packages/core/src/aliases.ts
+var aliasesSchema;
+var init_aliases = __esm({
+  "packages/core/src/aliases.ts"() {
+    "use strict";
+    init_zod();
+    init_legacy();
+    aliasesSchema = external_exports.record(
+      external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
+      external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
+    );
+  }
+});
+
+// packages/core/src/associations.ts
+var associationKindSchema, associationEntrySchema, associationSchema;
+var init_associations = __esm({
+  "packages/core/src/associations.ts"() {
+    "use strict";
+    init_zod();
+    init_aliases();
+    init_legacy();
+    associationKindSchema = external_exports.enum(["key-context", "related"]);
+    associationEntrySchema = external_exports.object({ hash: hashSchema, kind: associationKindSchema.default("related") }).strict();
+    associationSchema = external_exports.union([
+      associationEntrySchema,
+      hashSchema.transform((hash2) => ({ hash: hash2, kind: "related" }))
+    ]);
+  }
+});
+
 // packages/core/src/schemas.ts
 var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, permissionsSchema, pushedSchema;
 var init_schemas3 = __esm({
@@ -20684,6 +20764,7 @@ var init_schemas3 = __esm({
     init_legacy();
     init_languages();
     init_types();
+    init_associations();
     timestampSchema = external_exports.string().datetime({ offset: true });
     numberId = external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER);
     numberMapSchema = external_exports.object({
@@ -20720,7 +20801,10 @@ var init_schemas3 = __esm({
       hash: hashSchema,
       custom: external_exports.object({ name: external_exports.string(), categoryId: external_exports.string() }).strict().optional(),
       text: external_exports.partialRecord(langSchema, langTextSchema),
-      associated: external_exports.array(hashSchema).refine((values) => new Set(values).size === values.length, "Associations must be unique"),
+      associated: external_exports.array(associationSchema).refine(
+        (values) => new Set(values.map(({ hash: hash2 }) => hash2)).size === values.length,
+        "Associations must be unique"
+      ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
         description: external_exports.string(),
@@ -20789,6 +20873,7 @@ var init_schemas3 = __esm({
 var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
+    init_associations();
     init_schemas3();
   }
 });
@@ -21381,417 +21466,29 @@ import { tmpdir } from "node:os";
 import { join as join3 } from "node:path";
 import { fileURLToPath, pathToFileURL as pathToFileURL3 } from "node:url";
 
-// packages/export/src/converter/data.ts
-var weaponTypes = [
-  "AR",
-  "Bow",
-  "Fusion",
-  "GL",
-  "Glaive",
-  "HC",
-  "Heavy GL",
-  "LFR",
-  "LMG",
-  "Pulse",
-  "Rocket",
-  "Scout",
-  "Shotgun",
-  "Sidearm",
-  "SMG",
-  "Sniper",
-  "Sword",
-  "Trace",
-  // ---------
-  "Grenade",
-  "Melee",
-  "Super"
-];
-var languages = [
-  ["en", "English"],
-  ["de", "German - Deutsch"],
-  ["fr", "French - Fran\xE7ais"],
-  ["it", "Italian - Italiano"],
-  ["pl", "Polish - Polski"],
-  ["ru", "Russian - \u0420\u0443\u0441\u0441\u043A\u0438\u0439"],
-  ["es", "Spanish (Spain) - Espa\xF1ol (Espa\xF1a)"],
-  ["es-mx", "Spanish (Mexico) - Espa\xF1ol (M\xE9xico)"],
-  ["ko", "Korean - \uD55C\uAD6D\uC5B4"],
-  ["pt-br", "Portuguese (Brazil) - Portugu\xEAs (Brasil)"],
-  ["ja", "Japanese - \u65E5\u672C\u8A9E"],
-  ["zh-cht", "Chinese (Traditional) - \u7E41\u9AD4\u4E2D\u6587"],
-  ["zh-chs", "Chinese (Simplified) - \u7B80\u4F53\u4E2D\u6587"]
-];
-var languageKeys = languages.map((languageKey) => languageKey[0]);
-var textColoring = [
-  "blue",
-  "green",
-  "purple",
-  "yellow",
-  "center",
-  "bold",
-  "pve",
-  "pvp"
-];
-var images = [
-  "kinetic",
-  "arc",
-  "solar",
-  "stasis",
-  "void",
-  "strand",
-  "prismatic",
-  "heavy",
-  "primary",
-  "special",
-  "barrier",
-  "overload",
-  "unstoppable",
-  "hunter",
-  "titan",
-  "warlock"
-];
-var table = [
-  "background_1",
-  "background_2",
-  "centerTable",
-  "formula",
-  "wide"
-];
-var empty = ["background", "breakSpaces", "bold"];
-var classNameList = {
-  line: [...textColoring, ...empty],
-  withText: [...textColoring, "background", "bold"],
-  empty: [...images, ...empty],
-  withExtraFunctionality: ["link", "title", "formula"],
-  extra: ["arrow", "enhancedArrow", "spacer"],
-  table
-};
-var allClassNames = Object.values(classNameList).flat();
-
-// packages/export/src/converter/prismatic.ts
-var prismaticAssets = {
-  dim: "\u{F0156}",
-  vaultZero: "[Prismatic]",
-  braytech: null,
-  crayon: null
-};
-
-// packages/export/src/converter/converterSettings.ts
-var converterSettings = {
-  clarity: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: true,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: true,
-      link: true,
-      title: true,
-      table: true,
-      includeClassNames: void 0,
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "main",
-    optional: false
-  },
-  dim: {
-    getFromPerk: {
-      lastUpload: false,
-      stats: false,
-      type: false,
-      uploadedBy: false,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow", ...images],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: "",
-    aliases: "legacy",
-    editor: "secondary",
-    optional: false
-  },
-  crayon: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: true,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: [
-        "spacer",
-        "stasis",
-        "arc",
-        "solar",
-        "void",
-        "prismatic",
-        "primary",
-        "special",
-        "heavy",
-        "pve",
-        "pvp",
-        "background",
-        "bold"
-      ],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "secondary",
-    optional: true,
-    toStringConverterOptions: {
-      classNames: {
-        stasis: ["<:stasis:915198000727461909>", ""],
-        arc: ["<:arc:720178925317128243>", ""],
-        solar: ["<:solar:720178909361995786>", ""],
-        void: ["<:void:720178940240461864>", ""],
-        prismatic: [prismaticAssets.crayon ?? "", ""],
-        primary: ["<:primary:968793055677251604>", ""],
-        special: ["<:special:968793055631114330>", ""],
-        heavy: ["<:heavy:968793055652106320>", ""],
-        pve: ["<:pve:922884406073507930>", ""],
-        pvp: ["<:pvp:922884468275019856>", ""],
-        background: ["**", "**"],
-        bold: ["**", "**"]
-      },
-      link: ["[", "]", "(", ")"]
-    }
-  },
-  foundry: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: false,
-      type: true,
-      uploadedBy: true,
-      updateTracker: true,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: false,
-      title: false,
-      table: false,
-      includeClassNames: ["spacer", "breakSpaces", "enhancedArrow", ...images],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "secondary",
-    optional: false
-  },
-  lightGG: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: false,
-      type: false,
-      uploadedBy: false,
-      updateTracker: true,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow"],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "secondary",
-    optional: false
-  },
-  braytech: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: true,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: false,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: [
-        "solar",
-        "void",
-        "arc",
-        "stasis",
-        "strand",
-        "prismatic",
-        "primary",
-        "special",
-        "heavy",
-        "pve",
-        "pvp",
-        "background",
-        "spacer",
-        "bold"
-      ],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "legacy",
-    editor: "main",
-    // copied from clarity but crayon used secondary ???
-    optional: false,
-    // same as above
-    toStringConverterOptions: {
-      classNames: {
-        solar: ["\uE140", ""],
-        void: ["\uE144", ""],
-        arc: ["\uE143", ""],
-        stasis: ["\uE139", ""],
-        strand: ["\uEF0E", ""],
-        prismatic: [prismaticAssets.braytech ?? "", ""],
-        primary: ["\uF106", ""],
-        special: ["\uF107", ""],
-        heavy: ["\uF108", ""],
-        titan: ["\uF110", ""],
-        hunter: ["\uF111", ""],
-        warlock: ["\uF112", ""],
-        bold: ["**", "**"]
-      },
-      link: ["[", "]", "(", ")"]
-    }
-  },
-  vaultZero: {
-    getFromPerk: {
-      lastUpload: false,
-      stats: true,
-      type: true,
-      uploadedBy: false,
-      updateTracker: false,
-      associated: false,
-      languages: ["en"]
-    },
-    getFromDescription: {
-      formula: false,
-      link: true,
-      title: false,
-      table: false,
-      includeClassNames: [
-        "enhancedArrow",
-        "arc",
-        "solar",
-        "stasis",
-        "strand",
-        "void",
-        "prismatic",
-        "primary",
-        "special",
-        "heavy",
-        "barrier",
-        "overload",
-        "unstoppable",
-        "pve",
-        "pvp",
-        "bold"
-      ],
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: "[enh]",
-    aliases: "legacy",
-    editor: "secondary",
-    optional: true,
-    toStringConverterOptions: {
-      classNames: {
-        arc: ["[Arc]", ""],
-        solar: ["[Solar]", ""],
-        stasis: ["[Stasis]", ""],
-        strand: ["[Strand]", ""],
-        void: ["[Void]", ""],
-        prismatic: [prismaticAssets.vaultZero, ""],
-        primary: ["[primary]", ""],
-        special: ["[special]", ""],
-        heavy: ["[heavy]", ""],
-        barrier: ["[barrier]", ""],
-        overload: ["[overload]", ""],
-        unstoppable: ["[unstoppable]", ""],
-        pve: ["[pve]", ""],
-        pvp: ["[pvp]", ""],
-        bold: ["**", "**"]
-      },
-      link: ["[", "]", "(", ")"]
-    }
-  },
-  // Output of the v2 editor: same as clarity, plus associations; stats are dropped because v2 data is stat-free
-  clarityV2: {
-    getFromPerk: {
-      lastUpload: true,
-      stats: false,
-      type: true,
-      uploadedBy: true,
-      updateTracker: false,
-      associated: true,
-      languages: void 0
-    },
-    getFromDescription: {
-      formula: true,
-      link: true,
-      title: true,
-      table: true,
-      includeClassNames: void 0,
-      excludeClassNames: []
-    },
-    enhancedArrowReplacement: void 0,
-    aliases: "reference",
-    editor: "main",
-    optional: false
-  }
-};
-
 // packages/core/src/index.ts
 init_languages();
 init_legacy();
 init_schemas3();
+init_associations();
 init_contentHash();
 
-// packages/core/src/aliases.ts
-init_zod();
-init_legacy();
-var aliasesSchema = external_exports.record(
-  external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
-  external_exports.object({ to: hashSchema, kind: external_exports.enum(["sandbox", "frame", "name"]) }).strict()
-);
-
 // packages/core/src/publishableHash.ts
+init_aliases();
+init_associations();
 init_contentHash();
 
 // packages/core/src/exportLegacy.ts
 init_baseEnhanced();
+init_categoryKeys();
 init_braces();
 init_languages();
 init_schemas3();
+init_aliases();
+init_associations();
 
 // packages/core/src/validation/index.ts
+init_aliases();
 init_languages();
 
 // packages/core/src/markup/index.ts
@@ -22016,6 +21713,7 @@ var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 // packages/core/src/publishableHash.ts
 init_braces();
 init_schemas3();
+init_categoryKeys();
 
 // packages/core/src/index.ts
 init_publishRequest();
@@ -22178,8 +21876,12 @@ init_legacy();
 init_languages();
 init_schemas3();
 
+// packages/core/src/index.ts
+init_aliases();
+
 // packages/core/src/sandboxPointers.ts
 init_zod();
+init_aliases();
 init_legacy();
 var hashKey2 = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var decided = {
@@ -22204,9 +21906,12 @@ var sandboxPickSchema = external_exports.union([
 
 // packages/core/src/inactiveMoves.ts
 init_zod();
+init_aliases();
+init_associations();
 init_contentHash();
 init_languages();
 init_braces();
+init_schemas3();
 var inactiveHashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295);
 var inactiveMovesSchema = external_exports.record(
   inactiveHashKey,
@@ -22229,6 +21934,7 @@ init_model();
 
 // packages/core/src/globals/impactModel.ts
 init_zod();
+init_aliases();
 init_model();
 var globalReadSchema = external_exports.object({
   imports: external_exports.array(external_exports.object({ key: external_exports.string(), hash: external_exports.number().int().nonnegative() }).strict()),
@@ -22279,6 +21985,7 @@ init_braces();
 init_map();
 
 // packages/core/src/globals/impact.ts
+init_aliases();
 init_prepare();
 init_schemas3();
 init_model();
@@ -22341,7 +22048,7 @@ var markColours = ["neutral", "blue", "green", "amber", "red", "purple"];
 var markRoles = ["maintainer", "editor", "trial", "translator"];
 var markScope = external_exports.object({
   roles: external_exports.array(external_exports.enum(markRoles)).max(markRoles.length).optional(),
-  languages: external_exports.array(langSchema).max(languages2.length).optional()
+  languages: external_exports.array(langSchema).max(languages.length).optional()
 }).strict().optional();
 var markIdSchema = external_exports.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
 var stamp = { by: external_exports.number().int().positive(), at: external_exports.string().datetime({ offset: true }) };
@@ -22439,6 +22146,8 @@ var encoder = new TextEncoder();
 var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
+init_aliases();
+init_categoryKeys();
 init_languages();
 init_map();
 
@@ -22446,6 +22155,7 @@ init_map();
 init_types();
 
 // packages/core/src/compendium/config.ts
+init_categoryKeys();
 var glossary = {
   nameColumns: [1],
   descriptionColumns: [3],
@@ -23622,7 +23332,13 @@ init_braces();
 init_prepare();
 
 // packages/core/src/compendium/reviewed.ts
+init_aliases();
+init_categoryKeys();
 init_types();
+
+// packages/core/src/compendium/link.ts
+init_aliases();
+init_categoryKeys();
 
 // packages/core/src/compendium/guidance.ts
 init_zod();
@@ -23719,8 +23435,10 @@ var syncedSettingsSchema = external_exports.object({
 // packages/core/src/aliasGroups.ts
 init_zod();
 init_legacy();
+init_aliases();
 init_schemas3();
 init_contentHash();
+init_categoryKeys();
 
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
@@ -23859,6 +23577,9 @@ var aliasProposalsSchema = external_exports.object({
   ).default([])
 }).strict();
 
+// packages/core/src/index.ts
+init_categoryKeys();
+
 // packages/core/src/reports/schemas.ts
 init_zod();
 init_languages();
@@ -23975,6 +23696,393 @@ init_freeze();
 init_carry();
 init_numbers();
 
+// packages/export/src/converter/data.ts
+var weaponTypes2 = [
+  "AR",
+  "Bow",
+  "Fusion",
+  "GL",
+  "Glaive",
+  "HC",
+  "Heavy GL",
+  "LFR",
+  "LMG",
+  "Pulse",
+  "Rocket",
+  "Scout",
+  "Shotgun",
+  "Sidearm",
+  "SMG",
+  "Sniper",
+  "Sword",
+  "Trace",
+  // ---------
+  "Grenade",
+  "Melee",
+  "Super"
+];
+var languages2 = [
+  ["en", "English"],
+  ["de", "German - Deutsch"],
+  ["fr", "French - Fran\xE7ais"],
+  ["it", "Italian - Italiano"],
+  ["pl", "Polish - Polski"],
+  ["ru", "Russian - \u0420\u0443\u0441\u0441\u043A\u0438\u0439"],
+  ["es", "Spanish (Spain) - Espa\xF1ol (Espa\xF1a)"],
+  ["es-mx", "Spanish (Mexico) - Espa\xF1ol (M\xE9xico)"],
+  ["ko", "Korean - \uD55C\uAD6D\uC5B4"],
+  ["pt-br", "Portuguese (Brazil) - Portugu\xEAs (Brasil)"],
+  ["ja", "Japanese - \u65E5\u672C\u8A9E"],
+  ["zh-cht", "Chinese (Traditional) - \u7E41\u9AD4\u4E2D\u6587"],
+  ["zh-chs", "Chinese (Simplified) - \u7B80\u4F53\u4E2D\u6587"]
+];
+var languageKeys = languages2.map((languageKey) => languageKey[0]);
+var textColoring = [
+  "blue",
+  "green",
+  "purple",
+  "yellow",
+  "center",
+  "bold",
+  "pve",
+  "pvp"
+];
+var images = [
+  "kinetic",
+  "arc",
+  "solar",
+  "stasis",
+  "void",
+  "strand",
+  "prismatic",
+  "heavy",
+  "primary",
+  "special",
+  "barrier",
+  "overload",
+  "unstoppable",
+  "hunter",
+  "titan",
+  "warlock"
+];
+var table = [
+  "background_1",
+  "background_2",
+  "centerTable",
+  "formula",
+  "wide"
+];
+var empty = ["background", "breakSpaces", "bold"];
+var classNameList = {
+  line: [...textColoring, ...empty],
+  withText: [...textColoring, "background", "bold"],
+  empty: [...images, ...empty],
+  withExtraFunctionality: ["link", "title", "formula"],
+  extra: ["arrow", "enhancedArrow", "spacer"],
+  table
+};
+var allClassNames = Object.values(classNameList).flat();
+
+// packages/export/src/converter/prismatic.ts
+var prismaticAssets = {
+  dim: "\u{F0156}",
+  vaultZero: "[Prismatic]",
+  braytech: null,
+  crayon: null
+};
+
+// packages/export/src/converter/converterSettings.ts
+var converterSettings = {
+  clarity: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: true,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: true,
+      link: true,
+      title: true,
+      table: true,
+      includeClassNames: void 0,
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "main",
+    optional: false
+  },
+  dim: {
+    getFromPerk: {
+      lastUpload: false,
+      stats: false,
+      type: false,
+      uploadedBy: false,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow", ...images],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: "",
+    aliases: "legacy",
+    editor: "secondary",
+    optional: false
+  },
+  crayon: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: true,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: [
+        "spacer",
+        "stasis",
+        "arc",
+        "solar",
+        "void",
+        "prismatic",
+        "primary",
+        "special",
+        "heavy",
+        "pve",
+        "pvp",
+        "background",
+        "bold"
+      ],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "secondary",
+    optional: true,
+    toStringConverterOptions: {
+      classNames: {
+        stasis: ["<:stasis:915198000727461909>", ""],
+        arc: ["<:arc:720178925317128243>", ""],
+        solar: ["<:solar:720178909361995786>", ""],
+        void: ["<:void:720178940240461864>", ""],
+        prismatic: [prismaticAssets.crayon ?? "", ""],
+        primary: ["<:primary:968793055677251604>", ""],
+        special: ["<:special:968793055631114330>", ""],
+        heavy: ["<:heavy:968793055652106320>", ""],
+        pve: ["<:pve:922884406073507930>", ""],
+        pvp: ["<:pvp:922884468275019856>", ""],
+        background: ["**", "**"],
+        bold: ["**", "**"]
+      },
+      link: ["[", "]", "(", ")"]
+    }
+  },
+  foundry: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: false,
+      type: true,
+      uploadedBy: true,
+      updateTracker: true,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: false,
+      title: false,
+      table: false,
+      includeClassNames: ["spacer", "breakSpaces", "enhancedArrow", ...images],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "secondary",
+    optional: false
+  },
+  lightGG: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: false,
+      type: false,
+      uploadedBy: false,
+      updateTracker: true,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: ["spacer", "center", "bold", "breakSpaces", "background", "enhancedArrow"],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "secondary",
+    optional: false
+  },
+  braytech: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: true,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: false,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: [
+        "solar",
+        "void",
+        "arc",
+        "stasis",
+        "strand",
+        "prismatic",
+        "primary",
+        "special",
+        "heavy",
+        "pve",
+        "pvp",
+        "background",
+        "spacer",
+        "bold"
+      ],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "legacy",
+    editor: "main",
+    // copied from clarity but crayon used secondary ???
+    optional: false,
+    // same as above
+    toStringConverterOptions: {
+      classNames: {
+        solar: ["\uE140", ""],
+        void: ["\uE144", ""],
+        arc: ["\uE143", ""],
+        stasis: ["\uE139", ""],
+        strand: ["\uEF0E", ""],
+        prismatic: [prismaticAssets.braytech ?? "", ""],
+        primary: ["\uF106", ""],
+        special: ["\uF107", ""],
+        heavy: ["\uF108", ""],
+        titan: ["\uF110", ""],
+        hunter: ["\uF111", ""],
+        warlock: ["\uF112", ""],
+        bold: ["**", "**"]
+      },
+      link: ["[", "]", "(", ")"]
+    }
+  },
+  vaultZero: {
+    getFromPerk: {
+      lastUpload: false,
+      stats: true,
+      type: true,
+      uploadedBy: false,
+      updateTracker: false,
+      associated: false,
+      languages: ["en"]
+    },
+    getFromDescription: {
+      formula: false,
+      link: true,
+      title: false,
+      table: false,
+      includeClassNames: [
+        "enhancedArrow",
+        "arc",
+        "solar",
+        "stasis",
+        "strand",
+        "void",
+        "prismatic",
+        "primary",
+        "special",
+        "heavy",
+        "barrier",
+        "overload",
+        "unstoppable",
+        "pve",
+        "pvp",
+        "bold"
+      ],
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: "[enh]",
+    aliases: "legacy",
+    editor: "secondary",
+    optional: true,
+    toStringConverterOptions: {
+      classNames: {
+        arc: ["[Arc]", ""],
+        solar: ["[Solar]", ""],
+        stasis: ["[Stasis]", ""],
+        strand: ["[Strand]", ""],
+        void: ["[Void]", ""],
+        prismatic: [prismaticAssets.vaultZero, ""],
+        primary: ["[primary]", ""],
+        special: ["[special]", ""],
+        heavy: ["[heavy]", ""],
+        barrier: ["[barrier]", ""],
+        overload: ["[overload]", ""],
+        unstoppable: ["[unstoppable]", ""],
+        pve: ["[pve]", ""],
+        pvp: ["[pvp]", ""],
+        bold: ["**", "**"]
+      },
+      link: ["[", "]", "(", ")"]
+    }
+  },
+  // Output of the v2 editor: same as clarity, plus associations; stats are dropped because v2 data is stat-free
+  clarityV2: {
+    getFromPerk: {
+      lastUpload: true,
+      stats: false,
+      type: true,
+      uploadedBy: true,
+      updateTracker: false,
+      associated: true,
+      languages: void 0
+    },
+    getFromDescription: {
+      formula: true,
+      link: true,
+      title: true,
+      table: true,
+      includeClassNames: void 0,
+      excludeClassNames: []
+    },
+    enhancedArrowReplacement: void 0,
+    aliases: "reference",
+    editor: "main",
+    optional: false
+  }
+};
+
 // packages/export/src/converter/weaponTypeNames.ts
 var weaponTypeNames = [
   "Auto Rifle",
@@ -24018,7 +24126,7 @@ var canonicalWeaponType = (name, legacy = false) => {
   const key = name.trim().replace(/\s+/g, " ").toLowerCase();
   return canonicalByLowercase.get(key) ?? (legacy ? legacyWeaponTypeNames[key] : void 0);
 };
-var legacyNames = weaponTypes.map((legacyName) => ({ legacyName, name: canonicalWeaponType(legacyName, true) }));
+var legacyNames = weaponTypes2.map((legacyName) => ({ legacyName, name: canonicalWeaponType(legacyName, true) }));
 
 // packages/export/src/converter/converterFunctions/math.ts
 init_arithmetic();
@@ -24095,14 +24203,63 @@ var iconSymbols = [
   "warlock"
 ];
 var glyphSymbols = [...iconSymbols, "arrow", "enhancedArrow"];
-var symbolIds = [
-  ...glyphSymbols,
-  "bold",
-  "exotic",
-  "pve",
-  "pvp",
-  "elementText"
-];
+var symbolIds = [...glyphSymbols, "bold", "exotic", "pve", "pvp", "elementText"];
+
+// packages/export/src/v2/markers.ts
+var typeOf = (value2) => value2 === null ? "null" : Array.isArray(value2) ? "array" : typeof value2;
+var categoryPath = "$.perks.*.category";
+var categoryValuePrefix = `value ${categoryPath}=`;
+var categoryMarker = (key) => categoryValuePrefix + key;
+var isCategoryValueMarker = (marker2) => marker2.startsWith(categoryValuePrefix);
+function markerSet(file2, tokens = []) {
+  const markers = /* @__PURE__ */ new Set();
+  const used = /* @__PURE__ */ new Set();
+  const wanted = [...new Set(tokens.filter((token) => token.length > 0))];
+  const configurable = isConfigurableOutput(file2);
+  const classKeys = configurable ? ["style", "symbol", "icon", "element"] : ["classNames"];
+  const visit2 = (value2, path, parentKey) => {
+    markers.add(`${path}:${typeOf(value2)}`);
+    if (typeof value2 === "string") {
+      for (const token of wanted) if (!used.has(token) && value2.includes(token)) used.add(token);
+      if (classKeys.includes(parentKey)) markers.add(`class ${path}=${value2}`);
+      if (configurable && path === categoryPath) markers.add(categoryMarker(value2));
+      return;
+    }
+    if (Array.isArray(value2)) {
+      for (const item of value2) visit2(item, `${path}[]`, parentKey);
+      return;
+    }
+    if (value2 && typeof value2 === "object") {
+      const wildcard = isDataKeyed(path, configurable);
+      for (const [key, child] of Object.entries(value2))
+        visit2(child, `${path}.${wildcard ? "*" : key}`, key);
+    }
+  };
+  visit2(file2, "$", "");
+  for (const token of used) markers.add(`token ${JSON.stringify(token)}`);
+  return [...markers].sort();
+}
+var isConfigurableOutput = (file2) => !!file2 && typeof file2 === "object" && "descriptions" in file2 && "perks" in file2;
+function isDataKeyed(path, configurable) {
+  if (configurable)
+    return path === "$.perks" || path === "$.descriptions[]" || path === "$.perks.*.edited";
+  return path === "$" || path === "$.*.descriptions";
+}
+function markerChange(baseline, current2) {
+  const before = new Set(baseline);
+  const after = new Set(current2);
+  const changed = (marker2, from, to) => {
+    if (from.has(marker2)) return false;
+    if (!isCategoryValueMarker(marker2)) return true;
+    const key = marker2.slice(categoryValuePrefix.length);
+    const historical2 = historicalCategoryKey(key);
+    const opposite = categoryMarker(historical2 === key ? currentCategoryKey(key) : historical2);
+    return from.has(opposite) && !to.has(opposite);
+  };
+  const added = current2.filter((marker2) => changed(marker2, before, after));
+  const removed = baseline.filter((marker2) => changed(marker2, after, before));
+  return added.length || removed.length ? { added, removed } : void 0;
+}
 
 // packages/export/src/site/pages.ts
 import { existsSync, readFileSync } from "node:fs";
@@ -24406,7 +24563,7 @@ async function childMain() {
           languages: url2.languages,
           outPath: `${job.outPath}.${index}`,
           bytes: bytes2,
-          markers: engine.markerSet(parsed, engine.outputTokens(job.file))
+          markers: markerSet(parsed, engine.outputTokens(job.file))
         };
       });
       for (const output2 of built) writeFileSync2(output2.outPath, output2.bytes);
@@ -24662,16 +24819,101 @@ var referenceProject = {
 };
 
 // packages/export/decoder/decode-v2.mjs
-function decodeV2(file2) {
+function decodeV2(file2, options) {
+  const symbolKey = validateV2(file2, options);
+  const descriptionsByIndex = symbolKey === "icon" && !options?.preserveSymbolKey && file2.shape === "lines" ? file2.descriptions.map(
+    (description) => Object.fromEntries(
+      Object.entries(description).map(([language, lines]) => [
+        language,
+        Array.isArray(lines) ? renameSymbols(lines) : lines
+      ])
+    )
+  ) : file2.descriptions;
   const decoded = {};
   for (const [hash2, perk] of Object.entries(file2.perks)) {
     const { description, ...keys } = perk;
-    const descriptions = file2.descriptions[description];
-    if (descriptions === void 0)
-      throw new Error(`Perk ${hash2} points at missing description ${description}`);
-    decoded[hash2] = { hash: Number(hash2), ...keys, descriptions };
+    decoded[hash2] = { hash: Number(hash2), ...keys, descriptions: descriptionsByIndex[description] };
   }
   return decoded;
+}
+function renameSymbols(lines) {
+  return lines.map((line) => {
+    if ("spacer" in line) return line;
+    return {
+      ...line,
+      parts: line.parts.map(({ icon, note, ...part }) => ({
+        ...part,
+        ...icon !== void 0 ? { symbol: icon } : {},
+        ...note ? { note: renameSymbols(note) } : {}
+      }))
+    };
+  });
+}
+function validateV2(file2, { source = "current" } = {}) {
+  if (source !== "current" && source !== "published-legacy" && source !== "published-reference")
+    throw new Error(`Unknown format v2 source: ${source}`);
+  if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
+    throw new Error("Not a format v2 file");
+  let symbolKey = source === "published-legacy" ? "icon" : source === "current" ? "symbol" : void 0;
+  let contextPerk;
+  for (const [hash2, perk] of Object.entries(file2.perks)) {
+    if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
+      throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
+    if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
+      throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    const targets = /* @__PURE__ */ new Set();
+    for (const key of ["buildsOn", "references"]) {
+      if (!Object.hasOwn(perk, key)) continue;
+      if (key === "buildsOn") contextPerk ??= hash2;
+      const list = perk[key];
+      if (!Array.isArray(list) || !list.length)
+        throw new Error(`Perk ${hash2} has an invalid ${key} list`);
+      for (const target of list) {
+        if (!Number.isSafeInteger(target) || targets.has(target))
+          throw new Error(`Perk ${hash2} has an invalid ${key} target: ${target}`);
+        if (!Object.hasOwn(file2.perks, String(target)))
+          throw new Error(`Perk ${hash2} refers to ${target}, which is not in the file`);
+        targets.add(target);
+      }
+    }
+  }
+  const readSymbolKey = (key) => {
+    if (symbolKey !== void 0 && symbolKey !== key)
+      throw new Error(`Part key ${key} belongs to a different format v2 contract`);
+    symbolKey = key;
+  };
+  for (const description of file2.descriptions) {
+    for (const value2 of Object.values(description)) {
+      if (file2.shape === "lines") validateLines(value2, readSymbolKey);
+      else if (typeof value2 !== "string") throw new Error("Invalid format v2 text description");
+    }
+  }
+  if (symbolKey === "icon" && contextPerk !== void 0)
+    throw new Error(`Perk ${contextPerk} has association keys from a different format v2 contract`);
+  return symbolKey;
+}
+function validateLines(lines, readSymbolKey) {
+  if (!Array.isArray(lines)) throw new Error("Invalid format v2 lines description");
+  for (const line of lines) {
+    if ("spacer" in line && line.spacer === true && !Object.hasOwn(line, "parts")) continue;
+    if (!("parts" in line) || !Array.isArray(line.parts) || Object.hasOwn(line, "spacer"))
+      throw new Error("Invalid format v2 line");
+    for (const part of line.parts) {
+      if (Object.hasOwn(part, "icon")) readSymbolKey("icon");
+      if (Object.hasOwn(part, "symbol")) readSymbolKey("symbol");
+      if (part.note !== void 0) validateLines(part.note, readSymbolKey);
+    }
+  }
+}
+function referenceDecoderSource() {
+  return [
+    "// SPDX-License-Identifier: MIT",
+    validateLines.toString(),
+    validateV2.toString(),
+    renameSymbols.toString(),
+    `export const decodeV2 = ${decodeV2.toString()};`,
+    ""
+  ].join("\n");
 }
 
 // packages/export/src/site/reference/assets.json
@@ -24969,9 +25211,8 @@ var symbols = Object.fromEntries(
     )
   ])
 );
-var rendererSource = `// SPDX-License-Identifier: MIT
-// Clarity format v2 reference renderer. Artwork provenance: kit/usage.json.
-export const decode = ${decodeV2.toString()};
+var rendererSource = referenceDecoderSource() + `// Clarity format v2 reference renderer. Artwork provenance: kit/usage.json.
+export { decodeV2 as decode };
 const wrapRuns = ${symbolWrapRuns.toString()};
 const wrapEdges = ${symbolWrapEdges.toString()};
 const artwork = ${JSON.stringify(symbols)};
@@ -24979,7 +25220,7 @@ const artwork = ${JSON.stringify(symbols)};
 const styles = new Set(['bold', 'exotic', 'pve', 'pvp']);
 const elements = new Set(['kinetic', 'arc', 'solar', 'void', 'stasis', 'strand', 'prismatic']);
 const hasIcon = id => Object.hasOwn(artwork, id);
-const symbolOf = part => part.icon;
+const symbolOf = part => part.symbol;
 const safeUrl = value => typeof value === 'string' && /^(https?:\/\/|mailto:)/i.test(value.trim()) ? value.trim() : null;
 const key = part => part.note ? 'note:' + JSON.stringify(part.note) : 'link:' + part.link;
 let serial = 0;
@@ -25017,14 +25258,13 @@ export function references(perks, hash, language, { nameForHash } = {}) {
   return resolveReferences(perks, hash, perks[hash]?.references, language, nameForHash);
 }
 
-/** Both lists are present on new rows. Historical references were ordinary related entries. */
+/** Resolve the two ordered groups from a decoded file. */
 export function referenceGroups(perks, hash, language, { nameForHash } = {}) {
   const perk = perks[hash];
-  const split = Array.isArray(perk?.related);
   const resolve = entries => resolveReferences(perks, hash, entries, language, nameForHash);
   return {
-    keyContext: split ? resolve(perk.references) : [],
-    related: resolve(split ? perk.related : perk?.references),
+    buildsOn: resolve(perk?.buildsOn),
+    references: resolve(perk?.references),
   };
 }
 
@@ -25066,7 +25306,7 @@ export function renderReference(entry, options = {}) {
   const content = node('div', null, 'clarity-reference');
   const manifest = options.manifestForHash?.(entry.hash);
   content.append(renderHeader(entry.name, manifest?.itemTypeDisplayName, { iconPath: manifest?.icon }),
-    renderDom(entry.lines, { notes: 'inline', interactive: options.interactive !== false, icon: options.icon }));
+    renderDom(entry.lines, { notes: 'inline', interactive: options.interactive !== false, symbol: options.symbol ?? options.icon }));
   return content;
 }
 function decorate(target, value) {
@@ -25093,7 +25333,7 @@ export function renderText(lines, options = {}) {
   const draw = part => {
     let text = part.text || '';
     const symbol = symbolOf(part);
-    if (symbol && hasIcon(symbol)) text = opts.icons === 'drop' ? '' : '[' + symbol + ']';
+    if (symbol && hasIcon(symbol)) text = (opts.symbols ?? opts.icons) === 'drop' ? '' : '[' + symbol + ']';
     if (part.note) {
       if (opts.notes === 'inline') text += ' (' + renderText(part.note, { ...opts, notes: 'inline' }) + ')';
       else if (opts.notes === 'footnotes') text += '[' + entries.find(d => key(d) === key(part)).n + ']';
@@ -25110,7 +25350,7 @@ export function renderText(lines, options = {}) {
   if (opts.notes === 'footnotes') text += entries.filter(d => d.note || opts.links !== 'drop').map(d => '\n[' + d.n + '] ' + d.label + ': ' + (d.note ? renderText(d.note, { ...opts, notes: 'inline' }) : safeUrl(d.link) || 'Unsafe link omitted')).join('');
   return text;
 }
-/** Return content, not a tooltip window. icon(id) may replace bundled artwork. */
+/** Render tooltip content. symbol(id) may replace bundled artwork. */
 export function renderDom(lines, options = {}) {
   const opts = { notes: 'popover', interactive: true, ...options };
   const root = node(opts.nested ? 'span' : 'div', null, 'clarity-tooltip');
@@ -25124,7 +25364,7 @@ export function renderDom(lines, options = {}) {
     if (symbol && hasIcon(symbol)) {
       result = node('span', null, 'clarity-icon clarity-icon-' + symbol);
       result.setAttribute('role', 'img'); result.setAttribute('aria-label', symbol);
-      const override = opts.icon?.(symbol);
+      const override = (opts.symbol ?? opts.icon)?.(symbol);
       if (override) result.append(override);
       else {
         const arrow = symbol === 'arrow' || symbol === 'enhancedArrow';
@@ -25543,7 +25783,7 @@ thead th{background:var(--chrome)}tbody th{font-weight:normal}.symbol-rules :is(
 `;
 
 // packages/export/src/site/reference/features.ts
-var iconDescription = {
+var symbolDescription = {
   kinetic: "Kinetic damage",
   arc: "Arc damage",
   solar: "Solar damage",
@@ -25590,21 +25830,21 @@ var features = [
     "A bold line."
   ),
   feature(
-    "icon",
+    "symbol",
     "The 16 game symbols. Use the accessible name when artwork is unavailable.",
-    { parts: iconSymbols.flatMap((icon) => [{ icon }, { text: icon + " " }]) },
-    iconSymbols.map((icon) => "[" + icon + "]").join(" ")
+    { parts: iconSymbols.flatMap((symbol2) => [{ symbol: symbol2 }, { text: symbol2 + " " }]) },
+    iconSymbols.map((symbol2) => "[" + symbol2 + "]").join(" ")
   ),
-  feature("icon-arrow", "A value changes into another value.", { icon: "arrow" }, "\u2192"),
+  feature("symbol-arrow", "A value changes into another value.", { symbol: "arrow" }, "\u2192"),
   feature(
-    "icon-enhanced-arrow",
+    "symbol-enhanced-arrow",
     "An enhanced value. The text keeps its original glyph.",
-    { icon: "enhancedArrow", text: "\u{1F845}" },
+    { symbol: "enhancedArrow", text: "\u{1F845}" },
     "\u{1F845}"
   ),
   feature(
     "element",
-    "Element text carries a tint; its icon is a separate preceding part.",
+    "Text carries an element tint. The matching symbol is a separate preceding part.",
     { text: "Scorch", element: "solar" },
     "Scorch"
   ),
@@ -25623,9 +25863,9 @@ var features = [
   feature("spacer", "A gap between lines.", { spacer: true }, "\n")
 ];
 var documentedSymbols = {
-  ...Object.fromEntries(Object.keys(iconDescription).map((id) => [id, "#part-icon"])),
-  arrow: "#part-icon-arrow",
-  enhancedArrow: "#part-icon-enhanced-arrow",
+  ...Object.fromEntries(Object.keys(symbolDescription).map((id) => [id, "#part-symbol"])),
+  arrow: "#part-symbol-arrow",
+  enhancedArrow: "#part-symbol-enhanced-arrow",
   bold: "#part-style-bold",
   exotic: "#part-style-exotic",
   pve: "#part-style-pve",
@@ -25642,9 +25882,9 @@ function featureTable(symbols2 = symbolIds) {
     symbols: symbols2.map((id) => ({
       id,
       anchor: documentedSymbols[id],
-      description: iconDescription[id] || id,
-      example: id === "elementText" ? { text: "Scorch", element: "solar" } : iconDescription[id] || id === "arrow" || id === "enhancedArrow" ? { icon: id, ...id === "enhancedArrow" ? { text: "\u{1F845}" } : {} } : { text: "30%", style: [id] },
-      fallback: id === "elementText" ? "Scorch" : id === "arrow" ? "\u2192" : id === "enhancedArrow" ? "\u{1F845}" : iconDescription[id] ? "[" + id + "]" : "30%"
+      description: symbolDescription[id] || id,
+      example: id === "elementText" ? { text: "Scorch", element: "solar" } : symbolDescription[id] || id === "arrow" || id === "enhancedArrow" ? { symbol: id, ...id === "enhancedArrow" ? { text: "\u{1F845}" } : {} } : { text: "30%", style: [id] },
+      fallback: id === "elementText" ? "Scorch" : id === "arrow" ? "\u2192" : id === "enhancedArrow" ? "\u{1F845}" : symbolDescription[id] ? "[" + id + "]" : "30%"
     })),
     keys: [
       ...[
@@ -25654,11 +25894,13 @@ function featureTable(symbols2 = symbolIds) {
         "descriptions",
         "perks",
         "description",
-        ...itemKeys.filter((key) => key !== "editedBy")
+        ...itemKeys.filter((key) => key !== "editedBy" && key !== "references"),
+        "buildsOn",
+        "references"
       ].map((key) => [key, "#file"]),
       ...["edited.<lang>.at", "edited.<lang>.by"].map((key) => [key, "#file"]),
       ...["parts", "spacer", "style"].map((key) => [key, "#lines"]),
-      ...["text", "icon", "element", "link", "note"].map((key) => [key, "#parts"]),
+      ...["text", "symbol", "element", "link", "note"].map((key) => [key, "#parts"]),
       ...[
         "project",
         "id",
@@ -25708,14 +25950,15 @@ var keyExamples = {
   itemName: "Example item",
   category: "weapon-trait",
   edited: { en: { at: "2026-11-18T00:00:00.000Z", by: "Clarity" } },
-  references: [1002],
+  buildsOn: [1002],
+  references: [1003],
   "edited.<lang>.at": "2026-11-18T00:00:00.000Z",
   "edited.<lang>.by": "Clarity",
   parts: [{ text: "Research." }],
   spacer: true,
   style: ["bold"],
   text: "Research.",
-  icon: "solar",
+  symbol: "solar",
   element: "solar",
   link: "https://d2clarity.com",
   note: [{ parts: [{ text: "A note." }] }],
@@ -25733,6 +25976,12 @@ var keyExamples = {
 function formatSchema() {
   const ref = (name) => ({ $ref: "#/$defs/" + name });
   const string4 = { type: "string" };
+  const associatedHashes = {
+    type: "array",
+    minItems: 1,
+    items: { type: "integer" },
+    uniqueItems: true
+  };
   const languageMap = (value2) => ({
     type: "object",
     properties: Object.fromEntries(exportLanguages.map((lang) => [lang, value2])),
@@ -25785,10 +26034,11 @@ function formatSchema() {
       },
       part: {
         type: "object",
-        anyOf: [{ required: ["text"] }, { required: ["icon"] }],
+        anyOf: [{ required: ["text"] }, { required: ["symbol"] }],
+        additionalProperties: false,
         properties: {
           text: string4,
-          icon: { enum: [...iconSymbols, "arrow", "enhancedArrow"] },
+          symbol: { enum: [...iconSymbols, "arrow", "enhancedArrow"] },
           style: ref("style"),
           element: { enum: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"] },
           link: string4,
@@ -25798,6 +26048,7 @@ function formatSchema() {
       perk: {
         type: "object",
         required: ["description"],
+        additionalProperties: false,
         properties: {
           description: { type: "integer", minimum: 0 },
           name: string4,
@@ -25808,7 +26059,8 @@ function formatSchema() {
             type: "object",
             properties: { at: { type: "string", format: "date-time" }, by: string4 }
           }),
-          references: { type: "array", items: { type: "integer" }, uniqueItems: true }
+          buildsOn: { ...associatedHashes, description: "Tooltip context in authored order." },
+          references: { ...associatedHashes, description: "Further reading in authored order." }
         }
       },
       index: {
@@ -26664,10 +26916,9 @@ import { interactiveReferences, anchoredDetails, holdReferences, touchReadout, p
 const $ = id => document.getElementById(id);
 const read = id => JSON.parse($(id).textContent);
 document.documentElement.classList.add('js');
-// Decoder options per published file, keyed by its data path; files without one use the default.
-const decodeOptions = $('decode-options') ? read('decode-options') : {};
-const decodeAt = (file, path) => decode(file, decodeOptions['reference/' + path]);
-const showcase = decodeAt(read('showcase-data'), 'v2/lines/en.json');
+// Each response can come from a different deployment or cache entry.
+const decodePublished = file => decode(file, { source: 'published-reference' });
+const showcase = decode(read('showcase-data'));
 const { examples, perks: samples } = read('display-examples'), labels = read('reference-labels');
 const sampleChoices = new Map(examples.map(example => ['example-' + example.hash, example]));
 const [demoHash = '-1', longDemoHash = demoHash] = sampleChoices.keys();
@@ -26695,16 +26946,13 @@ function contentFor(hash) {
   const perk = (example ? samples : perks)[itemHash];
   const language = Object.hasOwn(perk.descriptions, loadedLanguage) ? loadedLanguage : 'en';
   const manifest = id => manifestForHash(id, language, Boolean(example));
-  // Display examples are written in today's file keys: references (key context) and related.
   const catalog = example
-    ? { ...samples, [itemHash]: { ...perk, references: example.buildsOn, related: example.references } }
+    ? { ...samples, [itemHash]: { ...perk, buildsOn: example.buildsOn, references: example.references } }
     : perks;
-  // Presentation adapter: key context shows under "Builds on:", related perks under "References:".
-  const { keyContext, related } = referenceGroups(catalog, itemHash, language);
   return {
     perk, language, lines: perk.descriptions[language] ?? '', manifest: manifest(itemHash), manifestForHash: manifest,
     name: hash === '-1' ? (perk.name === 'Reference unavailable' ? perk.name : showcaseName) : perk.name || hash,
-    groups: { buildsOn: keyContext, references: related },
+    groups: referenceGroups(catalog, itemHash, language),
     labels: labels[$('language').value],
   };
 }
@@ -26980,24 +27228,25 @@ list.addEventListener('click', event => {
   const option = event.target.closest('[role=option]');
   if (option) commit(Number(option.dataset.index));
 });
-async function load() {
+async function load(event) {
   request?.abort(); request = new AbortController(); const signal = request.signal;
+  const cache = event?.currentTarget === $('retry') ? 'reload' : 'default';
   const language = $('language').value;
   status = 'loading'; showStatus(); $('retry').hidden = true;
-  const textRequest = fetch('./v2/text/' + language + '.json', { signal }).then(async response => {
+  const textRequest = fetch('./v2/text/' + language + '.json', { signal, cache }).then(async response => {
     if (!response.ok) throw new Error('Text file unavailable');
-    return decodeAt(await response.json(), 'v2/text/' + language + '.json')['-1']?.descriptions[language];
+    return decodePublished(await response.json())['-1']?.descriptions[language];
   }).catch(() => null);
   try {
-    const response = await fetch('./v2/lines/' + language + '.json', { signal });
+    const response = await fetch('./v2/lines/' + language + '.json', { signal, cache });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const file = await response.json();
     if (signal.aborted) return;
-    perks = decodeAt(file, 'v2/lines/' + language + '.json');
+    perks = decodePublished(file);
     // The showcase remains available when a carried file predates its introduction.
     if (!perks['-1']) perks['-1'] = showcase['-1'];
     loadedLanguage = language; status = 'loaded';
-    $('file-json').textContent = compactJson(fileSample(file));
+    $('file-json').textContent = compactJson(fileSample(file, perks));
     choices();
   } catch {
     if (signal.aborted) return;
@@ -27026,11 +27275,10 @@ for (const feature of document.querySelectorAll('[data-feature]')) {
   const result = renderDom(lines, { notes: note ? 'expand' : 'inline' });
   feature.replaceChildren(result);
   if (note) result.querySelector('button').click();
-  // The symbols row also draws the whole set, in the order its ids are listed (both part keys, so the
-  // strip survives the symbol rename).
+  // The symbols row draws the whole set in the documented order.
   const ids = feature.closest('tr')?.querySelectorAll('.symbol-ids code') ?? [];
   if (ids.length) {
-    const strip = renderDom([{ parts: [...ids].flatMap((id, n) => [...(n ? [{ text: ' ' }] : []), { symbol: id.textContent, icon: id.textContent }]) }]);
+    const strip = renderDom([{ parts: [...ids].flatMap((id, n) => [...(n ? [{ text: ' ' }] : []), { symbol: id.textContent }]) }]);
     strip.classList.add('symbol-strip');
     strip.setAttribute('aria-label', 'All ' + ids.length + ' game symbols');
     feature.append(strip);
@@ -27138,15 +27386,15 @@ var partDocs = {
     description: "A style on the line applies to every part in it, here a line that only covers PvE.",
     lines: [[557221067, 5]]
   },
-  icon: {
+  symbol: {
     description: "One of the 16 game symbols (damage types, ammo types, champions, and classes), drawn in place of text. The part has no text: use the symbol id as its accessible name, or write it in brackets when you cannot draw it.",
     lines: [[23371658, 2]]
   },
-  "icon-arrow": {
+  "symbol-arrow": {
     description: "Separates a value from the value it changes into, such as a stat before and after the perk.",
     lines: [[-1, 5]]
   },
-  "icon-enhanced-arrow": {
+  "symbol-enhanced-arrow": {
     description: "Marks what the Enhanced version of a perk adds or raises: a whole line only Enhanced perks have, or a single value that is higher on them. It never stands between two values. Its text keeps the original \u{1F845} glyph for apps that only print text.",
     lines: [
       [64866129, 10],
@@ -27186,17 +27434,32 @@ function compactJson(value2, depth = 0) {
     return childIndent + JSON.stringify(key) + ": " + printed;
   }).join(",\n") + "\n" + indent + "}";
 }
-function fileSample(file2) {
+function fileSample(file2, decoded) {
   const entries = Object.entries(file2.perks).slice(0, 2);
-  const indexes = [...new Set(entries.map(([, perk]) => perk.description))];
+  const descriptions = new Map(
+    entries.map(([hash2, perk]) => [perk.description, decoded[hash2].descriptions])
+  );
+  const indexes = [...descriptions.keys()];
   return {
     ...file2,
-    descriptions: indexes.map((index) => file2.descriptions[index]),
+    descriptions: [...descriptions.values()],
     perks: Object.fromEntries(
-      entries.map(([hash2, perk]) => [
-        hash2,
-        { ...perk, description: indexes.indexOf(perk.description) }
-      ])
+      entries.map(([hash2, perk]) => {
+        const { buildsOn, references, ...keys } = perk;
+        const context = buildsOn?.filter((target) => entries.some(([id]) => id === String(target)));
+        const further = references?.filter(
+          (target) => entries.some(([id]) => id === String(target))
+        );
+        return [
+          hash2,
+          {
+            ...keys,
+            ...context?.length ? { buildsOn: context } : {},
+            ...further?.length ? { references: further } : {},
+            description: indexes.indexOf(perk.description)
+          }
+        ];
+      })
     )
   };
 }
@@ -27215,20 +27478,24 @@ var fileKeys = [
   ["edited.<lang>.at", "ISO timestamp", "Optional", "Time of the last edit. Omitted when unknown."],
   ["edited.<lang>.by", "String", "Optional", "Editor name. Omitted when unknown."],
   [
+    "buildsOn",
+    "Array of hashes",
+    "Optional",
+    "Context in authored order. Show these perks under \u201CBuilds on:\u201D."
+  ],
+  [
     "references",
     "Array of hashes",
     "Optional",
-    "Key context in authored order: the perks this tooltip builds on. This page shows them under \u201CBuilds on:\u201D. Historical rows with only references use them as Related."
-  ],
-  [
-    "related",
-    "Array of hashes",
-    "Optional",
-    "Related perks in authored order: further reading. This page shows them under \u201CReferences:\u201D. New rows include both arrays when they have associations, even if one array is empty."
+    "Further reading in authored order. Show these perks under \u201CReferences:\u201D."
   ]
 ];
 var rendererApi = [
-  ["decode(file)", "A parsed format v2 file.", "Perks keyed by hash."],
+  [
+    "decode(file, options)",
+    "A parsed format v2 file. Use published-reference as the source for live Reference URLs, or published-legacy for a verified historical file with old symbol keys.",
+    "Perks keyed by hash, with normalized symbol parts."
+  ],
   ["details(lines)", "A lines description.", "Numbered notes and links in reading order."],
   [
     "renderHeader(name, itemTypeDisplayName, options)",
@@ -27237,7 +27504,7 @@ var rendererApi = [
   ],
   [
     "renderDom(lines, options)",
-    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. icon(id): optional artwork override.",
+    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. symbol(id) can provide custom artwork.",
     "Tooltip content as a DOM element."
   ],
   [
@@ -27247,7 +27514,7 @@ var rendererApi = [
   ],
   [
     "renderText(lines, options)",
-    "notes: inline, footnotes, or drop. links: address, markdown, or drop. icons: names or drop. bold: markdown or drop.",
+    "notes: inline, footnotes, or drop. links: address, markdown, or drop. symbols: names or drop. bold: markdown or drop.",
     "Plain text. Text-shape strings pass through unchanged."
   ],
   [
@@ -27257,8 +27524,8 @@ var rendererApi = [
   ],
   [
     "referenceGroups(perks, hash, language, options)",
-    "nameForHash(hash): optional app name lookup. Historical reference-only rows go into Related.",
-    "A pair of ordered lists, { keyContext, related }. Both resolve one level. This page shows keyContext under \u201CBuilds on:\u201D and related under \u201CReferences:\u201D."
+    "nameForHash(hash): optional app name lookup.",
+    "A pair of ordered lists, { buildsOn, references }. Both resolve one level within the file."
   ],
   [
     "renderReferences(entries, options)",
@@ -27267,7 +27534,7 @@ var rendererApi = [
   ],
   [
     "renderReference(entry, options)",
-    "interactive: false disables links. icon(id): optional symbol artwork override. manifestForHash(hash): optional icon and localized itemTypeDisplayName lookup.",
+    "interactive: false disables links. symbol(id) can provide custom symbol artwork. manifestForHash(hash) can provide the item icon and localized itemTypeDisplayName.",
     "A named tooltip with notes written inline."
   ]
 ];
@@ -27293,15 +27560,15 @@ var partNames = {
   "style-pve": "PvE",
   "style-pvp": "PvP",
   "line-style": "Line style",
-  icon: "Game symbols",
-  "icon-arrow": "Value arrow",
-  "icon-enhanced-arrow": "Enhanced arrow",
+  symbol: "Game symbols",
+  "symbol-arrow": "Value arrow",
+  "symbol-enhanced-arrow": "Enhanced arrow",
   element: "Element tint",
   link: "Link",
   note: "Note",
   spacer: "Spacer"
 };
-var partSample = (id, value2) => id === "icon" ? { icon: iconSymbols[0] } : value2;
+var partSample = (id, value2) => id === "symbol" ? { symbol: iconSymbols[0] } : value2;
 
 // packages/export/src/site/reference/site.ts
 var bytes = (value2) => Buffer.from(value2, "utf8");
@@ -27316,6 +27583,7 @@ var bungieCreditNote = `${bungieCredit}: ${bungiePolicy}.`;
 var table2 = (headings, rows, classes = "") => `<div class="table-wrap"><table class="${classes}"><thead><tr>${headings.map((heading) => `<th scope="col">${heading}</th>`).join("")}</tr></thead><tbody>${rows.map(([name, ...cells]) => `<tr><th scope="row">${name}</th>${cells.map((cell, index) => `<td data-label="${headings[index + 1]}">${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 var inline = (value2) => `<code>${html(value2)}</code>`;
 var copyCode = (value2, id, label, source) => `<div class="copy-code"><button data-js data-copy="${id}"${source ? ` data-source="${source}"` : ""} aria-label="${label}">Copy</button>${code(value2, id)}</div>`;
+var versioned = (path, source) => `${path}?v=${sha256(source)}`;
 var partDescription = (id, description) => id.startsWith("style-") ? partNames[id] + " on a part or a whole line." : description;
 var compactPart = (value2) => value2 && typeof value2 === "object" && "parts" in value2 ? compactJson(value2) : JSON.stringify(value2);
 var rendererView = rendererSource.replace(
@@ -27516,11 +27784,7 @@ function displayGroups() {
     }).join("")}</div></div>`
   ).join("");
 }
-function referenceSite(read, catalogItems = {}, inventory = {}, { decodeOptions = {} } = {}) {
-  const decodeFile = (file2, path) => decodeV2(
-    file2,
-    decodeOptions[path]
-  );
+function referenceSite(read, catalogItems = {}, inventory = {}) {
   const output2 = /* @__PURE__ */ new Map();
   const put = (path, value2) => output2.set(path, bytes(typeof value2 === "string" ? value2 : json3(value2)));
   const kit = /* @__PURE__ */ new Map();
@@ -27528,12 +27792,7 @@ function referenceSite(read, catalogItems = {}, inventory = {}, { decodeOptions 
     kit.set(name.replace("ClarityCut[wght]", "ClarityCut-Variable"), Buffer.from(base643, "base64"));
   kit.set("clarity-tooltip.js", bytes(rendererSource));
   kit.set("clarity-tooltip.css", bytes(tooltipCss));
-  kit.set(
-    "decode-v2.mjs",
-    bytes(`// SPDX-License-Identifier: MIT
-export const decodeV2 = ${decodeV2.toString()};
-`)
-  );
+  kit.set("decode-v2.mjs", bytes(referenceDecoderSource()));
   kit.set("display-examples.js", bytes(behaviorSource));
   kit.set("LICENSE", bytes(mit));
   kit.set("features.json", bytes(json3(featureTable())));
@@ -27547,7 +27806,7 @@ export const decodeV2 = ${decodeV2.toString()};
   const usage = Object.fromEntries(
     [...kit.keys()].map((path) => [
       path,
-      path.startsWith("symbols/") ? path.endsWith(".svg") ? assets_default.provenance[path.split("/").pop().replace(".svg", "")] + " MIT licence. Choose the variant for your tooltip background." : path.endsWith(".woff2") ? "DestinySymbols is the symbol font used by the editor. Find code points in glyph-map.json." : path === "symbols/LICENSE" ? "MIT licence for the symbol SVGs." : "Look up DestinySymbols glyph names by Unicode code point. The map includes control glyphs as well as tooltip icons." : path.includes("ClarityCut/") ? path.endsWith("OFL.txt") || path.endsWith("FONTLOG.md") ? "Keep this file beside every Clarity Cut font you redistribute." : "Clarity Cut derives from Orbitron and has been renamed under SIL OFL 1.1. The variable font has a wght axis. Static files have named weights. Keep OFL.txt and FONTLOG.md." : path.endsWith(".svg") ? "Original Clarity artwork from the Project Images folder." : path === "brand/colours.json" ? "Use Clarity green and cyan with the theme tokens. Use the link and focus colours for your theme." : path === "CREDITS.txt" ? "Bungie attribution for Destiny symbols." : "The reference code and documentation use the MIT licence. Keep LICENSE with any code you copy."
+      path.startsWith("symbols/") ? path.endsWith(".svg") ? assets_default.provenance[path.split("/").pop().replace(".svg", "")] + " MIT licence. Choose the variant for your tooltip background." : path.endsWith(".woff2") ? "DestinySymbols is the symbol font used by the editor. Find code points in glyph-map.json." : path === "symbols/LICENSE" ? "MIT licence for the symbol SVGs." : "Look up DestinySymbols glyph names by Unicode code point. The map includes control glyphs as well as tooltip symbols." : path.includes("ClarityCut/") ? path.endsWith("OFL.txt") || path.endsWith("FONTLOG.md") ? "Keep this file beside every Clarity Cut font you redistribute." : "Clarity Cut derives from Orbitron and has been renamed under SIL OFL 1.1. The variable font has a wght axis. Static files have named weights. Keep OFL.txt and FONTLOG.md." : path.endsWith(".svg") ? "Original Clarity artwork from the Project Images folder." : path === "brand/colours.json" ? "Use Clarity green and cyan with the theme tokens. Use the link and focus colours for your theme." : path === "CREDITS.txt" ? "Bungie attribution for Destiny symbols." : "The reference code and documentation use the MIT licence. Keep LICENSE with any code you copy."
     ])
   );
   usage["usage.json"] = "Asset sources and licence notes.";
@@ -27559,27 +27818,23 @@ export const decodeV2 = ${decodeV2.toString()};
   put("reference/kit/contents.json", [...kit.keys()].sort());
   put("reference/clarity-tooltip.js", rendererSource);
   put("reference/clarity-tooltip.css", tooltipCss);
-  put(
-    "reference/decode-v2.mjs",
-    `// SPDX-License-Identifier: MIT
-export const decodeV2 = ${decodeV2.toString()};
-`
-  );
+  put("reference/decode-v2.mjs", referenceDecoderSource());
   put("reference/display-examples.js", behaviorSource);
   const fonts = [...kit.keys()].filter((path) => path.startsWith("brand/ClarityCut/")).sort();
   const fontCss = fonts.map(
     (path, index) => /\.(woff2|ttf)$/.test(path) ? `@font-face{font-family:kit-${index};src:url("kit/${encodeURI(path)}");font-display:swap}` : ""
   ).join("\n");
   put("reference/page.css", pageCss + "\n" + fontCss);
-  put(
-    "reference/page.js",
-    pageSource.replace(
-      "/* page helpers */",
-      `const compactJson = ${compactJson.toString()};
+  const rendererUrl = versioned("clarity-tooltip.js", rendererSource);
+  const behaviorUrl = versioned("display-examples.js", behaviorSource);
+  const pageModule = pageSource.replace("./clarity-tooltip.js", `./${rendererUrl}`).replace("./display-examples.js", `./${behaviorUrl}`).replace(
+    "/* page helpers */",
+    `const compactJson = ${compactJson.toString()};
 const fileSample = ${fileSample.toString()};
 const showcaseName = ${JSON.stringify(showcaseName)};`
-    )
   );
+  put("reference/page.js", pageModule);
+  const pageUrl = versioned("page.js", pageModule);
   put("reference/LICENSE", mit);
   put("reference/features.json", featureTable());
   put("reference/format-v2.schema.json", formatSchema());
@@ -27588,15 +27843,17 @@ const showcaseName = ${JSON.stringify(showcaseName)};`
     return value2 ? JSON.parse(Buffer.from(value2).toString("utf8")) : void 0;
   };
   const linesFile = getFile("lines"), textFile = getFile("text");
-  const showcase = (file2) => {
+  const showcase = (file2, decoded) => {
     const perk = file2?.perks["-1"];
     return file2 && perk ? {
       ...file2,
-      descriptions: [file2.descriptions[perk.description]],
+      descriptions: [
+        decoded?.["-1"]?.descriptions ?? file2.descriptions[perk.description]
+      ],
       perks: { "-1": { ...perk, description: 0 } }
     } : void 0;
   };
-  const published = linesFile ? decodeFile(linesFile, "reference/v2/lines/en.json") : {};
+  const published = linesFile ? decodeV2(linesFile, { source: "published-reference" }) : {};
   const samplePerks = Object.fromEntries(
     displayExamples.flatMap(
       ({ hash: hash2, buildsOn, references }) => [hash2, ...buildsOn, ...references].flatMap(
@@ -27635,7 +27892,7 @@ const showcaseName = ${JSON.stringify(showcaseName)};`
       return typeof name === "string" && name.trim() ? [[hash2, name]] : [];
     })
   );
-  const linesShowcase = showcase(linesFile), textShowcase = showcase(textFile);
+  const linesShowcase = showcase(linesFile, published), textShowcase = showcase(textFile);
   if (linesShowcase) put("reference/showcase/lines.json", linesShowcase);
   if (textShowcase) put("reference/showcase/text.json", textShowcase);
   const liveShowcase = linesShowcase ?? {
@@ -27644,7 +27901,15 @@ const showcaseName = ${JSON.stringify(showcaseName)};`
     languages: ["en"],
     descriptions: [
       {
-        en: "The pinned reference file is unavailable. Retry after the next successful data build."
+        en: [
+          {
+            parts: [
+              {
+                text: "The pinned reference file is unavailable. Retry after the next successful data build."
+              }
+            ]
+          }
+        ]
       }
     ],
     perks: { "-1": { name: "Reference unavailable", description: 0 } }
@@ -27654,7 +27919,7 @@ const url = 'https://data.d2clarity.com/reference/v2/lines/en.json';
 const response = await fetch(url);
 if (!response.ok) throw new Error('Data unavailable');
 const file = await response.json();
-const perks = decode(file);
+const perks = decode(file, { source: 'published-reference' });
 const perk = perks['2978966579'];
 const lines = perk.descriptions.en;
 const content = renderDom(lines, { notes: 'popover' });
@@ -27663,7 +27928,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "start",
       "Get started",
-      `<p>Clarity publishes Destiny 2 perk research as format v2 JSON. Download the <a href="clarity-tooltip.js">renderer</a> and optional <a href="clarity-tooltip.css">stylesheet</a>. Replace the URL with your project\u2019s file and use your perk\u2019s hash in place of Chill Clip\u2019s.</p>${copyCode(startCode, "start-code", "Copy setup example")}<p>Your app creates and positions the tooltip window. Your app has to supply the item's type name and icon from its manifest.</p>`
+      `<p>Clarity publishes Destiny 2 perk research as format v2 JSON. Download the <a href="${rendererUrl}">renderer</a> and optional <a href="clarity-tooltip.css">stylesheet</a>. Replace the URL with your project\u2019s file and use your perk\u2019s hash in place of Chill Clip\u2019s.</p>${copyCode(startCode, "start-code", "Copy setup example")}<p>Your app creates and positions the tooltip window. Your app has to supply the item's type name and icon from its manifest.</p>`
     ],
     [
       "live",
@@ -27677,7 +27942,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
         ["Key", "Type", "Presence", "Meaning"],
         fileKeys.map(([key, ...rest]) => [inline(key), ...rest.map(html)]),
         "file-keys"
-      )}<p>Download the <a href="v2/lines/en.json">complete file</a> for all perks and descriptions.</p>${code(linesFile ? compactJson(fileSample(linesFile)) : "The first reference build is not available yet.", "file-json")}`
+      )}<p>Download the <a href="v2/lines/en.json">complete file</a> for all perks and descriptions.</p>${code(linesFile ? compactJson(fileSample(linesFile, published)) : "The first reference build is not available yet.", "file-json")}`
     ],
     [
       "lines",
@@ -27690,10 +27955,10 @@ document.querySelector('#tooltip').replaceChildren(content);`;
       `<p>Each row shows real published lines. The renderer ignores unknown keys, styles, and element values. An unknown symbol falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.</p><table class="parts-table"><thead><tr><th scope="col">Part</th><th scope="col">JSON</th><th scope="col">Rendered</th></tr></thead><tbody>${features.map((f) => {
         const real = docExample(f.id);
         const sample = real?.lines ?? f.example;
-        return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "icon" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
+        return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "symbol" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
       }).join(
         ""
-      )}<tr id="perk-references"><th scope="row">Key context and Related <small><code>references</code>, <code>related</code></small><p>Target perk hashes in authored order: key context (the perks this tooltip builds on) and related perks (further reading). A historical row with only references uses them as Related. Look them up in the same file, one level deep. This page shows them under \u201CBuilds on:\u201D and \u201CReferences:\u201D.</p></th><td>${code(JSON.stringify({ references: displayExamples[0].buildsOn, related: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Example links between published perks</small></td></tr></tbody></table>`
+      )}<tr id="perk-references"><th scope="row">Builds on and References <small><code>buildsOn</code>, <code>references</code></small><p>Each list follows authored order. Builds on adds context. References offers further reading. Look up both in the same file, one level deep.</p></th><td>${code(JSON.stringify({ buildsOn: displayExamples[0].buildsOn, references: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Example links between published perks</small></td></tr></tbody></table>`
     ],
     [
       "text",
@@ -27734,7 +27999,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
           ...rest.map(html)
         ]),
         "renderer-api"
-      )}<p><a href="clarity-tooltip.js" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", "clarity-tooltip.js")}</details>`
+      )}<p><a href="${rendererUrl}" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", rendererUrl)}</details>`
     ],
     [
       "agents",
@@ -27750,7 +28015,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
   const title = "Clarity data reference";
   put(
     "reference/index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-examples">${embedded({ examples: availableExamples, perks: samplePerks })}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script>${Object.keys(decodeOptions).length ? `<script type="application/json" id="decode-options">${embedded(decodeOptions)}</script>` : ""}<script type="module" src="page.js"></script></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-examples">${embedded({ examples: availableExamples, perks: samplePerks })}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="${pageUrl}"></script></body></html>`
   );
   const markdownTable = (columns, rows) => [columns, columns.map(() => "---"), ...rows].map((row) => "| " + row.join(" | ") + " |").join("\n");
   const markdownOverrides = {
@@ -27768,9 +28033,12 @@ document.querySelector('#tooltip').replaceChildren(content);`;
           partDocs[f.id]?.description ?? partDescription(f.id, f.description)
         ]),
         [
-          "Key context and Related",
-          '`{"references":[-4,-3],"related":[-7]}`',
-          "Perk-level target hashes in authored order. A historical row with only references uses them as Related. Resolve one level using the same file. This page shows key context under \u201CBuilds on:\u201D and related perks under \u201CReferences:\u201D."
+          "Builds on and References",
+          "`" + JSON.stringify({
+            buildsOn: displayExamples[0].buildsOn,
+            references: displayExamples[0].references
+          }) + "`",
+          "Use buildsOn for context and references for further reading. Resolve targets one level deep in the same file, in authored order."
         ]
       ]
     ) + "\n\nGame symbols: " + iconSymbols.map((id) => "`" + id + "`").join(", ") + ".",
@@ -27779,7 +28047,9 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     renderer: markdownTable(
       ["Function", "Options", "Returns"],
       rendererApi.map(([fn, ...rest]) => ["`" + fn + "`", ...rest])
-    ) + "\n\n[Renderer source](clarity-tooltip.js) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)",
+    ) + `
+
+[Renderer source](${rendererUrl}) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)`,
     kit: "[Partner kit ZIP](partner-kit.zip) \xB7 [Contents](kit/contents.json) \xB7 [Asset sources and licence notes](kit/usage.json)"
   };
   const markdown2 = "# " + title + "\n\n" + sectionBodies.map(
@@ -27813,8 +28083,9 @@ document.querySelector('#tooltip').replaceChildren(content);`;
       "",
       "The header contains format, shape, and languages. Each perk points to an entry in the shared descriptions table.",
       "The lines shape contains parts and spacers. The text shape contains one string per language.",
-      "Ignore unknown keys and styles. For unknown icons, keep their text.",
-      "Resolve Key context (references) and Related (related) against the same file, in authored order, one level deep. Historical references-only rows use those hashes as Related.",
+      "Game symbols use the symbol key in a part. That key also carries arrow and enhancedArrow.",
+      "Ignore unknown keys and styles. For unknown symbols, keep their text.",
+      "Use buildsOn for context and references for further reading. Resolve both one level deep in the same file, in authored order.",
       "The edited key is optional. Omit unknown .at and .by fields. In per-language files, English stand-ins carry edited.en when edited or editedBy is selected. The marker can be {} if both fields are unknown. With neither selected, there is no edited key or stand-in marker.",
       "Poll index.json for your file id and language. Fetch the file when sha256 changes.",
       "File status is current, stale, or frozen. Kept URLs include updatesUntil.",
@@ -28329,7 +28600,16 @@ async function buildSite(options) {
       let baseline;
       if (entry.kind === "retained") {
         baseline = old?.baseline ?? old?.markers ?? output2.markers;
-        const change = engine.markerChange(baseline, output2.markers);
+        if (old && baseline.includes("$.perks.*.category:string") && !baseline.some(isCategoryValueMarker) && output2.markers.some(isCategoryValueMarker)) {
+          const retained = JSON.parse(
+            new TextDecoder("utf-8", { fatal: true }).decode(await carried(output2.path))
+          );
+          baseline = [...baseline, ...markerSet(retained).filter(isCategoryValueMarker)].sort();
+        }
+        const change = markerChange(baseline, output2.markers) ?? markerChange(
+          (old?.markers ?? []).filter(isCategoryValueMarker),
+          output2.markers.filter(isCategoryValueMarker)
+        );
         if (change) {
           await carryOrDrop(
             { ...entry, path: output2.path },
