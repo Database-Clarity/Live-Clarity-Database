@@ -18,6 +18,78 @@
       "template": "<enhanced/>${{{1:base}}+#{{{2:d}}}}",
       "keywords": "math enhanced",
       "id": "team:e787133d-1a58-4135-8a4a-19dacf534cbe"
+    },
+    {
+      "id": "team:editor-note",
+      "label": "Editor note",
+      "template": "// {{1:note}}",
+      "keywords": "editor note comment"
+    },
+    {
+      "id": "team:base-enhanced-pair",
+      "label": "Base and enhanced text",
+      "template": "{{{{1:base}}}{{{2:enhanced}}}}",
+      "keywords": "base enhanced pair inline variant alternate"
+    },
+    {
+      "id": "team:pair",
+      "label": "PvE and PvP values",
+      "template": "<pve {{1:?}} /> <pvp [{{2:?}}] />",
+      "keywords": "pve pvp pair both numbers values"
+    },
+    {
+      "id": "team:pve",
+      "label": "<pve value />",
+      "template": "<pve {{1:value}} />",
+      "keywords": "pve value number"
+    },
+    {
+      "id": "team:pvp",
+      "label": "<pvp [value] />",
+      "template": "<pvp [{{1:value}}] />",
+      "keywords": "pvp value number"
+    },
+    {
+      "id": "team:enhanced-block",
+      "label": "Enhanced section",
+      "template": "enhanced (\n<enhanced/> {{0}}\n)",
+      "keywords": "enhanced block arrow section var"
+    },
+    {
+      "id": "team:enhanced-formula",
+      "label": "Base with enhanced bonus",
+      "template": "<enhanced/>${{{1:base}}+#{d}}",
+      "keywords": "enhanced formula e d base add bonus arrow"
+    },
+    {
+      "id": "team:icon-word",
+      "label": "Element symbol and word",
+      "template": "<{{1:solar}} {{2:Solar}} />",
+      "keywords": "element icon word arc solar void stasis strand prismatic kinetic"
+    },
+    {
+      "id": "team:decl-var",
+      "label": "var name = value",
+      "template": "var {{1:name}} = {{2:value}}",
+      "keywords": "var variable declare define"
+    },
+    {
+      "id": "team:decl-title",
+      "label": "title Name ( … )",
+      "template": "title {{1:Name}} (\n{{2:text}}\n)",
+      "keywords": "title block definition global"
+    },
+    {
+      "id": "team:decl-export",
+      "label": "export Name ( … )",
+      "template": "export {{1:Name}} (\n{{2:text}}\n)",
+      "keywords": "export share"
+    },
+    {
+      "id": "team:decl-import",
+      "label": "import name from …",
+      "template": "import {{1:main}} from {{2:hash}}",
+      "keywords": "import use"
     }
   ]
 }
