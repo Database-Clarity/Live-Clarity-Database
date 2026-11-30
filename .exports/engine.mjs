@@ -20520,6 +20520,71 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/markup/baseEnhanced.ts
+function markupTypeFor(type, isEnhancedOrigin) {
+  return isEnhancedOrigin ? enhancedMarkupType : type;
+}
+function scanBaseEnhanced(text, allowEmpty = false) {
+  const pairs = [];
+  const issues = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const from = text.indexOf("{{", cursor);
+    if (from < 0) break;
+    let pos = from + 2;
+    const braced = (at) => text[at - 1] === "#" ? /^\{(?:[a-zA-Z0-9]+|=[1-9]\d*)\}/.exec(text.slice(at))?.[0].length ?? 0 : 0;
+    const arm = () => {
+      const begin = pos;
+      while (pos < text.length && text[pos] !== "}" && !/[\r\n]/.test(text[pos])) {
+        if (text.startsWith("{{", pos)) return null;
+        if (text[pos] === "{") {
+          const variable = braced(pos);
+          if (variable) {
+            pos += variable;
+            continue;
+          }
+          if (text[pos - 1] !== "$") return null;
+          let end2 = pos + 1;
+          for (; ; ) {
+            if (end2 >= text.length || /[\r\n]/.test(text[end2])) return null;
+            if (text[end2] === "}") break;
+            if (text[end2] === "{") {
+              const inner = braced(end2);
+              if (!inner) return null;
+              end2 += inner;
+            } else end2++;
+          }
+          pos = end2 + 1;
+        } else pos++;
+      }
+      const value2 = text.slice(begin, pos);
+      return allowEmpty || value2.trim() ? value2 : null;
+    };
+    const base = arm();
+    if (base !== null && text.slice(pos, pos + 2) === "}{") {
+      pos += 2;
+      const enhanced = arm();
+      if (enhanced !== null && text.slice(pos, pos + 2) === "}}") {
+        cursor = pos + 2;
+        pairs.push({ from, to: cursor, base, enhanced });
+        continue;
+      }
+    }
+    const end = text.indexOf("\n", from);
+    cursor = end < 0 ? text.length : end + 1;
+    issues.push({ from, to: end < 0 ? text.length : end });
+  }
+  return { pairs, issues };
+}
+var enhancedMarkupType, baseEnhancedMessage;
+var init_baseEnhanced = __esm({
+  "packages/core/src/markup/baseEnhanced.ts"() {
+    "use strict";
+    enhancedMarkupType = "Weapon Trait Enhanced";
+    baseEnhancedMessage = "Use {{base}{enhanced}} with two nonempty inline arms on one line; pairs cannot nest.";
+  }
+});
+
 // packages/core/src/legacy.ts
 var hashSchema, trackerEntrySchema, legacyMetadataSchema, legacyPerkSchema, legacyDatabaseSchema;
 var init_legacy = __esm({
@@ -20528,6 +20593,7 @@ var init_legacy = __esm({
     init_zod();
     init_languages();
     init_legacyStats();
+    init_baseEnhanced();
     hashSchema = external_exports.number().int().min(0).max(4294967295);
     trackerEntrySchema = external_exports.object({
       lastUpdate: external_exports.number().int().nonnegative(),
@@ -20546,6 +20612,7 @@ var init_legacy = __esm({
       hash: hashSchema,
       name: external_exports.string(),
       type: external_exports.string(),
+      isEnhancedOrigin: external_exports.literal(true).optional(),
       itemHash: hashSchema.optional(),
       itemName: external_exports.string().optional(),
       editor: external_exports.partialRecord(langSchema, external_exports.object({
@@ -20781,68 +20848,6 @@ var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
     init_schemas3();
-  }
-});
-
-// packages/core/src/markup/baseEnhanced.ts
-function scanBaseEnhanced(text, allowEmpty = false) {
-  const pairs = [];
-  const issues = [];
-  let cursor = 0;
-  while (cursor < text.length) {
-    const from = text.indexOf("{{", cursor);
-    if (from < 0) break;
-    let pos = from + 2;
-    const braced = (at) => text[at - 1] === "#" ? /^\{(?:[a-zA-Z0-9]+|=[1-9]\d*)\}/.exec(text.slice(at))?.[0].length ?? 0 : 0;
-    const arm = () => {
-      const begin = pos;
-      while (pos < text.length && text[pos] !== "}" && !/[\r\n]/.test(text[pos])) {
-        if (text.startsWith("{{", pos)) return null;
-        if (text[pos] === "{") {
-          const variable = braced(pos);
-          if (variable) {
-            pos += variable;
-            continue;
-          }
-          if (text[pos - 1] !== "$") return null;
-          let end2 = pos + 1;
-          for (; ; ) {
-            if (end2 >= text.length || /[\r\n]/.test(text[end2])) return null;
-            if (text[end2] === "}") break;
-            if (text[end2] === "{") {
-              const inner = braced(end2);
-              if (!inner) return null;
-              end2 += inner;
-            } else end2++;
-          }
-          pos = end2 + 1;
-        } else pos++;
-      }
-      const value2 = text.slice(begin, pos);
-      return allowEmpty || value2.trim() ? value2 : null;
-    };
-    const base = arm();
-    if (base !== null && text.slice(pos, pos + 2) === "}{") {
-      pos += 2;
-      const enhanced = arm();
-      if (enhanced !== null && text.slice(pos, pos + 2) === "}}") {
-        cursor = pos + 2;
-        pairs.push({ from, to: cursor, base, enhanced });
-        continue;
-      }
-    }
-    const end = text.indexOf("\n", from);
-    cursor = end < 0 ? text.length : end + 1;
-    issues.push({ from, to: end < 0 ? text.length : end });
-  }
-  return { pairs, issues };
-}
-var enhancedMarkupType, baseEnhancedMessage;
-var init_baseEnhanced = __esm({
-  "packages/core/src/markup/baseEnhanced.ts"() {
-    "use strict";
-    enhancedMarkupType = "Weapon Trait Enhanced";
-    baseEnhancedMessage = "Use {{base}{enhanced}} with two nonempty inline arms on one line; pairs cannot nest.";
   }
 });
 
@@ -22342,7 +22347,7 @@ var init_inPlaceReview = __esm({
 });
 
 // packages/core/src/publishRequest.ts
-var publishOpIdSchema, digest, hashKey, publishBodySchema, publishPayloadSchema;
+var publishOpIdSchema, digest, publishImpactPageSize, publishImpactPages, publishImpactPageDigestsSchema, publishImpactApprovalSchema, publishImpactRequestSchema, impactCount, dispositionIdentity, impactDispositionSchema, impactChangeSchema, publishImpactSchema, hashKey, publishBodySchema, publishPayloadBase, publishPayloadSchema, publishSelectionPartSize, publishSelectionRowsSchema, publishSelectionManifestSchema, stagedPublishBodySchema, stagedPublishTransportSchema, stagedPublishPayloadSchema;
 var init_publishRequest = __esm({
   "packages/core/src/publishRequest.ts"() {
     "use strict";
@@ -22352,25 +22357,73 @@ var init_publishRequest = __esm({
     init_inPlaceReview();
     publishOpIdSchema = external_exports.string().regex(/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/);
     digest = external_exports.string().regex(/^[0-9a-f]{64}$/);
+    publishImpactPageSize = 80;
+    publishImpactPages = (total) => Math.max(1, Math.ceil(total / publishImpactPageSize));
+    publishImpactPageDigestsSchema = external_exports.array(digest).min(1);
+    publishImpactApprovalSchema = external_exports.object({
+      opId: publishOpIdSchema,
+      scope: digest
+    }).strict();
+    publishImpactRequestSchema = external_exports.union([external_exports.literal("inspect"), publishImpactApprovalSchema]);
+    impactCount = external_exports.number().int().nonnegative();
+    dispositionIdentity = {
+      kind: external_exports.enum(["tooltip", "global"]),
+      id: external_exports.string().min(1).max(160),
+      name: external_exports.string().max(160)
+    };
+    impactDispositionSchema = external_exports.discriminatedUnion("disposition", [
+      external_exports.object({ ...dispositionIdentity, disposition: external_exports.literal("kept") }).strict(),
+      external_exports.object({
+        ...dispositionIdentity,
+        disposition: external_exports.literal("held"),
+        reason: external_exports.string().min(1).max(2e3)
+      }).strict()
+    ]);
+    impactChangeSchema = external_exports.object({
+      hash: hashSchema,
+      name: external_exports.string().max(160),
+      dependent: external_exports.boolean(),
+      descriptions: external_exports.array(external_exports.string().max(24)).max(8),
+      metadata: external_exports.array(external_exports.string().max(24)).max(8)
+    }).strict();
+    publishImpactSchema = external_exports.object({
+      approval: publishImpactApprovalSchema,
+      total: impactCount,
+      partial: external_exports.object({ kept: impactCount, held: impactCount.positive() }).strict().optional(),
+      page: impactCount.default(0),
+      rows: external_exports.array(external_exports.union([impactChangeSchema, impactDispositionSchema])).max(publishImpactPageSize)
+    }).strict().refine(
+      ({ total, page, rows, partial: partial2 }) => page < publishImpactPages(total) && rows.length === Math.min(publishImpactPageSize, total - page * publishImpactPageSize) && (!partial2 || partial2.kept + partial2.held <= total) && rows.every((row, i) => {
+        const offset = page * publishImpactPageSize + i;
+        if (partial2 && offset < partial2.held)
+          return "disposition" in row && row.disposition === "held";
+        if (partial2 && offset < partial2.held + partial2.kept)
+          return "disposition" in row && row.disposition === "kept";
+        return !("disposition" in row);
+      })
+    );
     hashKey = external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((s) => Number(s) <= 4294967295);
     publishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
-      hashes: external_exports.array(hashSchema).max(3e3).refine((a) => new Set(a).size === a.length),
+      hashes: external_exports.array(hashSchema).refine((a) => new Set(a).size === a.length),
       expected: external_exports.record(hashKey, digest),
-      globals: external_exports.array(globalPublishSelectionSchema).min(1).max(3e3).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
+      globals: external_exports.array(globalPublishSelectionSchema).min(1).refine((items) => new Set(items.map(({ id }) => id)).size === items.length).optional(),
       /**
        * One request for a person's whole confirmed selection (PIN capability `wholeSelectionV1`):
        * the Worker admits it without reading rows, and the publisher runs every row check, holds a
        * row that fails one with what depends on it, and publishes the rest as one publication.
        */
-      selection: external_exports.literal("whole").optional()
+      selection: external_exports.literal("whole").optional(),
+      impact: publishImpactRequestSchema.optional()
     }).strict().superRefine((v, ctx) => {
       if (!v.hashes.length && !v.globals?.length)
         ctx.addIssue({ code: "custom", message: "Select a tooltip or a shared definition" });
       if (Object.keys(v.expected).length !== v.hashes.length || v.hashes.some((h) => !v.expected[h]))
         ctx.addIssue({ code: "custom", message: "Exactly one expected digest per hash is required" });
+      if (v.impact && v.selection !== "whole")
+        ctx.addIssue({ code: "custom", message: "Generated impact requires one whole selection" });
     });
-    publishPayloadSchema = external_exports.object({
+    publishPayloadBase = external_exports.object({
       ...publishBodySchema.shape,
       kind: external_exports.literal("push"),
       repo: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/),
@@ -22382,16 +22435,48 @@ var init_publishRequest = __esm({
       }).strict(),
       createdAt: external_exports.string().datetime(),
       intentDigest: digest
-    }).strict().superRefine((v, ctx) => {
+    }).strict();
+    publishPayloadSchema = publishPayloadBase.superRefine((v, ctx) => {
       if (!publishBodySchema.safeParse({
         opId: v.opId,
         hashes: v.hashes,
         expected: v.expected,
         globals: v.globals,
-        selection: v.selection
+        selection: v.selection,
+        impact: v.impact
       }).success)
         ctx.addIssue({ code: "custom", message: "Invalid publish intent" });
     });
+    publishSelectionPartSize = 500;
+    publishSelectionRowsSchema = external_exports.array(
+      external_exports.union([
+        external_exports.object({ hash: hashSchema, expected: digest }).strict(),
+        globalPublishSelectionSchema
+      ])
+    ).min(1).max(publishSelectionPartSize);
+    publishSelectionManifestSchema = external_exports.object({
+      parts: impactCount.positive(),
+      root: digest,
+      tooltips: impactCount,
+      globals: impactCount
+    }).strict().refine(
+      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+    );
+    stagedPublishBodySchema = external_exports.object({
+      opId: publishOpIdSchema,
+      staged: publishSelectionManifestSchema,
+      impact: publishImpactRequestSchema
+    }).strict();
+    stagedPublishTransportSchema = external_exports.union([
+      external_exports.object({ opId: publishOpIdSchema, part: impactCount, rows: publishSelectionRowsSchema }).strict(),
+      stagedPublishBodySchema
+    ]);
+    stagedPublishPayloadSchema = publishPayloadBase.omit({
+      hashes: true,
+      expected: true,
+      globals: true,
+      selection: true
+    }).extend(stagedPublishBodySchema.shape);
   }
 });
 
@@ -22825,7 +22910,7 @@ var getSettings = (name) => {
 };
 
 // packages/export/src/converter/converterFunctions/expandAliases.ts
-var factNames = ["name", "type", "itemHash", "itemName"];
+var factNames = ["name", "type", "itemHash", "itemName", "isEnhancedOrigin"];
 var isAliasStub = (perk) => "aliasOf" in perk;
 var expandAliases = (perks) => {
   const expanded = {};
@@ -23426,6 +23511,11 @@ init_schemas3();
 
 // packages/core/src/index.ts
 init_publishRequest();
+
+// packages/core/src/enhancedPairPublish.ts
+init_baseEnhanced();
+init_comments();
+init_syntax();
 
 // packages/core/src/publishAccounts.ts
 init_zod();
@@ -25865,11 +25955,12 @@ var nativeDescription = (descriptionData, description) => {
       return source;
     }
   });
+  const { type, isEnhancedOrigin } = database[hash2];
   const parsed = parseMarkup(description, {
     variables,
     titles,
     imports,
-    type: database[hash2].type,
+    type: markupTypeFor(type, isEnhancedOrigin),
     lang: numberLanguage(descriptionData)
   });
   if (!native) return void 0;
@@ -25880,7 +25971,8 @@ var nativeDescription = (descriptionData, description) => {
 var prepareDescription = (descriptionData, imported) => {
   const { language, hash: hash2, database } = descriptionData;
   let description = imported ?? loadExports(descriptionData);
-  description = removePerkSpecificText(description, database[hash2].type);
+  const { type, isEnhancedOrigin } = database[hash2];
+  description = removePerkSpecificText(description, markupTypeFor(type, isEnhancedOrigin));
   description = renderEnhancedArrow(loadVariables({ ...descriptionData, descriptionString: description }));
   const titles = extractTitles(removeUnusedText(description, false));
   description = doMath(description, numberLanguage(descriptionData));
@@ -26628,7 +26720,7 @@ function compileStyle(input2, file2, options) {
       if (cell === void 0) continue;
       const markupGlobals = {
         ...globalsForCell(globals, language, cell.englishFallback),
-        type: perk.type,
+        type: markupTypeFor(perk.type, perk.isEnhancedOrigin),
         groupInlinePvp
       };
       const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
@@ -27047,7 +27139,7 @@ function formatV2Lines(input2, hash2, language) {
     cell.main,
     {
       ...globalsForCell(input2.globals, language, cell.englishFallback),
-      type: row.type
+      type: markupTypeFor(row.type, row.isEnhancedOrigin)
     },
     hash2,
     language
@@ -27081,7 +27173,7 @@ function refusal(input2, after, hash2, language, part) {
         ...globals,
         titles,
         imports,
-        type: row.type,
+        type: markupTypeFor(row.type, row.isEnhancedOrigin),
         lang: cell.englishFallback ? "en" : language
       },
       names
@@ -27106,7 +27198,7 @@ function refusal(input2, after, hash2, language, part) {
         {
           ...globals,
           titles,
-          type: target.type,
+          type: markupTypeFor(target.type, target.isEnhancedOrigin),
           lang: editor.englishFallback ? "en" : language
         },
         names
