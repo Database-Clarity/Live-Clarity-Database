@@ -20520,6 +20520,13 @@ var init_legacyStats = __esm({
   }
 });
 
+// packages/core/src/markup/baseEnhanced.ts
+var init_baseEnhanced = __esm({
+  "packages/core/src/markup/baseEnhanced.ts"() {
+    "use strict";
+  }
+});
+
 // packages/core/src/legacy.ts
 var hashSchema, trackerEntrySchema, legacyMetadataSchema, legacyPerkSchema, legacyDatabaseSchema;
 var init_legacy = __esm({
@@ -20528,6 +20535,7 @@ var init_legacy = __esm({
     init_zod();
     init_languages();
     init_legacyStats();
+    init_baseEnhanced();
     hashSchema = external_exports.number().int().min(0).max(4294967295);
     trackerEntrySchema = external_exports.object({
       lastUpdate: external_exports.number().int().nonnegative(),
@@ -20546,6 +20554,7 @@ var init_legacy = __esm({
       hash: hashSchema,
       name: external_exports.string(),
       type: external_exports.string(),
+      isEnhancedOrigin: external_exports.literal(true).optional(),
       itemHash: hashSchema.optional(),
       itemName: external_exports.string().optional(),
       editor: external_exports.partialRecord(langSchema, external_exports.object({
@@ -20781,13 +20790,6 @@ var init_contentHash = __esm({
   "packages/core/src/contentHash.ts"() {
     "use strict";
     init_schemas3();
-  }
-});
-
-// packages/core/src/markup/baseEnhanced.ts
-var init_baseEnhanced = __esm({
-  "packages/core/src/markup/baseEnhanced.ts"() {
-    "use strict";
   }
 });
 
@@ -22014,6 +22016,11 @@ init_schemas3();
 
 // packages/core/src/index.ts
 init_publishRequest();
+
+// packages/core/src/enhancedPairPublish.ts
+init_baseEnhanced();
+init_comments();
+init_syntax();
 
 // packages/core/src/publishAccounts.ts
 init_zod();
