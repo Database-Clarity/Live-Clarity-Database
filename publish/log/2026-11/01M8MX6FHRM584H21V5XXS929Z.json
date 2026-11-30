@@ -1,0 +1,74 @@
+{
+  "request": {
+    "payload": "{\"createdAt\":\"2026-11-30T00:20:41.417Z\",\"dataBranch\":\"editor-data\",\"expected\":{\"3673922083\":\"c8e42b6c4c7df7ef64c72ac67cdce47aa78a16017c4cf531aa026635d48bf23b\"},\"hashes\":[3673922083],\"impact\":\"inspect\",\"intentDigest\":\"1639e7a50a387cdf83d103c4a4cebac5d5de3c7b68d8671e867e396a38d62e32\",\"kind\":\"push\",\"liveBranch\":\"converter-v2-test\",\"opId\":\"01M8MX6FHRM584H21V5XXS929Z\",\"repo\":\"Database-Clarity/Live-Clarity-Database\",\"requester\":{\"id\":117818418,\"login\":\"StardustD2\"},\"selection\":\"whole\"}",
+    "sig": "wJcXu1H5Ig4ThAPTyWDse76HJP1HMT/pnZ3cNvU9ADexevGPm53XScP1Ga/ZHMHMj9RY3oUOPcKdCUSnBq9IBg=="
+  },
+  "intentDigest": "1639e7a50a387cdf83d103c4a4cebac5d5de3c7b68d8671e867e396a38d62e32",
+  "candidateCommit": null,
+  "result": {
+    "status": "done",
+    "impact": {
+      "approval": {
+        "opId": "01M8MX6FHRM584H21V5XXS929Z",
+        "scope": "968cf059abc68f7e49f5bd1ff4b30ab4f6200f58e8a9999f708b2e574e457583"
+      },
+      "total": 3,
+      "page": 0,
+      "rows": [
+        {
+          "hash": 2889515627,
+          "name": "Adagio",
+          "dependent": true,
+          "descriptions": [
+            "clarity",
+            "dim",
+            "crayon",
+            "foundry",
+            "lightGG",
+            "braytech",
+            "vaultZero",
+            "clarityV2"
+          ],
+          "metadata": []
+        },
+        {
+          "hash": 2155329523,
+          "name": "Tooltip 2155329523",
+          "dependent": true,
+          "descriptions": [],
+          "metadata": [
+            "clarityV2"
+          ]
+        },
+        {
+          "hash": 3673922083,
+          "name": "Adagio",
+          "dependent": false,
+          "descriptions": [],
+          "metadata": [
+            "clarity",
+            "crayon",
+            "foundry",
+            "lightGG",
+            "braytech",
+            "clarityV2"
+          ]
+        }
+      ]
+    },
+    "impactPageDigests": [
+      "680e7fd36e2ec130a0511e6b6602a41987673d7afc481ec78432d5746e83d564"
+    ],
+    "impactTime": 1795998088065
+  },
+  "liveCommit": null,
+  "recordCommit": null,
+  "pins": {
+    "publisherSha": "8e12ba34d8b5db7e884c55905dccf7d01d1c180d",
+    "generatorSha": "3779235e24ad326594c44ece7258dc84a0b3fdeb"
+  },
+  "runUrl": "https://github.com/Database-Clarity/Live-Clarity-Database/actions/workflows/pipeline.yml",
+  "times": {
+    "now": 1795998116885
+  }
+}
