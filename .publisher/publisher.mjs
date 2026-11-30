@@ -30331,8 +30331,38 @@ var isHeldSetBonus = (tooltip, facts) => isSetBonusType(facts ? facts.type : too
 // packages/core/src/reports/schemas.ts
 init_zod();
 init_languages();
+
+// packages/core/src/reports/attachments.ts
+var maxReportFiles = 3;
+var maxReportFileBytes = 512 * 1024;
+var maxReportFilesBytes = maxReportFiles * maxReportFileBytes;
+var maxReportFileName = 120;
+var maxReportFileNote = 500;
+
+// packages/core/src/reports/schemas.ts
 var forbidden = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u;
 var reportText = (max) => external_exports.string().max(max).refine((s) => !forbidden.test(s), "Control and bidi characters are not allowed");
+var reportFileMetadataSchema = external_exports.object({
+  name: reportText(maxReportFileName).refine((s) => !/[\n\t]/.test(s), "Use a single line"),
+  note: reportText(maxReportFileNote)
+}).strict();
+var reportFileUploadSchema = reportFileMetadataSchema.extend({ key: external_exports.string().uuid() });
+var reportRejectReasons = {
+  "not-an-issue": "Not an issue",
+  "works-as-described": "Works as described",
+  "out-of-scope": "Out of scope",
+  unclear: "Unclear",
+  "false-claim": "Claim is false",
+  "insufficient-evidence": "Insufficient evidence"
+};
+var reportRejectReasonSchema = external_exports.enum(
+  Object.keys(reportRejectReasons)
+);
+var reportResponseSchema = external_exports.object({
+  text: external_exports.string(),
+  by: external_exports.string(),
+  at: external_exports.number()
+});
 var reportCategorySchema = external_exports.enum([
   "wrong-value",
   "outdated",
@@ -30397,12 +30427,15 @@ var reportSubmissionSchema = external_exports.object({
       text: reportText(500),
       anchor: reportAnchorSchema.nullable()
     }).strict()
-  ).min(1).max(5),
+  ).max(5),
   source_url: httpsUrl.optional(),
   src: reportText(64).optional(),
   links: external_exports.array(reportVideoSchema).max(2).default([]),
   turnstile: external_exports.string().max(2048).optional()
-}).strict().refine(
+}).strict().refine((r) => r.notes.length > 0 || r.note.trim().length > 0, {
+  path: ["note"],
+  message: "Mark text with a note or write an overall note"
+}).refine(
   (r) => r.notes.every(
     (n) => n.anchor ? n.text.trim().length > 0 : n.text.trim().length > 0 || r.note.trim().length > 0
   ),
@@ -30424,12 +30457,13 @@ var reportActionSchema = external_exports.object({
     "duplicate",
     "spam",
     "reanchor",
-    "closedNote"
+    "closedNote",
+    "respond"
   ]),
   commit: external_exports.string().regex(/^[a-f0-9]{40}$/).optional(),
   publishable: external_exports.string().regex(/^[a-f0-9]{16,64}$/).optional(),
   of: reportIdSchema.optional(),
-  reason: external_exports.enum(["not-an-issue", "works-as-described", "out-of-scope", "unclear"]).optional(),
+  reason: reportRejectReasonSchema.optional(),
   n: external_exports.number().int().min(1).max(5).optional(),
   anchor: reportAnchorSchema.optional(),
   text: reportText(1e3).optional()
