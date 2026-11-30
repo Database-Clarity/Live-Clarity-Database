@@ -18,7 +18,7 @@ Bots are excluded. Commits include merges and output-only changes; line totals e
 <table>
 <tr>
 <td align="center"><a href="https://github.com/Ice-mourne"><img src="https://github.com/Ice-mourne.png?size=64" width="64" height="64" alt="@Ice-mourne"><br>@Ice-mourne</a><br>187 commits<br>+1,570,267 / -1,598,503</td>
-<td align="center"><a href="https://github.com/StardustD2"><img src="https://github.com/StardustD2.png?size=64" width="64" height="64" alt="@StardustD2"><br>@StardustD2</a><br>2,173 commits<br>+3,039,187 / -1,984,578</td>
+<td align="center"><a href="https://github.com/StardustD2"><img src="https://github.com/StardustD2.png?size=64" width="64" height="64" alt="@StardustD2"><br>@StardustD2</a><br>2,223 commits<br>+3,056,868 / -1,992,726</td>
 </tr>
 </table>
 
@@ -46,6 +46,7 @@ None currently listed.
 
 <table>
 <tr>
+<td align="center"><a href="https://github.com/codex"><img src="https://github.com/codex.png?size=64" width="64" height="64" alt="@codex"><br>@codex</a><br>1 commits<br>+106 / -92</td>
 <td align="center"><a href="https://github.com/gothfemme"><img src="https://github.com/gothfemme.png?size=64" width="64" height="64" alt="@gothfemme"><br>@gothfemme</a><br>8 commits<br>+41,713 / -41,713</td>
 <td align="center">Publisher simulator<br>15 commits<br>+91,968 / -81,848</td>
 <td align="center"><a href="https://github.com/zizouqi"><img src="https://github.com/zizouqi.png?size=64" width="64" height="64" alt="@zizouqi"><br>@zizouqi</a><br>33 commits<br>+249 / -137</td>
