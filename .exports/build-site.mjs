@@ -21532,6 +21532,144 @@ init_syntax();
 
 // packages/core/src/markup/snippets.ts
 init_syntax();
+var markupSnippetExamples = [
+  {
+    id: "editor-note",
+    label: "Editor note",
+    group: "Blocks",
+    template: "// {{1:note}}",
+    keywords: "editor note comment",
+    usage: /^\/\//m,
+    block: true,
+    about: "A note for editors, omitted from the rendered text.",
+    help: { example: "// note", note: "Not drawn." }
+  },
+  {
+    id: "base-enhanced-pair",
+    label: "Base and enhanced text",
+    group: "Enhanced",
+    template: "{{{{1:base}}}{{{2:enhanced}}}}",
+    keywords: "base enhanced pair inline variant alternate",
+    usage: /\{\{/,
+    fromSelection: true,
+    about: "Base, then enhanced. No nesting.",
+    help: { block: "base-enhanced-pair" }
+  },
+  {
+    id: "pair",
+    label: "PvE and PvP values",
+    group: "Values",
+    template: "<pve {{1:?}} /> <pvp [{{2:?}}] />",
+    keywords: "pve pvp pair both numbers values",
+    usage: /<pve [^<>]*\/>\s*<pvp /,
+    fromSelection: true,
+    about: "A value for PvE and the bracketed PvP value beside it.",
+    help: { example: "<pve 1 /> <pvp [2] />" }
+  },
+  {
+    id: "pve",
+    label: "<pve value />",
+    group: "Values",
+    template: "<pve {{1:value}} />",
+    keywords: "pve value number",
+    usage: /<pve /,
+    wraps: true,
+    about: "A PvE-only value.",
+    help: { example: "<pve PvE: 10%|20% />" }
+  },
+  {
+    id: "pvp",
+    label: "<pvp [value] />",
+    group: "Values",
+    template: "<pvp [{{1:value}}] />",
+    keywords: "pvp value number",
+    usage: /<pvp /,
+    wraps: true,
+    about: "A PvP-only value, shown in brackets.",
+    help: { example: "11 <pvp [7.5] /> seconds" }
+  },
+  {
+    id: "enhanced-block",
+    label: "Enhanced section",
+    group: "Enhanced",
+    template: "enhanced (\n<enhanced/> {{0}}\n)",
+    keywords: "enhanced block arrow section var",
+    usage: /^enhanced \(/m,
+    block: true,
+    about: "The enhanced-only section. Its first line already carries the enhanced arrow.",
+    help: { block: "enhanced" }
+  },
+  {
+    id: "enhanced-formula",
+    label: "Base with enhanced bonus",
+    group: "Enhanced",
+    template: "<enhanced/>${{{1:base}}+#{d}}",
+    keywords: "enhanced formula e d base add bonus arrow",
+    usage: /(?:#e|<enhanced\/>)\$\{/,
+    about: "The base value with the enhanced bonus #{d} added in the enhanced version.",
+    help: { block: "enhanced" }
+  },
+  {
+    id: "icon-word",
+    label: "Element symbol and word",
+    group: "Symbols",
+    template: "<{{1:solar}} {{2:Solar}} />",
+    keywords: "element icon word arc solar void stasis strand prismatic kinetic",
+    usage: /<(?:kinetic|arc|solar|void|stasis|strand|prismatic) /,
+    about: "An element symbol with text tagged in its element.",
+    help: { example: "Applies <arc Jolt />." }
+  },
+  {
+    id: "decl-var",
+    label: "var name = value",
+    group: "Blocks",
+    template: "var {{1:name}} = {{2:value}}",
+    keywords: "var variable declare define",
+    usage: /^var /m,
+    block: true,
+    about: "A variable, used elsewhere as #name.",
+    help: { example: "var Zoom = 1\nZoom +#Zoom" }
+  },
+  {
+    id: "decl-title",
+    label: "title Name ( \u2026 )",
+    group: "Blocks",
+    template: "title {{1:Name}} (\n{{2:text}}\n)",
+    keywords: "title block definition global",
+    usage: /^title [A-Za-z0-9 ]+ \(/m,
+    block: true,
+    about: "A title definition other text can point at.",
+    help: { block: "title" }
+  },
+  {
+    id: "decl-export",
+    label: "export Name ( \u2026 )",
+    group: "Blocks",
+    template: "export {{1:Name}} (\n{{2:text}}\n)",
+    keywords: "export share",
+    usage: /^export /m,
+    block: true,
+    about: "A named text other tooltips can import.",
+    help: { example: "export name ( \u2026 )", note: "Drawn here too." }
+  },
+  {
+    id: "decl-import",
+    label: "import name from \u2026",
+    group: "Blocks",
+    template: "import {{1:main}} from {{2:hash}}",
+    keywords: "import use",
+    usage: /^import /m,
+    block: true,
+    about: "Brings in text another tooltip or the globals export.",
+    help: { example: "import main from 554409585", note: "Draws its text." }
+  }
+];
+var teamSnippetMetadata = new Map(
+  markupSnippetExamples.map(({ id, group, usage, block, wraps, fromSelection, about, help }) => [
+    `team:${id}`,
+    { id, group, usage, block, wraps, fromSelection, about, help }
+  ])
+);
 var markupTags = [
   {
     id: "tag:pve",
@@ -24583,9 +24721,23 @@ async function childMain() {
     let outputs;
     let notices;
     try {
-      const plan = engine.compile(input2, job.file, options);
+      const historical2 = new Set(job.historicalUrls);
+      const plan = engine.compile(input2, job.file, {
+        ...options,
+        retained: historical2.size === job.urls.length ? true : void 0
+      });
       outputs = plan.outputs ?? [{ bytes: plan.bytes }];
       notices = plan.notices;
+      if (historical2.size > 0 && historical2.size < job.urls.length) {
+        const retained = engine.compile(input2, job.file, { ...options, retained: true });
+        if (retained.outputs?.length !== job.urls.length)
+          throw new Error("Retained language outputs do not match their URLs");
+        const retainedOutputs = retained.outputs;
+        outputs = outputs.map(
+          (output2, index) => historical2.has(job.urls[index]?.path ?? "") ? retainedOutputs[index] : output2
+        );
+        notices = retained.notices;
+      }
     } catch (error62) {
       return { key: job.key, ok: false, reason: "failed", error: messageOf(error62) };
     }
@@ -28183,7 +28335,7 @@ var snapshotNames = ["engine.mjs", "input.json", "identical.json", "catalog.json
 var isRecord = (value2) => typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 var isIsoTime = (value2) => typeof value2 === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(value2) && !Number.isNaN(Date.parse(value2));
 var isStrings = (value2) => Array.isArray(value2) && value2.every((item) => typeof item === "string");
-var isManifestFile = (file2) => isRecord(file2) && typeof file2.sha256 === "string" && /^[0-9a-f]{64}$/.test(file2.sha256) && Number.isSafeInteger(file2.bytes) && file2.bytes >= 0 && isIsoTime(file2.lastUpdate) && (file2.lastBuilt === void 0 || isIsoTime(file2.lastBuilt)) && ["built", "carried", "frozen"].includes(file2.outcome) && (file2.retainUntil === void 0 || typeof file2.retainUntil === "string") && (file2.markers === void 0 || isStrings(file2.markers)) && (file2.languages === void 0 || isStrings(file2.languages)) && (file2.baseline === void 0 || isStrings(file2.baseline));
+var isManifestFile = (file2) => isRecord(file2) && typeof file2.sha256 === "string" && /^[0-9a-f]{64}$/.test(file2.sha256) && Number.isSafeInteger(file2.bytes) && file2.bytes >= 0 && isIsoTime(file2.lastUpdate) && (file2.lastBuilt === void 0 || isIsoTime(file2.lastBuilt)) && ["built", "carried", "frozen"].includes(file2.outcome) && (file2.retainUntil === void 0 || typeof file2.retainUntil === "string") && (file2.omitsBungieIdentical === void 0 || file2.omitsBungieIdentical === true) && (file2.markers === void 0 || isStrings(file2.markers)) && (file2.languages === void 0 || isStrings(file2.languages)) && (file2.baseline === void 0 || isStrings(file2.baseline));
 function checkManifest(value2) {
   const manifest = value2;
   const ok = isRecord(value2) && manifest.manifestVersion === manifestVersion && typeof manifest.buildId === "string" && /^[0-9a-f]{16}$/.test(manifest.buildId) && isIsoTime(manifest.builtAt) && isPinId(manifest.pinId) && isRecord(manifest.files) && Object.entries(manifest.files).every(
@@ -28422,6 +28574,12 @@ async function buildSite(options) {
   const outcomes = /* @__PURE__ */ new Map();
   const legacyByName = new Map(pin.files.map((file2) => [file2.name, file2]));
   const deployed = new Set(engine.deployedLegacyPresets);
+  const hardBungieGate = typeof engine.retainedLegacyIncludesBungieIdentical === "function";
+  const historicalSelection = (entry, path) => {
+    const old = previous?.files[path];
+    return entry.kind === "retained" && old !== void 0 && !old.omitsBungieIdentical;
+  };
+  const selectionRecord = (entry, path) => hardBungieGate && !historicalSelection(entry, path) ? { omitsBungieIdentical: true } : {};
   const carried = async (path) => {
     const record4 = previous.files[path];
     const bytes2 = await fetchBytes(`${previousUrl}${path}`);
@@ -28486,6 +28644,21 @@ async function buildSite(options) {
         await carryOrDrop(entry, "build-failed", `live has no pinned ${name} at ${pin.liveCommit}`);
         continue;
       }
+      if (engine.retainedLegacyIncludesBungieIdentical?.(entry.file.preset)) {
+        if (record4.outcome !== "built") {
+          await carryOrDrop(
+            entry,
+            record4.outcome === "frozen" ? "frozen" : "carried-forward",
+            `${name} is ${record4.outcome} at the legacy pin`,
+            record4.outcome === "frozen"
+          );
+          continue;
+        }
+        if (historicalSelection(entry, entry.path)) {
+          builds.push(entry);
+          continue;
+        }
+      }
       if (bytes2.byteLength > limits.maxBytes) {
         await carryOrDrop(
           entry,
@@ -28529,6 +28702,7 @@ async function buildSite(options) {
           lastUpdate: old?.sha256 === hash2 ? old.lastUpdate : nowIso,
           lastBuilt: nowIso,
           outcome: record4.outcome,
+          ...record4.outcome !== "built" && old?.sha256 === hash2 ? { omitsBungieIdentical: old.omitsBungieIdentical } : selectionRecord(entry, entry.path),
           ...entry.until ? { retainUntil: entry.until } : {},
           markers,
           languages: entry.urls[0].languages,
@@ -28582,6 +28756,7 @@ async function buildSite(options) {
           projectId: entry.project,
           urls: entry.urls,
           file: entry.file,
+          historicalUrls: entry.urls.filter(({ path }) => historicalSelection(entry, path)).map(({ path }) => path),
           outPath: join3(work, `out-${jobs++}`),
           maxBytes: limits.maxBytes
         };
@@ -28678,6 +28853,7 @@ async function buildSite(options) {
           lastUpdate: old?.sha256 === output2.sha256 ? old.lastUpdate : nowIso,
           lastBuilt: nowIso,
           outcome: "built",
+          ...selectionRecord(entry, output2.path),
           ...entry.until ? { retainUntil: entry.until } : {},
           markers: output2.markers,
           languages: output2.languages,

@@ -20816,7 +20816,7 @@ var init_associations = __esm({
 });
 
 // packages/core/src/schemas.ts
-var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, permissionsSchema, pushedSchema;
+var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, worklistRolesSchema, permissionsSchema, pushedSchema;
 var init_schemas3 = __esm({
   "packages/core/src/schemas.ts"() {
     "use strict";
@@ -20891,6 +20891,7 @@ var init_schemas3 = __esm({
             message: "Number maps belong only to tooltip English."
           });
     });
+    worklistRolesSchema = external_exports.array(external_exports.enum(["editor", "trial", "translator"])).refine((roles) => new Set(roles).size === roles.length, "Duplicate role");
     permissionsSchema = external_exports.object({
       users: external_exports.record(
         external_exports.string().regex(/^[1-9]\d*$/),
@@ -20920,7 +20921,20 @@ var init_schemas3 = __esm({
           login: external_exports.string().min(1).max(39),
           projects: external_exports.array(external_exports.string().regex(/^[a-z][a-z0-9-]{1,31}$/)).min(1).max(40).refine((list) => new Set(list).size === list.length, "Duplicate project")
         }).strict()
-      ).optional()
+      ).optional(),
+      /**
+       * Built-in worklist visibility (PRODUCT "Custom worklists", "Team page design"): the roles
+       * besides maintainers that see each shared built-in worklist. Maintainers always see every
+       * one, so they are never listed. Optional and additive: a file without it, or without a key,
+       * uses `defaultWorklistRoles`. "Trial editor changes" is fixed (maintainers and editors).
+       */
+      worklists: external_exports.object({
+        drafts: worklistRolesSchema.optional(),
+        parity: worklistRolesSchema.refine(
+          (roles) => !roles.includes("translator"),
+          "Translators cannot see Compendium parity"
+        ).optional()
+      }).strict().optional()
     }).strict();
     pushedSchema = external_exports.record(
       external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
@@ -23300,6 +23314,144 @@ init_syntax();
 
 // packages/core/src/markup/snippets.ts
 init_syntax();
+var markupSnippetExamples = [
+  {
+    id: "editor-note",
+    label: "Editor note",
+    group: "Blocks",
+    template: "// {{1:note}}",
+    keywords: "editor note comment",
+    usage: /^\/\//m,
+    block: true,
+    about: "A note for editors, omitted from the rendered text.",
+    help: { example: "// note", note: "Not drawn." }
+  },
+  {
+    id: "base-enhanced-pair",
+    label: "Base and enhanced text",
+    group: "Enhanced",
+    template: "{{{{1:base}}}{{{2:enhanced}}}}",
+    keywords: "base enhanced pair inline variant alternate",
+    usage: /\{\{/,
+    fromSelection: true,
+    about: "Base, then enhanced. No nesting.",
+    help: { block: "base-enhanced-pair" }
+  },
+  {
+    id: "pair",
+    label: "PvE and PvP values",
+    group: "Values",
+    template: "<pve {{1:?}} /> <pvp [{{2:?}}] />",
+    keywords: "pve pvp pair both numbers values",
+    usage: /<pve [^<>]*\/>\s*<pvp /,
+    fromSelection: true,
+    about: "A value for PvE and the bracketed PvP value beside it.",
+    help: { example: "<pve 1 /> <pvp [2] />" }
+  },
+  {
+    id: "pve",
+    label: "<pve value />",
+    group: "Values",
+    template: "<pve {{1:value}} />",
+    keywords: "pve value number",
+    usage: /<pve /,
+    wraps: true,
+    about: "A PvE-only value.",
+    help: { example: "<pve PvE: 10%|20% />" }
+  },
+  {
+    id: "pvp",
+    label: "<pvp [value] />",
+    group: "Values",
+    template: "<pvp [{{1:value}}] />",
+    keywords: "pvp value number",
+    usage: /<pvp /,
+    wraps: true,
+    about: "A PvP-only value, shown in brackets.",
+    help: { example: "11 <pvp [7.5] /> seconds" }
+  },
+  {
+    id: "enhanced-block",
+    label: "Enhanced section",
+    group: "Enhanced",
+    template: "enhanced (\n<enhanced/> {{0}}\n)",
+    keywords: "enhanced block arrow section var",
+    usage: /^enhanced \(/m,
+    block: true,
+    about: "The enhanced-only section. Its first line already carries the enhanced arrow.",
+    help: { block: "enhanced" }
+  },
+  {
+    id: "enhanced-formula",
+    label: "Base with enhanced bonus",
+    group: "Enhanced",
+    template: "<enhanced/>${{{1:base}}+#{d}}",
+    keywords: "enhanced formula e d base add bonus arrow",
+    usage: /(?:#e|<enhanced\/>)\$\{/,
+    about: "The base value with the enhanced bonus #{d} added in the enhanced version.",
+    help: { block: "enhanced" }
+  },
+  {
+    id: "icon-word",
+    label: "Element symbol and word",
+    group: "Symbols",
+    template: "<{{1:solar}} {{2:Solar}} />",
+    keywords: "element icon word arc solar void stasis strand prismatic kinetic",
+    usage: /<(?:kinetic|arc|solar|void|stasis|strand|prismatic) /,
+    about: "An element symbol with text tagged in its element.",
+    help: { example: "Applies <arc Jolt />." }
+  },
+  {
+    id: "decl-var",
+    label: "var name = value",
+    group: "Blocks",
+    template: "var {{1:name}} = {{2:value}}",
+    keywords: "var variable declare define",
+    usage: /^var /m,
+    block: true,
+    about: "A variable, used elsewhere as #name.",
+    help: { example: "var Zoom = 1\nZoom +#Zoom" }
+  },
+  {
+    id: "decl-title",
+    label: "title Name ( \u2026 )",
+    group: "Blocks",
+    template: "title {{1:Name}} (\n{{2:text}}\n)",
+    keywords: "title block definition global",
+    usage: /^title [A-Za-z0-9 ]+ \(/m,
+    block: true,
+    about: "A title definition other text can point at.",
+    help: { block: "title" }
+  },
+  {
+    id: "decl-export",
+    label: "export Name ( \u2026 )",
+    group: "Blocks",
+    template: "export {{1:Name}} (\n{{2:text}}\n)",
+    keywords: "export share",
+    usage: /^export /m,
+    block: true,
+    about: "A named text other tooltips can import.",
+    help: { example: "export name ( \u2026 )", note: "Drawn here too." }
+  },
+  {
+    id: "decl-import",
+    label: "import name from \u2026",
+    group: "Blocks",
+    template: "import {{1:main}} from {{2:hash}}",
+    keywords: "import use",
+    usage: /^import /m,
+    block: true,
+    about: "Brings in text another tooltip or the globals export.",
+    help: { example: "import main from 554409585", note: "Draws its text." }
+  }
+];
+var teamSnippetMetadata = new Map(
+  markupSnippetExamples.map(({ id, group, usage, block, wraps, fromSelection, about, help }) => [
+    `team:${id}`,
+    { id, group, usage, block, wraps, fromSelection, about, help }
+  ])
+);
 var markupTags = [
   {
     id: "tag:pve",
@@ -25435,8 +25587,38 @@ var isSetBonusType = (type) => type === setBonusCategoryId || type === setBonusL
 // packages/core/src/reports/schemas.ts
 init_zod();
 init_languages();
+
+// packages/core/src/reports/attachments.ts
+var maxReportFiles = 3;
+var maxReportFileBytes = 512 * 1024;
+var maxReportFilesBytes = maxReportFiles * maxReportFileBytes;
+var maxReportFileName = 120;
+var maxReportFileNote = 500;
+
+// packages/core/src/reports/schemas.ts
 var forbidden = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u;
 var reportText = (max) => external_exports.string().max(max).refine((s) => !forbidden.test(s), "Control and bidi characters are not allowed");
+var reportFileMetadataSchema = external_exports.object({
+  name: reportText(maxReportFileName).refine((s) => !/[\n\t]/.test(s), "Use a single line"),
+  note: reportText(maxReportFileNote)
+}).strict();
+var reportFileUploadSchema = reportFileMetadataSchema.extend({ key: external_exports.string().uuid() });
+var reportRejectReasons = {
+  "not-an-issue": "Not an issue",
+  "works-as-described": "Works as described",
+  "out-of-scope": "Out of scope",
+  unclear: "Unclear",
+  "false-claim": "Claim is false",
+  "insufficient-evidence": "Insufficient evidence"
+};
+var reportRejectReasonSchema = external_exports.enum(
+  Object.keys(reportRejectReasons)
+);
+var reportResponseSchema = external_exports.object({
+  text: external_exports.string(),
+  by: external_exports.string(),
+  at: external_exports.number()
+});
 var reportCategorySchema = external_exports.enum([
   "wrong-value",
   "outdated",
@@ -25501,12 +25683,15 @@ var reportSubmissionSchema = external_exports.object({
       text: reportText(500),
       anchor: reportAnchorSchema.nullable()
     }).strict()
-  ).min(1).max(5),
+  ).max(5),
   source_url: httpsUrl.optional(),
   src: reportText(64).optional(),
   links: external_exports.array(reportVideoSchema).max(2).default([]),
   turnstile: external_exports.string().max(2048).optional()
-}).strict().refine(
+}).strict().refine((r) => r.notes.length > 0 || r.note.trim().length > 0, {
+  path: ["note"],
+  message: "Mark text with a note or write an overall note"
+}).refine(
   (r) => r.notes.every(
     (n) => n.anchor ? n.text.trim().length > 0 : n.text.trim().length > 0 || r.note.trim().length > 0
   ),
@@ -25528,12 +25713,13 @@ var reportActionSchema = external_exports.object({
     "duplicate",
     "spam",
     "reanchor",
-    "closedNote"
+    "closedNote",
+    "respond"
   ]),
   commit: external_exports.string().regex(/^[a-f0-9]{40}$/).optional(),
   publishable: external_exports.string().regex(/^[a-f0-9]{16,64}$/).optional(),
   of: reportIdSchema.optional(),
-  reason: external_exports.enum(["not-an-issue", "works-as-described", "out-of-scope", "unclear"]).optional(),
+  reason: reportRejectReasonSchema.optional(),
   n: external_exports.number().int().min(1).max(5).optional(),
   anchor: reportAnchorSchema.optional(),
   text: reportText(1e3).optional()
@@ -26240,7 +26426,7 @@ var descriptionFilter = (description, converterType) => {
 };
 
 // packages/export/src/converter/publisher.ts
-var databaseConverter = (converterType, database, identical) => {
+var databaseConverter = (converterType, database, identical, includeIdentical) => {
   const settings = getSettings(converterType);
   validateReferences(database);
   const lookup = expandAliases(database);
@@ -26254,7 +26440,7 @@ var databaseConverter = (converterType, database, identical) => {
     if (Number(hash2) < 50) continue;
     const editorDescription = perk.editor.en?.main.trim() || "";
     if (editorDescription === "") continue;
-    if (!settings.optional && identical.has(hash2)) continue;
+    if (!includeIdentical && identical.has(hash2)) continue;
     if (isAliasStub(rawPerk) && aliasOutput === "reference") {
       references[hash2] = { hash: rawPerk.hash, aliasOf: rawPerk.aliasOf };
     }
@@ -26359,6 +26545,7 @@ var deployedLegacyPresets = legacyPresets.filter(
 var legacyFileName = (preset) => `${preset}.json`;
 var encoder2 = new TextEncoder();
 var isLegacyPreset = (preset) => legacyPresets.includes(preset) && Object.hasOwn(converterSettings, preset);
+var retainedLegacyIncludesBungieIdentical = (preset) => converterSettings[preset]?.optional === true;
 function bungieIdentical(input2, inventoryItem, sandboxPerk) {
   const lookup = expandAliases(lowerInput(input2).perks);
   const hashes = [];
@@ -26383,7 +26570,8 @@ function buildLegacy(input2, preset, options = {}) {
         preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
       ).perks
     ),
-    identical
+    identical,
+    options.retained === true && retainedLegacyIncludesBungieIdentical(preset)
   );
   const text = customJsonStringify(output2, ["stat", "multiplier", "weaponTypes", "classNames"]);
   return encoder2.encode(text);
@@ -26404,7 +26592,12 @@ function buildAllLegacy(input2, previousVersions, options = {}) {
   const files = (options.presets ?? deployedLegacyPresets).map((preset) => {
     const name = legacyFileName(preset);
     try {
-      return { preset, name, ok: true, bytes: buildLegacy(input2, preset, { identical }) };
+      return {
+        preset,
+        name,
+        ok: true,
+        bytes: buildLegacy(input2, preset, { identical, retained: options.retained })
+      };
     } catch (error62) {
       return {
         preset,
@@ -26861,7 +27054,8 @@ function compile2(input2, file2, options) {
   if (isLegacyFile(file2)) {
     const bytes = buildLegacy(input2, file2.preset, {
       identical: options.identical,
-      arrowFallback: file2.arrowFallback
+      arrowFallback: file2.arrowFallback,
+      retained: options.retained
     });
     return {
       stages: compileStages,
@@ -26929,6 +27123,7 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("resolve");
   const identical = new Set([...options.identical ?? []].map(String));
+  const includeIdentical = options.retained === true && data.bungieIdentical;
   const knownCategories = new Set(
     options.catalog.categories.map(({ id }) => currentCategoryKey(id))
   );
@@ -26941,7 +27136,7 @@ function compileStyle(input2, file2, options) {
     const perk = lookup[hash2];
     if (perk === void 0 || Number(hash2) < 50) continue;
     if ((perk.editor.en?.main.trim() ?? "") === "") continue;
-    if (!data.bungieIdentical && identical.has(hash2)) continue;
+    if (!includeIdentical && identical.has(hash2)) continue;
     const alias = isAliasStub(raw) ? raw : void 0;
     if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
@@ -27489,6 +27684,7 @@ export {
   outputTokens,
   projectIndex,
   provesInPlace,
+  retainedLegacyIncludesBungieIdentical,
   shapes,
   showcaseText,
   standsIn,
