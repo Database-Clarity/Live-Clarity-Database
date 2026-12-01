@@ -31176,7 +31176,7 @@ var descriptionFilter = (description, converterType) => {
 };
 
 // packages/export/src/converter/publisher.ts
-var databaseConverter = (converterType, database, identical) => {
+var databaseConverter = (converterType, database, identical, includeIdentical) => {
   const settings = getSettings(converterType);
   validateReferences(database);
   const lookup = expandAliases(database);
@@ -31190,7 +31190,7 @@ var databaseConverter = (converterType, database, identical) => {
     if (Number(hash2) < 50) continue;
     const editorDescription = perk.editor.en?.main.trim() || "";
     if (editorDescription === "") continue;
-    if (!settings.optional && identical.has(hash2)) continue;
+    if (!includeIdentical && identical.has(hash2)) continue;
     if (isAliasStub(rawPerk) && aliasOutput === "reference") {
       references[hash2] = { hash: rawPerk.hash, aliasOf: rawPerk.aliasOf };
     }
@@ -31294,6 +31294,7 @@ var deployedLegacyPresets = legacyPresets.filter(
 );
 var encoder2 = new TextEncoder();
 var isLegacyPreset = (preset) => legacyPresets.includes(preset) && Object.hasOwn(converterSettings, preset);
+var retainedLegacyIncludesBungieIdentical = (preset) => converterSettings[preset]?.optional === true;
 function bungieIdentical(input2, inventoryItem, sandboxPerk) {
   const lookup = expandAliases(lowerInput(input2).perks);
   const hashes = [];
@@ -31318,7 +31319,8 @@ function buildLegacy(input2, preset, options = {}) {
         preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
       ).perks
     ),
-    identical
+    identical,
+    options.retained === true && retainedLegacyIncludesBungieIdentical(preset)
   );
   const text = customJsonStringify(output2, ["stat", "multiplier", "weaponTypes", "classNames"]);
   return encoder2.encode(text);
@@ -32057,7 +32059,8 @@ function compile2(input2, file2, options) {
   if (isLegacyFile(file2)) {
     const bytes = buildLegacy(input2, file2.preset, {
       identical: options.identical,
-      arrowFallback: file2.arrowFallback
+      arrowFallback: file2.arrowFallback,
+      retained: options.retained
     });
     return {
       stages: compileStages,
@@ -32125,6 +32128,7 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("resolve");
   const identical = new Set([...options.identical ?? []].map(String));
+  const includeIdentical = options.retained === true && data.bungieIdentical;
   const knownCategories = new Set(
     options.catalog.categories.map(({ id }) => currentCategoryKey(id))
   );
@@ -32137,7 +32141,7 @@ function compileStyle(input2, file2, options) {
     const perk = lookup[hash2];
     if (perk === void 0 || Number(hash2) < 50) continue;
     if ((perk.editor.en?.main.trim() ?? "") === "") continue;
-    if (!data.bungieIdentical && identical.has(hash2)) continue;
+    if (!includeIdentical && identical.has(hash2)) continue;
     const alias = isAliasStub(raw) ? raw : void 0;
     if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
