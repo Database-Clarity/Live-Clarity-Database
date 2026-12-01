@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2317325398,
-  "english": "<solar Solar /> Weapon Damage applies 30 stacks of <solar Scorch /> (45 with <solar Ember of Ashes />) to Combatants with no Scorch stacks while <solar Radiant />.\n\n<solar Solar /> effects that Kindling Trigger starts do not benefit from Weapon or Ability Damage increases.\n\nDoes not work inside a Well of Radiance.\n\nHas a 0.3 second cooldown between triggers.",
+  "english": "<solar Solar /> Weapon Damage applies 30 stacks of <solar Scorch /> (45 with <solar Ember of Ashes />) to Combatants with no Scorch stacks while <solar Radiant />.\n\n<solar Solar /> effects that Kindling Trigger starts do not benefit from Weapon or Ability Damage increases.\n\nDoes not work inside a <solar Well of Radiance />.\n\nHas a 0.3 second cooldown between triggers.",
   "sourceCommit": "379a7bf462f6b605aa4a7ac0d129ca9574934765",
   "source": {
     "tab": "Artifact Perks",
@@ -11,5 +11,23 @@
   },
   "styleGuide": "v4.12",
   "createdAt": "2026-11-23T15:31:28.409Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "references": [
+    {
+      "hash": 1096356879,
+      "kind": "key-context"
+    },
+    {
+      "hash": 1051276349,
+      "kind": "related"
+    },
+    {
+      "hash": 157469667,
+      "kind": "key-context"
+    },
+    {
+      "hash": 2274196887,
+      "kind": "related"
+    }
+  ]
 }

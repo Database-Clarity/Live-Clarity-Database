@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2216698406,
-  "english": "A medium trajectory grenade that creates a <solar/>Solar Flare on impact, dealing up to <pve 63 /> <pvp [20] /> damage and applying <pve 17+4.5 /> <pvp [10+10] /> stacks of <solar/>Scorch to enemies within 5 meters.\n\nThe Solar Flare only begins dealing damage or applying <solar/>Scorch 1 second after being created. It then deals <pve 78 /> <pvp [25] /> damage every 0.267 seconds, resulting in 13 damage ticks over its 4 second duration, for <pve 1014 /> <pvp [325] /> damage to enemies within its 4 meter radius.\n\nThe flare's damage field does not apply <solar/>Scorch. When it expires, it applies up to 17+13 stacks of <solar/>Scorch to Combatants inside the Solar Flare, although this is inconsistent.\n\nThe Solar Flare also applies 1 stack of <solar/>Scorch after 0.75 seconds, then 7.5+2.5 stacks every 0.533 seconds, up to 53+27 stacks over its duration.",
+  "english": "A medium trajectory grenade that creates a <solar/>Solar Flare on impact, dealing up to <pve 63 /> <pvp [20] /> damage and applying <pve 17+4.5 /> <pvp [10+10] /> stacks of <solar Scorch /> to enemies within 5 meters.\n\nThe Solar Flare only begins dealing damage or applying <solar Scorch /> 1 second after being created. It then deals <pve 78 /> <pvp [25] /> damage every 0.267 seconds, resulting in 13 damage ticks over its 4 second duration, for <pve 1014 /> <pvp [325] /> damage to enemies within its 4 meter radius.\n\nThe flare's damage field does not apply <solar Scorch />. When it expires, it applies up to 17+13 stacks of <solar Scorch /> to Combatants inside the Solar Flare, although this is inconsistent.\n\nThe Solar Flare also applies 1 stack of <solar Scorch /> after 0.75 seconds, then 7.5+2.5 stacks every 0.533 seconds, up to 53+27 stacks over its duration.",
   "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
   "source": {
     "tab": "Solar",
@@ -11,5 +11,11 @@
   },
   "styleGuide": "v4.12",
   "createdAt": "2026-11-19T22:53:29.494Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "references": [
+    {
+      "hash": 1096356879,
+      "kind": "key-context"
+    }
+  ]
 }

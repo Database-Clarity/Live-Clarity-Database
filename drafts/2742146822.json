@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2742146822,
-  "english": "Scoring enough Kinetic Weapon damage against <link Elite Tier or higher [#CombatantClassifications] /> Combatants spawns a Kinetic Rupture for ? seconds that counts as a Weakspot.\n\n4 second cooldown before additional Ruptures can spawn.\n\nKinetic Ruptures can be damaged; after 0.3? seconds of taking damage, a Rupture activates, stunning Unstoppable Champions and dealing damage based on the amount it received.\n\nRupture damage does not count as damaging Combatants and uses PvP values for damage buffs, counting as neither hitting nor missing.\n\nExamples of the PvP values used:\n• Radiant: 10%\n• Surges: 3%|4.5%|5.5%\n• Collective Action: 11%",
+  "english": "Scoring enough Kinetic Weapon damage against <link Elite Tier or higher [#CombatantClassifications] /> Combatants spawns a Kinetic Rupture for ? seconds that counts as a Weakspot.\n\n4 second cooldown before additional Ruptures can spawn.\n\nKinetic Ruptures can be damaged; after 0.3? seconds of taking damage, a Rupture activates, stunning Unstoppable Champions and dealing damage based on the amount it received.\n\nRupture damage does not count as damaging Combatants and uses PvP values for damage buffs, counting as neither hitting nor missing.\n\nExamples of the PvP values used:\n• <solar Radiant />: 10%\n• Surges: 3%|4.5%|5.5%\n• Collective Action: 11%",
   "sourceCommit": "379a7bf462f6b605aa4a7ac0d129ca9574934765",
   "source": {
     "tab": "Artifact Perks",
@@ -11,5 +11,11 @@
   },
   "styleGuide": "v4.12",
   "createdAt": "2026-11-23T02:15:54.971Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "references": [
+    {
+      "hash": 157469667,
+      "kind": "key-context"
+    }
+  ]
 }
