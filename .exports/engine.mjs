@@ -23682,6 +23682,10 @@ init_braces();
 init_syntax();
 init_model();
 
+// packages/core/src/showcasePublication.ts
+init_prepare();
+init_aliases();
+
 // packages/core/src/globals/inPlace.ts
 function effectiveSharedNotes(source, globals, names) {
   if (!names.size) return [];
@@ -27086,6 +27090,9 @@ function readFormatV2Lines(text, globals, hash2, language) {
   if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
   return lines2;
 }
+function showcaseSource(input2) {
+  return input2.showcase ?? { name: showcaseName, text: showcaseText };
+}
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
   const groupInlinePvp = format.pvpBrackets !== void 0;
@@ -27207,12 +27214,13 @@ ${language}`;
     return transformed.get(key);
   };
   let showcase;
+  const sample = showcaseSource(input2);
   if (data.includeShowcase) {
     const { lines: lines2, diagnostics } = parseMarkup(
-      format.elementTags ? showcaseText : lowerConsumerMarkup(showcaseText),
+      format.elementTags ? sample.text : lowerConsumerMarkup(sample.text),
       { ...showcaseGlobals, groupInlinePvp }
     );
-    if (diagnostics.length) throw new Error("Invalid built-in showcase markup");
+    if (diagnostics.length || !lines2.length) throw new Error("Invalid feature showcase markup");
     showcase = transform2(lines2, format, shape, notes);
   }
   const expand = (outputLanguages) => {
@@ -27244,7 +27252,7 @@ ${language}`;
     if (showcase !== void 0)
       expanded[showcaseId] = {
         hash: Number(showcaseId),
-        ...keys.has("name") ? { name: showcaseName } : {},
+        ...keys.has("name") ? { name: sample.name } : {},
         descriptions: Object.fromEntries(outputLanguages.map((language) => [language, showcase]))
       };
     return expanded;
@@ -27686,6 +27694,7 @@ export {
   provesInPlace,
   retainedLegacyIncludesBungieIdentical,
   shapes,
+  showcaseSource,
   showcaseText,
   standsIn,
   styleFormats,

@@ -21855,6 +21855,10 @@ init_braces();
 init_syntax();
 init_model();
 
+// packages/core/src/showcasePublication.ts
+init_prepare();
+init_aliases();
+
 // packages/core/src/exportLegacy.ts
 var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 
