@@ -21859,6 +21859,10 @@ init_braces();
 init_syntax();
 init_model();
 
+// packages/core/src/showcasePublication.ts
+init_prepare();
+init_aliases();
+
 // packages/core/src/exportLegacy.ts
 var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 
@@ -25202,38 +25206,58 @@ var assets_default = {
 // packages/core/src/markup/renderWrapping.ts
 function symbolWrapEdges(parts, slices) {
   const edges = [];
-  const add = (slice, glued) => {
+  let edgeHasArrow = false;
+  const add = (slice, glued, split = false) => {
     const previous = edges.at(-1);
-    if (previous?.glued === glued) previous.slices.push(slice);
-    else edges.push({ glued, slices: [slice] });
+    if (!split && previous?.glued === glued) previous.slices.push(slice);
+    else {
+      edges.push({ glued, slices: [slice] });
+      edgeHasArrow = false;
+    }
   };
   const graphemes = new Intl.Segmenter(void 0, { granularity: "grapheme" });
+  const gaps = slices.map(({ index, from, to, space }) => {
+    const part = parts[index];
+    return !part.symbol && (space || from === to || /^[\u00a0\u202f\u2060]+$/u.test(part.text.slice(from, to)));
+  });
+  const neighbour = (index, step) => {
+    for (let at = index + step; slices[at]; at += step) {
+      if (!gaps[at]) return parts[slices[at].index].symbol;
+    }
+  };
   slices.forEach((slice, index) => {
     const { from, to } = slice;
     const part = parts[slice.index];
-    if (part.symbol) {
+    if (part.symbol === "arrow") {
+      add(slice, true, edgeHasArrow);
+      edgeHasArrow = true;
+      return;
+    }
+    if (part.symbol || gaps[index]) {
       add(slice, true);
       return;
     }
-    const left = Boolean(parts[slices[index - 1]?.index]?.symbol);
-    const right = parts[slices[index + 1]?.index]?.symbol === "arrow";
-    if (!left && !right || part.atomic || from === to) {
+    const left = Boolean(neighbour(index, -1));
+    const right = neighbour(index, 1) === "arrow";
+    if (!left && !right || part.atomic) {
       add(slice, left || right);
       return;
     }
     const text = part.text.slice(from, to);
     const segments = graphemes.segment(text);
-    let head = left ? from + segments.containing(0).segment.length : from;
-    let tail = right ? from + segments.containing(text.length - 1).index : to;
+    const first = left ? segments.containing(text.match(/^[\u00a0\u202f\u2060]*/u)[0].length) : void 0;
+    const last = right ? segments.containing(text.length - text.match(/[\u00a0\u202f\u2060]*$/u)[0].length - 1) : void 0;
+    let head = left ? first ? from + first.index + first.segment.length : to : from;
+    let tail = right ? from + (last?.index ?? 0) : to;
     for (const range of part.ranges ?? []) {
       if (range.from < head && head < range.to) head = range.to;
       if (range.from < tail && tail < range.to) tail = range.from;
     }
-    if (head >= tail) add(slice, true);
+    if (head > tail || head === to || tail === from) add(slice, true);
     else {
       if (left) add({ ...slice, to: head }, true);
-      add({ ...slice, from: head, to: tail }, false);
-      if (right) add({ ...slice, from: tail }, true);
+      if (head < tail) add({ ...slice, from: head, to: tail }, false);
+      if (right) add({ ...slice, from: tail }, true, head === tail);
     }
   });
   return edges;
@@ -25241,11 +25265,12 @@ function symbolWrapEdges(parts, slices) {
 function symbolWrapRuns(parts) {
   const runs = [];
   let word = [];
+  let spaces = [];
   let glued = false;
-  let afterSymbol = false;
+  let afterSymbol;
   const append = (slices, slice) => {
     const last = slices.at(-1);
-    if (last?.index === slice.index && last.to === slice.from) last.to = slice.to;
+    if (last?.index === slice.index && last.to === slice.from && !last.space) last.to = slice.to;
     else slices.push(slice);
   };
   const plain = (slice) => {
@@ -25258,21 +25283,31 @@ function symbolWrapRuns(parts) {
     else word.forEach(plain);
     word = [];
     glued = false;
-    afterSymbol = false;
+    afterSymbol = void 0;
+  };
+  const settleSpaces = (join4) => {
+    if (!spaces.length) return;
+    if (join4) word.push(...spaces);
+    else {
+      flush();
+      for (const { index, from, to } of spaces) plain({ index, from, to });
+    }
+    spaces = [];
   };
   parts.forEach(({ text = "", symbol: symbol2, atomic, ranges }, index) => {
     if (symbol2) {
+      settleSpaces(afterSymbol === "arrow" || symbol2 === "arrow" && word.length > 0);
       if (!afterSymbol && symbol2 !== "arrow") flush();
       glued ||= word.length > 0;
       word.push({ index, from: 0, to: text.length });
-      afterSymbol = true;
+      afterSymbol = symbol2;
       return;
     }
     if (!text) {
-      word.push({ index, from: 0, to: 0 });
+      (spaces.length ? spaces : word).push({ index, from: 0, to: 0 });
       return;
     }
-    const chunks = atomic ? [text] : text.match(/\s+|\S+/g) ?? [];
+    const chunks = atomic ? [text] : text.match(/[^\S\u00a0\u202f]+|(?:\S|[\u00a0\u202f])+/g) ?? [];
     if (ranges?.length) {
       let boundary = 0;
       for (let i = 0; i < chunks.length - 1; i++) {
@@ -25289,17 +25324,21 @@ function symbolWrapRuns(parts) {
     for (const chunk of chunks) {
       const slice = { index, from, to: from + chunk.length };
       from = slice.to;
-      if (/^\s/.test(chunk)) {
-        flush();
-        plain(slice);
+      if (/^[^\S\u00a0\u202f]/.test(chunk)) {
+        spaces.push({ ...slice, space: true });
+        if (/[^\s]|[\r\n\u2028\u2029]/.test(chunk)) settleSpaces(false);
+      } else if (/^[\u00a0\u202f\u2060]+$/u.test(chunk)) {
+        append(spaces.length ? spaces : word, slice);
       } else {
-        glued ||= afterSymbol;
+        settleSpaces(afterSymbol === "arrow");
+        glued ||= Boolean(afterSymbol);
         append(word, slice);
-        afterSymbol = false;
-        if (/\s$/.test(chunk)) flush();
+        afterSymbol = void 0;
+        if (/[^\S\u00a0\u202f]$/.test(chunk)) flush();
       }
     }
   });
+  settleSpaces(false);
   flush();
   return runs;
 }
@@ -25912,6 +25951,7 @@ button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:fle
 .snapshot>strong{display:block;margin-bottom:4px}.snapshot .clarity-reference{margin-top:4px}
 .concept-body:has(.perk-tooltip:not([hidden]))>.snapshot{visibility:hidden}
 .tip{background:var(--tp-surface);color:var(--tp-text);padding:10px;font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:3px;min-width:0;overflow-wrap:anywhere}
+.wrap-example{max-inline-size:15ch}
 .tip .clarity-note{min-height:0;border-radius:0;padding:0}
 .tip:has(>.tip-content){padding:0}.tip-content{padding:8px 10px}
 .perk-tooltip{position:fixed;z-index:45;display:flex;flex-direction:column;text-align:start}
@@ -27556,7 +27596,7 @@ var referenceLabels = {
   "zh-chs": { buildsOn: "\u57FA\u4E8E\uFF1A", references: "\u53C2\u8003\uFF1A" },
   "zh-cht": { buildsOn: "\u57FA\u65BC\uFF1A", references: "\u53C3\u8003\uFF1A" }
 };
-var showcaseName = "Feature showcase";
+var showcaseName2 = "Feature showcase";
 var displayExamples = [
   { hash: 2817499044, buildsOn: [1523832109, 136456835], references: [398661035] },
   { hash: 968510818, buildsOn: [3987942396, 1523832109], references: [398661035] }
@@ -28031,7 +28071,7 @@ function referenceSite(read, catalogItems = {}, inventory = {}) {
     "/* page helpers */",
     `const compactJson = ${compactJson.toString()};
 const fileSample = ${fileSample.toString()};
-const showcaseName = ${JSON.stringify(showcaseName)};`
+const showcaseName = ${JSON.stringify(showcaseName2)};`
   );
   put("reference/page.js", pageModule);
   const pageUrl = versioned("page.js", pageModule);
@@ -28075,6 +28115,8 @@ const showcaseName = ${JSON.stringify(showcaseName)};`
       from: [...new Set(picks.map((pick3) => pick3.name))]
     } : void 0;
   };
+  const wrapDocs = "Keep a symbol with the word immediately after it when they touch. Keep a value arrow with the text on both sides, including any spaces. If the group is wider than the line, let the words wrap while keeping the arrow beside their nearest characters.";
+  const wrapExample = docExample("symbol-arrow");
   const sampleHashes = new Set(Object.keys(samplePerks));
   const publishedHashes = Object.keys(linesFile?.perks ?? {});
   const manifestHeaders = Object.fromEntries(
@@ -28192,14 +28234,14 @@ document.querySelector('#tooltip').replaceChildren(content);`;
     [
       "renderer",
       "Reference renderer and decoder",
-      `<p>The renderer is an ES module with no dependencies. It bundles light and dark SVG symbols. Set the root's <code>data-theme</code> to light or dark, or omit it to follow the system.</p><p>Keep each symbol with the word that touches its right side. Keep the regular arrow with touching words on both sides. For example, put the group in an inline-block wrapper with a maximum width of 100%, and allow long words to break inside it.</p>${table2(
+      `<p>The renderer is an ES module with no dependencies. It bundles light and dark SVG symbols. Set the root's <code>data-theme</code> to light or dark, or omit it to follow the system.</p>${table2(
         ["Function", "Options", "Returns"],
         rendererApi.map(([fn, ...rest]) => [
           `<code>${html(fn).replace("(", "(<wbr>")}</code>`,
           ...rest.map(html)
         ]),
         "renderer-api"
-      )}<p><a href="${rendererUrl}" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", rendererUrl)}</details>`
+      )}<p><a href="${rendererUrl}" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><h3 id="line-wrap">Line wrapping</h3><p>${wrapDocs}</p>${wrapExample ? `<div data-js><div class="tip wrap-example" data-feature="part-symbol-arrow"></div><small class="part-source">From ${html(wrapExample.from.join(" and "))} at a narrow width</small></div>` : ""}<details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", rendererUrl)}</details>`
     ],
     [
       "agents",
@@ -28249,7 +28291,11 @@ document.querySelector('#tooltip').replaceChildren(content);`;
       rendererApi.map(([fn, ...rest]) => ["`" + fn + "`", ...rest])
     ) + `
 
-[Renderer source](${rendererUrl}) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)`,
+[Renderer source](${rendererUrl}) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)
+
+### Line wrapping
+
+${wrapDocs}${wrapExample ? "\n\n[See the narrow example](./#line-wrap)." : ""}`,
     kit: "[Partner kit ZIP](partner-kit.zip) \xB7 [Contents](kit/contents.json) \xB7 [Asset sources and licence notes](kit/usage.json)"
   };
   const markdown2 = "# " + title + "\n\n" + sectionBodies.map(
