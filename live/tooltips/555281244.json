@@ -2,8 +2,8 @@
   "hash": 555281244,
   "text": {
     "en": {
-      "text": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20%.\n)",
-      "updatedAt": "2026-11-29T23:54:03.530Z",
+      "text": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20% (e.g. 25%<arrow/>30%).\n)",
+      "updatedAt": "2026-11-30T23:44:36.744Z",
       "updatedBy": "StardustD2",
       "numbers": {
         "ids": [
@@ -19,9 +19,11 @@
           23,
           24,
           15,
-          16
+          27,
+          28,
+          29
         ],
-        "next": 27,
+        "next": 30,
         "retired": {}
       }
     }
@@ -32,7 +34,7 @@
     "rowKey": "Precision Instrument",
     "section": "Weapon Traits",
     "snapshot": {
-      "plain": "Upon scoring a Direct Weapon Hit:\nGrants a stack of Precision Instrument, up to a maximum of 6 stacks for 1 seconds. Lasts 2 seconds on Bows and Linear Fusion Rifles.\nAdditional Direct Weapon Hits refresh the buff duration. All stacks are removed upon missing.\nBuff persists through stow.\n\nAdaptive Burst Linear Fusion Rifle exclusive: Requires 2 hits per stack. All stacks are removed upon missing, except when it doesn't :)\nHeavy Burst Frame exclusive: Can only get 1 stack per burst.\n\n4.17% | 8.34% | 12.5% | 16.7% | 20.83% | 25% Increased Precision Damage.\n↑5% | 10% | 15% | 20% | 25% | 30% Increased Precision Damage.\nAlso increases Weakspot Damage (Precision Hits against Shielded Combatants)",
+      "plain": "Upon scoring a Direct Weapon Hit:\nGrants a stack of Precision Instrument, up to a maximum of 6 stacks for 1 seconds. Lasts 2 seconds on Bows and Linear Fusion Rifles.\nAdditional Direct Weapon Hits refresh the buff duration. All stacks are removed upon missing.\nBuff persists through stow.\n\nAdaptive Burst Linear Fusion Rifle exclusive: Requires 2 hits per stack. All stacks are removed upon missing, except when it doesn't :)\nHeavy Burst Frame exclusive: Can only get 1 stack per burst.\n\n4.17% | 8.33% | 12.5% | 16.67% | 20.83% | 25% Increased Precision Damage.\n↑5% | 10% | 15% | 20% | 25% | 30% Increased Precision Damage.\nAlso increases Weakspot Damage (Precision Hits against Shielded Combatants)",
       "runs": [
         {
           "textAlign": "center",
@@ -658,7 +660,7 @@
           "color": "#f1c232",
           "bold": true,
           "sizePt": 9,
-          "text": "4.17% | 8.34% | 12.5% | 16.7% | 20.83%"
+          "text": "4.17% | 8.33% | 12.5% | 16.67% | 20.83%"
         },
         {
           "textAlign": "center",
@@ -746,11 +748,11 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-29T23:54:03.532Z"
+    "snapshotAt": "2026-11-30T23:44:36.746Z"
   },
   "bungieSnapshot": {
     "description": "Dealing sustained damage increases precision damage.",
-    "snapshotAt": "2026-11-29T23:54:03.531Z"
+    "snapshotAt": "2026-11-30T23:44:36.745Z"
   },
   "legacy": {
     "uploadedBy": "Stardust",
