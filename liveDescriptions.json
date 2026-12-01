@@ -2338,31 +2338,27 @@
       "uploadToLive": false
     },
     "122204356": {
-      "name": "Adhesive Ordnance",
-      "hash": 122204356,
-      "type": "Weapon Trait Enhanced",
-      "editor": {
-        "en": {
-          "main": "import main from 3252937884\n\nvar pve = 410\nvar pvp = ?",
-          "secondary": "import secondary from 3252937884"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796083545901,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
             "lastUpdate": 1766262821041,
             "updatedBy": "Stardust"
           }
-        },
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
         }
       },
-      "uploadedBy": "Stardust",
-      "lastUpload": 1766530840776,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Adhesive Ordnance",
+      "type": "Weapon Trait Enhanced",
+      "hash": 122204356,
+      "editor": {
+        "en": {
+          "main": "import main from 3252937884",
+          "secondary": "import main from 3252937884"
+        }
+      }
     },
     "122307549": {
       "name": "Hierarchy of Needs Catalyst",
@@ -3220,7 +3216,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "176919422": {
       "name": "For the Empire",
@@ -5901,7 +5898,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "354401740": {
       "name": "Assassin's Blade",
@@ -9647,13 +9645,13 @@
     },
     "555281244": {
       "uploadedBy": "StardustD2",
-      "lastUpload": 1796000703125,
+      "lastUpload": 1796083545901,
       "inLiveDatabase": true,
       "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1795996443530,
+            "lastUpdate": 1796082276744,
             "updatedBy": "StardustD2"
           }
         }
@@ -9663,8 +9661,8 @@
       "hash": 555281244,
       "editor": {
         "en": {
-          "main": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20%.\n)",
-          "secondary": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20%.\n)"
+          "main": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20% (e.g. 25%<arrow/>30%).\n)",
+          "secondary": "Direct Weapon Hits grant a stack of Precision Instrument for 1 second (2 seconds on Bows and Linear Fusion Rifles).\n\nMaximum of 6 stacks. Missing removes all stacks... usually.\n\nHeavy Burst Frame weapons can only gain 1 stack per burst.\n\nAdaptive Burst Linear Fusion Rifles require 2 Hits for each stack (and missing sometimes does not remove your stacks on them).\n\nPrecision damage increase at 1|2|...6 stacks:\n<enhanced/>${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%\n\nThe damage increase also applies to Weakspot damage. (Technically distinct from Precision damage and includes cases like landing Precision Hits on shielded PvE Combatants)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Precision Damage Buff is increased by 20% (e.g. 25%<arrow/>30%).\n)"
         }
       }
     },
@@ -11078,6 +11076,11 @@
     "658487324": {
       "hash": 658487324,
       "aliasOf": 1406835319,
+      "aliasKind": "sandbox"
+    },
+    "662105047": {
+      "hash": 662105047,
+      "aliasOf": 843406310,
       "aliasKind": "sandbox"
     },
     "663495154": {
@@ -13764,31 +13767,28 @@
       "uploadToLive": false
     },
     "843406310": {
-      "name": "Carrion Munitions",
-      "hash": 843406310,
-      "type": "Weapon Trait Origin",
-      "editor": {
-        "en": {
-          "main": "//Enhanced Version\nKilling an <link Elite or higher-ranked Combatant [https://url.d2clarity.com/combatants] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-element matching damage (varying by archetype) in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. \n\n#e Insectoid robot damage is increased by ?%",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796083545901,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
             "lastUpdate": 1784658164500,
             "updatedBy": "Hawkmoona"
           }
-        },
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
         }
       },
-      "uploadedBy": "Hawkmoona",
-      "lastUpload": 1784660455134,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Carrion Munitions",
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true,
+      "hash": 843406310,
+      "editor": {
+        "en": {
+          "main": "import main from 3018257738",
+          "secondary": "import main from 3018257738"
+        }
+      }
     },
     "844190854": {
       "name": "Lightning Seeker",
@@ -22871,6 +22871,11 @@
       "inLiveDatabase": true,
       "uploadToLive": false
     },
+    "1388539808": {
+      "hash": 1388539808,
+      "aliasOf": 3252937884,
+      "aliasKind": "sandbox"
+    },
     "1388734897": {
       "name": "Kinetic Siphon",
       "hash": 1388734897,
@@ -29455,7 +29460,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "1795925907": {
       "hash": 1795925907,
@@ -40358,7 +40364,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "2485657760": {
       "name": "Firepower",
@@ -43349,7 +43356,8 @@
       "aliasOf": 1847323754,
       "aliasKind": "name",
       "name": "Accelerated Assault",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "2674202880": {
       "uploadedBy": "StardustD2",
@@ -43600,7 +43608,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "2707250581": {
       "hash": 2707250581,
@@ -46339,7 +46348,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "2845217634": {
       "hash": 2845217634,
@@ -48584,24 +48594,27 @@
     },
     "2978966579": {
       "uploadedBy": "StardustD2",
-      "lastUpload": 1795593547955,
+      "lastUpload": 1796083545901,
       "inLiveDatabase": true,
       "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1766860729274,
-            "updatedBy": "Stardust"
+            "lastUpdate": 1795814212985,
+            "updatedBy": "StardustD2"
           }
         }
       },
       "name": "Chill Clip",
       "type": "Weapon Trait",
       "hash": 2978966579,
+      "associated": [
+        3469412969
+      ],
       "editor": {
         "en": {
-          "main": "While at/above #e${50-#d}% of the Base Magazine Capacity:\nDirect Hits apply 60 <stasis/>Slow Stacks for <pve 4 /> <pvp [1.5] /> seconds (<pve 8 /> <pvp [2] /> with <stasis/>Whisper of Durance) to enemies within 4 meters of the target.\n\nMicro-Missile Sidearms and Rapid-Fire Fusion Rifles only apply 40 <stasis/>Slow Stacks.\n\nOnly activates once per shot/burst.\n\nenhanced (\nvar d = 10\n#e Magazine capacity thershold is lowered by 10% (50%<arrow/>40%).\n)",
-          "secondary": "While at/above #e${50-#d}% of the Base Magazine Capacity:\nDirect Hits apply 60 <stasis/>Slow Stacks for <pve 4 /> <pvp [1.5] /> seconds (<pve 8 /> <pvp [2] /> with <stasis/>Whisper of Durance) to enemies within 4 meters of the target.\n\nMicro-Missile Sidearms and Rapid-Fire Fusion Rifles only apply 40 <stasis/>Slow Stacks.\n\nOnly activates once per shot/burst.\n\nenhanced (\nvar d = 10\n#e Magazine capacity thershold is lowered by 10% (50%<arrow/>40%).\n)"
+          "main": "While at/above <enhanced/>${50-#d}% of the Base Magazine Capacity:\nDirect Hits apply 60 <stasis/>Slow stacks for <pve 4 /> <pvp [1.5] /> seconds (<pve 8 /> <pvp [2] /> with <stasis/>Whisper of Durance) to enemies within 4 meters of the target.\n\nMicro-Missile Sidearms and Rapid-Fire Fusion Rifles only apply 40 <stasis/>Slow stacks.\n\nOnly activates once per shot/burst.\n\nenhanced (\nvar d = 10\n<enhanced/> Magazine capacity thershold is lowered by 10% (50%<arrow/>40%).\n)",
+          "secondary": "While at/above <enhanced/>${50-#d}% of the Base Magazine Capacity:\nDirect Hits apply 60 <stasis/>Slow stacks for <pve 4 /> <pvp [1.5] /> seconds (<pve 8 /> <pvp [2] /> with <stasis/>Whisper of Durance) to enemies within 4 meters of the target.\n\nMicro-Missile Sidearms and Rapid-Fire Fusion Rifles only apply 40 <stasis/>Slow stacks.\n\nOnly activates once per shot/burst.\n\nenhanced (\nvar d = 10\n<enhanced/> Magazine capacity thershold is lowered by 10% (50%<arrow/>40%).\n)"
         }
       }
     },
@@ -49307,31 +49320,27 @@
       "uploadToLive": false
     },
     "3018257738": {
-      "name": "Carrion Munitions",
-      "hash": 3018257738,
-      "type": "Weapon Trait Origin",
-      "editor": {
-        "en": {
-          "main": "//Non-Enhanced\nKilling an <link Elite or higher-ranked Combatant [https://url.d2clarity.com/combatants] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-element matching damage (varying by archetype) in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. ",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796083545901,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1784658173455,
-            "updatedBy": "Hawkmoona"
+            "lastUpdate": 1795996715674,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
         }
       },
-      "uploadedBy": "Hawkmoona",
-      "lastUpload": 1784660455134,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Carrion Munitions",
+      "type": "Weapon Trait Origin",
+      "hash": 3018257738,
+      "editor": {
+        "en": {
+          "main": "Killing an <link Elite or higher-ranked Combatant [https://url.d2clarity.com/combatants] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-matching elemental damage in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. \n\nenhanced (\n<enhanced/> Insectoid robot damage is increased by ?%\n)",
+          "secondary": "Killing an <link Elite or higher-ranked Combatant [https://url.d2clarity.com/combatants] /> spawns a seeking insectoid robot that chases enemies within 25 meters. The insectoid deals weapon-matching elemental damage in a 5 meter radius.\n\n0.5 second cooldown between insectoid spawns. Insectoid kills count as weapon kills and can trigger perks, but cannot spawn more insectoids. \n\nenhanced (\n<enhanced/> Insectoid robot damage is increased by ?%\n)"
+        }
+      }
     },
     "3020052176": {
       "name": "Webcatcher",
@@ -52548,31 +52557,27 @@
       "uploadToLive": false
     },
     "3252937884": {
-      "name": "Adhesive Ordnance",
-      "hash": 3252937884,
-      "type": "Weapon Trait",
-      "editor": {
-        "en": {
-          "main": "Picking up an Ammo Brick causes the next shot fired to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to #e<pve #pve /> <pvp [#pvp] /> Kinetic Damage and Exhausting targets in 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [https://url.d2clarity.com/combatant-scaling] />.\n\nenhanced (\n#e Increases Sticky Bomb damage.\n)\n\nvar pve = ?\nvar pvp = ?",
-          "secondary": "import self"
-        }
-      },
+      "uploadedBy": "StardustD2",
+      "lastUpload": 1796083545901,
+      "inLiveDatabase": true,
+      "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1766262788278,
-            "updatedBy": "Stardust"
+            "lastUpdate": 1796082276744,
+            "updatedBy": "StardustD2"
           }
-        },
-        "stats": {
-          "lastUpdate": 0,
-          "updatedBy": ""
         }
       },
-      "uploadedBy": "Stardust",
-      "lastUpload": 1766530840776,
-      "inLiveDatabase": true,
-      "uploadToLive": false
+      "name": "Adhesive Ordnance",
+      "type": "Weapon Trait",
+      "hash": 3252937884,
+      "editor": {
+        "en": {
+          "main": "Picking up an Ammo Brick chambers a round from thin air and causes your next shot to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to <pve (varying) /> <enhanced/><pvp [${70+#d}] /> <kinetic/>Kinetic damage and Exhausting targets in a 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nBase damage dealt against PvE Combatants:\n• Hand Cannons and Scout Rifles: {{766}{843}}\n• Sniper Rifles: {{1044}{1149}}\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [https://url.d2clarity.com/combatant-scaling] /> and count as <kinetic/>Kinetic weapon damage.\n\nenhanced (\nvar d = 7\n<enhanced/> Increases Sticky Bomb damage by ~10%.\n)",
+          "secondary": "Picking up an Ammo Brick chambers a round from thin air and causes your next shot to attach a Sticky Bomb on impact.\n\nSticky Bomb detonates after 0.8 seconds, dealing up to <pve (varying) /> <enhanced/><pvp [${70+#d}] /> <kinetic/>Kinetic damage and Exhausting targets in a 6 meter radius. Damage falls off to 50% at the edge of the radius.\n\nBase damage dealt against PvE Combatants:\n• Hand Cannons and Scout Rifles: {{766}{843}}\n• Sniper Rifles: {{1044}{1149}}\n\nSticky Bombs inherit the weapon's <link Combatant Damage Scaling [https://url.d2clarity.com/combatant-scaling] /> and count as <kinetic/>Kinetic weapon damage.\n\nenhanced (\nvar d = 7\n<enhanced/> Increases Sticky Bomb damage by ~10%.\n)"
+        }
+      }
     },
     "3256371876": {
       "hash": 3256371876,
@@ -56524,6 +56529,11 @@
       "aliasOf": 3708227201,
       "aliasKind": "sandbox"
     },
+    "3559111414": {
+      "hash": 3559111414,
+      "aliasOf": 122204356,
+      "aliasKind": "sandbox"
+    },
     "3562839833": {
       "hash": 3562839833,
       "aliasOf": 31057037,
@@ -56971,7 +56981,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "3598972737": {
       "hash": 3598972737,
@@ -58679,7 +58690,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "3712696020": {
       "name": "Elemental Charge",
@@ -60282,6 +60294,11 @@
       "uploadToLive": false,
       "inLiveDatabase": true
     },
+    "3831800519": {
+      "hash": 3831800519,
+      "aliasOf": 3018257738,
+      "aliasKind": "sandbox"
+    },
     "3832366019": {
       "name": "Harmonic Siphon",
       "hash": 3832366019,
@@ -61374,7 +61391,8 @@
       "aliasOf": 1807646319,
       "aliasKind": "name",
       "name": "Nanotech Tracer Missiles",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "3907299874": {
       "name": "New Tricks",
@@ -65115,7 +65133,8 @@
       "aliasOf": 80178333,
       "aliasKind": "name",
       "name": "Psychohack",
-      "type": "Weapon Trait Enhanced"
+      "type": "Weapon Trait Origin",
+      "isEnhancedOrigin": true
     },
     "4170056386": {
       "name": "Turncoat Catalyst",
