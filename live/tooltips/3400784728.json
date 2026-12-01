@@ -1,18 +1,9 @@
 {
-  "hash": 3400784728,
-  "text": {
-    "en": {
-      "text": "Scoring 3 Precision Hits within #e${2+#d} seconds of each <title refills [G_refill] /> 1 Ammo into the Magazine from thin air.\n\nCannot load the Magazine beyond its base capacity. Precision Hit counter persists through stow.\n\nenhanced (\nvar d = 1\n#e Allowed time between Precision Hits is increased by 1 second.\n)",
-      "updatedAt": "2024-07-30T16:51:36.357Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 3400784728,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1723480728683,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,75 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Scoring 3 Precision Hits within <enhanced/>${2+#d} seconds of each <title refills [G_refill] /> 1 Ammo into the Magazine from thin air.\n\nCannot load the Magazine beyond its base capacity. Precision Hit counter persists through stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Allowed time between Precision Hits is increased by 1 second.\n)",
+      "updatedAt": "2024-07-30T16:51:36.357Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Triple Tap",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Scoring 3 Precision Hits within 2 ↑3 seconds of each generates 1 Ammo to Magazine.\nAmmo Generation cannot generate ammo past Base Magazine Size.\nTimer between hits persists through stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Scoring "
+        },
+        {
+          "textAlign": "center",
+          "color": "#f1c232",
+          "bold": true,
+          "sizePt": 9,
+          "text": "3 Precision Hits"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " within 2 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑3"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds of each generates 1 Ammo to Magazine.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Ammo Generation cannot generate ammo past Base Magazine Size.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Timer between hits persists through stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

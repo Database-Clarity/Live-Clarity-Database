@@ -1,18 +1,9 @@
 {
-  "hash": 1359896290,
-  "text": {
-    "en": {
-      "text": "Each shot while holding down the trigger grants the following benefits:\n• #e${1*#d} Stability\n//• #e${-5*#d}% Accuracy Cone Size\n• ?% decreased Accuracy Cone Size\n• #e${10*#d}% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nReaches maximum strength after #e${10/#d} shots, granting 10 Stability, ?% decreased Accuracy Cone Size, and 100% decreased Accuracy Cone Growth.\n\nenhanced (\nvar d = 1.25\n#e Effect reaches maximum strength 2 shots sooner.\n)",
-      "updatedAt": "2024-09-28T13:03:09.333Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 1359896290,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1727530279353,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,89 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Each shot while holding down the trigger grants the following benefits:\n• <enhanced/>${1*#d} Stability\n//• #e${-5*#d}% Accuracy Cone Size\n• ?% decreased Accuracy Cone Size\n• <enhanced/>${10*#d}% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nReaches maximum strength after <enhanced/>${10/#d} shots, granting 10 Stability, ?% decreased Accuracy Cone Size, and 100% decreased Accuracy Cone Growth.\n\nenhanced (\nvar d = 1.25\n<enhanced/> Effect reaches maximum strength 2 shots sooner.\n)",
+      "updatedAt": "2024-09-28T13:03:09.333Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Dynamic Sway Reduction",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Each shot fired without releasing the trigger grants -10% ↑-13.3% Accuracy Cone Size, and +0.5 ↑+0.67 Stability per shot.\nGrants up to -100% Accuracy Cone Size and +10 Stability.\n\nStacks up to -100% Accuracy Cone Size after firing 10 ↑8 shots.\nStacks up to +10 Stability after firing 20 ↑15 shots.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Each shot fired without releasing the trigger grants -10% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑-13.3%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Accuracy Cone Size, and +0.5 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+0.67"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Stability per shot.\nGrants up to -100% Accuracy Cone Size and +10 Stability.\n\nStacks up to -100% Accuracy Cone Size after firing 10 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑8"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " shots.\nStacks up to +10 Stability after firing 20 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑15"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " shots."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

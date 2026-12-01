@@ -1,18 +1,9 @@
 {
-  "hash": 4049631843,
-  "text": {
-    "en": {
-      "text": "Scoring Weapon Hits against 3 Separate Enemies within 3 seconds of each grants 35% increased damage for #e${10+#d} seconds. Does not require Direct Hits.\n\nBuff duration cannot be refreshed.\n\nenhanced (\nvar d = 1\n#e Buff Duration is increased by 1 second.\n)",
-      "updatedAt": "2026-06-27T22:16:30.026Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "associated": [],
+  "hash": 4049631843,
   "legacy": {
-    "uploadedBy": "Hawkmoona",
-    "lastUpload": 1783446631691,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,74 @@
           "updatedBy": "Hawkmoona"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Scoring Weapon Hits against 3 Separate Enemies within 3 seconds of each grants 35% increased damage for <enhanced/>${10+#d} seconds. Does not require Direct Hits.\n\nBuff duration cannot be refreshed.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+      "updatedAt": "2026-06-27T22:16:30.026Z",
+      "updatedBy": "Hawkmoona"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "One For All",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon damaging 3 separate enemies within 3 seconds of each:\n35% Increased damage for 10 ↑11 seconds.\nBuff cannot be refreshed until its duration expires. Buff persists through stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon damaging 3 separate enemies within 3 seconds of each:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "35% Increased damage for 10 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑11"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff cannot be refreshed until its duration expires."
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff persists through stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

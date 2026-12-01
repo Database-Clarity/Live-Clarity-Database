@@ -1,18 +1,9 @@
 {
-  "hash": 25606670,
-  "text": {
-    "en": {
-      "text": "Reloading loads #e${1+#d} additional #plural into the magazine at a time.\n\nvar plural = round\n\nenhanced (\nvar plural = rounds\nvar d = 1\n#e Loads in 1 more round at a time.\n)",
-      "updatedAt": "2025-02-03T15:25:18.003Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 25606670,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1738687242983,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,55 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Reloading loads <enhanced/>${1+#d} additional #plural into the magazine at a time.\n\nvar plural = round\n\nenhanced (\nvar plural = rounds\nvar d = 1\n<enhanced/> Loads in 1 more round at a time.\n)",
+      "updatedAt": "2025-02-03T15:25:18.003Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Dual Loader",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Reloading refills an extra 1 ↑2 Ammo at a time.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Reloading refills an extra 1 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Ammo at a time"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

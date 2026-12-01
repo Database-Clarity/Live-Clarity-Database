@@ -1,18 +1,9 @@
 {
-  "hash": 1089671869,
-  "text": {
-    "en": {
-      "text": "Dealing Elemental Damage grants a stack of Elemental Honing for #e${20+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. Kinetic Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• Kinetic: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1.25%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 3\n#e Buff duration is increased by 3 seconds.\n)",
-      "updatedAt": "2026-01-06T15:30:42.862Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 1089671869,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1767715813450,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,467 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${20+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. Kinetic Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• Kinetic: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1.25%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 3\n<enhanced/> Buff duration is increased by 3 seconds.\n)",
+      "updatedAt": "2026-01-06T15:30:42.862Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Elemental Honing",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Dealing Elemental Damage grants a stack of Elemental Honing for 21 ↑23 seconds for each unique Element used, up to a maximum of 5 stacks by using 5 unique elements.\nBuff duration is refreshed upon gaining a stack, and cannot be refreshed once 5 stacks have been reached.\nBuff can be activated and persists through stow. Kinetic Damage does not trigger the buff.\n\nElemental Honing x1 | 2.5% [1%] Increased Elemental Weapon Damage and 10% Increased Kinetic Weapon Damage.\nElemental Honing x2 | 10% [5%] Increased Elemental Weapon Damage and 20% Increased Kinetic Weapon Damage.\nElemental Honing x3 | 20% Increased Elemental Weapon Damage and 30% Increased Kinetic Weapon Damage.\nElemental Honing x4 | 30% Increased Elemental Weapon Damage and 35% Increased Kinetic Weapon Damage.\nElemental Honing x5 | 35% Increased Elemental Weapon Damage and 40% Increased Kinetic Weapon Damage.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Dealing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " grants a stack of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Honing"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " for 21 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑23"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds for each "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "unique "
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Element"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " used, up to a maximum of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "5 stacks"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " by using "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "5 unique elements"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Buff duration"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " is refreshed upon gaining a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "stack"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", and cannot be refreshed once"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": " 5 stacks"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " have been reached.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff can be activated and persists through stow. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Kinetic Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 9,
+          "text": "does not"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " trigger the buff."
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Honing x1 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "|"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "2.5%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[1%]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Increased Elemental Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "10% Increased Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Honing x2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "10%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[5%]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Increased Elemental Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "20% Increased Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Honing x3 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "20% Increased Elemental Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "30% Increased Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Honing x4"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "30% Increased Elemental Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "35% Increased Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#c27ba0",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Elemental Honing x5 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "35% Increased Elemental Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "40% Increased Kinetic Weapon Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

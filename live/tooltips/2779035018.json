@@ -1,18 +1,9 @@
 {
-  "hash": 2779035018,
-  "text": {
-    "en": {
-      "text": "Weapon Kills grant 1 Stack of Feeding Frenzy for 3.5 seconds, increasing the Reload Speed of the weapon. Maximum of 5 Stacks.\n\nBonuses at 1|2|3|4|5 Stacks:\n• #e${8+#d}|#e${50+#d}|#e${60+#d}|#e${75+#f}|100 Reload Speed\n• 2.5%|10%|13%|16%|20% decreased Reload Animation Duration\n\nenhanced (\nvar d = 5\nvar f = 10\n#e Increases Reload Speed stat bonus by 5 at 1-3 Stacks and by 10 at 4 Stacks.\n)",
-      "updatedAt": "2025-12-27T18:30:39.853Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2779035018,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1766867819246,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,154 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Weapon Kills grant 1 Stack of Feeding Frenzy for 3.5 seconds, increasing the Reload Speed of the weapon. Maximum of 5 Stacks.\n\nBonuses at 1|2|3|4|5 Stacks:\n• <enhanced/>${8+#d}|<enhanced/>${50+#d}|<enhanced/>${60+#d}|<enhanced/>${75+#f}|100 Reload Speed\n• 2.5%|10%|13%|16%|20% decreased Reload Animation Duration\n\nenhanced (\nvar d = 5\nvar f = 10\n<enhanced/> Increases Reload Speed stat bonus by 5 at 1-3 Stacks and by 10 at 4 Stacks.\n)",
+      "updatedAt": "2025-12-27T18:30:39.853Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Feeding Frenzy",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "On Weapon Kill:\nGrants Reload Speed and Reload Duration Multiplier per stack for 3.5 seconds, up to a maximum of 5 stacks.\nBuff persist through stow.\n\n+8 ↑+13 | +50 ↑+55 | +60 ↑+65 | +75 ↑+85 | +100 ↑+100 Reload Speed.\n0.975x | 0.9x | 0.87x | 0.84x | 0.8x Reload Duration Multiplier.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "On "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Weapon Kill"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Grants Reload Speed and Reload Duration Multiplier per stack for 3.5 seconds, up to a maximum of 5 stacks.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff persist through stow."
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "+8 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+13 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| +50 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+55"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | +60 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+65"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | +75 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+85"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | +100 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+100"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Reload Speed.\n0.975x | 0.9x | 0.87x | 0.84x | 0.8x Reload Duration Multiplier."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

@@ -1,18 +1,9 @@
 {
-  "hash": 2244851822,
-  "text": {
-    "en": {
-      "text": "Taking damage while Guarding emits a blast in a wide, 8? meter long wide cone in front of you.\n\nThe blast disorients enemies hit by it for #e${5+#d} seconds and deals weapon-matching elemental damage.\n\nThe damage scales up from <pve 75 /> <pvp [14] /> damage at point-blank range to the maximum of <pve 110 /> <pvp [45] /> damage after ? meters.\n\nThe strength of the disorientation against Players similarly also scales up with distance.\n\n2.5 second cooldown between activations.\n\nenhanced (\nvar d = 1\n#e Disorient duration is increased by 1 second.\n)",
-      "updatedAt": "2026-01-06T15:48:01.661Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2244851822,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1767715813450,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,255 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Taking damage while Guarding emits a blast in a wide, 8? meter long wide cone in front of you.\n\nThe blast disorients enemies hit by it for <enhanced/>${5+#d} seconds and deals weapon-matching elemental damage.\n\nThe damage scales up from <pve 75 /> <pvp [14] /> damage at point-blank range to the maximum of <pve 110 /> <pvp [45] /> damage after ? meters.\n\nThe strength of the disorientation against Players similarly also scales up with distance.\n\n2.5 second cooldown between activations.\n\nenhanced (\nvar d = 1\n<enhanced/> Disorient duration is increased by 1 second.\n)",
+      "updatedAt": "2026-01-06T15:48:01.661Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Flash Counter",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Grants +100 Guard Resistance while guarding.\n\nUpon receiving damage while guarding:\nTriggers a Frontal Blast, dealing up to 110 [?] Weapon-Matching Damage and disorienting Combatants in a large cone up to ~8? meters away for 5 ↑6 seconds.\nDamage scales from 75 [14] at point-blank, up to 110 [45] at ? meters. Concussion strength against Guardians scale similarly with distance.\nDamage against Combatants scales with Combatant Rank Modifiers and counts as Weapon Damage.\nIncurs a 2.5 second cooldown between activations.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Grants +100 Guard Resistance while guarding.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "receiving damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " while "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "guarding"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Triggers a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Frontal Blast"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", dealing up to "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "110"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[?] "
+        },
+        {
+          "textAlign": "center",
+          "color": "#d5a6bd",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Weapon-Matching Damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and "
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "disorienting "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Combatants in a large cone up to ~8? meters away for 5 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑6"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds.\nDamage scales from "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "75"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[14]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " at point-blank, up to "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "110"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[45]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " at ? meters. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Concussion strength against Guardians scale similarly with distance"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Damage against Combatants scales with "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "href": "http://url.d2clarity.com/combatant-scaling",
+          "text": "Combatant Rank Modifiers"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "italic": true,
+          "sizePt": 9,
+          "text": " and counts as Weapon Damage.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Incurs a 2.5 second cooldown between activations."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

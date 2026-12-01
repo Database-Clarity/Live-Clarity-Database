@@ -1,18 +1,9 @@
 {
-  "hash": 3640170453,
-  "text": {
-    "en": {
-      "text": "Being in Combat for #e${12-#d} seconds grants a Stack of 'Chaos Reshaped' for 7 seconds. Maintaining the first Stack for #e${12-#d} seconds grants a second Stack. Buff can be activated while stowed.\n\nFor Chaos Reshaped, being in Combat is defined as having either dealt or received damage within the last 5 seconds.\n\nBenefits at Chaos Reshaped x1 and x2:\n• x1: grants 20% increased damage\n• x2: grants 35% increased damage and grants a periodic burst of healing\n\nenhanced (\nvar d = 0.5\n#e Each Stack is gained 0.5 seconds sooner.\n)\n\n<bold Healing effect is bugged! /> \nWhile Chaos Reshaped x2 is active: \nStowing the weapon or keeping it readied for 7 seconds grants a continous healing effect of 5 HP per second.\n\nStowing this weapon grants the effect for 1 to 7 seconds (cycling, it's complicated), while keeping it readied after activation makes the healing effectively constant.\n\n<purple/> While this healing effect is active, <bold NO OTHER SOURCE OF HEALING CAN RESTORE THE FINAL [~35 to 5] HP OF YOUR HEALTH BAR! /> \n\nThis unrecoverable HP segment can only be healed by Chaos Reshaped's 5/HPs effect.\n\nFor more details, visit the perk description in the <link Destiny Data Compendium [https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278#gid=1662574278] />.\n\n//Healing burst builds up while the weapon is readied at a rate of 5? HP/s. The burst is released either every 7 seconds for a 35 HP heal or upon stowing the weapon, releasing the built-up health.S",
-      "updatedAt": "2026-07-14T09:13:45.907Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "associated": [],
+  "hash": 3640170453,
   "legacy": {
-    "uploadedBy": "Hawkmoona",
-    "lastUpload": 1784331766324,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,367 @@
           "updatedBy": "Hawkmoona"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Being in Combat for <enhanced/>${12-#d} seconds grants a Stack of 'Chaos Reshaped' for 7 seconds. Maintaining the first Stack for <enhanced/>${12-#d} seconds grants a second Stack. Buff can be activated while stowed.\n\nFor Chaos Reshaped, being in Combat is defined as having either dealt or received damage within the last 5 seconds.\n\nBenefits at Chaos Reshaped x1 and x2:\n• x1: grants 20% increased damage\n• x2: grants 35% increased damage and grants a periodic burst of healing\n\nenhanced (\nvar d = 0.5\n<enhanced/> Each Stack is gained 0.5 seconds sooner.\n)\n\n<bold Healing effect is bugged! /> \nWhile Chaos Reshaped x2 is active: \nStowing the weapon or keeping it readied for 7 seconds grants a continous healing effect of 5 HP per second.\n\nStowing this weapon grants the effect for 1 to 7 seconds (cycling, it's complicated), while keeping it readied after activation makes the healing effectively constant.\n\n<purple/> While this healing effect is active, <bold NO OTHER SOURCE OF HEALING CAN RESTORE THE FINAL [~35 to 5] HP OF YOUR HEALTH BAR! /> \n\nThis unrecoverable HP segment can only be healed by Chaos Reshaped's 5/HPs effect.\n\nFor more details, visit the perk description in the <link Destiny Data Compendium [https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278#gid=1662574278] />.\n\n//Healing burst builds up while the weapon is readied at a rate of 5? HP/s. The burst is released either every 7 seconds for a 35 HP heal or upon stowing the weapon, releasing the built-up health.S",
+      "updatedAt": "2026-07-14T09:13:45.907Z",
+      "updatedBy": "Hawkmoona"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Chaos Reshaped",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "After having maintained a state of dealing or receiving damage every 5 ↑5.5 seconds for at least 12 ↑11.5 seconds:\nChaos Reshaped x1 | 20% Increased damage for 7 seconds. \nDealing or receiving damage refreshes the buff duration. \nBuff can be activated while stowed, and persists through stow.\n\nAfter maintaining Chaos Reshaped x1 for an additional 12 ↑11.5 seconds:\nChaos Reshaped x2 | 35% Increased damage for 7 seconds and triggers a healing effect while active.\nDealing or receiving damage refreshes the buff duration. \nBuff can be activated while stowed, and persists through stow.\n\nChaos Reshaped x2 Healing Effect\nCharges up a Healing-over-time effect at a rate of 5 HP/s while readied, AUTOMATICALLY TRIGGERING after charging 35 HP (7 seconds) or upon stowing the weapon.\nThe Healing Effect restores 5 HP/s equal to the charge built, effectively becoming constant if the weapon is readied for 7 seconds.\n\n↑Reduces the time needed in-combat to grant a stack of Chaos Reshaped to 11.5 seconds and extends In-Combat timer to 5.5 seconds.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "After having maintained a state of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "dealing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "or "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "receiving damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " every "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "5 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "↑5.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " seconds"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " for at least"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " 12 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "↑11.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " seconds"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e8cc94",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Chaos Reshaped x1"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | 20% Increased damage for 7 seconds. \nDealing or receiving damage refreshes the buff duration. \n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff can be activated while stowed, and persists through stow."
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "\nAfter maintaining "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e8cc94",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Chaos Reshaped x1"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " for an "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "additional 12 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "↑11.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "seconds"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e8cc94",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Chaos Reshaped x2 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| 35% Increased damage for 7 seconds and triggers a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "healing effect "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "while active.\nDealing or receiving damage refreshes the buff duration. \n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff can be activated while stowed, and persists through stow.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Chaos Reshaped x2 Healing Effect\nCharges "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "up a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Healing-over-time effect "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "at a rate of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "5 HP/s"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " while readied, "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "AUTOMATICALLY TRIGGERING "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "after "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "charging 35 HP (7 seconds) "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "or upon stowing the weapon.\nThe "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Healing Effect"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "restores 5 HP/s "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "equal to the "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "charge "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "built, effectively becoming constant if the weapon is readied for 7 seconds.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑Reduces the time needed in-combat to grant a stack of Chaos Reshaped to 11.5 seconds and extends In-Combat timer to 5.5 seconds."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

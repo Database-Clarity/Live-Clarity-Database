@@ -1,18 +1,9 @@
 {
-  "hash": 3081867624,
-  "text": {
-    "en": {
-      "text": "Scoring a Kill with any weapon grants Master of Arms x1, granting 15% increased damage for #e${7+#d} seconds.\n\nScoring a Kill with any weapon with Master of Arms active grants Master of Arms x2, granting 25% increased damage for #e${4+#d} seconds.\n\nMaster of Arms x2 expiring reverts the buff back to Master of Arms x1.\n\nenhanced (\nvar d = 1\n#e Buff duration is increased by 1 second.\n)",
-      "updatedAt": "2024-10-15T16:55:01.264Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 3081867624,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1729072787613,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,235 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Scoring a Kill with any weapon grants Master of Arms x1, granting 15% increased damage for <enhanced/>${7+#d} seconds.\n\nScoring a Kill with any weapon with Master of Arms active grants Master of Arms x2, granting 25% increased damage for <enhanced/>${4+#d} seconds.\n\nMaster of Arms x2 expiring reverts the buff back to Master of Arms x1.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
+      "updatedAt": "2024-10-15T16:55:01.264Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Master of Arms",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon scoring a Weapon Kill with any weapon:\nMaster of Arms x1 | 15% Increased Damage for 7 ↑8 seconds. Timer starts on Weapon Kill.\nBuff persists through stow.\n\nUpon scoring a Weapon Kill with any weapon, while Master of Arms x1 is active:\nMaster of Arms x2 | 25% Increased Damage for 4 ↑4.5 seconds. Timer starts on Weapon Kill.\nAdditional Kills with any weapon refresh the Master of Arms duration. Buff drops down to x1 Master of Arms upon expiring.\nBuff persists through stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon scoring a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Weapon Kill"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " with "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "any weapon"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Master of Arms x1 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| 15% Increased Damage for 7 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑8"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Timer starts on Weapon Kill.\nBuff persists through stow.\n\nUpon scoring a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Weapon Kill"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " with "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "any weapon"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ", while "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Master of Arms x1 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "is "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "active"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Master of Arms x2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | 25% Increased Damage for 4 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑4.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Timer starts on Weapon Kill."
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\nAdditional Kills with any weapon refresh the "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Master of Arms "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "duration. Buff drops down to"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": " x1 Master of Arms"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " upon expiring.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff persists through stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

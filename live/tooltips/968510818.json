@@ -1,18 +1,9 @@
 {
-  "hash": 968510818,
-  "text": {
-    "en": {
-      "text": "Upon readying the weapon after scoring Kills with your other Weapons:\n<title Refills [G_refill] /> and/or overfills the Magazine from reserves based on the amount of Weapon Kills scored.\n\nMaximum total overfill amount is 200% of the Magazine Capacity. Each activation can only load up to 100% of the Magazine Capacity into the magazine.\n\nLoaded ammo per Kill by ammo type (rounds up):\n• <primary/>Primary Weapons: <enhanced/>${10+#d}% of Magazine Capacity\n• <special/>Special and <heavy/>Power Weapons: <enhanced/>${20+#d}%\n\nenhanced (\nvar d = 2.5\n<enhanced/> Loaded ammo per Kill is increased by 2.5% of the Magazine Capacity (e.g. 10%⁠<arrow/>⁠12.5%).\n)",
-      "updatedAt": "2024-06-13T12:06:19.743Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 968510818,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1791495267470,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,131 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Upon readying the weapon after scoring Kills with your other Weapons:\n<title Refills [G_refill] /> and/or overfills the Magazine from reserves based on the amount of Weapon Kills scored.\n\nMaximum total overfill amount is 200% of the Magazine Capacity. Each activation can only load up to 100% of the Magazine Capacity into the magazine.\n\nLoaded ammo per Kill by ammo type (rounds up):\n• <primary/>Primary Weapons: <enhanced/>${10+#d}% of Magazine Capacity\n• <special/>Special and <heavy/>Power Weapons: <enhanced/>${20+#d}%\n\nenhanced (\nvar d = 2.5\n<enhanced/> Loaded ammo per Kill is increased by 2.5% of the Magazine Capacity (e.g. 10%⁠<arrow/>⁠12.5%).\n)",
+      "updatedAt": "2024-06-13T12:06:19.743Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Envious Assassin",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon readying the weapon after scoring kills with a different weapon:\nOverflows Magazine from reserves based on the amount of kills achieved, up to 200% Increased Magazine Size.\n\nPrimary Weapons: 10% ↑12.5% Increased Magazine Capacity per Kill.\nSpecial Weapons | Power Weapons: 20% ↑22.5% Increased Magazine Capacity per Kill.\n\nEach activation can grant up to 100% Increased Magazine Capacity if activated with a full magazine. Always rounds magazine up.\n Can overflow based on the magazine size at the moment of swapping, i.e. if empty and after reaching the max bonus, magazine capacity will be fully refilled. ",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon readying the weapon after scoring kills with a different weapon:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Overflows Magazine from reserves based on the amount of kills achieved, up to 200% Increased Magazine Size.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#999999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Primary Weapons"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 10% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑12.5%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Increased Magazine Capacity per Kill.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#93c47d",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Special Weapons "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Power Weapons"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 20% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑22.5%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Increased Magazine Capacity per Kill.\n\nEach activation can grant up to 100% Increased Magazine Capacity if activated with a full magazine. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Always rounds magazine up."
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 8,
+          "text": " Can overflow based on the magazine size at the moment of swapping, i.e. if empty and after reaching the max bonus, magazine capacity will be fully refilled. "
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

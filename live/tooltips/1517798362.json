@@ -1,18 +1,9 @@
 {
-  "hash": 1517798362,
-  "text": {
-    "en": {
-      "text": "Grants the following benefits against low (under #e${30+#d}%) Health targets. Ignores Shield HP:\n\n• Increased Stagger Force\n• 7% to 15% increased damage, scaling with remaining Health\n• ? Increased Target Acquisition\n\nenhanced (\nvar d = 3\n#e Benefits activate at a higher remaining health percentage.\n)",
-      "updatedAt": "2026-07-14T06:32:59.288Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "associated": [],
+  "hash": 1517798362,
   "legacy": {
-    "uploadedBy": "Hawkmoona",
-    "lastUpload": 1784331766324,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,294 @@
           "updatedBy": "Hawkmoona"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Grants the following benefits against low (under <enhanced/>${30+#d}%) Health targets. Ignores Shield HP:\n\n• Increased Stagger Force\n• 7% to 15% increased damage, scaling with remaining Health\n• ? Increased Target Acquisition\n\nenhanced (\nvar d = 3\n<enhanced/> Benefits activate at a higher remaining health percentage.\n)",
+      "updatedAt": "2026-07-14T06:32:59.288Z",
+      "updatedBy": "Hawkmoona"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Stopping Power",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Increased Stagger Force against Combatants.\nStagger inflicted is based on the Activity Difficulty.\n\nUpon damaging an Enemy at <30?% ↑<33% Health:\n+? Aim Assist for 2 seconds.\nGrants increased damage based on 3 different Health thresholds.\n7% increased damage at <30% <↑33% Health | 10% at <23% Health | 15% increased damage at <18% Health.\nShields are ignored, meaning Guardians only receive extra damage if they're under 33 HP. \nShielded Enemies are susceptible to the damage buff if their Health is under the aforementioned thresholds.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Increased Stagger Force against Combatants"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Stagger inflicted is based on the Activity Difficulty.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon damaging an "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Enemy"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " at "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "italic": true,
+          "sizePt": 9,
+          "text": "<30?% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "italic": true,
+          "sizePt": 9,
+          "text": "↑<33%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Health"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "+? Aim Assist for 2 seconds.\nGrants increased damage based on 3 different Health thresholds.\n7% increased damage at "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "<30%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "<↑33%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Health"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | 10% at "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "<23%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Health"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | 15% increased damage at"
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "<18%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Health"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#7cadff",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Shields "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "are "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 9,
+          "text": "ignored"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ", meaning "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Guardians "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "only receive extra damage if they're "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "under 33 HP"
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "italic": true,
+          "sizePt": 9,
+          "text": ". \n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#7cadff",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Shielded Enemies"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " are susceptible to the damage buff if their "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Health "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "is under the aforementioned thresholds."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

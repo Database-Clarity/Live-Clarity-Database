@@ -1,18 +1,9 @@
 {
-  "hash": 2224838837,
-  "text": {
-    "en": {
-      "text": "Blocking damage with the Glaive Shield grants 20% increased projectile damage for #e${4+#d} seconds.\n\nBuff is removed if you stop blocking.\n\nenhanced (\nvar d = 1\n#e Buff Duration is increased by 1 second.\n)",
-      "updatedAt": "2024-07-30T17:14:35.045Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2224838837,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1723480728683,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,69 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Blocking damage with the Glaive Shield grants 20% increased projectile damage for <enhanced/>${4+#d} seconds.\n\nBuff is removed if you stop blocking.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+      "updatedAt": "2024-07-30T17:14:35.045Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Unstoppable Force",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon blocking damage with Glaive Shield:\n20% increased projectile damage for 4 ↑4.5 seconds, or until no longer blocking.\nBlocking additional damage refreshes the buff duration.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon blocking damage with "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Glaive Shield"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "20% increased projectile damage for 4 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑4.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds, or until no longer blocking.\nBlocking additional damage refreshes the buff duration."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

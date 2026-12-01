@@ -1,18 +1,9 @@
 {
-  "hash": 2172504645,
-  "text": {
-    "en": {
-      "text": "Scoring any Kill while the weapon is stowed grants a \"trigger stack\". Maximum of 3 stacks.\n\nReadying the weapon with active \"trigger stacks\" converts them to Stacks of 'Sleight of Hand' with a #e${7.5+#d} second duration.\n\nBenefits at 1|2|3 Stacks of 'Sleight of Hand':\n10|20|30 Handling, Reload Speed, and Stability\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 1\n#e Buff Duration is increased by 1 second.\n)",
-      "updatedAt": "2025-12-27T19:09:16.875Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2172504645,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1766867819246,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,83 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Scoring any Kill while the weapon is stowed grants a \"trigger stack\". Maximum of 3 stacks.\n\nReadying the weapon with active \"trigger stacks\" converts them to Stacks of 'Sleight of Hand' with a <enhanced/>${7.5+#d} second duration.\n\nBenefits at 1|2|3 Stacks of 'Sleight of Hand':\n10|20|30 Handling, Reload Speed, and Stability\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+      "updatedAt": "2025-12-27T19:09:16.875Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Sleight of Hand",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon readying the weapon after getting kills with other weapons and abilities while this weapon is stowed:\nGrants a stack of Sleight of Hand for 8.5 ↑9 seconds, up to a maximum of 3 stacks.\nBuff is removed on stow.\n\nSleight of Hand x1 = +15 Stability, +15 Handling, and +15 Reload Speed.\nSleight of Hand x2 = +24 Stability, +24 Handling, and +24 Reload Speed.\nSleight of Hand x3 = +30 Stability, +30 Handling, and +30 Reload Speed.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon readying the weapon after "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "getting kills with other weapons and abilities "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "while this weapon is stowed:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Grants a stack of Sleight of Hand for 8.5 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑9"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds, up to a maximum of 3 stacks.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff is removed on stow.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\nSleight of Hand x1 = +15 Stability, +15 Handling, and +15 Reload Speed.\nSleight of Hand x2 = +24 Stability, +24 Handling, and +24 Reload Speed.\nSleight of Hand x3 = +30 Stability, +30 Handling, and +30 Reload Speed."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

@@ -1,18 +1,9 @@
 {
-  "hash": 3078487919,
-  "text": {
-    "en": {
-      "text": "Dealing damage with a weapon starts a 7 second timer. Dealing additional weapon damage resets the timer to 7 seconds.\n\nDealing damage with all 3 of your weapons without letting the timer run out grants you 'Bait and Switch' for #e${10+#d} seconds, granting 30% increased damage.\n\nTimer is disabled while Bait and Switch is active, requiring a full activation sequence once the buff expires.\n\nenhanced (\nvar d = 1\n#e Buff Duration is increased by 1 second.\n)",
-      "updatedAt": "2024-11-07T17:59:09.517Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 3078487919,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1731793916910,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,128 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Dealing damage with a weapon starts a 7 second timer. Dealing additional weapon damage resets the timer to 7 seconds.\n\nDealing damage with all 3 of your weapons without letting the timer run out grants you 'Bait and Switch' for <enhanced/>${10+#d} seconds, granting 30% increased damage.\n\nTimer is disabled while Bait and Switch is active, requiring a full activation sequence once the buff expires.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+      "updatedAt": "2024-11-07T17:59:09.517Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Bait and Switch",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon scoring a damage instance with each equipped weapon within 7 seconds of the last damage instance:\n30% increased damage for 10 ↑11 seconds. \nBuff cannot be refreshed until its duration expires. Damage Timer is disabled while the perk is active. Buff persists through stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "scoring a damage instance"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " with "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "each equipped weapon within"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "7 seconds "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "of the"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " last damage instance"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "30% increased damage for 10 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑11"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds. \n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff cannot be refreshed until its duration expires. Damage Timer is disabled while the perk is active. "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff persists through stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

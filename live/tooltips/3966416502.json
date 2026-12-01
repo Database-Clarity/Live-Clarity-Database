@@ -1,18 +1,9 @@
 {
-  "hash": 3966416502,
-  "text": {
-    "en": {
-      "text": "Scoring multiple Direct Hits with the weapon within 3 seconds of each causes the next Direct Hit to apply <arc/>Jolt.\n\nBeing <arc/>Amplified decreases the number of Hits required.\n\nHits needed to activate normally | while <arc/>Amplified:\n• Submachine Guns, Trace Rifles: #e${18-#d} | <arc/>13\n• Machine Guns: #e${16-#c} | <arc/>11\n• Auto Rifles: #e${15-#d} | <arc/>11\n• Pulse Rifles: #e${14-#d} | <arc/>9\n• Sidearms: #e${10-#d} | <arc/>7\n• Rocket Pulse Rifle: #e${8-#d} | <arc/>5\n• Scout Rifles, Hand Cannons: #e${7-#c} | <arc/>#e${6-#b}\n• Swords: #e${6-#c} | <arc/>#e${4-#d}\n• Glaives, Linear Fusion Rifles: #e${4-#d} | <arc/>3 \n• Rocket Sidearm, Sniper Rifle?: #e${4-#d} | <arc/>2\n• Bows, Grenade Launchers: #e${3-#d} | <arc/>2\n• Shotguns, Aggressive Frame Fusion Rifle: #e${3-#d}|1<<arc/>\n\nenhanced (\nvar b = 3\nvar c = 2\nvar d = 1\n#e Number of Hits required while not <arc/>Amplified is decreased by 1.\n)",
-      "updatedAt": "2026-07-18T21:21:19.202Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "associated": [],
+  "hash": 3966416502,
   "legacy": {
-    "uploadedBy": "Hawkmoona",
-    "lastUpload": 1784521093330,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,665 @@
           "updatedBy": "Hawkmoona"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Scoring multiple Direct Hits with the weapon within 3 seconds of each causes the next Direct Hit to apply <arc/>Jolt.\n\nBeing <arc/>Amplified decreases the number of Hits required.\n\nHits needed to activate normally | while <arc/>Amplified:\n• Submachine Guns, Trace Rifles: <enhanced/>${18-#d} | <arc/>13\n• Machine Guns: <enhanced/>${16-#c} | <arc/>11\n• Auto Rifles: <enhanced/>${15-#d} | <arc/>11\n• Pulse Rifles: <enhanced/>${14-#d} | <arc/>9\n• Sidearms: <enhanced/>${10-#d} | <arc/>7\n• Rocket Pulse Rifle: <enhanced/>${8-#d} | <arc/>5\n• Scout Rifles, Hand Cannons: <enhanced/>${7-#c} | <arc/><enhanced/>${6-#b}\n• Swords: <enhanced/>${6-#c} | <arc/><enhanced/>${4-#d}\n• Glaives, Linear Fusion Rifles: <enhanced/>${4-#d} | <arc/>3 \n• Rocket Sidearm, Sniper Rifle?: <enhanced/>${4-#d} | <arc/>2\n• Bows, Grenade Launchers: <enhanced/>${3-#d} | <arc/>2\n• Shotguns, Aggressive Frame Fusion Rifle: <enhanced/>${3-#d}|1<<arc/>\n\nenhanced (\nvar b = 3\nvar c = 2\nvar d = 1\n<enhanced/> Number of Hits required while not <arc/>Amplified is decreased by 1.\n)",
+      "updatedAt": "2026-07-18T21:21:19.202Z",
+      "updatedBy": "Hawkmoona"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Jolting Feedback",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon scoring multiple direct hits within 3 seconds of each:\nThe next direct hit inflicts Jolt. \nBeing Amplified reduces the amount of hits needed to trigger Jolting Feedback.\nHit counter persists through stow. Hits do not have to be on the same target.\n\nDirect Hits needed to grant Jolting Shot | Amplified:\nSMGs, Traces: 18 ↑17 | 13\nMachine Gun: 16 ↑14 | 11\nAuto Rifle: 15 ↑14 | 11\nPulse Rifles: ↑11 | 9\nSidearm: ↑9 | 7\nHCs (+Uncivil): 7 ↑4 | 2\nScout Rifles: ↑4 | 2\nBow: ? ↑2 | 1\nRocket Pulse: ↑7 | 5\nSword: 7 ↑4 | 3\nRocket Sidearm: ? ↑3 | 2\nGlaive: 4 ↑3 | 3\nLinear Fusion Rifle: 4? ↑3 | 2\nHeavy Grenade Launcher: 3 ↑2 | 2\nShotguns, Snipers: ↑2 | 1",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon scoring "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "multiple direct hits "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "within "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "3 seconds "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "of each:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "The next direct hit inflicts "
+        },
+        {
+          "textAlign": "center",
+          "color": "#76a5af",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Jolt"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ". \nBeing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Amplified "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "reduces the amount of hits needed to trigger "
+        },
+        {
+          "textAlign": "center",
+          "color": "#76a5af",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Jolting Feedback"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Hit counter persists through stow. Hits do not have to be on the same target."
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n\nDirect Hits needed to grant "
+        },
+        {
+          "textAlign": "center",
+          "color": "#76a5af",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Jolting Shot"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " |"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Amplified"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ":\nSMGs, "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Traces"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 18 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑17 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "|"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " 13"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Machine Gun"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 16 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑14"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "11\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Auto Rifle: 15 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑14"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "11\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Pulse Rifles: "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑11"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "9\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Sidearm: "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑9"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "7\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "HCs (+Uncivil): 7 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑4"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "2\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Scout Rifles: "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑4"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| 2\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Bow: ? "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| 1"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Rocket Pulse"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ":"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑7"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | 5\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Sword:"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "7"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑4"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | 3\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Rocket Sidearm"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": ? "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑3"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "2\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Glaive"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 4 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑3"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "3\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Linear Fusion Rifle"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 4? "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑3"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Heavy Grenade Launcher"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": 3 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " |"
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": " 2\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Shotguns, Snipers"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ": "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑2"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " | "
+        },
+        {
+          "textAlign": "center",
+          "color": "#89cdd1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "1"
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

@@ -1,18 +1,9 @@
 {
-  "hash": 2272927194,
-  "text": {
-    "en": {
-      "text": "After being in Combat for 6 seconds:\nGrants 30 Airborne Effectiveness and 35% Flinch Resistance for #e${10+#d} seconds.\n\nCan activate while stowed. Dealing and receiving damage refreshes the buff duration.\n\nFor Pefect Float, being in Combat is defined as having either dealt or received damage within the last #e${3+#f} seconds.\n\nenhanced (\nvar d = 2\nvar f = 0.5\n#e Buff duration is increased by 2 seconds. Allowed time between damage exchanges is increased by 0.5 seconds.\n)",
-      "updatedAt": "2023-10-20T12:20:29.127Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2272927194,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1709252348445,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,137 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "After being in Combat for 6 seconds:\nGrants 30 Airborne Effectiveness and 35% Flinch Resistance for <enhanced/>${10+#d} seconds.\n\nCan activate while stowed. Dealing and receiving damage refreshes the buff duration.\n\nFor Pefect Float, being in Combat is defined as having either dealt or received damage within the last <enhanced/>${3+#f} seconds.\n\nenhanced (\nvar d = 2\nvar f = 0.5\n<enhanced/> Buff duration is increased by 2 seconds. Allowed time between damage exchanges is increased by 0.5 seconds.\n)",
+      "updatedAt": "2023-10-20T12:20:29.127Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Perfect Float",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "After having maintained a state of dealing or receiving damage every 3 ↑3.5 seconds for at least 6 seconds:\n+30 Airborne Effectiveness and 35% Flinch Resist for 10 ↑12 seconds. \nDealing or receiving damage refreshes the buff duration.\nBuff can be activated while stowed, and persists through stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "After having maintained a state of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "dealing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "or "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "receiving damage"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " every "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "3 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "↑3.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " seconds"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " for at least "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "6 seconds"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "+30 Airborne Effectiveness and 35% Flinch Resist for 10 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑12"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds. \nDealing or receiving damage refreshes the buff duration.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff can be activated while stowed, and persists through stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

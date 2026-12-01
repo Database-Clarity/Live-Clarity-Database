@@ -1,18 +1,9 @@
 {
-  "hash": 113508675,
-  "text": {
-    "en": {
-      "text": "Grants stacks of 'Reaper's Tithe' based on the number of simultaneously killed enemies. Maximum of 4 stacks. (e.g. triple kill ⇒ 3 stacks)\n\n'Reaper's Tithe' grants 20%|30%|40% increased damage for #e${15+#d} seconds at 2|3|4 stacks (1st stack does not exist). Timer only starts after firing.\n\nAdditional Weapon Kills extend the buff duration by 6 seconds, but not beyond the initial #e${15+#d}-second duration.\n\nScoring a higher number of simultaneous Kills than the currently active stack count will not \"upgrade\" the buff.\n\nenhanced (\nvar d = 2\n#e Buff duration is increased by 2 seconds.\n)",
-      "updatedAt": "2026-01-06T15:03:12.536Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 113508675,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1767715813450,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,173 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Grants stacks of 'Reaper's Tithe' based on the number of simultaneously killed enemies. Maximum of 4 stacks. (e.g. triple kill ⇒ 3 stacks)\n\n'Reaper's Tithe' grants 20%|30%|40% increased damage for <enhanced/>${15+#d} seconds at 2|3|4 stacks (1st stack does not exist). Timer only starts after firing.\n\nAdditional Weapon Kills extend the buff duration by 6 seconds, but not beyond the initial <enhanced/>${15+#d}-second duration.\n\nScoring a higher number of simultaneous Kills than the currently active stack count will not \"upgrade\" the buff.\n\nenhanced (\nvar d = 2\n<enhanced/> Buff duration is increased by 2 seconds.\n)",
+      "updatedAt": "2026-01-06T15:03:12.536Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Reaper's Tithe",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Grants stacks of Reaper's Tithe based on the amount of simultaneously killed enemies, up to a maximum of 4 stacks.\n2 enemies = x2 | 3 enemies = x3 | 4 enemies = x4\nAllows a grace period of 2 second between kills past the 2nd one.\n\nReaper's Tithe:\n20% | 30% | 40% Increased Weapon Damage for 15 ↑17 seconds. Timer only begins after firing.\nAdditional Weapon Kills extends the buff duration by +6 seconds, up to 15 ↑17 seconds.\nScoring a higher amount of simultaneous kills than the currently active stack amount will not \"upgrade\" the damage buff.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Grants "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "stacks "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Reaper's Tithe"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " based on the amount of simultaneously killed enemies, up to a maximum of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "4 stacks"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ".\n2 enemies = "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "x2 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| 3 enemies = "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "x3 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "| 4 enemies = "
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "x4\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Allows a grace period of 2 second between kills past the 2nd one.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Reaper's Tithe:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "20% | 30% | 40% Increased Weapon Damage for 15 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑17"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds. Timer only begins after firing.\nAdditional Weapon Kills extends the buff duration by +6 seconds, up to 15 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑17"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#e06666",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Scoring a higher amount of simultaneous kills than the currently active stack amount will not \"upgrade\" the damage buff."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

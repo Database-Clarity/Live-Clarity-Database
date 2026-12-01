@@ -1,18 +1,9 @@
 {
-  "hash": 4274614370,
-  "text": {
-    "en": {
-      "text": "Taking any damage while Guarding increases Lunge Distance by 80% for the next swing within #e${1+#d} #plural.\n\nGuarding while receiving Healing Effects (including healing over time from <solar/>Restoration) from allies also activates the perk.\n\nvar plural = second\nenhanced (\nvar plural = seconds\nvar d = 0.5\n#e Buff Duration is increased by 0.5 seconds.\n)",
-      "updatedAt": "2026-01-06T15:54:44.345Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 4274614370,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1767715813450,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,112 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Taking any damage while Guarding increases Lunge Distance by 80% for the next swing within <enhanced/>${1+#d} #plural.\n\nGuarding while receiving Healing Effects (including healing over time from <solar/>Restoration) from allies also activates the perk.\n\nvar plural = second\nenhanced (\nvar plural = seconds\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-01-06T15:54:44.345Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Valiant Charge",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Upon guarding against a hit or receiving healing from an ally while guarding:\n80% Increased Lunge Distance for the next swing within 1 ↑1.5 second.\nGuarding against additional hits refreshes the buff duration.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Upon "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "guarding"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " against a hit or receiving "
+        },
+        {
+          "textAlign": "center",
+          "color": "#dd7e6b",
+          "italic": true,
+          "sizePt": 9,
+          "text": "healing "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "from an "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "italic": true,
+          "sizePt": 9,
+          "text": "ally "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "while "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "guarding"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "80% Increased Lunge Distance for the next swing within 1 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑1.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " second.\nGuarding against additional hits refreshes the buff duration."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

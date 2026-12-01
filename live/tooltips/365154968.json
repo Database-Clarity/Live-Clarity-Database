@@ -1,18 +1,9 @@
 {
-  "hash": 365154968,
-  "text": {
-    "en": {
-      "text": "Successive Hits within 0.2 seconds of each grant a ramping Damage Buff after scoring 12.5% of the Magazine Capacity as hits. Missing deactivates the buff.\n\nStacks displayed on-screen are only visual aides, the buff <link ramps up with each shot [https://url.d2clarity.com/PvETargetLock] /> once active. Reaches maximum strength at 5 Stacks.\n\n% of the Magazine Capacity as Hits required for each Visual Stack: 12.5%|35.5%|54.5%|74.5%|110.33%\n\nDamage Buff ramps up from #e<pve ${16.73*#d}% /> <pvp [${10.46*#f}%] /> to #e<pve ${40*#d}% /> <pvp [${25*#f}%] /> upon reaching maximum strength.\n\n\nAssuming no missed shots, it provides roughly a #e<pve ${25*#d}% /> <pvp [${15.85*#f}%] /> <link Damage Buff on average [https://url.d2clarity.com/PvETargetLock] /> after firing 100% of the Magazine Capacity.\n\nenhanced (\nvar d = 1.125\nvar f = 1.2\n#e Damage Buff is increased by <pve 12.5% /> <pvp [20%] />.\n)",
-      "updatedAt": "2025-05-26T16:44:17.363Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 365154968,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1748277860890,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,307 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Successive Hits within 0.2 seconds of each grant a ramping Damage Buff after scoring 12.5% of the Magazine Capacity as hits. Missing deactivates the buff.\n\nStacks displayed on-screen are only visual aides, the buff <link ramps up with each shot [https://url.d2clarity.com/PvETargetLock] /> once active. Reaches maximum strength at 5 Stacks.\n\n% of the Magazine Capacity as Hits required for each Visual Stack: 12.5%|35.5%|54.5%|74.5%|110.33%\n\nDamage Buff ramps up from <enhanced/><pve ${16.73*#d}% /> <pvp [${10.46*#f}%] /> to <enhanced/><pve ${40*#d}% /> <pvp [${25*#f}%] /> upon reaching maximum strength.\n\n\nAssuming no missed shots, it provides roughly a <enhanced/><pve ${25*#d}% /> <pvp [${15.85*#f}%] /> <link Damage Buff on average [https://url.d2clarity.com/PvETargetLock] /> after firing 100% of the Magazine Capacity.\n\nenhanced (\nvar d = 1.125\nvar f = 1.2\n<enhanced/> Damage Buff is increased by <pve 12.5% /> <pvp [20%] />.\n)",
+      "updatedAt": "2025-05-26T16:44:17.363Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Target Lock",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Damage instances within 0.2 seconds of each without missing increments a Magazine-capacity based counter towards a damage increase.\n\nUpon scoring >12.5% of Magazine as hits. \nGrants a continuously increasing damage buff as further hits are scored, up to 110.33% of the Magazine capacity.\nVisual Buff Stacks to Magazine Thresholds:\nx2 = >35.5% | x3 = >54.5% | x4 = >74.5% | x5 = >110.33%\n\nInitially grants 16.7% ↑18.8% [10.46% ↑12.54%] increased damage that ramps up to 40% ↑45% [25% ↑30%] increased damage after scoring >110.33% of Magazine as hits\nGrants an average of 25% ↑28.3% [15.85% ↑19.02%] increased damage over an entire Magazine assuming no misses or ammo refill/generation.\n\n↑Damage Increase begins at 18.8% [12.54%] and ends at 45% [30%]. Results in a 28.3% [19.02%] Average Damage Increase over a full Magazine.\n\nTarget Lock Calculator, courtesy of Clarity.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Damage instances within 0.2 seconds of each without missing increments a Magazine-capacity based counter towards a damage increase.\n\nUpon scoring >12.5% of Magazine as hits. \nGrants a continuously increasing damage buff as further hits are scored, up to 110.33% of the Magazine capacity.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Visual Buff Stacks to Magazine Thresholds:\nx2 = >35.5% | x3 = >54.5% | x4 = >74.5% | x5 = >110.33%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\n\nInitially grants "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "16.7%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑18.8%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[10.46% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑12.54%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " increased damage that ramps up to "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "40% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑45%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[25% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑30%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " increased damage after scoring >110.33% of Magazine as hits\nGrants an average of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "25% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑28.3%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": " [15.85% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑19.02%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "] "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "increased damage over an entire Magazine assuming no misses or ammo refill/generation.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑Damage Increase begins at "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "18.8%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[12.54%]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and ends at "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "45%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": "[30%]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": ". Results in a "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a4c2f4",
+          "bold": true,
+          "sizePt": 9,
+          "text": "28.3%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ea9999",
+          "bold": true,
+          "sizePt": 9,
+          "text": " [19.02%]"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Average Damage Increase over a full Magazine.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#6fa8dc",
+          "bold": true,
+          "sizePt": 9,
+          "href": "https://url.d2clarity.com/PvETargetLock",
+          "text": "Target Lock Calculator"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", courtesy of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#93c47d",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Clarity"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

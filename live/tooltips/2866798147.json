@@ -1,18 +1,9 @@
 {
-  "hash": 2866798147,
-  "text": {
-    "en": {
-      "text": "Grants 35% Flinch Resistance after #d of Aiming Down Sights (ADS) without firing. Remains active until you're no longer ADS.\n\nTimer starts as soon as the ADS input is pressed.\n\nvar d = 1 second\nenhanced (\nvar d = #e#f seconds\nvar f = 0.9\n#e Activation time is decreased by 0.1 seconds.\n)",
-      "updatedAt": "2025-02-03T18:02:30.036Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2866798147,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1738687242983,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,101 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Grants 35% Flinch Resistance after #d of Aiming Down Sights (ADS) without firing. Remains active until you're no longer ADS.\n\nTimer starts as soon as the ADS input is pressed.\n\nvar d = 1 second\nenhanced (\nvar d = <enhanced/>#f seconds\nvar f = 0.9\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
+      "updatedAt": "2025-02-03T18:02:30.036Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "No Distractions",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "After 1 ↑0.9 seconds of ADS without firing:\n 35% Flinch Resist while ADS.\nTimer starts as soon as the ADS input is pressed.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "After "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "1 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "↑0.9"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " seconds"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " of "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "ADS"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": " without firing:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": " "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "35% Flinch Resist while ADS.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Timer starts as soon as the ADS input is pressed."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

@@ -1,18 +1,9 @@
 {
-  "hash": 1194056669,
-  "text": {
-    "en": {
-      "text": "Grants linearly scaling benefits as the Magazine drops from 50% capacity to empty:\n• 10 to 20 Range\n• 30? to 50? Handling\n• 10-20% decreased Handling Animation Duration\n• ${5*#d}?% to ${10*#d}?% decreased Accuracy Cone Size\n\n<special/>Special weapons only receive 50% of the benefits. Stats are rounded up.\n\nenhanced (\nvar d = 1 // add #e once we have more numbers\n#e Stronger effect.\n)",
-      "updatedAt": "2026-06-27T22:15:52.123Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "associated": [],
+  "hash": 1194056669,
   "legacy": {
-    "uploadedBy": "Hawkmoona",
-    "lastUpload": 1783446631691,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,210 @@
           "updatedBy": "Hawkmoona"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Grants linearly scaling benefits as the Magazine drops from 50% capacity to empty:\n• 10 to 20 Range\n• 30? to 50? Handling\n• 10-20% decreased Handling Animation Duration\n• ${5*#d}?% to ${10*#d}?% decreased Accuracy Cone Size\n\n<special/>Special weapons only receive 50% of the benefits. Stats are rounded up.\n\nenhanced (\nvar d = 1 // add #e once we have more numbers\n<enhanced/> Stronger effect.\n)",
+      "updatedAt": "2026-06-27T22:15:52.123Z",
+      "updatedBy": "Hawkmoona"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Closing Time",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "As Magazine decreases below 50%, down to 0%:\n Grants +10 ↑+11 Range, +25 ↑+28 Handling, 0.9x Handling Duration Multiplier, -5% ↑-5.5% Accuracy Cone Size, and -5% ↑-5.5% Hipfire Accuracy Cone Size at 50% Magazine.\nDynamically scales up to +20 ↑+22 Range, +50 ↑+55 Handling, 0.8x Handling Duration Multiplier, and -10% ↑-11% Accuracy Cone Size, and -10% ↑-11% Hipfire Accuracy Cone Size at 0% Magazine.\n\nPerk strength increases in steps of 10% for every 10% of Magazine below 50% lost, doubling its base effects at 0% Magazine.\n\nSpecial Weapons receive halved benefits.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 8,
+          "text": "As "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 8,
+          "text": "Magazine "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 8,
+          "text": "decreases "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 8,
+          "text": "below 50%,"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 8,
+          "text": " down to "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 8,
+          "text": "0%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 8,
+          "text": ":"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "sizePt": 8,
+          "text": "\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Grants +10 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑+11"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Range, +25 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑+28"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Handling, 0.9x Handling Duration Multiplier, -5% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑-5.5%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Accuracy Cone Size, and -5%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": " ↑-5.5%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Hipfire Accuracy Cone Size at 50% Magazine.\nDynamically scales up to +20 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑+22"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Range, +50 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑+55"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Handling, 0.8x Handling Duration Multiplier, and -10% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑-11%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Accuracy Cone Size, and -10% "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 8,
+          "text": "↑-11%"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 8,
+          "text": " Hipfire Accuracy Cone Size at 0% Magazine.\n\nPerk strength increases in steps of 10% for every 10% of Magazine below 50% lost, doubling its base effects at 0% Magazine.\n\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#93c47d",
+          "bold": true,
+          "sizePt": 8,
+          "text": "Special Weapons receive halved benefits."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

@@ -1,18 +1,9 @@
 {
-  "hash": 591790007,
-  "text": {
-    "en": {
-      "text": "Passively increases Range by 20 but decreases Stability by #e${20-#d}.\n\nenhanced (\nvar d = 5\n#e Stability penalty is decreased by 5.\n)",
-      "updatedAt": "2026-06-06T20:12:21.174Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 591790007,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1780776783287,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,47 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Passively increases Range by 20 but decreases Stability by <enhanced/>${20-#d}.\n\nenhanced (\nvar d = 5\n<enhanced/> Stability penalty is decreased by 5.\n)",
+      "updatedAt": "2026-06-06T20:12:21.174Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Iron Reach",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "Passively grants +20 Range and -20 ↑-15 Stability",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Passively grants +20 Range and -20 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑-15"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " Stability"
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

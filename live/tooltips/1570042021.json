@@ -1,18 +1,9 @@
 {
-  "hash": 1570042021,
-  "text": {
-    "en": {
-      "text": "Weapon Kills grant a Stack of Heating Up for #e${5.5+#d} seconds. Maximum of 2 Stacks.\n\nBenefits at 1|2 Stacks of Heating Up:\n• 15|30 Stability\n• 20|40 Recoil Direction\n• 15%|25% decreased Accuracy Cone Size\n• 15%|25% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nBuff remains active while stowed.\n\nenhanced (\nvar d = 1\n#e Buff Duration is increased by 1 second.\n)",
-      "updatedAt": "2025-02-03T17:00:37.742Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 1570042021,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1738687242983,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,76 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Weapon Kills grant a Stack of Heating Up for <enhanced/>${5.5+#d} seconds. Maximum of 2 Stacks.\n\nBenefits at 1|2 Stacks of Heating Up:\n• 15|30 Stability\n• 20|40 Recoil Direction\n• 15%|25% decreased Accuracy Cone Size\n• 15%|25% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nBuff remains active while stowed.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+      "updatedAt": "2025-02-03T17:00:37.742Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Heating Up",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "On Weapon Kill:\nGrants a stack of Heating Up for 5.5 ↑6 seconds, up to a maximum of 2 stacks. \nBuff persists through stow.\n\nHeating Up x1 | +15 Stability, +30 Recoil Direction, -15% Accuracy Cone Size, -15% Accuracy Cone Growth.\nHeating Up x2 | +30 Stability, +60 Recoil Direction, -27.75% Accuracy Cone Size, and -27.75% Accuracy Cone Growth.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "On "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Weapon Kill:\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Grants a stack of Heating Up for 5.5 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑6"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds, up to a maximum of 2 stacks. \n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff persists through stow.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "\nHeating Up x1 | +15 Stability, +30 Recoil Direction, -15% Accuracy Cone Size, -15% Accuracy Cone Growth.\nHeating Up x2 | +30 Stability, +60 Recoil Direction, -27.75% Accuracy Cone Size, and -27.75% Accuracy Cone Growth."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

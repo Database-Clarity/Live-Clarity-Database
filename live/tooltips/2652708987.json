@@ -1,18 +1,9 @@
 {
-  "hash": 2652708987,
-  "text": {
-    "en": {
-      "text": "Weapon Kills decrease Charge/Draw Time by 37.5% for 6 seconds.\n\nKills while the perk is active add #e${4+#d} seconds to the duration up to a maximum of 20 seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 1\n#e Additional kills add 1 more second to the duration.\n)",
-      "updatedAt": "2025-05-26T06:26:09.435Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 2652708987,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1748244523030,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,90 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "Weapon Kills decrease Charge/Draw Time by 37.5% for 6 seconds.\n\nKills while the perk is active add <enhanced/>${4+#d} seconds to the duration up to a maximum of 20 seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Additional kills add 1 more second to the duration.\n)",
+      "updatedAt": "2025-05-26T06:26:09.435Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Successful Warm-Up",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "On Weapon Kill:\n0.65x Charge/Draw Time Multiplier for 6 ↑6.5 seconds. \nAdditional Weapon Kills extends the buff duration by +4 ↑+4.5 seconds, up to 20 seconds.\nBuff is removed on stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "On "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Weapon Kill"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "0.65x Charge/Draw Time Multiplier for 6 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑6.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds. \nAdditional Weapon Kills extends the buff duration by +4 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑+4.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds, up to 20 seconds.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff is removed on stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }

@@ -1,18 +1,9 @@
 {
-  "hash": 1195158366,
-  "text": {
-    "en": {
-      "text": "On Weapon Kill, for #e${7+#d} seconds:\nGrants 1 Stack on Bodyshot Kills and 2 Stacks on Precision Kills. Maximum of 4 Stacks.\n\nEach stack grants 5 Range, 8 Stability, and -1.25% Accuracy Cone Size.\n\nenhanced (\nvar d = 0.5\n#e Buff Duration is increased by 0.5 seconds.\n)",
-      "updatedAt": "2024-07-16T17:20:07.433Z",
-      "updatedBy": "Stardust"
-    }
-  },
   "associated": [],
+  "hash": 1195158366,
   "legacy": {
-    "uploadedBy": "Stardust",
-    "lastUpload": 1723480728683,
     "inLiveDatabase": true,
-    "uploadToLive": false,
+    "lastUpload": 1791495267470,
     "updateTracker": {
       "descriptions": {
         "en": {
@@ -20,6 +11,90 @@
           "updatedBy": "Stardust"
         }
       }
+    },
+    "uploadToLive": false,
+    "uploadedBy": "Stardust"
+  },
+  "text": {
+    "en": {
+      "text": "On Weapon Kill, for <enhanced/>${7+#d} seconds:\nGrants 1 Stack on Bodyshot Kills and 2 Stacks on Precision Kills. Maximum of 4 Stacks.\n\nEach stack grants 5 Range, 8 Stability, and -1.25% Accuracy Cone Size.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2024-07-16T17:20:07.433Z",
+      "updatedBy": "Stardust"
     }
+  },
+  "compendium": {
+    "gid": "1662574278",
+    "rowKey": "Encore",
+    "section": "Weapon Traits",
+    "snapshot": {
+      "plain": "On Weapon Kill:\n+5 Range, +8 Stability, -1.25% Accuracy Cone Size, -1.25% Accuracy Cone Growth and -1.25% Reticle Bounce per stack for 7 ↑7.5 seconds, up to a maximum of 4 stacks.\nPrecision Kills grant 2 stacks. Additional Weapon Kills refresh the buff duration.\nBuff persists through stow.",
+      "runs": [
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "On "
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "italic": true,
+          "sizePt": 9,
+          "text": "Weapon Kill"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": ":\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": "+5 Range, +8 Stability, -1.25% Accuracy Cone Size, -1.25% Accuracy Cone Growth and -1.25% Reticle Bounce per stack for 7 "
+        },
+        {
+          "textAlign": "center",
+          "color": "#ffd966",
+          "bold": true,
+          "sizePt": 9,
+          "text": "↑7.5"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " seconds, up to a maximum of 4 stacks.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#f1c232",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Precision Kills"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " grant 2 stacks. Additional Weapon Kills refresh the buff duration.\n"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "italic": true,
+          "sizePt": 9,
+          "text": "Buff persists through stow."
+        }
+      ]
+    },
+    "snapshotAt": "2026-11-28T20:23:12.671Z"
   }
 }
