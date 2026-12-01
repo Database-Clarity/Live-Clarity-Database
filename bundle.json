@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "83510b8724f82626a251f47b387054e80832515f",
-  "generatedAt": "2026-12-01T02:42:03.579Z",
+  "sourceCommit": "f3e75303c0c72f1a6c3cf4d86593eb2c84e91a77",
+  "generatedAt": "2026-12-01T02:53:50.451Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -117,6 +117,21 @@
           }
         }
       }
+    },
+    "49": {
+      "hash": 49,
+      "custom": {
+        "name": "Feature showcase",
+        "categoryId": "enhanced-weapon-trait"
+      },
+      "text": {
+        "en": {
+          "text": "var stacks = 3\nvar optional = empty\ntitle Showcase (\nThis text is the note: apps show it on hover or tap.\n)\n<bold Bold /> marks key words and <exotic Exotic /> marks Exotic names.\n<bold/>A bold line is bold from start to end.\n<pve 30% /> <pvp [15%] /> pairs a PvE value with its PvP value.\nLasts 11 <pvp [7.5] /> seconds: the bracketed value applies in PvP.\n<pve 10|20|30 /> lists one value per stack.\n30%<arrow/>33% marks a value that changes.\n{{Base perks get this line; Enhanced perks get their own.}{Enhanced perks get this line; base perks get their own.}}\nVariables and math arrive worked out: #stacks stacks, ${#stacks * 10}%, #{stacks}x.#optional\n<title Notes [Showcase] /> carry extra text for a word.\n<link Links [https://d2clarity.com] /> open a web page.\n\nexport Showcase (\n• Bullets start list lines.\n• The gap above this list is a spacer line.\n)\n<kinetic/>Kinetic <arc/>Arc <solar/>Solar <void/>Void <stasis/>Stasis <strand/>Strand <prismatic/>Prismatic\n<primary/>Primary <special/>Special <heavy/>Heavy\n<barrier/>Barrier <overload/>Overload <unstoppable/>Unstoppable\n<hunter/>Hunter <titan/>Titan <warlock/>Warlock\nElement words come with their element, to draw as its icon or tint: <kinetic Kinetic />, <arc Jolt />, <solar Scorch />, <void Volatile />, <stasis Slow />, <strand Sever />, <prismatic Transcendence />.\nenhanced (\nvar d = 5\n<enhanced/>${10+#{d}}% is an enhanced value: only Enhanced perks have this line.\n)\n// Comments and variables are for editors: no file contains them.\n/* A block comment. */",
+          "updatedAt": "2026-11-30T00:00:00.000Z",
+          "updatedBy": ""
+        }
+      },
+      "associated": []
     },
     "1399216": {
       "hash": 1399216,
@@ -558481,15 +558496,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "5c7cf36336bd003044577df5bb8cbb708c605301",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
