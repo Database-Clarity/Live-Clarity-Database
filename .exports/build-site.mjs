@@ -25020,6 +25020,183 @@ var referenceProject = {
   )
 };
 
+// packages/core/src/markup/renderWrapping.ts
+var arrowGlueLimit = 12;
+function symbolWrapEdges(parts, slices) {
+  const edges = [];
+  let edgeHasArrow = false;
+  const add = (slice, glued, split = false) => {
+    const previous = edges.at(-1);
+    if (!split && previous?.glued === glued) previous.slices.push(slice);
+    else {
+      edges.push({ glued, slices: [slice] });
+      edgeHasArrow = false;
+    }
+  };
+  const graphemes = new Intl.Segmenter(void 0, { granularity: "grapheme" });
+  const gaps = slices.map(({ index, from, to, space }) => {
+    const part = parts[index];
+    return !part.symbol && (space || from === to || /^[\u00a0\u202f\u2060]+$/u.test(part.text.slice(from, to)));
+  });
+  const neighbour = (index, step) => {
+    for (let at = index + step; slices[at]; at += step) {
+      if (!gaps[at]) return parts[slices[at].index].symbol;
+    }
+  };
+  slices.forEach((slice, index) => {
+    const { from, to } = slice;
+    const part = parts[slice.index];
+    if (part.symbol === "arrow") {
+      add(slice, true, edgeHasArrow);
+      edgeHasArrow = true;
+      return;
+    }
+    if (part.symbol || gaps[index]) {
+      add(slice, true);
+      return;
+    }
+    const previousSymbol = neighbour(index, -1);
+    const left = Boolean(previousSymbol);
+    const right = neighbour(index, 1) === "arrow";
+    const preferRight = previousSymbol === "arrow" && right;
+    if (!left && !right || part.atomic) {
+      add(slice, left || right, preferRight);
+      return;
+    }
+    const text = part.text.slice(from, to);
+    const segments = graphemes.segment(text);
+    const first = left ? segments.containing(text.match(/^[\u00a0\u202f\u2060]*/u)[0].length) : void 0;
+    const last = right ? segments.containing(text.length - text.match(/[\u00a0\u202f\u2060]*$/u)[0].length - 1) : void 0;
+    let head = left ? first ? from + first.index + first.segment.length : to : from;
+    let tail = right ? from + (last?.index ?? 0) : to;
+    for (const range of part.ranges ?? []) {
+      if (range.from < head && head < range.to) head = range.to;
+      if (range.from < tail && tail < range.to) tail = range.from;
+    }
+    if (head > tail || head === to || tail === from) add(slice, true, preferRight);
+    else {
+      if (left) add({ ...slice, to: head }, true);
+      if (head < tail) add({ ...slice, from: head, to: tail }, false);
+      if (right) add({ ...slice, from: tail }, true, head === tail);
+    }
+  });
+  return edges;
+}
+function symbolWrapRuns(parts, arrowLimit) {
+  const runs = [];
+  let word = [];
+  let spaces = [];
+  let glued = false;
+  let afterSymbol;
+  const append = (slices, slice) => {
+    const last = slices.at(-1);
+    if (last?.index === slice.index && last.to === slice.from && !last.space) last.to = slice.to;
+    else slices.push(slice);
+  };
+  const plain = (slice) => {
+    const previous = runs.at(-1);
+    if (previous && !previous.glued) append(previous.slices, slice);
+    else runs.push({ glued: false, slices: [slice] });
+  };
+  const flush = () => {
+    if (glued) runs.push({ glued: true, slices: word });
+    else word.forEach(plain);
+    word = [];
+    glued = false;
+    afterSymbol = void 0;
+  };
+  const settleSpaces = (join4) => {
+    if (!spaces.length) return;
+    if (join4) word.push(...spaces);
+    else {
+      flush();
+      for (const { index, from, to } of spaces) plain({ index, from, to });
+    }
+    spaces = [];
+  };
+  const startsWithSpace = (text) => /^[^\S\u00a0\u202f]/u.test(text);
+  const isJoiner = (text) => /^[\u00a0\u202f\u2060]+$/u.test(text);
+  const chunksByPart = parts.map(({ text, symbol: symbol2, atomic, ranges }) => {
+    if (symbol2 || !text) return [];
+    const chunks = atomic ? [text] : text.match(/[^\S\u00a0\u202f]+|(?:\S|[\u00a0\u202f])+/g) ?? [];
+    if (ranges?.length) {
+      let boundary = 0;
+      for (let i = 0; i < chunks.length - 1; i++) {
+        boundary += chunks[i].length;
+        while (ranges.some(({ from, to }) => from < boundary && boundary < to)) {
+          const next = chunks.splice(i + 1, 1)[0];
+          if (next === void 0) break;
+          chunks[i] += next;
+          boundary += next.length;
+        }
+      }
+    }
+    return chunks;
+  });
+  const arrowSide = (index, step) => {
+    let length = 0;
+    let hasText = false;
+    let hasIcon = false;
+    for (let at = index + step; parts[at]; at += step) {
+      const { symbol: symbol2 } = parts[at];
+      if (symbol2 === "arrow") break;
+      if (symbol2) {
+        if (step > 0 && hasText) break;
+        hasIcon = true;
+        if (++length > arrowLimit) break;
+        continue;
+      }
+      if (step < 0 && hasIcon) break;
+      const chunks = chunksByPart[at];
+      for (let i = step > 0 ? 0 : chunks.length - 1; chunks[i] !== void 0; i += step) {
+        const chunk = chunks[i];
+        if (startsWithSpace(chunk)) {
+          if (hasText || hasIcon || /[\r\n\u2028\u2029]/u.test(chunk)) return length;
+        } else if (!isJoiner(chunk)) hasText = true;
+        length += Array.from(chunk.replaceAll("\u2060", "")).length;
+        if (length > arrowLimit) return length;
+      }
+    }
+    return length;
+  };
+  parts.forEach(({ text = "", symbol: symbol2 }, index) => {
+    if (symbol2) {
+      settleSpaces(afterSymbol === "arrow" || symbol2 === "arrow" && word.length > 0);
+      if (!afterSymbol && symbol2 !== "arrow") flush();
+      glued ||= word.length > 0;
+      word.push({ index, from: 0, to: text.length });
+      afterSymbol = symbol2;
+      if (symbol2 === "arrow" && arrowSide(index, -1) + 1 + arrowSide(index, 1) > arrowLimit)
+        flush();
+      return;
+    }
+    if (!text) {
+      (spaces.length ? spaces : word).push({ index, from: 0, to: 0 });
+      return;
+    }
+    let from = 0;
+    for (const chunk of chunksByPart[index]) {
+      const slice = { index, from, to: from + chunk.length };
+      from = slice.to;
+      if (startsWithSpace(chunk)) {
+        spaces.push({ ...slice, space: true });
+        if (/[^\s]|[\r\n\u2028\u2029]/.test(chunk)) settleSpaces(false);
+      } else if (isJoiner(chunk)) {
+        append(spaces.length ? spaces : word, slice);
+      } else {
+        settleSpaces(afterSymbol === "arrow");
+        glued ||= Boolean(afterSymbol);
+        append(word, slice);
+        afterSymbol = void 0;
+        if (/[^\S\u00a0\u202f]$/.test(chunk)) flush();
+      }
+    }
+  });
+  settleSpaces(false);
+  flush();
+  return runs;
+}
+
 // packages/export/decoder/decode-v2.mjs
 function decodeV2(file2, options) {
   const symbolKey = validateV2(file2, options);
@@ -25224,146 +25401,6 @@ var assets_default = {
   }
 };
 
-// packages/core/src/markup/renderWrapping.ts
-function symbolWrapEdges(parts, slices) {
-  const edges = [];
-  let edgeHasArrow = false;
-  const add = (slice, glued, split = false) => {
-    const previous = edges.at(-1);
-    if (!split && previous?.glued === glued) previous.slices.push(slice);
-    else {
-      edges.push({ glued, slices: [slice] });
-      edgeHasArrow = false;
-    }
-  };
-  const graphemes = new Intl.Segmenter(void 0, { granularity: "grapheme" });
-  const gaps = slices.map(({ index, from, to, space }) => {
-    const part = parts[index];
-    return !part.symbol && (space || from === to || /^[\u00a0\u202f\u2060]+$/u.test(part.text.slice(from, to)));
-  });
-  const neighbour = (index, step) => {
-    for (let at = index + step; slices[at]; at += step) {
-      if (!gaps[at]) return parts[slices[at].index].symbol;
-    }
-  };
-  slices.forEach((slice, index) => {
-    const { from, to } = slice;
-    const part = parts[slice.index];
-    if (part.symbol === "arrow") {
-      add(slice, true, edgeHasArrow);
-      edgeHasArrow = true;
-      return;
-    }
-    if (part.symbol || gaps[index]) {
-      add(slice, true);
-      return;
-    }
-    const left = Boolean(neighbour(index, -1));
-    const right = neighbour(index, 1) === "arrow";
-    if (!left && !right || part.atomic) {
-      add(slice, left || right);
-      return;
-    }
-    const text = part.text.slice(from, to);
-    const segments = graphemes.segment(text);
-    const first = left ? segments.containing(text.match(/^[\u00a0\u202f\u2060]*/u)[0].length) : void 0;
-    const last = right ? segments.containing(text.length - text.match(/[\u00a0\u202f\u2060]*$/u)[0].length - 1) : void 0;
-    let head = left ? first ? from + first.index + first.segment.length : to : from;
-    let tail = right ? from + (last?.index ?? 0) : to;
-    for (const range of part.ranges ?? []) {
-      if (range.from < head && head < range.to) head = range.to;
-      if (range.from < tail && tail < range.to) tail = range.from;
-    }
-    if (head > tail || head === to || tail === from) add(slice, true);
-    else {
-      if (left) add({ ...slice, to: head }, true);
-      if (head < tail) add({ ...slice, from: head, to: tail }, false);
-      if (right) add({ ...slice, from: tail }, true, head === tail);
-    }
-  });
-  return edges;
-}
-function symbolWrapRuns(parts) {
-  const runs = [];
-  let word = [];
-  let spaces = [];
-  let glued = false;
-  let afterSymbol;
-  const append = (slices, slice) => {
-    const last = slices.at(-1);
-    if (last?.index === slice.index && last.to === slice.from && !last.space) last.to = slice.to;
-    else slices.push(slice);
-  };
-  const plain = (slice) => {
-    const previous = runs.at(-1);
-    if (previous && !previous.glued) append(previous.slices, slice);
-    else runs.push({ glued: false, slices: [slice] });
-  };
-  const flush = () => {
-    if (glued) runs.push({ glued: true, slices: word });
-    else word.forEach(plain);
-    word = [];
-    glued = false;
-    afterSymbol = void 0;
-  };
-  const settleSpaces = (join4) => {
-    if (!spaces.length) return;
-    if (join4) word.push(...spaces);
-    else {
-      flush();
-      for (const { index, from, to } of spaces) plain({ index, from, to });
-    }
-    spaces = [];
-  };
-  parts.forEach(({ text = "", symbol: symbol2, atomic, ranges }, index) => {
-    if (symbol2) {
-      settleSpaces(afterSymbol === "arrow" || symbol2 === "arrow" && word.length > 0);
-      if (!afterSymbol && symbol2 !== "arrow") flush();
-      glued ||= word.length > 0;
-      word.push({ index, from: 0, to: text.length });
-      afterSymbol = symbol2;
-      return;
-    }
-    if (!text) {
-      (spaces.length ? spaces : word).push({ index, from: 0, to: 0 });
-      return;
-    }
-    const chunks = atomic ? [text] : text.match(/[^\S\u00a0\u202f]+|(?:\S|[\u00a0\u202f])+/g) ?? [];
-    if (ranges?.length) {
-      let boundary = 0;
-      for (let i = 0; i < chunks.length - 1; i++) {
-        boundary += chunks[i].length;
-        while (ranges.some(({ from: from2, to }) => from2 < boundary && boundary < to)) {
-          const next = chunks.splice(i + 1, 1)[0];
-          if (next === void 0) break;
-          chunks[i] += next;
-          boundary += next.length;
-        }
-      }
-    }
-    let from = 0;
-    for (const chunk of chunks) {
-      const slice = { index, from, to: from + chunk.length };
-      from = slice.to;
-      if (/^[^\S\u00a0\u202f]/.test(chunk)) {
-        spaces.push({ ...slice, space: true });
-        if (/[^\s]|[\r\n\u2028\u2029]/.test(chunk)) settleSpaces(false);
-      } else if (/^[\u00a0\u202f\u2060]+$/u.test(chunk)) {
-        append(spaces.length ? spaces : word, slice);
-      } else {
-        settleSpaces(afterSymbol === "arrow");
-        glued ||= Boolean(afterSymbol);
-        append(word, slice);
-        afterSymbol = void 0;
-        if (/[^\S\u00a0\u202f]$/.test(chunk)) flush();
-      }
-    }
-  });
-  settleSpaces(false);
-  flush();
-  return runs;
-}
-
 // packages/export/src/site/reference/note-placement.ts
 var notePlacementSource = String.raw`
 function perkBounds(trigger) {
@@ -25473,6 +25510,7 @@ var symbols = Object.fromEntries(
 );
 var rendererSource = referenceDecoderSource() + `// Clarity format v2 reference renderer. Artwork provenance: kit/usage.json.
 export { decodeV2 as decode };
+const arrowGlueLimit = ${arrowGlueLimit};
 const wrapRuns = ${symbolWrapRuns.toString()};
 const wrapEdges = ${symbolWrapEdges.toString()};
 const artwork = ${JSON.stringify(symbols)};
@@ -25746,7 +25784,7 @@ export function renderDom(lines, options = {}) {
         return draw(from === 0 && to === (part.text || '').length
           ? part : { ...part, text: part.text.slice(from, to) });
       };
-      const runs = wrapRuns(layout);
+      const runs = wrapRuns(layout, arrowGlueLimit);
       for (const { glued, slices } of runs) {
         if (!glued) {
           row.append(...slices.map(drawSlice));
@@ -27652,7 +27690,7 @@ var partDocs = {
     lines: [[23371658, 2]]
   },
   "symbol-arrow": {
-    description: "Separates a value from the value it changes into, such as a stat before and after the perk.",
+    description: "Shows how a value changes. Read the old value on the left and the new value on the right.",
     lines: [[-1, 5]]
   },
   "symbol-enhanced-arrow": {
@@ -27882,7 +27920,7 @@ var partNames = {
   "style-pvp": "PvP",
   "line-style": "Line style",
   symbol: "Game symbols",
-  "symbol-arrow": "Value arrow",
+  "symbol-arrow": "Arrow",
   "symbol-enhanced-arrow": "Enhanced arrow",
   element: "Element tint",
   link: "Link",
@@ -28196,8 +28234,9 @@ const showcaseName = ${JSON.stringify(showcaseName2)};`
       from: [...new Set(picks.map((pick3) => pick3.name))]
     } : void 0;
   };
-  const wrapDocs = "Keep a symbol with the word immediately after it when they touch. Keep a value arrow with the text on both sides, including any spaces. If the group is wider than the line, let the words wrap while keeping the arrow beside their nearest characters.";
+  const wrapDocs = `When a game symbol touches the next word, keep them on the same line. The regular arrow (\u2192) always stays with the text on its left, even across a space. Keep the next word with it too if the whole group is ${arrowGlueLimit} characters or fewer, counting spaces and symbols. Longer groups can wrap after the arrow.`;
   const wrapExample = docExample("symbol-arrow");
+  const wrapSection = `<h3 id="line-wrap">Line wrapping</h3><p>${wrapDocs}</p>${wrapExample ? `<div data-js><div class="tip wrap-example" data-feature="part-symbol-arrow"></div><small class="part-source">From ${html(wrapExample.from.join(" and "))} in a narrow tooltip</small></div>` : ""}`;
   const sampleHashes = new Set(Object.keys(samplePerks));
   const publishedHashes = Object.keys(linesFile?.perks ?? {});
   const manifestHeaders = Object.fromEntries(
@@ -28281,7 +28320,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
         return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "symbol" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
       }).join(
         ""
-      )}<tr id="perk-references"><th scope="row">Builds on and References <small><code>buildsOn</code>, <code>references</code></small><p>Each list follows authored order. Builds on adds context. References offers further reading. Look up both in the same file, one level deep.</p></th><td>${code(JSON.stringify({ buildsOn: displayExamples[0].buildsOn, references: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Example links between published perks</small></td></tr></tbody></table>`
+      )}<tr id="perk-references"><th scope="row">Builds on and References <small><code>buildsOn</code>, <code>references</code></small><p>Each list follows authored order. Builds on adds context. References offers further reading. Look up both in the same file, one level deep.</p></th><td>${code(JSON.stringify({ buildsOn: displayExamples[0].buildsOn, references: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Example links between published perks</small></td></tr></tbody></table>${wrapSection}`
     ],
     [
       "text",
@@ -28322,7 +28361,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
           ...rest.map(html)
         ]),
         "renderer-api"
-      )}<p><a href="${rendererUrl}" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><h3 id="line-wrap">Line wrapping</h3><p>${wrapDocs}</p>${wrapExample ? `<div data-js><div class="tip wrap-example" data-feature="part-symbol-arrow"></div><small class="part-source">From ${html(wrapExample.from.join(" and "))} at a narrow width</small></div>` : ""}<details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", rendererUrl)}</details>`
+      )}<p><a href="${rendererUrl}" download>Download renderer</a>, <a href="clarity-tooltip.css" download>optional stylesheet</a>, <a href="decode-v2.mjs" download>standalone decoder</a>, and <a href="LICENSE">MIT licence for the code</a>. Read the kit's source and licence notes.</p><details><summary>Renderer source</summary>${copyCode(rendererView, "renderer-code", "Copy full renderer", rendererUrl)}</details>`
     ],
     [
       "agents",
@@ -28364,7 +28403,11 @@ document.querySelector('#tooltip').replaceChildren(content);`;
           "Use buildsOn for context and references for further reading. Resolve targets one level deep in the same file, in authored order."
         ]
       ]
-    ) + "\n\nGame symbols: " + iconSymbols.map((id) => "`" + id + "`").join(", ") + ".",
+    ) + "\n\nGame symbols: " + iconSymbols.map((id) => "`" + id + "`").join(", ") + `.
+
+### Line wrapping
+
+${wrapDocs}${wrapExample ? "\n\n[See the narrow example](./#line-wrap)." : ""}`,
     text: markdownTable(["Style", "Shape", "Symbols and bold", "Notes and links"], textStyles) + "\n\n[Complete English text file](v2/text/en.json) \xB7 [Symbol rules](./#text)",
     display: "The [live display examples](./#display) cover four desktop and touch cases. See the [host behavior module](display-examples.js).",
     renderer: markdownTable(
@@ -28372,11 +28415,7 @@ document.querySelector('#tooltip').replaceChildren(content);`;
       rendererApi.map(([fn, ...rest]) => ["`" + fn + "`", ...rest])
     ) + `
 
-[Renderer source](${rendererUrl}) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)
-
-### Line wrapping
-
-${wrapDocs}${wrapExample ? "\n\n[See the narrow example](./#line-wrap)." : ""}`,
+[Renderer source](${rendererUrl}) \xB7 [Stylesheet](clarity-tooltip.css) \xB7 [Decoder](decode-v2.mjs) \xB7 [MIT licence](LICENSE)`,
     kit: "[Partner kit ZIP](partner-kit.zip) \xB7 [Contents](kit/contents.json) \xB7 [Asset sources and licence notes](kit/usage.json)"
   };
   const markdown2 = "# " + title + "\n\n" + sectionBodies.map(
