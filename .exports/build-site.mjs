@@ -24367,8 +24367,8 @@ var exportLanguages = [
 ];
 var itemKeys = [
   "name",
-  "itemHash",
-  "itemName",
+  "parentHash",
+  "parentItem",
   "category",
   "edited",
   "editedBy",
@@ -24973,7 +24973,6 @@ var styleFormats = {
 var defaultData = () => ({
   categories: [],
   sandboxPerks: [],
-  frameAliases: true,
   languages: ["en"],
   languageFiles: "combined",
   keys: ["name", "edited"],
@@ -25010,7 +25009,6 @@ var referenceProject = {
       {
         categories: [],
         sandboxPerks: [],
-        frameAliases: true,
         languages: [...exportLanguages],
         languageFiles: "perLanguage",
         keys: [...itemKeys],
@@ -25035,7 +25033,13 @@ function decodeV2(file2, options) {
   ) : file2.descriptions;
   const decoded = {};
   for (const [hash2, perk] of Object.entries(file2.perks)) {
-    const { description, ...keys } = perk;
+    const { description, ...stored } = perk;
+    const keys = options?.preserveParentKeys || !Object.hasOwn(stored, "itemHash") && !Object.hasOwn(stored, "itemName") ? stored : Object.fromEntries(
+      Object.entries(stored).map(([key, value2]) => [
+        key === "itemHash" ? "parentHash" : key === "itemName" ? "parentItem" : key,
+        value2
+      ])
+    );
     decoded[hash2] = { hash: Number(hash2), ...keys, descriptions: descriptionsByIndex[description] };
   }
   return decoded;
@@ -25059,12 +25063,29 @@ function validateV2(file2, { source = "current" } = {}) {
   if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
     throw new Error("Not a format v2 file");
   let symbolKey = source === "published-legacy" ? "icon" : source === "current" ? "symbol" : void 0;
+  let parentVocabulary = source === "current" ? "current" : void 0;
+  const parentFields = [
+    ["parentHash", "number"],
+    ["parentItem", "string"],
+    ["itemHash", "number"],
+    ["itemName", "string"]
+  ];
   let contextPerk;
   for (const [hash2, perk] of Object.entries(file2.perks)) {
     if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
       throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
     if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
       throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    for (const [key, type] of parentFields) {
+      if (!Object.hasOwn(perk, key)) continue;
+      const vocabulary = key.startsWith("parent") ? "current" : "historical";
+      if (parentVocabulary !== void 0 && parentVocabulary !== vocabulary)
+        throw new Error(`Perk ${hash2} has parent keys from a different format v2 contract`);
+      parentVocabulary = vocabulary;
+      const value2 = perk[key];
+      if (typeof value2 !== type || type === "number" && !Number.isSafeInteger(value2))
+        throw new Error(`Perk ${hash2} has an invalid ${key}`);
+    }
     const targets = /* @__PURE__ */ new Set();
     for (const key of ["buildsOn", "references"]) {
       if (!Object.hasOwn(perk, key)) continue;
@@ -26186,8 +26207,8 @@ var keyExamples = {
   perks: { "1001": { name: "Example perk", description: 0 } },
   description: 0,
   name: "Example perk",
-  itemHash: 1001,
-  itemName: "Example item",
+  parentHash: 1001,
+  parentItem: "Example item",
   category: "weapon-trait",
   edited: { en: { at: "2026-11-18T00:00:00.000Z", by: "Clarity" } },
   buildsOn: [1002],
@@ -26292,8 +26313,8 @@ function formatSchema() {
         properties: {
           description: { type: "integer", minimum: 0 },
           name: string4,
-          itemHash: { type: "integer" },
-          itemName: string4,
+          parentHash: { type: "integer" },
+          parentItem: string4,
           category: string4,
           edited: languageMap({
             type: "object",
@@ -27704,30 +27725,90 @@ function fileSample(file2, decoded) {
   };
 }
 var fileKeys = [
-  ["format", "Number", "Required", "File format version (2)."],
-  ["shape", "String", "Required", "Lines or text."],
-  ["languages", "Array of ids", "Required", "Languages included in this file."],
-  ["descriptions", "Array of objects", "Required", "Each distinct description appears once."],
-  ["perks", "Object", "Required", "Perks keyed by hash."],
-  ["description", "Number", "Required", "Zero-based index into descriptions."],
-  ["name", "String", "Optional", "Perk name."],
-  ["itemHash", "Number", "Optional", "Item hash."],
-  ["itemName", "String", "Optional", "Item name."],
-  ["category", "String", "Optional", "Perk category."],
-  ["edited", "Object", "Optional", "Per-language edit metadata."],
-  ["edited.<lang>.at", "ISO timestamp", "Optional", "Time of the last edit. Omitted when unknown."],
-  ["edited.<lang>.by", "String", "Optional", "Editor name. Omitted when unknown."],
+  [
+    "format",
+    "Number",
+    "Required",
+    "The export format version. Reference files in this format carry the number 2."
+  ],
+  [
+    "shape",
+    "String",
+    "Required",
+    "How tooltip text is stored. The Reference file with shape \u201Clines\u201D stores separate lines and styled parts. The file with shape \u201Ctext\u201D stores one string per language."
+  ],
+  [
+    "languages",
+    "Array of ids",
+    "Required",
+    'The language codes this file can contain. The English Reference file lists ["en"].'
+  ],
+  [
+    "descriptions",
+    "Array of objects",
+    "Required",
+    "A list of tooltip descriptions. Each entry holds text by language. Perks with the same description share an entry. Weft Cutter\u2019s English lines are under en in its description entry."
+  ],
+  [
+    "perks",
+    "Object",
+    "Required",
+    'A lookup from perk hash to perk data. Look up perks["4620383"] to read Weft Cutter\u2019s fields.'
+  ],
+  [
+    "description",
+    "Number",
+    "Required",
+    "The position of this perk\u2019s text in the descriptions list, counting from zero. A value of 1 in Weft Cutter\u2019s perk entry points to descriptions[1]."
+  ],
+  ["name", "String", "Optional", "The perk\u2019s English display name, such as \u201CWeft Cutter\u201D."],
+  [
+    "parentHash",
+    "Number",
+    "Optional",
+    "The numeric game hash of the item that carries the perk. Weft Cutter\u2019s item hash is 1441805468 for The Navigator."
+  ],
+  [
+    "parentItem",
+    "String",
+    "Optional",
+    "The display name of the item that carries the perk. Weft Cutter\u2019s item name is \u201CThe Navigator\u201D."
+  ],
+  [
+    "category",
+    "String",
+    "Optional",
+    "Clarity\u2019s category ID for the perk. Weft Cutter uses \u201Cexotic-weapon-trait\u201D."
+  ],
+  [
+    "edited",
+    "Object",
+    "Optional",
+    "Last-edit details grouped by the language that was edited. Weft Cutter\u2019s English edit is under edited.en."
+  ],
+  [
+    "edited.<lang>.at",
+    "ISO timestamp",
+    "Optional",
+    "When the tooltip text in that language was last edited. Weft Cutter\u2019s English edit is recorded as 2026-01-18T20:26:33.529Z."
+  ],
+  [
+    "edited.<lang>.by",
+    "String",
+    "Optional",
+    "Who last edited the tooltip text in that language. Weft Cutter\u2019s English entry names \u201CHawkmoona\u201D."
+  ],
   [
     "buildsOn",
     "Array of hashes",
     "Optional",
-    "Context in authored order. Show these perks under \u201CBuilds on:\u201D."
+    "Perk hashes for context that helps explain this tooltip, in the order the author chose. In the Reference example, Envious Arsenal builds on Reconstruction (1523832109) and Reversal of Fortune (136456835). Each hash points to a perk in the same file."
   ],
   [
     "references",
     "Array of hashes",
     "Optional",
-    "Further reading in authored order. Show these perks under \u201CReferences:\u201D."
+    "Perk hashes for related reading, in the order the author chose. In the Reference example, Envious Arsenal refers to Restoration Ritual (398661035). Each hash points to a perk in the same file."
   ]
 ];
 var rendererApi = [
@@ -28495,8 +28576,8 @@ async function buildSite(options) {
   );
   const buildId = sha256(snapshotNames.map((name) => snapshotShas[name]).join("\n")).slice(0, 16);
   const engine = await import(pathToFileURL3(join3(engineDir, "engine.mjs")).href);
-  if (!engine.supportedFormatVersions?.includes(configurableFormatVersion)) {
-    console.log("The site waits for a publish pin with a format v2 engine");
+  if (!engine.supportedFormatVersions?.includes(configurableFormatVersion) || !engine.itemKeys?.includes("parentHash")) {
+    console.log("The site waits for a publish pin with the current format v2 vocabulary");
     finish({ deploy: false, reason: "format-pin" });
     return;
   }
@@ -28868,7 +28949,14 @@ async function buildSite(options) {
       const old = previous?.files[output2.path];
       let baseline;
       if (entry.kind === "retained") {
-        baseline = old?.baseline ?? old?.markers ?? output2.markers;
+        baseline = old?.baseline ?? old?.markers;
+        if (old && !baseline) {
+          const retained = JSON.parse(
+            new TextDecoder("utf-8", { fatal: true }).decode(await carried(output2.path))
+          );
+          baseline = markerSet(retained, engine.outputTokens(entry.file));
+        }
+        baseline ??= output2.markers;
         if (old && baseline.includes("$.perks.*.category:string") && !baseline.some(isCategoryValueMarker) && output2.markers.some(isCategoryValueMarker)) {
           const retained = JSON.parse(
             new TextDecoder("utf-8", { fatal: true }).decode(await carried(output2.path))

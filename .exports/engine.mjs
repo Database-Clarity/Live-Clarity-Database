@@ -26639,8 +26639,8 @@ var exportLanguages = [
 ];
 var itemKeys = [
   "name",
-  "itemHash",
-  "itemName",
+  "parentHash",
+  "parentItem",
   "category",
   "edited",
   "editedBy",
@@ -26713,7 +26713,13 @@ function decodeV2(file2, options) {
   ) : file2.descriptions;
   const decoded = {};
   for (const [hash2, perk] of Object.entries(file2.perks)) {
-    const { description, ...keys } = perk;
+    const { description, ...stored } = perk;
+    const keys = options?.preserveParentKeys || !Object.hasOwn(stored, "itemHash") && !Object.hasOwn(stored, "itemName") ? stored : Object.fromEntries(
+      Object.entries(stored).map(([key, value2]) => [
+        key === "itemHash" ? "parentHash" : key === "itemName" ? "parentItem" : key,
+        value2
+      ])
+    );
     decoded[hash2] = { hash: Number(hash2), ...keys, descriptions: descriptionsByIndex[description] };
   }
   return decoded;
@@ -26737,12 +26743,29 @@ function validateV2(file2, { source = "current" } = {}) {
   if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
     throw new Error("Not a format v2 file");
   let symbolKey = source === "published-legacy" ? "icon" : source === "current" ? "symbol" : void 0;
+  let parentVocabulary = source === "current" ? "current" : void 0;
+  const parentFields = [
+    ["parentHash", "number"],
+    ["parentItem", "string"],
+    ["itemHash", "number"],
+    ["itemName", "string"]
+  ];
   let contextPerk;
   for (const [hash2, perk] of Object.entries(file2.perks)) {
     if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
       throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
     if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
       throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    for (const [key, type] of parentFields) {
+      if (!Object.hasOwn(perk, key)) continue;
+      const vocabulary = key.startsWith("parent") ? "current" : "historical";
+      if (parentVocabulary !== void 0 && parentVocabulary !== vocabulary)
+        throw new Error(`Perk ${hash2} has parent keys from a different format v2 contract`);
+      parentVocabulary = vocabulary;
+      const value2 = perk[key];
+      if (typeof value2 !== type || type === "number" && !Number.isSafeInteger(value2))
+        throw new Error(`Perk ${hash2} has an invalid ${key}`);
+    }
     const targets = /* @__PURE__ */ new Set();
     for (const key of ["buildsOn", "references"]) {
       if (!Object.hasOwn(perk, key)) continue;
@@ -27145,7 +27168,6 @@ function compileStyle(input2, file2, options) {
     if ((perk.editor.en?.main.trim() ?? "") === "") continue;
     if (!includeIdentical && identical.has(hash2)) continue;
     const alias = isAliasStub(raw) ? raw : void 0;
-    if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
     const item = options.catalog.items[owner];
     const category = item && currentCategoryKey(item.categoryId);
@@ -27174,8 +27196,10 @@ function compileStyle(input2, file2, options) {
     const perk = lookup[hash2];
     const item = {};
     if (keys.has("name") && perk.name) item.name = perk.name;
-    if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
-    if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
+    if ((keys.has("parentHash") || keys.has("itemHash")) && perk.itemHash !== void 0)
+      item.parentHash = perk.itemHash;
+    if ((keys.has("parentItem") || keys.has("itemName")) && perk.itemName)
+      item.parentItem = perk.itemName;
     if (keys.has("category")) item.category = categoryOf.get(hash2);
     picked.set(hash2, item);
   }
@@ -27376,7 +27400,6 @@ var styleFormats = {
 var defaultData = () => ({
   categories: [],
   sandboxPerks: [],
-  frameAliases: true,
   languages: ["en"],
   languageFiles: "combined",
   keys: ["name", "edited"],

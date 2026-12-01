@@ -24368,8 +24368,8 @@ var exportLanguages = [
 ];
 var itemKeys = [
   "name",
-  "itemHash",
-  "itemName",
+  "parentHash",
+  "parentItem",
   "category",
   "edited",
   "editedBy",
@@ -24494,7 +24494,6 @@ var dataSchema = external_exports.strictObject({
   categories: uniqueList(categoryId, configLimits.categories),
   /** Item categories whose sandbox perks are included. */
   sandboxPerks: uniqueList(categoryId, configLimits.categories),
-  frameAliases: external_exports.boolean(),
   languages: uniqueList(external_exports.enum(exportLanguages), exportLanguages.length).refine(
     (list) => list.length > 0,
     "Choose at least one language"
@@ -24655,6 +24654,16 @@ var configSchema = external_exports.strictObject({
       });
 });
 var migrations = {};
+function upgradeData(file2) {
+  if (!file2 || typeof file2 !== "object" || !("data" in file2) || !file2.data) return;
+  if (typeof file2.data !== "object" || Array.isArray(file2.data)) return;
+  const data = file2.data;
+  if (typeof data.frameAliases === "boolean") delete data.frameAliases;
+  if (Array.isArray(data.keys))
+    data.keys = data.keys.map(
+      (key) => key === "itemHash" ? "parentHash" : key === "itemName" ? "parentItem" : key
+    );
+}
 function upgradeFormat(config2) {
   const upgrade = (value2) => {
     if (!value2 || typeof value2 !== "object" || !("formatVersion" in value2)) return void 0;
@@ -24697,6 +24706,9 @@ function migrateConfig(stored, table2 = migrations, target = configSchemaVersion
     version2 += 1;
   }
   if (target !== configSchemaVersion) return config2;
+  if (Array.isArray(config2.files)) config2.files.forEach(upgradeData);
+  if (Array.isArray(config2.retained))
+    for (const entry of config2.retained) upgradeData(entry?.snapshot);
   upgradeFormat(config2);
   return configSchema.parse(config2);
 }
