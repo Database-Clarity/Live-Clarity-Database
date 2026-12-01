@@ -25993,7 +25993,11 @@ init_baseEnhanced();
 
 // packages/core/src/markup/showcase.ts
 var showcaseId = "-1";
+var showcaseTooltipHash = 49;
 var showcaseName = "Feature showcase";
+var showcaseCategory = "enhanced-weapon-trait";
+var showcasePublicationCapability = "editableShowcaseV1";
+var showcaseMaintainerMessage = "Only maintainers can edit or publish the Feature showcase.";
 var showcaseText = `var e = \u{1F845}
 var stacks = 3
 var optional = empty
@@ -26823,6 +26827,33 @@ function rewriteTooltipGlobals(document, renames) {
   return changed ? { ...document, text } : document;
 }
 
+// packages/core/src/showcasePublication.ts
+init_prepare();
+init_aliases();
+function importsShowcase(text, aliases = {}) {
+  return text.includes("import ") && markupImports(text.replace(/\r/g, "")).some((line) => {
+    const target = / from (\d+) *$/.exec(line)?.[1];
+    return target !== void 0 && (Number(target) === showcaseTooltipHash || resolveAlias(Number(target), aliases) === showcaseTooltipHash);
+  });
+}
+function pinSupportsShowcase(pin) {
+  const capabilities = pin?.capabilities;
+  return Array.isArray(capabilities) && capabilities.includes(showcasePublicationCapability);
+}
+function projectShowcase(tooltip) {
+  const text = tooltip.text.en?.text;
+  if (tooltip.hash !== showcaseTooltipHash || tooltip.custom?.name !== showcaseName || tooltip.custom?.categoryId !== showcaseCategory || !text?.trim() || Object.keys(tooltip.text).length !== 1 || tooltip.associated.length || tooltip.archive || tooltip.compendium || tooltip.bungieSnapshot || tooltip.legacy)
+    throw new Error("The Feature showcase requires its reserved identity and standalone English text.");
+  if (markupImports(text).length || text.includes("#{="))
+    throw new Error("Use local declarations in the Feature showcase.");
+  for (const type of ["Weapon Trait", showcaseGlobals.type]) {
+    const { diagnostics, lines: lines2 } = parseMarkup(text, { ...showcaseGlobals, type });
+    if (diagnostics.length || !lines2.length)
+      throw new Error("The Feature showcase must render in both base and enhanced previews.");
+  }
+  return { name: showcaseName, text };
+}
+
 // packages/core/src/globals/inPlace.ts
 var MissingGlobalTranslation = class extends Error {
   constructor(kind2, globalName, language, reason) {
@@ -26915,6 +26946,7 @@ function globalsInPlaceSaveIssue(source2, titleNames) {
   if (!source2.includes("import ") && (!titleNames?.size || !source2.includes("export ")))
     return void 0;
   const text = removeMarkupComments(source2.replace(/\r/g, ""));
+  if (importsShowcase(source2)) return "The Feature showcase cannot be imported.";
   if (/^import [A-z0-9 ]+? from 0*[123] *$/m.test(text) || /^import (main|secondary) from global *$/m.test(text))
     return "Use a shared export by name or reference the shared variable or note directly.";
   if (titleNames?.size && Object.values(extractBlocks(text, "export")).some(
@@ -27122,9 +27154,9 @@ function withImportedGlobalsFallback(options, source2, exportOptions) {
   const inspect = (hash2) => {
     const cached2 = cache.get(hash2);
     if (cached2) return cached2;
-    const input2 = source2(hash2);
+    const input2 = hash2 === showcaseTooltipHash ? void 0 : source2(hash2);
     const causes = /* @__PURE__ */ new Map();
-    const row = input2 && exportLegacy(
+    const row = input2 && input2.document.hash !== showcaseTooltipHash && exportLegacy(
       [input2.document],
       0,
       void 0,
@@ -27411,7 +27443,7 @@ function publishableHashInput(tooltip, aliases = {}) {
     text: Object.fromEntries(
       Object.entries(parsed.text).map(([language, value2]) => [
         language,
-        markupFingerprintText(fallback.includes(language) && english ? english.text : value2.text)
+        parsed.hash === showcaseTooltipHash ? value2.text : markupFingerprintText(fallback.includes(language) && english ? english.text : value2.text)
       ])
     ),
     associated: projectAssociations(parsed.associated),
@@ -28753,7 +28785,7 @@ init_categoryKeys();
 init_languages();
 init_map();
 function isTranslatable(tooltip, aliases = {}) {
-  return resolveAlias(tooltip.hash, aliases) === tooltip.hash && !!tooltip.text.en?.text.trim() && !tooltip.archive;
+  return tooltip.hash !== showcaseTooltipHash && resolveAlias(tooltip.hash, aliases) === tooltip.hash && !!tooltip.text.en?.text.trim() && !tooltip.archive;
 }
 function translationStateOf(tooltip, language) {
   const english = tooltip.text.en;
@@ -32091,6 +32123,9 @@ function readFormatV2Lines(text, globals, hash2, language) {
   if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
   return lines2;
 }
+function showcaseSource(input2) {
+  return input2.showcase ?? { name: showcaseName, text: showcaseText };
+}
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
   const groupInlinePvp = format.pvpBrackets !== void 0;
@@ -32212,12 +32247,13 @@ ${language}`;
     return transformed.get(key);
   };
   let showcase;
+  const sample = showcaseSource(input2);
   if (data.includeShowcase) {
     const { lines: lines2, diagnostics } = parseMarkup(
-      format.elementTags ? showcaseText : lowerConsumerMarkup(showcaseText),
+      format.elementTags ? sample.text : lowerConsumerMarkup(sample.text),
       { ...showcaseGlobals, groupInlinePvp }
     );
-    if (diagnostics.length) throw new Error("Invalid built-in showcase markup");
+    if (diagnostics.length || !lines2.length) throw new Error("Invalid feature showcase markup");
     showcase = transform2(lines2, format, shape, notes);
   }
   const expand = (outputLanguages) => {
@@ -32249,7 +32285,7 @@ ${language}`;
     if (showcase !== void 0)
       expanded[showcaseId] = {
         hash: Number(showcaseId),
-        ...keys.has("name") ? { name: showcaseName } : {},
+        ...keys.has("name") ? { name: sample.name } : {},
         descriptions: Object.fromEntries(outputLanguages.map((language) => [language, showcase]))
       };
     return expanded;
@@ -33669,10 +33705,11 @@ function bundleInPlaceReview(pub, tree, fence, current2 = new GlobalsPublisher(p
     for (const { body: body2 } of Object.values(entry.definitions)) collect(body2);
   const reviewImports = {};
   for (const hash2 of targets) {
-    if (globalsInPlaceLibraryText(hash2) !== void 0) continue;
+    if (hash2 === showcaseTooltipHash || globalsInPlaceLibraryText(hash2) !== void 0) continue;
     const row = input2.perks[hash2];
     if (!row) continue;
     const canonical = "aliasOf" in row ? row.aliasOf : hash2;
+    if (canonical === showcaseTooltipHash) continue;
     try {
       const document = pub.read(tree, `live/tooltips/${canonical}.json`);
       if (document?.hash === canonical && tooltipSchema.safeParse(document).success)
@@ -33854,7 +33891,9 @@ function requireAccess(config2, user, roles) {
 function sameTranslation(before, after) {
   return before === after || before !== void 0 && after !== void 0 && before.text === after.text && before.updatedAt === after.updatedAt && before.updatedBy === after.updatedBy && before.sourceUpdatedAt === after.sourceUpdatedAt;
 }
-function checkEdit(access, base, next, inherited) {
+function checkEdit(access, base, next, inherited, aliases) {
+  if (next.hash === showcaseTooltipHash && access.role !== "maintainer")
+    throw new HttpError(403, showcaseMaintainerMessage);
   if (isTextlessDescription(next) && (base === null || hasTooltipText(base))) {
     if (!["maintainer", "editor"].includes(access.role))
       throw new HttpError(403, "Only editors and maintainers can create link-only tooltips");
@@ -33894,6 +33933,8 @@ function checkEdit(access, base, next, inherited) {
     }
   }
   for (const [language, entry] of Object.entries(next.text)) {
+    if (importsShowcase(entry.text, aliases))
+      throw new HttpError(422, "The Feature showcase cannot be imported.");
     const issue2 = gluedNumberIssues(entry.text)[0];
     if (issue2)
       throw new HttpError(422, "Tooltip " + next.hash + " (" + language + "): " + issue2.message);
@@ -34201,7 +34242,7 @@ var GlobalsPublisher = class _GlobalsPublisher {
           const document = tooltipSchema.parse(this.read(tree, path));
           if (path !== `${prefix}/${document.hash}.json`)
             throw new Error("Global consumer identity mismatch");
-          return [[document.hash, document]];
+          return document.hash === showcaseTooltipHash ? [] : [[document.hash, document]];
         } catch (cause) {
           if (!skipUnreadable) throw new Error(`Cannot read tooltip source ${path}.`, { cause });
           return [];
@@ -34229,6 +34270,7 @@ var GlobalsPublisher = class _GlobalsPublisher {
       const id = /^schedule\/batches\/([^/]+)\/tooltips\/\d+\.json$/.exec(path)?.[1];
       if (!id) continue;
       const member = batchMemberSchema.parse(this.read(tree, path));
+      if (member.hash === showcaseTooltipHash) continue;
       let batch = batches.get(id);
       if (!batch) {
         const stored = batchSchema.safeParse(this.read(tree, schedulePaths.batch(id)));
@@ -34706,6 +34748,18 @@ function refuseReservedNames(tooltip) {
   }
 }
 function refuseUnlowerable(tooltip, pin, action, head) {
+  if (tooltip.hash === showcaseTooltipHash) {
+    if (!pinSupportsShowcase(pin?.value))
+      throw new HttpError(409, "Update the installed publisher before changing the Feature showcase.");
+    refuseReservedMarkers(tooltip);
+    refuseReservedNames(tooltip);
+    try {
+      projectShowcase(tooltip);
+    } catch (error62) {
+      throw new HttpError(422, error62 instanceof Error ? error62.message : String(error62));
+    }
+    return;
+  }
   const issue2 = validateNumberTooltip(tooltip, head)[0];
   if (issue2) throw new HttpError(422, `Tooltip ${tooltip.hash} (${issue2.lang}): ${issue2.message}`);
   if (exporter.publisherEnabled() && hasExoticText(tooltip)) {
@@ -35795,7 +35849,7 @@ var updateSchema = external_exports.object({
 init_zod();
 var updateSchema2 = external_exports.object({
   revision: external_exports.string().regex(/^[0-9a-f]{40}$/).nullable(),
-  hash: hashSchema.refine((hash2) => hash2 < 1 || hash2 > 3, "Global definitions cannot be moved"),
+  hash: hashSchema.refine((hash2) => hash2 < 1 || hash2 > 3, "Global definitions cannot be moved").refine((hash2) => hash2 !== showcaseTooltipHash, "The Feature showcase cannot be moved"),
   inactive: external_exports.boolean(),
   note: external_exports.string().trim().max(1e3).optional()
 }).strict();
@@ -35945,7 +35999,7 @@ async function planSaveChanges(input2, access, current2, saveAliases, exporterPi
           `Tooltip ${change.hash} is an alias; edit canonical tooltip ${canonical}`
         );
       }
-      checkEdit(access, change.base, change.next);
+      checkEdit(access, change.base, change.next, void 0, saveAliases);
       const file2 = current2[index];
       const head = file2 ? tooltipSchema.parse(file2.value) : null;
       if (head && head.hash !== change.hash)
@@ -35984,7 +36038,7 @@ async function planSaveChanges(input2, access, current2, saveAliases, exporterPi
         });
         continue;
       }
-      if (rebased) checkEdit(access, head, merged);
+      if (rebased) checkEdit(access, head, merged, void 0, saveAliases);
       if (checkEnglishRevision(access, head, merged, input2.noTranslationImpact === true, now) === "kept")
         kept.push(merged.hash);
       const english = merged.text.en;
@@ -36243,7 +36297,7 @@ async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], sco
     moves
   );
   const visited = /* @__PURE__ */ new Set();
-  let pending = [...roots, 2, 3];
+  let pending = roots.every((hash2) => hash2 === showcaseTooltipHash) ? [...roots] : [...roots, 2, 3];
   while (pending.length) {
     if (scope) aliases = scope.extend(pending);
     const first = !visited.size;
@@ -36260,6 +36314,11 @@ async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], sco
     for (const hash2 of hashes) {
       const tooltip = known.get(hash2);
       if (!tooltip) continue;
+      if (hash2 === showcaseTooltipHash) {
+        if (!first || !roots.includes(hash2))
+          throw new HttpError(422, "The Feature showcase cannot be imported.");
+        continue;
+      }
       const cleared = states2.get(hash2);
       if (first && removals && cleared?.state === "removal") {
         removals.set(hash2, cleared.reviewed);
@@ -36278,7 +36337,11 @@ async function refuseBaseEnhanced(github, head, roots, aliases, loaded = [], sco
           throw new HttpError(422, baseEnhancedPublishMessage);
         for (const line of markupImports(text)) {
           const from = line.match(/ from (\d+|global) *$/)?.[1];
-          if (from) pending.push(from === "global" ? 1 : Number(from));
+          if (!from) continue;
+          const target = from === "global" ? 1 : Number(from);
+          if (resolveAlias(target, aliases) === showcaseTooltipHash)
+            throw new HttpError(422, "The Feature showcase cannot be imported.");
+          pending.push(target);
         }
       }
     }
@@ -37888,6 +37951,11 @@ var Publisher = class _Publisher {
       const permissions2 = permissionsSchema.parse(this.read(tree, "config/permissions.json"));
       if (!["maintainer", "editor"].includes(permissions2.users[String(payload.requester.id)]?.role))
         throw new Error("Requester revoked");
+      this.requireShowcasePublication(
+        tree,
+        payload.hashes,
+        permissions2.users[String(payload.requester.id)]?.role
+      );
       requesterCredits(payload.requester);
       return payload;
     }
@@ -37907,7 +37975,9 @@ var Publisher = class _Publisher {
     const permissions = permissionsSchema.parse(this.read(tree, "config/permissions.json"));
     const access = permissions.users[String(p.requester.id)];
     if (isTranslationPublishPayload(p)) {
-      if (!translationRuntimeInstalled(this, tree) || access?.role !== "translator" || p.rows.some(({ lang }) => !access.languages?.includes(lang)))
+      if (!translationRuntimeInstalled(this, tree) || access?.role !== "translator" || p.rows.some(
+        (row) => !access.languages?.includes(row.lang) || row.kind === "tooltip" && row.hash === showcaseTooltipHash
+      ))
         throw new Error("Translation publication is unavailable or the requester was revoked");
       const aliases = liveTranslationAliases(liveGlobalsInput(this, live));
       const refused = p.rows.flatMap(
@@ -37925,8 +37995,22 @@ var Publisher = class _Publisher {
       await parseScopedPublishRequestPayload(p, aliases);
     } else if (!["maintainer", "editor"].includes(access?.role))
       throw new Error("Requester revoked");
+    if (!isTranslationPublishPayload(p))
+      this.requireShowcasePublication(tree, p.hashes, access?.role);
     requesterCredits(p.requester);
     return p;
+  }
+  requireShowcasePublication(tree, hashes, role) {
+    if (!hashes.includes(showcaseTooltipHash)) return;
+    if (role !== "maintainer") throw new Error(showcaseMaintainerMessage);
+    if (!pinSupportsShowcase(this.read(tree, ".publisher/PIN")))
+      throw new Error("Update the installed publisher before publishing the Feature showcase.");
+  }
+  refuseShowcaseAlias(hashes, aliases) {
+    if (hashes.some(
+      (hash2) => hash2 === showcaseTooltipHash ? resolveAlias(hash2, aliases) !== hash2 : resolveAlias(hash2, aliases) === showcaseTooltipHash
+    ))
+      throw new Error("The Feature showcase cannot participate in aliases.");
   }
   stagedRows(tree, payload) {
     const { staged, opId, requester: requester3, ...metadata } = payload;
@@ -38380,6 +38464,9 @@ var Publisher = class _Publisher {
     const live = this.read(tree, "liveDescriptions.json");
     if (!live?.perks || !live.databaseSettings) throw new Error("Invalid live file");
     const entries = structuredClone(r.exported);
+    const sample = r.entries.find(({ hash: hash2 }) => hash2 === showcaseTooltipHash);
+    const ordinaryEntries = sample ? r.entries.filter(({ hash: hash2 }) => hash2 !== showcaseTooltipHash) : r.entries;
+    const showcase = sample && projectShowcase(tooltipSchema.parse(JSON.parse(this.git.blob(sample.tooltipBlob))));
     if (!r.translations)
       stampUploads(entries, new Set(r.changed), live.perks, r.now, r.requester.login);
     let perks;
@@ -38392,12 +38479,12 @@ var Publisher = class _Publisher {
       const projectsDormant = pinProjectsDormantAssociations(
         this.read(sourceTree, ".publisher/PIN")
       );
-      const referenceDocuments = projectsDormant ? r.entries.map(
+      const referenceDocuments = projectsDormant ? ordinaryEntries.map(
         ({ tooltipBlob }) => tooltipSchema.parse(JSON.parse(this.git.blob(tooltipBlob)))
       ) : void 0;
       const moves = this.movesWithCleared(
         sourceTree,
-        r.entries.filter(
+        ordinaryEntries.filter(
           ({ hash: hash2 }) => (!Object.hasOwn(r.exported, hash2) || r.inPlace?.refills.includes(hash2)) && !isMovedInactive(hash2, stored)
         ).map(({ tooltipBlob }) => tooltipSchema.parse(JSON.parse(this.git.blob(tooltipBlob))))
       );
@@ -38407,11 +38494,11 @@ var Publisher = class _Publisher {
         base[hash2] = entries[hash2];
         delete entries[hash2];
       }
-      perks = r.translations ? { ...live.perks, ...entries } : r.inPlace && !r.entries.length ? base : this.mergePublicationPerks(
+      perks = r.translations ? { ...live.perks, ...entries } : r.inPlace && !ordinaryEntries.length ? base : this.mergePublicationPerks(
         sourceTree,
         base,
         entries,
-        r.entries.map((e) => e.hash),
+        ordinaryEntries.map(({ hash: hash2 }) => hash2),
         moves,
         live.perks,
         referenceDocuments
@@ -38431,9 +38518,10 @@ var Publisher = class _Publisher {
     } catch (error62) {
       throw new ConsumerOutputRejected(String(error62));
     }
-    const merged = { ...live, perks };
+    const merged = { ...live, perks, ...showcase && { showcase } };
     const bytes = r.translations && !Object.keys(entries).length ? this.git.blob(tree[translationLivePath]) : json6(merged);
-    if (bytes.includes(enhancedArrowMarkup)) requireEnhancedEngine(this.git, tree);
+    if (bytes.includes(enhancedArrowMarkup) && (!merged.showcase?.text.includes(enhancedArrowMarkup) || json6(perks).includes(enhancedArrowMarkup)))
+      requireEnhancedEngine(this.git, tree);
     if (usesEnhancedOriginVariant(perks)) this.requireEnhancedOriginEngine(tree);
     if (bytes.includes("{{") && Object.values(perks).some(
       (row) => "editor" in row && Object.values(row.editor).some(
@@ -38712,13 +38800,15 @@ var Publisher = class _Publisher {
               tree,
               inPlace.live,
               inPlace,
-              documents2.filter(({ hash: hash2 }) => !isMovedInactive(hash2, selected)),
+              documents2.filter(
+                ({ hash: hash2 }) => hash2 !== showcaseTooltipHash && !isMovedInactive(hash2, selected)
+              ),
               activeAliases(aliases, selected)
             );
           } catch {
             return refused;
           }
-          for (const document of documents2)
+          for (const document of documents2.filter(({ hash: hash2 }) => hash2 !== showcaseTooltipHash))
             try {
               assertInPlaceDocuments([document], options);
             } catch (error62) {
@@ -38753,6 +38843,7 @@ var Publisher = class _Publisher {
         "Missing pinned generator facts for the publication receipt"
       );
     const aliases = this.aliasesAt(frozen, options);
+    this.refuseShowcaseAlias(verified.hashes, aliases);
     const pairError = splitEnhancedPair(this, frozen, verified.hashes, aliases);
     if (pairError) throw new ConsumerOutputRejected(pairError.message);
     let signed = verified;
@@ -38861,7 +38952,9 @@ var Publisher = class _Publisher {
       });
       const inPlace = verifier.inPlaceOptions(frozen, signed, receipt.liveParent, false);
       const neutral = neutralRenameHashes(this, frozen, receipt.entries, inPlace.rewritten);
-      const publishable = neutral?.size ? documents.filter(({ hash: hash2 }) => !neutral.has(hash2)) : documents;
+      const publishable = documents.filter(
+        ({ hash: hash2 }) => hash2 !== showcaseTooltipHash && !neutral?.has(hash2)
+      );
       const selected = selectedInactiveMoves(
         moves,
         publishable.map(({ hash: hash2 }) => hash2),
@@ -38920,12 +39013,14 @@ var Publisher = class _Publisher {
         )
       ) !== stableStringify(receipt.changed))
         throw new Error("Publication receipt export or upload markers differ from its snapshots");
-      if (rewrites.length) {
+      if (rewrites.length || documents.some(({ hash: hash2 }) => hash2 === showcaseTooltipHash)) {
         const merged = verifier.merge(receipt.liveParent, receipt).bytes;
         const stored = candidate && this.git.tree(candidate)["liveDescriptions.json"];
         if (!stored || this.git.blob(stored) !== merged)
-          throw new Error("Stored candidate differs from its reviewed enhanced pair");
-        await verifier.provePairRewrites(receipt.liveParent, merged, rewrites);
+          throw new Error(
+            rewrites.length ? "Stored candidate differs from its reviewed enhanced pair" : "Stored candidate differs from its reviewed Feature showcase"
+          );
+        if (rewrites.length) await verifier.provePairRewrites(receipt.liveParent, merged, rewrites);
       }
       return inPlace;
     } catch (error62) {
@@ -39590,6 +39685,7 @@ var Publisher = class _Publisher {
         let aliases;
         try {
           aliases = this.aliasesAt(tree);
+          this.refuseShowcaseAlias(payload.hashes, aliases);
         } catch (e) {
           await this.record(
             opId,
@@ -39877,6 +39973,18 @@ var Publisher = class _Publisher {
    * same messages). An error is a terminal rejection before any write.
    */
   checkAndExport(tree, tooltips, aliases, inPlace, allMoves = this.movesAt(tree), now = this.options.now()) {
+    const showcase = tooltips.find(({ hash: hash2 }) => hash2 === showcaseTooltipHash);
+    if (showcase) {
+      try {
+        projectShowcase(showcase);
+      } catch (error62) {
+        return {
+          error: error62 instanceof Error ? error62.message : String(error62),
+          proposalRejected: true
+        };
+      }
+      tooltips = tooltips.filter(({ hash: hash2 }) => hash2 !== showcaseTooltipHash);
+    }
     const moves = selectedInactiveMoves(
       allMoves,
       tooltips.map((t) => t.hash),
@@ -40168,7 +40276,10 @@ var Publisher = class _Publisher {
       return { failure: { status: "rejected", error: String(error62), retryable: true } };
     }
     try {
-      assertScheduledGlobalNames(tooltips, inPlace);
+      assertScheduledGlobalNames(
+        tooltips.filter(({ hash: hash2 }) => hash2 !== showcaseTooltipHash),
+        inPlace
+      );
     } catch (error62) {
       return { failure: { status: "rejected", error: String(error62) } };
     }
