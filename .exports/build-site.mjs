@@ -28364,19 +28364,22 @@ const file = await response.json();
 const perk = file.perks['2978966579'];
 const lines = file.descriptions[perk.description].en;`;
   const exportsPage = "https://control.d2clarity.com/#/exports";
+  const clarityFile = "https://data.d2clarity.com/clarity/v2/descriptions.json";
   const projectFiles = [
-    ["Clarity", "clarity"],
-    ["DIM", "dim"],
-    ["light.gg", "lightgg"],
-    ["Braytech", "braytech"]
-  ].map(([name, project]) => [name, `https://data.d2clarity.com/${project}/v2/descriptions.json`]);
+    ["Clarity", clarityFile],
+    ...[
+      ["DIM", "dim"],
+      ["light.gg", "lightgg"],
+      ["Braytech", "braytech"]
+    ].map(([name, project]) => [name, `https://data.d2clarity.com/${project}/v2/descriptions.json`])
+  ];
   const partsIntro = "Each row shows real published lines. The renderer ignores unknown keys, styles, and element values. An unknown symbol falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.";
   const textIntro = "A text description has one string per language. It contains no parts or note bodies. Your app cannot recover interactive behavior from it. A new file starts from one of these styles, and you can change every rule on the Exports page. Element words keep their text, but text files contain no element metadata.";
   const sectionBodies = [
     [
       "start",
       "Get started",
-      `<p>Clarity publishes Destiny 2 perk research as format v2 JSON. This page documents the format and shows one way to display it. The renderer and the display examples are reference code to read and adapt, not a kit to install.</p><p>The example below reads Chill Clip from the Reference file, which holds every published perk. Each partner project has its own file at <code>https://data.d2clarity.com/&lt;project&gt;/v2/&lt;file&gt;.json</code>, set up on the <a href="${exportsPage}">Exports page</a>. Your app can fetch public files across origins.</p>${copyCode(startCode, "start-code", "Copy setup example")}<p>Each entry is a line with parts (text, game symbols, notes, or links) or a spacer with <code>spacer: true</code>. See <a href="#parts">Parts</a>. Draw them with your own components; the <a href="#renderer">reference renderer</a> shows one way with <code>renderDom(lines)</code>. Your app creates and positions the tooltip window and supplies the item's type name and icon from its own manifest. Check <a href="#updates">index.json</a> to learn when your file changes.</p><p>Default structured files, each holding the categories chosen for its project on the Exports page:</p><ul>${projectFiles.map(([name, url2]) => `<li>${name}: <a href="${url2}">${url2}</a></li>`).join("")}</ul>`
+      `<p>Clarity publishes Destiny 2 perk research as format v2 JSON. This page documents the format and shows one way to display it. The renderer and the display examples are reference code to read and adapt, not a kit to install.</p><p>The example below reads Chill Clip from the Reference file, which holds every published perk. Each partner project has its own file at <code>https://data.d2clarity.com/&lt;project&gt;/v2/&lt;file&gt;.json</code>, set up on the <a href="${exportsPage}">Exports page</a>. Your app can fetch public files across origins.</p>${copyCode(startCode, "start-code", "Copy setup example")}<p>Each entry is a line with parts (text, game symbols, notes, or links) or a spacer with <code>spacer: true</code>. See <a href="#parts">Parts</a>. Draw them with your own components; the <a href="#renderer">reference renderer</a> shows one way with <code>renderDom(lines)</code>. Your app creates and positions the tooltip window and supplies the item's type name and icon from its own manifest. Check <a href="#updates">index.json</a> to learn when your file changes.</p><p>The default Clarity structured file at <a href="${clarityFile}">${clarityFile}</a> holds every published perk with every available data part.</p>`
     ],
     [
       "live",
