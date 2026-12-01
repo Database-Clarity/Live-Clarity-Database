@@ -31798,12 +31798,29 @@ function validateV2(file2, { source: source2 = "current" } = {}) {
   if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
     throw new Error("Not a format v2 file");
   let symbolKey = source2 === "published-legacy" ? "icon" : source2 === "current" ? "symbol" : void 0;
+  let parentVocabulary = source2 === "current" ? "current" : void 0;
+  const parentFields = [
+    ["parentHash", "number"],
+    ["parentItem", "string"],
+    ["itemHash", "number"],
+    ["itemName", "string"]
+  ];
   let contextPerk;
   for (const [hash2, perk] of Object.entries(file2.perks)) {
     if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
       throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
     if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
       throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    for (const [key, type] of parentFields) {
+      if (!Object.hasOwn(perk, key)) continue;
+      const vocabulary = key.startsWith("parent") ? "current" : "historical";
+      if (parentVocabulary !== void 0 && parentVocabulary !== vocabulary)
+        throw new Error(`Perk ${hash2} has parent keys from a different format v2 contract`);
+      parentVocabulary = vocabulary;
+      const value2 = perk[key];
+      if (typeof value2 !== type || type === "number" && !Number.isSafeInteger(value2))
+        throw new Error(`Perk ${hash2} has an invalid ${key}`);
+    }
     const targets = /* @__PURE__ */ new Set();
     for (const key of ["buildsOn", "references"]) {
       if (!Object.hasOwn(perk, key)) continue;
@@ -32178,7 +32195,6 @@ function compileStyle(input2, file2, options) {
     if ((perk.editor.en?.main.trim() ?? "") === "") continue;
     if (!includeIdentical && identical.has(hash2)) continue;
     const alias = isAliasStub(raw) ? raw : void 0;
-    if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
     const item = options.catalog.items[owner];
     const category2 = item && currentCategoryKey(item.categoryId);
@@ -32207,8 +32223,10 @@ function compileStyle(input2, file2, options) {
     const perk = lookup[hash2];
     const item = {};
     if (keys.has("name") && perk.name) item.name = perk.name;
-    if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
-    if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
+    if ((keys.has("parentHash") || keys.has("itemHash")) && perk.itemHash !== void 0)
+      item.parentHash = perk.itemHash;
+    if ((keys.has("parentItem") || keys.has("itemName")) && perk.itemName)
+      item.parentItem = perk.itemName;
     if (keys.has("category")) item.category = categoryOf.get(hash2);
     picked.set(hash2, item);
   }
@@ -32409,7 +32427,6 @@ var styleFormats = {
 var defaultData = () => ({
   categories: [],
   sandboxPerks: [],
-  frameAliases: true,
   languages: ["en"],
   languageFiles: "combined",
   keys: ["name", "edited"],
@@ -33718,6 +33735,7 @@ function bundleInPlaceReview(pub, tree, fence, current2 = new GlobalsPublisher(p
     }
   }
   const pending = pendingEntries(published.store, saved);
+  let testNativeBaseEnhanced;
   const globalsPending = pending.map((entry) => {
     const previous = published.store.entries.find(({ id }) => id === entry.id);
     const renamed = previous && !previous.tombstone && !entry.tombstone && previous.name !== entry.name;
@@ -33726,7 +33744,17 @@ function bundleInPlaceReview(pub, tree, fence, current2 = new GlobalsPublisher(p
     let refusal2;
     let renameOnly = false;
     try {
-      const plan = planInPlaceRelease(pub, tree, input2, [{ id: entry.id, expected: digest6 }], true);
+      testNativeBaseEnhanced ??= pub.testNativeBaseEnhancedAt(tree, live);
+      const plan = planInPlaceRelease(
+        pub,
+        tree,
+        input2,
+        [{ id: entry.id, expected: digest6 }],
+        true,
+        false,
+        false,
+        testNativeBaseEnhanced
+      );
       affected = [.../* @__PURE__ */ new Set([...Object.keys(plan.refills).map(Number), ...plan.rewritten.keys()])];
       renameOnly = !!renamed && Object.keys(plan.refills).length === 0 && stableStringify(sourceIdentity2({ ...previous, name: entry.name })) === stableStringify(sourceIdentity2(entry));
     } catch (error62) {
@@ -41366,7 +41394,6 @@ function proveMigrationFiles(before, after, inputs) {
       const file2 = newStyleFile("migration", style, {
         categories: catalog.categories.map(({ id }) => id),
         sandboxPerks: [],
-        frameAliases: true,
         languages: [lang],
         keys: ["name"],
         languageFiles: "combined",
