@@ -47091,24 +47091,27 @@
     },
     "2890807135": {
       "uploadedBy": "StardustD2",
-      "lastUpload": 1795451740514,
+      "lastUpload": 1796173462718,
       "inLiveDatabase": true,
       "uploadToLive": false,
       "updateTracker": {
         "descriptions": {
           "en": {
-            "lastUpdate": 1766978298628,
-            "updatedBy": "Hawkmoona"
+            "lastUpdate": 1796173404245,
+            "updatedBy": "StardustD2"
           }
         }
       },
       "name": "Burning Ambition",
       "type": "Weapon Trait",
       "hash": 2890807135,
+      "associated": [
+        1051276349
+      ],
       "editor": {
         "en": {
-          "main": "Direct Hits against <solar/>Scorched Enemies apply additional <solar/>Scorch on a 0.5 second cooldown: \n• <primary/>Primary Weapons apply <pve 10 /> <pvp [4] /> additional <solar/>Scorch per Direct Hit (<pve 15 /> <pvp [9?] /> with <solar/>Ember of Ashes)\n• <special/>Special and <heavy/>Power Weapons apply 20 additional <solar/>Scorch (30 with <solar/>Ember of Ashes)\n\nScoring multiple Direct Hits within 3? seconds of each causes the next Direct Hit to <solar/>Scorch the target. Hit counter persists through stow.\n\nNumber of Direct Hits required by weapon type:\n• Bows: <enhanced/>${2+#d}\n• Swords: <enhanced/>${3+#d}\n• Other Weapons: 55% of the base magazine size <enhanced/> #c\n\n<solar/>Scorch applied by Burning Ambition to Unscorched targets counts as Weapon Damage.\n\n<solar/>Ember of Ashes increases the amount of <solar/>Scorch applied by 50%.\n\nvar d = 0\nvar c = empty\nenhanced (\nvar c = -1\nvar d = -1\n<enhanced/> Decreases the number of Direct Hits required by one.\n)",
-          "secondary": "Direct Hits against <solar/>Scorched Enemies apply additional <solar/>Scorch on a 0.5 second cooldown: \n• <primary/>Primary Weapons apply <pve 10 /> <pvp [4] /> additional <solar/>Scorch per Direct Hit (<pve 15 /> <pvp [9?] /> with <solar/>Ember of Ashes)\n• <special/>Special and <heavy/>Power Weapons apply 20 additional <solar/>Scorch (30 with <solar/>Ember of Ashes)\n\nScoring multiple Direct Hits within 3? seconds of each causes the next Direct Hit to <solar/>Scorch the target. Hit counter persists through stow.\n\nNumber of Direct Hits required by weapon type:\n• Bows: <enhanced/>${2+#d}\n• Swords: <enhanced/>${3+#d}\n• Other Weapons: 55% of the base magazine size <enhanced/> #c\n\n<solar/>Scorch applied by Burning Ambition to Unscorched targets counts as Weapon Damage.\n\n<solar/>Ember of Ashes increases the amount of <solar/>Scorch applied by 50%.\n\nvar d = 0\nvar c = empty\nenhanced (\nvar c = -1\nvar d = -1\n<enhanced/> Decreases the number of Direct Hits required by one.\n)"
+          "main": "Scoring multiple Direct Hits against <solar/>Scorched enemies within 2 seconds of each causes your next shot to apply <solar/>Scorch stacks on a 0.5 second cooldown: \n• <primary/>Primary Weapons apply <pve 10 /> <pvp [4] /> <solar/>Scorch stacks (<pve 15 /> <pvp [9?] /> with <solar/>Ember of Ashes)\n• <special/>Special and <heavy/>Power Weapons apply 20 <solar/>Scorch stacks (30 with <solar/>Ember of Ashes)\n\n<solar/>Scorch applied by Burning Ambition to unscorched targets counts as Weapon Damage. Reloading resets the hit counter on non-Bow weapons.\n\nNumber of Direct Hits required by weapon type to prepare the <solar/>Scorching shot:\n• Bows: <enhanced/>{{?}{2}}\n• Swords: <enhanced/>{{2}{1}}\n• Other Weapons: 55% of the base magazine capacity rounded down <enhanced/>#d\n// • Adaptive|Burst Linear Fusion Rifles: {{?|?}{1|2?}}\n// • Rocket Sidearms: {{?}{3}}\n// • Precision|Rapid-Fire Scout Rifles: {{?|?}{5|7}}\n// • Fusion Rifles: {{?}{11}}\n// • Adaptive|Aggressive|Rapid-Fire Machine Guns: {{?|?|?}{13|19|28?}}\n// • Heat/Precision|Adaptive/Support|Rapid-Fire Auto Rifles: {{?|?|?}{14|19|23}}\n// • Trace Rifles: {{?}{29}}\n\nvar d = empty\nenhanced (\nvar d = -1?\n<enhanced/> Decreases the number of Direct Hits required.\n)",
+          "secondary": "Scoring multiple Direct Hits against <solar/>Scorched enemies within 2 seconds of each causes your next shot to apply <solar/>Scorch stacks on a 0.5 second cooldown: \n• <primary/>Primary Weapons apply <pve 10 /> <pvp [4] /> <solar/>Scorch stacks (<pve 15 /> <pvp [9?] /> with <solar/>Ember of Ashes)\n• <special/>Special and <heavy/>Power Weapons apply 20 <solar/>Scorch stacks (30 with <solar/>Ember of Ashes)\n\n<solar/>Scorch applied by Burning Ambition to unscorched targets counts as Weapon Damage. Reloading resets the hit counter on non-Bow weapons.\n\nNumber of Direct Hits required by weapon type to prepare the <solar/>Scorching shot:\n• Bows: <enhanced/>{{?}{2}}\n• Swords: <enhanced/>{{2}{1}}\n• Other Weapons: 55% of the base magazine capacity rounded down <enhanced/>#d\n// • Adaptive|Burst Linear Fusion Rifles: {{?|?}{1|2?}}\n// • Rocket Sidearms: {{?}{3}}\n// • Precision|Rapid-Fire Scout Rifles: {{?|?}{5|7}}\n// • Fusion Rifles: {{?}{11}}\n// • Adaptive|Aggressive|Rapid-Fire Machine Guns: {{?|?|?}{13|19|28?}}\n// • Heat/Precision|Adaptive/Support|Rapid-Fire Auto Rifles: {{?|?|?}{14|19|23}}\n// • Trace Rifles: {{?}{29}}\n\nvar d = empty\nenhanced (\nvar d = -1?\n<enhanced/> Decreases the number of Direct Hits required.\n)"
         }
       }
     },
