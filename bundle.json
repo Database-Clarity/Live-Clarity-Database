@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "ade6ade3810d4051ea985a28c25caa3a35a4fdae",
-  "generatedAt": "2026-12-02T01:05:59.725Z",
+  "sourceCommit": "077a3948b59fa26ec5d32c940ab9d9b8881f0e7c",
+  "generatedAt": "2026-12-02T01:09:00.991Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -30181,9 +30181,24 @@
       "hash": 187957397,
       "text": {
         "en": {
-          "text": "Glaive Melee Kills load 1 Ammo into the Magazine from reserves. Can overfill the Magazine up to double the normal capacity.\n\nWhile within 15 meters of 3 enemies:\nGrants 50 Reload Speed and 200% increased Glaive Melee Damage.\n\nGlaive Projectile Kills cause enemies to explode, dealing up to <pve 350 /> <pvp [101] /> weapon-matching elemental damage in a 4? meter radius.",
-          "updatedAt": "2025-12-21T01:47:24.456Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Glaive Melee Kills load 1 Ammo into the Magazine from reserves. Can overfill the Magazine up to double the normal capacity.\n\nGrants 50 Reload Speed and 200% increased Glaive Melee Damage while within 15 meters of 3 enemies. Effect lingers for 6 seconds.\n\nGlaive Projectile Kills cause enemies to explode, dealing up to <pve 350 /> <pvp [101] /> weapon-matching elemental damage in a 4? meter radius.",
+          "updatedAt": "2026-12-02T01:08:19.990Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "next": 17,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -30192,7 +30207,7 @@
         "rowKey": "Halberdier's Reach",
         "section": "Armor",
         "snapshot": {
-          "plain": "On Glaive Melee Kill:\nOverflows 1 Ammo to Magazine, up to 100% Increased Magazine Capacity.\n\nWhile within 15 meters of 3 enemies:\n+50 Reload Speed and 200% Increased Glaive Melee Damage.\nLingers for 5 seconds.\n\nOn Glaive Projectile Kill:\nEnemies explode, dealing up to 350 [101] Weapon-Matching Damage in a 4? metre radius.",
+          "plain": "On Glaive Melee Kill:\nOverflows 1 Ammo to Magazine, up to 100% Increased Magazine Capacity.\n\nWhile within 15 meters of 3 enemies:\n+50 Reload Speed and 200% Increased Glaive Melee Damage.\nLingers for 6 seconds.\n\nOn Glaive Projectile Kill:\nEnemies explode, dealing up to 350 [101] Weapon-Matching Damage in a 4? metre radius.",
           "runs": [
             {
               "textAlign": "center",
@@ -30300,7 +30315,7 @@
               "color": "#cccccc",
               "italic": true,
               "sizePt": 9,
-              "text": "Lingers for 5 seconds."
+              "text": "Lingers for 6 seconds."
             },
             {
               "textAlign": "center",
@@ -30315,7 +30330,23 @@
               "bold": true,
               "italic": true,
               "sizePt": 9,
-              "text": "On Glaive Projectile Kill:\n"
+              "text": "On "
+            },
+            {
+              "textAlign": "center",
+              "color": "#63d275",
+              "bold": true,
+              "italic": true,
+              "sizePt": 9,
+              "text": "Glaive Projectile Kill"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "italic": true,
+              "sizePt": 9,
+              "text": ":\n"
             },
             {
               "textAlign": "center",
@@ -30368,7 +30399,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-02T01:08:19.990Z"
+      },
+      "bungieSnapshot": {
+        "description": "Increases Glaive reload speed and melee damage when surrounded. Glaive melee final blows overflow a round to the magazine. Glaive projectile final blows detonate in an explosion.",
+        "snapshotAt": "2026-12-02T01:08:19.990Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -593660,15 +593695,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "16cd7d600ee7e6b82716e83d1e5686ad2cf2d90c",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
