@@ -23795,20 +23795,33 @@ var reportAnchorSchema = external_exports.object({
   end: external_exports.number().int().min(1).max(4096),
   line: external_exports.number().int().min(0).max(4096)
 }).strict().refine((a) => a.end > a.start && a.end - a.start === a.exact.length, "Invalid selector bounds");
-var httpsUrl = reportText(2048).url().refine((s) => {
+var httpsUrl = reportText(2048).url({ abort: true }).refine((s) => {
   const u = new URL(s);
   return u.protocol === "https:" && !u.username && !u.password;
 }, "An https URL is required");
 var reportVideoHosts = [
   "youtube.com",
   "youtu.be",
+  "twitch.tv",
   "clips.twitch.tv",
   "streamable.com",
   "imgur.com",
   "i.imgur.com"
 ];
+var allowedReportVideoHosts = /* @__PURE__ */ new Set([
+  ...reportVideoHosts,
+  "www.youtube.com",
+  "m.youtube.com",
+  "music.youtube.com",
+  "www.twitch.tv",
+  "m.twitch.tv",
+  "www.streamable.com",
+  "m.streamable.com",
+  "www.imgur.com",
+  "m.imgur.com"
+]);
 var reportVideoSchema = httpsUrl.refine(
-  (s) => reportVideoHosts.includes(new URL(s).hostname),
+  (s) => allowedReportVideoHosts.has(new URL(s).hostname),
   "Use YouTube, Twitch clips, Streamable, or imgur; Discord links expire"
 );
 var reportSubmissionSchema = external_exports.object({

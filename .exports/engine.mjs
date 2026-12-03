@@ -21339,7 +21339,7 @@ function markersPair(parts) {
   }
   return !open2;
 }
-function spans(line, titles, groupInlinePvp = false) {
+function spans(line, titles, options = {}) {
   const parts = markupInlineParts(line, "preview").map((part) => part.text);
   const tinting = parts.length > 1 && markersPair(parts);
   let tint;
@@ -21369,7 +21369,7 @@ function spans(line, titles, groupInlinePvp = false) {
     }
     const text = part.replace(elementTextMarkers, "");
     if (!text) continue;
-    for (const span2 of lineSpans(text, titles, groupInlinePvp)) {
+    for (const span2 of lineSpans(text, titles, options)) {
       if (tint && span2.text !== void 0 && !span2.classNames) {
         const spaces = lead >= 0 ? out.splice(lead).map((s) => s.text).join("") : "";
         lead = -1;
@@ -21385,16 +21385,21 @@ function spans(line, titles, groupInlinePvp = false) {
   }
   return out;
 }
-function lineSpans(text, titles, groupInlinePvp) {
+function lineSpans(text, titles, { styleRuns: styleRuns2, legacyEnhancedGlyph }) {
   if (text === "\u{1F845}") return [{ text, classNames: ["enhancedArrow"] }];
   const wrapper2 = text.match(/<\w+/)?.[0].slice(1);
   if (wrapper2 === void 0) return [{ text }];
   if ([...parserColors, "background", "bold"].includes(wrapper2)) {
     const inner = text.replace(new RegExp(`^<${wrapper2} | />$`, "g"), "");
-    if (inner.includes("<arrow/>")) {
-      const pvpTag = groupInlinePvp && wrapper2 === "pvp" ? /* @__PURE__ */ Symbol() : void 0;
-      return inner.split(/(<arrow\/>)/).filter(Boolean).map(
-        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...pvpTag ? { pvpTag } : {} } : { text: part, classNames: [wrapper2], ...pvpTag ? { pvpTag } : {} }
+    const glyph = !legacyEnhancedGlyph && inner.includes("\u{1F845}");
+    if (inner.includes("<arrow/>") || glyph) {
+      const styleRun = styleRuns2 ? /* @__PURE__ */ Symbol() : void 0;
+      return inner.split(glyph ? /(<arrow\/>|🡅)/u : /(<arrow\/>)/).filter(Boolean).map(
+        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...styleRun ? { styleRun } : {} } : part === "\u{1F845}" ? {
+          text: part,
+          classNames: [wrapper2, "enhancedArrow"],
+          ...styleRun ? { styleRun } : {}
+        } : { text: part, classNames: [wrapper2], ...styleRun ? { styleRun } : {} }
       );
     }
     return [{ text: text.replace(new RegExp(`<${wrapper2} | />`, "g"), ""), classNames: [wrapper2] }];
@@ -21408,7 +21413,7 @@ function lineSpans(text, titles, groupInlinePvp) {
     return [{ text: label.replace("<title ", ""), title: titles[target], classNames: ["title"] }];
   return [];
 }
-function tableRow(line, titles) {
+function tableRow(line, titles, options) {
   const { classNames, cleanLine } = lineClasses(line, markupEmpty);
   return {
     classNames,
@@ -21426,18 +21431,18 @@ function tableRow(line, titles) {
         colSpan: colSpan ? Number(colSpan) : void 0,
         rowSpan: rowSpan ? -Number(rowSpan) : void 0,
         classNames: cell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => classes[char]).map((char) => classes[char]),
-        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles).flatMap(
-          (part) => {
-            if (!part.text?.trim() && !part.classNames?.some((name) => typeof name === "string"))
-              return [];
-            return [{ text: part.text, classNames: part.classNames, title: part.title }];
-          }
-        )
+        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles, {
+          legacyEnhancedGlyph: options.legacyEnhancedGlyph
+        }).flatMap((part) => {
+          if (!part.text?.trim() && !part.classNames?.some((name) => typeof name === "string"))
+            return [];
+          return [{ text: part.text, classNames: part.classNames, title: part.title }];
+        })
       };
     })
   };
 }
-function parseLines(text, titles, groupInlinePvp = false) {
+function parseLines(text, titles, options = {}) {
   const blocks = weaponSectionHeadings(text).match(/(< table [^]+?\n<\$>\n?)|(.+\n?|\n)/g) ?? [];
   return blocks.flatMap((block) => {
     block = block.trimEnd();
@@ -21447,7 +21452,7 @@ function parseLines(text, titles, groupInlinePvp = false) {
       const names = rows[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((name) => markupTableClasses.includes(name));
       return [
         {
-          table: rows.slice(1, -1).map((row) => tableRow(row, titles)),
+          table: rows.slice(1, -1).map((row) => tableRow(row, titles, options)),
           classNames: [...names ?? [], "table"],
           isFormula: names?.includes("formula")
         }
@@ -21461,7 +21466,7 @@ function parseLines(text, titles, groupInlinePvp = false) {
         linesContent: spans(
           trimMarked(cleanLine, !block.includes("<breakSpaces/>")),
           titles,
-          groupInlinePvp
+          options
         )
       }
     ];
@@ -23295,10 +23300,10 @@ function parseWith(text, globals, lower2, numbered = false, indexed = false) {
         diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
       }
     }
-    titles[name] = parseLines(format(tidy(body)), {}, globals.groupInlinePvp);
+    titles[name] = parseLines(format(tidy(body)), {}, globals);
   }
   return {
-    lines: parseLines(format(tidy(prepared.text)), titles, globals.groupInlinePvp),
+    lines: parseLines(format(tidy(prepared.text)), titles, globals),
     diagnostics
   };
 }
@@ -25651,20 +25656,33 @@ var reportAnchorSchema = external_exports.object({
   end: external_exports.number().int().min(1).max(4096),
   line: external_exports.number().int().min(0).max(4096)
 }).strict().refine((a) => a.end > a.start && a.end - a.start === a.exact.length, "Invalid selector bounds");
-var httpsUrl = reportText(2048).url().refine((s) => {
+var httpsUrl = reportText(2048).url({ abort: true }).refine((s) => {
   const u = new URL(s);
   return u.protocol === "https:" && !u.username && !u.password;
 }, "An https URL is required");
 var reportVideoHosts = [
   "youtube.com",
   "youtu.be",
+  "twitch.tv",
   "clips.twitch.tv",
   "streamable.com",
   "imgur.com",
   "i.imgur.com"
 ];
+var allowedReportVideoHosts = /* @__PURE__ */ new Set([
+  ...reportVideoHosts,
+  "www.youtube.com",
+  "m.youtube.com",
+  "music.youtube.com",
+  "www.twitch.tv",
+  "m.twitch.tv",
+  "www.streamable.com",
+  "m.streamable.com",
+  "www.imgur.com",
+  "m.imgur.com"
+]);
 var reportVideoSchema = httpsUrl.refine(
-  (s) => reportVideoHosts.includes(new URL(s).hostname),
+  (s) => allowedReportVideoHosts.has(new URL(s).hostname),
   "Use YouTube, Twitch clips, Streamable, or imgur; Discord links expire"
 );
 var reportSubmissionSchema = external_exports.object({
@@ -26263,7 +26281,8 @@ var nativeDescription = (descriptionData, description) => {
     titles,
     imports,
     type: markupTypeFor(type, isEnhancedOrigin),
-    lang: numberLanguage(descriptionData)
+    lang: numberLanguage(descriptionData),
+    legacyEnhancedGlyph: true
   });
   if (!native) return void 0;
   const error62 = parsed.diagnostics.find((diagnostic) => diagnostic.severity === "error");
@@ -26844,6 +26863,7 @@ function categoryAvailability(catalog, perks) {
 
 // packages/export/src/v2/transform.ts
 init_elementTags();
+init_braces();
 var emptyNotes = () => ({
   unchosen: /* @__PURE__ */ new Set(),
   retired: /* @__PURE__ */ new Set(),
@@ -26864,7 +26884,10 @@ var unique = (names) => [
     (names ?? []).filter((name) => typeof name === "string").map((name) => name === "yellow" ? "exotic" : name)
   )
 ];
-var replaceArrow = { mode: "replace", text: "\u2192" };
+var textArrows = {
+  arrow: { mode: "replace", text: "\u2192" },
+  enhancedArrow: { mode: "replace", text: enhancedArrowGlyph }
+};
 var glyphText = (rule) => rule.text ?? (rule.before ?? "") + (rule.after ?? "");
 function rebracket(parts, rule) {
   let first = 0;
@@ -26877,8 +26900,7 @@ function rebracket(parts, rule) {
   const start = parts[first]?.text;
   const end = parts[last]?.text;
   if (start === void 0 || end === void 0) return void 0;
-  const prefix = leadingArrow ? /^\s*/ : /^🡅\s*/;
-  const offset = prefix.exec(start)?.[0].length ?? 0;
+  const offset = leadingArrow ? start.length - start.trimStart().length : 0;
   if (start[offset] !== "[" || !end.endsWith("]")) return void 0;
   const open2 = (rule.before ?? "") + (rule.open ?? "[");
   const close = (rule.close ?? "]") + (rule.after ?? "");
@@ -26901,11 +26923,35 @@ function inlinePvpBrackets(parts, rule) {
       continue;
     }
     let last = first;
-    const tag = part.pvpTag;
-    while (tag && parts[last + 1]?.pvpTag === tag) last++;
+    const tag = part.styleRun;
+    while (tag && parts[last + 1]?.styleRun === tag) last++;
     const run = parts.slice(first, last + 1);
     result.push(...rebracket(run, rule) ?? run);
     first = last;
+  }
+  return result;
+}
+function styleRuns(parts, context) {
+  const result = [];
+  for (let first = 0; first < parts.length; first++) {
+    const run = parts[first].styleRun;
+    let last = first;
+    while (run && parts[last + 1]?.styleRun === run) last++;
+    const group = parts.slice(first, last + 1);
+    first = last;
+    const tag = group[0].classNames?.[0];
+    const [style] = unique([tag]);
+    const rule = group.length > 1 && style ? ruleFor(style, context.format, context.notes) : void 0;
+    if (rule?.mode !== "replace") result.push(...group);
+    else
+      result.push(
+        { text: rule.before ?? "" },
+        ...group.map((part) => ({
+          ...part,
+          classNames: part.classNames?.filter((name) => name !== tag)
+        })),
+        { text: rule.after ?? "" }
+      );
   }
   return result;
 }
@@ -26915,7 +26961,8 @@ function span(input2, context) {
   const names = unique(input2.classNames);
   const tint = names.includes("elementText") ? names.find((name) => elementTagNames.includes(name)) : void 0;
   if (tint) names.splice(names.indexOf(tint), 1);
-  if (names.includes("arrow")) names.unshift(...names.splice(names.indexOf("arrow"), 1));
+  for (const arrow of ["enhancedArrow", "arrow"])
+    if (names.includes(arrow)) names.unshift(...names.splice(names.indexOf(arrow), 1));
   if (names.includes("link") && input2.link !== void 0) {
     const rule = format.links;
     if (rule.mode === "keep" && shape === "lines")
@@ -26944,9 +26991,11 @@ function span(input2, context) {
     }
     return [{ text }];
   }
-  let out = input2.text === void 0 ? {} : { text };
+  let out = input2.text === void 0 || names.includes("enhancedArrow") ? {} : { text };
   for (const name of names) {
-    const rule = name === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? replaceArrow : ruleFor(name, format, context.notes);
+    let rule = ruleFor(name, format, context.notes);
+    if (rule?.mode === "keep" && shape === "text" && Object.hasOwn(textArrows, name))
+      rule = textArrows[name];
     if (rule?.mode === "keep" && shape === "lines") {
       out = { ...out, classNames: [...out.classNames ?? [], name] };
     } else if (rule?.mode === "replace") {
@@ -26954,9 +27003,6 @@ function span(input2, context) {
         ...out,
         text: isGlyphSymbol(name) ? glyphText(rule) : (rule.before ?? "") + (out.text ?? "") + (rule.after ?? "")
       };
-    } else if (name === "enhancedArrow") {
-      out = { ...out };
-      delete out.text;
     }
   }
   if (tint && out.classNames?.includes("elementText")) out.classNames.push(tint);
@@ -26992,25 +27038,27 @@ function lines(input2, context) {
       const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
       parts = wholeLine ?? inlinePvpBrackets(parts, brackets);
     }
-    const arrowRule = context.format.symbols.arrow ?? (context.shape === "text" ? replaceArrow : { mode: "keep" });
-    if (arrowRule.mode !== "keep" && parts.some((part) => part.classNames?.includes("arrow"))) {
+    for (const symbol2 of ["arrow", "enhancedArrow"]) {
+      if (!parts.some((part) => part.classNames?.includes(symbol2))) continue;
+      const arrowRule = symbol2 === "arrow" ? context.format.symbols.arrow ?? (context.shape === "text" ? textArrows.arrow : { mode: "keep" }) : ruleFor(symbol2, context.format, context.notes) ?? { mode: "drop" };
+      if (arrowRule.mode === "keep") continue;
       const joined = [];
       for (const input3 of parts) {
-        const arrow = input3.classNames?.includes("arrow");
+        const arrow = input3.classNames?.includes(symbol2);
         if (arrow && arrowRule.mode === "drop") continue;
         const part = arrow ? {
           ...input3,
           text: arrowRule.mode === "replace" ? glyphText(arrowRule) : "",
-          classNames: input3.classNames?.filter((name) => name !== "arrow")
+          classNames: input3.classNames?.filter((name) => name !== symbol2)
         } : input3;
         const last = joined.at(-1);
-        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
+        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && last.styleRun === part.styleRun && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
           joined[joined.length - 1] = { ...last, text: last.text + part.text };
         else joined.push(part);
       }
       parts = joined;
     }
-    let content = parts.flatMap((part) => span(part, context));
+    let content = styleRuns(parts, context).flatMap((part) => span(part, context));
     const classNames = [];
     for (const name of names) {
       const rule = ruleFor(name, context.format, context.notes);
@@ -27118,7 +27166,6 @@ function showcaseSource(input2) {
 }
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
-  const groupInlinePvp = format.pvpBrackets !== void 0;
   const notices = [];
   const ran = [];
   validateReferences(input2.perks);
@@ -27143,7 +27190,7 @@ function compileStyle(input2, file2, options) {
       const markupGlobals = {
         ...globalsForCell(globals, language, cell.englishFallback),
         type: markupTypeFor(perk.type, perk.isEnhancedOrigin),
-        groupInlinePvp
+        styleRuns: true
       };
       const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
       if (lines2.length) rows[language] = lines2;
@@ -27242,7 +27289,7 @@ ${language}`;
   if (data.includeShowcase) {
     const { lines: lines2, diagnostics } = parseMarkup(
       format.elementTags ? sample.text : lowerConsumerMarkup(sample.text),
-      { ...showcaseGlobals, groupInlinePvp }
+      { ...showcaseGlobals, styleRuns: true }
     );
     if (diagnostics.length || !lines2.length) throw new Error("Invalid feature showcase markup");
     showcase = transform2(lines2, format, shape, notes);
