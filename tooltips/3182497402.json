@@ -1,32 +1,34 @@
 {
+  "hash": 3182497402,
+  "text": {
+    "en": {
+      "text": "Collecting a <void Void Breach /> grants 'Dimensional Breach' until your next Weapon Kill.\n\nScoring a Weapon Kill while Dimensional Breach is active grants a <enhanced/>${23 + #d} HP <void Void Overshield /> for 8 seconds (12 with <void Echo of Persistence />) and starts a 5 second timer. \n\nAdditional Weapon Kills with the timer active reset the timer and refresh the <void Void Overshield /> benefits.\n\nenhanced (\nvar d = 4\n<enhanced/> Grants 4 more <void Void Overshield /> HP.\n)",
+      "updatedAt": "2026-12-03T14:00:41.046Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          7,
+          6,
+          8
+        ],
+        "next": 9,
+        "retired": {}
+      }
+    }
+  },
   "associated": [
+    {
+      "hash": 2485406866,
+      "kind": "key-context"
+    },
     {
       "hash": 2272984671,
       "kind": "related"
     }
   ],
-  "hash": 3182497402,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1782522803993,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
-  "text": {
-    "en": {
-      "text": "Collecting a <void Void Breach /> grants 'Dimensional Breach' until your next Weapon Kill.\n\nScoring a Weapon Kill while Dimensional Breach is active grants a <enhanced/>${22.5 + #d} HP <void Void Overshield /> for 8 seconds (12 with <void Echo of Persistence />) and begins a 5 second timer. \n\nAdditional weapon kills extend the timer back to 5 seconds.\n\nenhanced (\nvar d = 2.5\n<enhanced/> More Void Overshield is granted per kill.\n)",
-      "updatedAt": "2026-06-27T01:13:23.993Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Dimensional Shift",
@@ -180,6 +182,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-03T14:00:41.050Z"
+  },
+  "bungieSnapshot": {
+    "description": "Collecting a Void Breach causes final blows to provide a Void Overshield.",
+    "snapshotAt": "2026-12-03T14:00:41.050Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1782522803993,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }
