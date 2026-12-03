@@ -15614,13 +15614,13 @@ function initializeContext(params) {
     external: params?.external ?? void 0
   };
 }
-function handleUnrepresentable(schema, ctx, json8, params, message2) {
+function handleUnrepresentable(schema, ctx, json9, params, message2) {
   const result = typeof ctx.unrepresentable === "function" ? ctx.unrepresentable({ zodSchema: schema, path: params.path, message: message2 }) : ctx.unrepresentable;
   if (result === "any")
     return false;
   if (result === void 0 || result === "throw")
     throw new Error(message2);
-  Object.assign(json8, result);
+  Object.assign(json9, result);
   return true;
 }
 function processSchema(schema, ctx, _params = { path: [], schemaPath: [] }) {
@@ -15854,12 +15854,12 @@ function foldObjects(members3) {
   }
   return folded;
 }
-function foldIntersection(json8) {
-  const allOf = json8.allOf;
+function foldIntersection(json9) {
+  const allOf = json9.allOf;
   if (!Array.isArray(allOf) || allOf.length < 2)
     return;
   for (const key of FOLDABLE_KEYS)
-    if (key in json8)
+    if (key in json9)
       return;
   const unions = allOf.filter((m) => UNION_KEYS.some((k) => Array.isArray(m[k])));
   let folded = null;
@@ -15878,8 +15878,8 @@ function foldIntersection(json8) {
   }
   if (!folded)
     return;
-  delete json8.allOf;
-  assignProps(json8, folded);
+  delete json9.allOf;
+  assignProps(json9, folded);
 }
 function finalize(ctx, schema) {
   const root = ctx.seen.get(schema);
@@ -15961,20 +15961,20 @@ function finalize(ctx, schema) {
     if (ctx.intersections.length) {
       const carriers = /* @__PURE__ */ new Map();
       for (const seen of ctx.seen.values()) {
-        for (const json8 of [seen.schema, seen.def]) {
-          const allOf = json8?.allOf;
+        for (const json9 of [seen.schema, seen.def]) {
+          const allOf = json9?.allOf;
           if (!Array.isArray(allOf))
             continue;
           const existing2 = carriers.get(allOf);
           if (existing2)
-            existing2.push(json8);
+            existing2.push(json9);
           else
-            carriers.set(allOf, [json8]);
+            carriers.set(allOf, [json9]);
         }
       }
       for (const allOf of ctx.intersections) {
-        for (const json8 of carriers.get(allOf) ?? [])
-          foldIntersection(json8);
+        for (const json9 of carriers.get(allOf) ?? [])
+          foldIntersection(json9);
       }
     }
   }
@@ -16154,31 +16154,31 @@ function inputOptin(schema) {
   }
   return schema._zod.optin;
 }
-function stringifyKeyNames(bySchema, json8, visited) {
-  if (json8.$ref) {
-    if (visited.has(json8))
-      return json8;
-    visited.add(json8);
-    const def = bySchema.get(json8)?.def;
+function stringifyKeyNames(bySchema, json9, visited) {
+  if (json9.$ref) {
+    if (visited.has(json9))
+      return json9;
+    visited.add(json9);
+    const def = bySchema.get(json9)?.def;
     if (!def)
-      return json8;
+      return json9;
     const inlined = stringifyKeyNames(bySchema, def, visited);
-    return inlined === def ? json8 : inlined;
+    return inlined === def ? json9 : inlined;
   }
   for (const keyword of ["anyOf", "oneOf"]) {
-    const branches = json8[keyword];
+    const branches = json9[keyword];
     if (!Array.isArray(branches))
       continue;
     const mapped = branches.map((branch) => stringifyKeyNames(bySchema, branch, visited));
     if (mapped.some((branch, i) => branch !== branches[i]))
-      json8 = { ...json8, [keyword]: mapped };
+      json9 = { ...json9, [keyword]: mapped };
   }
-  const types = Array.isArray(json8.type) ? json8.type : [json8.type];
+  const types = Array.isArray(json9.type) ? json9.type : [json9.type];
   const numericType = !types.includes("string") && types.some((t) => t === "number" || t === "integer");
-  const values = json8.enum ?? (json8.const !== void 0 ? [json8.const] : void 0);
+  const values = json9.enum ?? (json9.const !== void 0 ? [json9.const] : void 0);
   if (!numericType && !values?.some((v) => typeof v === "number"))
-    return json8;
-  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json8;
+    return json9;
+  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json9;
   if (rest.enum)
     rest.enum = rest.enum.map((v) => typeof v === "number" ? String(v) : v);
   else if (typeof rest.const === "number")
@@ -16216,7 +16216,7 @@ function rewriteKeyNames(ctx) {
     }
   }
 }
-function serializeDefaultValue(value2, schema, ctx, json8, params) {
+function serializeDefaultValue(value2, schema, ctx, json9, params) {
   let unrepresentable = false;
   const serialized = JSON.stringify(value2, (_, val) => {
     if (typeof val !== "bigint")
@@ -16226,7 +16226,7 @@ function serializeDefaultValue(value2, schema, ctx, json8, params) {
   });
   if (!unrepresentable)
     return JSON.parse(serialized);
-  handleUnrepresentable(schema, ctx, json8, params, "BigInt defaults cannot be represented in JSON Schema");
+  handleUnrepresentable(schema, ctx, json9, params, "BigInt defaults cannot be represented in JSON Schema");
   return UNREPRESENTABLE_DEFAULT;
 }
 function toJSONSchema(input2, params) {
@@ -16344,29 +16344,29 @@ var init_json_schema_processors = __esm({
     ]);
     exactPattern = (p) => exactPatterns.get(p) ?? p;
     stringProcessor = (schema, ctx, _json, _params) => {
-      const json8 = _json;
-      json8.type = "string";
+      const json9 = _json;
+      json9.type = "string";
       const { minimum, maximum, format, patterns, contentEncoding, laxFormat } = aggregateChecks(schema);
       if (typeof minimum === "number")
-        json8.minLength = minimum;
+        json9.minLength = minimum;
       if (typeof maximum === "number")
-        json8.maxLength = maximum;
+        json9.maxLength = maximum;
       if (format) {
-        json8.format = formatMap[format] ?? format;
-        if (json8.format === "")
-          delete json8.format;
+        json9.format = formatMap[format] ?? format;
+        if (json9.format === "")
+          delete json9.format;
         if (format === "time" || laxFormat) {
-          delete json8.format;
+          delete json9.format;
         }
       }
       if (contentEncoding)
-        json8.contentEncoding = contentEncoding;
+        json9.contentEncoding = contentEncoding;
       if (patterns && patterns.size > 0) {
         const patternList = [...patterns].map(exactPattern);
         if (patternList.length === 1)
-          json8.pattern = patternList[0].source;
+          json9.pattern = patternList[0].source;
         else if (patternList.length > 1) {
-          json8.allOf = [
+          json9.allOf = [
             ...patternList.map((regex) => ({
               ...ctx.target === "draft-07" || ctx.target === "draft-04" || ctx.target === "openapi-3.0" ? { type: "string" } : {},
               pattern: regex.source
@@ -16376,31 +16376,31 @@ var init_json_schema_processors = __esm({
       }
     };
     numberProcessor = (schema, ctx, _json, params) => {
-      const json8 = _json;
+      const json9 = _json;
       const { minimum, maximum, multipleOf, exclusiveMaximum, exclusiveMinimum, isInt } = aggregateChecks(schema);
-      json8.type = isInt ? "integer" : "number";
+      json9.type = isInt ? "integer" : "number";
       const exMin = typeof exclusiveMinimum === "number" && exclusiveMinimum >= (minimum ?? Number.NEGATIVE_INFINITY);
       const exMax = typeof exclusiveMaximum === "number" && exclusiveMaximum <= (maximum ?? Number.POSITIVE_INFINITY);
       const legacy = ctx.target === "draft-04" || ctx.target === "openapi-3.0";
       if (exMin) {
         if (legacy) {
-          json8.minimum = exclusiveMinimum;
-          json8.exclusiveMinimum = true;
+          json9.minimum = exclusiveMinimum;
+          json9.exclusiveMinimum = true;
         } else {
-          json8.exclusiveMinimum = exclusiveMinimum;
+          json9.exclusiveMinimum = exclusiveMinimum;
         }
       } else if (typeof minimum === "number") {
-        json8.minimum = minimum;
+        json9.minimum = minimum;
       }
       if (exMax) {
         if (legacy) {
-          json8.maximum = exclusiveMaximum;
-          json8.exclusiveMaximum = true;
+          json9.maximum = exclusiveMaximum;
+          json9.exclusiveMaximum = true;
         } else {
-          json8.exclusiveMaximum = exclusiveMaximum;
+          json9.exclusiveMaximum = exclusiveMaximum;
         }
       } else if (typeof maximum === "number") {
-        json8.maximum = maximum;
+        json9.maximum = maximum;
       }
       if (multipleOf) {
         const divisors = /* @__PURE__ */ new Set();
@@ -16408,75 +16408,75 @@ var init_json_schema_processors = __esm({
           if (Number.isFinite(divisor) && divisor !== 0)
             divisors.add(Math.abs(divisor));
           else
-            handleUnrepresentable(schema, ctx, json8, params, `A multipleOf divisor of ${divisor} cannot be represented in JSON Schema`);
+            handleUnrepresentable(schema, ctx, json9, params, `A multipleOf divisor of ${divisor} cannot be represented in JSON Schema`);
         }
         const [first, ...rest] = divisors;
         if (first !== void 0)
-          json8.multipleOf = first;
+          json9.multipleOf = first;
         if (rest.length)
-          json8.allOf = [...json8.allOf ?? [], ...rest.map((m) => ({ multipleOf: m }))];
+          json9.allOf = [...json9.allOf ?? [], ...rest.map((m) => ({ multipleOf: m }))];
       }
     };
-    booleanProcessor = (_schema, _ctx, json8, _params) => {
-      json8.type = "boolean";
+    booleanProcessor = (_schema, _ctx, json9, _params) => {
+      json9.type = "boolean";
     };
-    bigintProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "BigInt cannot be represented in JSON Schema");
+    bigintProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "BigInt cannot be represented in JSON Schema");
     };
-    symbolProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Symbols cannot be represented in JSON Schema");
+    symbolProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Symbols cannot be represented in JSON Schema");
     };
-    nullProcessor = (_schema, ctx, json8, _params) => {
+    nullProcessor = (_schema, ctx, json9, _params) => {
       if (ctx.target === "openapi-3.0") {
-        json8.type = "string";
-        json8.nullable = true;
-        json8.enum = [null];
+        json9.type = "string";
+        json9.nullable = true;
+        json9.enum = [null];
       } else {
-        json8.type = "null";
+        json9.type = "null";
       }
     };
-    undefinedProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Undefined cannot be represented in JSON Schema");
+    undefinedProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Undefined cannot be represented in JSON Schema");
     };
-    voidProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Void cannot be represented in JSON Schema");
+    voidProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Void cannot be represented in JSON Schema");
     };
-    neverProcessor = (_schema, _ctx, json8, _params) => {
-      json8.not = {};
+    neverProcessor = (_schema, _ctx, json9, _params) => {
+      json9.not = {};
     };
     anyProcessor = (_schema, _ctx, _json, _params) => {
     };
     unknownProcessor = (_schema, _ctx, _json, _params) => {
     };
-    dateProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Date cannot be represented in JSON Schema");
+    dateProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Date cannot be represented in JSON Schema");
     };
-    enumProcessor = (schema, _ctx, json8, _params) => {
+    enumProcessor = (schema, _ctx, json9, _params) => {
       const def = schema._zod.def;
       const values = getEnumValues(def.entries);
       if (values.length === 0) {
-        json8.not = {};
+        json9.not = {};
         return;
       }
       if (values.every((v) => typeof v === "number"))
-        json8.type = "number";
+        json9.type = "number";
       if (values.every((v) => typeof v === "string"))
-        json8.type = "string";
-      json8.enum = values;
+        json9.type = "string";
+      json9.enum = values;
     };
-    literalProcessor = (schema, ctx, json8, params) => {
+    literalProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       if (def.values.length === 0) {
-        json8.not = {};
+        json9.not = {};
         return;
       }
       const vals = [];
       for (const val of def.values) {
         if (val === void 0) {
-          if (handleUnrepresentable(schema, ctx, json8, params, "Literal `undefined` cannot be represented in JSON Schema"))
+          if (handleUnrepresentable(schema, ctx, json9, params, "Literal `undefined` cannot be represented in JSON Schema"))
             return;
         } else if (typeof val === "bigint") {
-          if (handleUnrepresentable(schema, ctx, json8, params, "BigInt literals cannot be represented in JSON Schema"))
+          if (handleUnrepresentable(schema, ctx, json9, params, "BigInt literals cannot be represented in JSON Schema"))
             return;
           vals.push(Number(val));
         } else {
@@ -16486,37 +16486,37 @@ var init_json_schema_processors = __esm({
       if (vals.length === 0) {
       } else if (vals.length === 1) {
         const val = vals[0];
-        json8.type = val === null ? "null" : typeof val;
+        json9.type = val === null ? "null" : typeof val;
         if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") {
-          json8.enum = [val];
+          json9.enum = [val];
         } else {
-          json8.const = val;
+          json9.const = val;
         }
       } else {
         if (vals.every((v) => typeof v === "number"))
-          json8.type = "number";
+          json9.type = "number";
         if (vals.every((v) => typeof v === "string"))
-          json8.type = "string";
+          json9.type = "string";
         if (vals.every((v) => typeof v === "boolean"))
-          json8.type = "boolean";
+          json9.type = "boolean";
         if (vals.every((v) => v === null))
-          json8.type = "null";
-        json8.enum = vals;
+          json9.type = "null";
+        json9.enum = vals;
       }
     };
-    nanProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "NaN cannot be represented in JSON Schema");
+    nanProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "NaN cannot be represented in JSON Schema");
     };
-    templateLiteralProcessor = (schema, _ctx, json8, _params) => {
-      const _json = json8;
+    templateLiteralProcessor = (schema, _ctx, json9, _params) => {
+      const _json = json9;
       const pattern = schema._zod.pattern;
       if (!pattern)
         throw new Error("Pattern not found in template literal");
       _json.type = "string";
       _json.pattern = pattern.source;
     };
-    fileProcessor = (schema, _ctx, json8, _params) => {
-      const _json = json8;
+    fileProcessor = (schema, _ctx, json9, _params) => {
+      const _json = json9;
       _json.type = "string";
       _json.format = "binary";
       _json.contentEncoding = "binary";
@@ -16534,50 +16534,50 @@ var init_json_schema_processors = __esm({
       else
         _json.anyOf = mime.map((m) => ({ contentMediaType: m }));
     };
-    successProcessor = (_schema, _ctx, json8, _params) => {
-      json8.type = "boolean";
+    successProcessor = (_schema, _ctx, json9, _params) => {
+      json9.type = "boolean";
     };
-    customProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Custom types cannot be represented in JSON Schema");
+    customProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Custom types cannot be represented in JSON Schema");
     };
-    functionProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Function types cannot be represented in JSON Schema");
+    functionProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Function types cannot be represented in JSON Schema");
     };
-    transformProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Transforms cannot be represented in JSON Schema");
+    transformProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Transforms cannot be represented in JSON Schema");
     };
-    mapProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Map cannot be represented in JSON Schema");
+    mapProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Map cannot be represented in JSON Schema");
     };
-    setProcessor = (schema, ctx, json8, params) => {
-      handleUnrepresentable(schema, ctx, json8, params, "Set cannot be represented in JSON Schema");
+    setProcessor = (schema, ctx, json9, params) => {
+      handleUnrepresentable(schema, ctx, json9, params, "Set cannot be represented in JSON Schema");
     };
     arrayProcessor = (schema, ctx, _json, params) => {
-      const json8 = _json;
+      const json9 = _json;
       const def = schema._zod.def;
       const { minimum, maximum } = aggregateChecks(schema);
       if (typeof minimum === "number")
-        json8.minItems = minimum;
+        json9.minItems = minimum;
       if (typeof maximum === "number")
-        json8.maxItems = maximum;
-      json8.type = "array";
-      json8.items = processSchema(def.element, ctx, {
+        json9.maxItems = maximum;
+      json9.type = "array";
+      json9.items = processSchema(def.element, ctx, {
         ...params,
         path: [...params.path, "items"]
       });
     };
     objectProcessor = (schema, ctx, _json, params) => {
-      const json8 = _json;
+      const json9 = _json;
       const def = schema._zod.def;
       const shape = def.shape;
       const symbolKeys = Object.getOwnPropertySymbols(shape);
-      if (symbolKeys.length && handleUnrepresentable(schema, ctx, json8, params, "Symbol keys cannot be represented in JSON Schema")) {
+      if (symbolKeys.length && handleUnrepresentable(schema, ctx, json9, params, "Symbol keys cannot be represented in JSON Schema")) {
         return;
       }
-      json8.type = "object";
-      json8.properties = {};
+      json9.type = "object";
+      json9.properties = {};
       for (const key in shape) {
-        assignProp(json8.properties, key, processSchema(shape[key], ctx, {
+        assignProp(json9.properties, key, processSchema(shape[key], ctx, {
           ...params,
           path: [...params.path, "properties", key]
         }));
@@ -16590,21 +16590,21 @@ var init_json_schema_processors = __esm({
         }
       }
       if (requiredKeys.length > 0) {
-        json8.required = requiredKeys;
+        json9.required = requiredKeys;
       }
       if (def.catchall?._zod.def.type === "never") {
-        json8.additionalProperties = false;
+        json9.additionalProperties = false;
       } else if (!def.catchall) {
         if (ctx.io === "output")
-          json8.additionalProperties = false;
+          json9.additionalProperties = false;
       } else if (def.catchall) {
-        json8.additionalProperties = processSchema(def.catchall, ctx, {
+        json9.additionalProperties = processSchema(def.catchall, ctx, {
           ...params,
           path: [...params.path, "additionalProperties"]
         });
       }
     };
-    unionProcessor = (schema, ctx, json8, params) => {
+    unionProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       const isExclusive = def.inclusive === false;
       const options = def.options.map((x, i) => processSchema(x, ctx, {
@@ -16612,12 +16612,12 @@ var init_json_schema_processors = __esm({
         path: [...params.path, isExclusive ? "oneOf" : "anyOf", i]
       }));
       if (isExclusive) {
-        json8.oneOf = options;
+        json9.oneOf = options;
       } else {
-        json8.anyOf = options;
+        json9.anyOf = options;
       }
     };
-    intersectionProcessor = (schema, ctx, json8, params) => {
+    intersectionProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       const a = processSchema(def.left, ctx, {
         ...params,
@@ -16632,13 +16632,13 @@ var init_json_schema_processors = __esm({
         ...isSimpleIntersection(a) ? a.allOf : [a],
         ...isSimpleIntersection(b) ? b.allOf : [b]
       ];
-      json8.allOf = allOf;
+      json9.allOf = allOf;
       ctx.intersections.push(allOf);
     };
     tupleProcessor = (schema, ctx, _json, params) => {
-      const json8 = _json;
+      const json9 = _json;
       const def = schema._zod.def;
-      json8.type = "array";
+      json9.type = "array";
       const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
       const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
       const prefixItems = def.items.map((x, i) => processSchema(x, ctx, {
@@ -16660,50 +16660,50 @@ var init_json_schema_processors = __esm({
       const maxItems = def.items.length;
       const isClosed = !def.rest;
       if (ctx.target === "draft-2020-12") {
-        json8.prefixItems = prefixItems;
+        json9.prefixItems = prefixItems;
         if (isClosed) {
-          json8.items = false;
+          json9.items = false;
         } else if (rest) {
-          json8.items = rest;
+          json9.items = rest;
         }
         if (minItems > 0)
-          json8.minItems = minItems;
+          json9.minItems = minItems;
         if (isClosed)
-          json8.maxItems = maxItems;
+          json9.maxItems = maxItems;
       } else if (ctx.target === "openapi-3.0") {
-        json8.items = {
+        json9.items = {
           anyOf: prefixItems
         };
         if (rest) {
-          json8.items.anyOf.push(rest);
+          json9.items.anyOf.push(rest);
         }
         if (minItems > 0)
-          json8.minItems = minItems;
+          json9.minItems = minItems;
         if (isClosed)
-          json8.maxItems = maxItems;
+          json9.maxItems = maxItems;
       } else {
-        json8.items = prefixItems;
+        json9.items = prefixItems;
         if (isClosed) {
-          json8.additionalItems = false;
+          json9.additionalItems = false;
         } else if (rest) {
-          json8.additionalItems = rest;
+          json9.additionalItems = rest;
         }
         if (minItems > 0)
-          json8.minItems = minItems;
+          json9.minItems = minItems;
         if (isClosed)
-          json8.maxItems = maxItems;
+          json9.maxItems = maxItems;
       }
       const { minimum, maximum } = aggregateChecks(schema);
       if (typeof minimum === "number")
-        json8.minItems = minimum;
+        json9.minItems = minimum;
       if (typeof maximum === "number")
-        json8.maxItems = maximum;
+        json9.maxItems = maximum;
     };
     pendingRecords = /* @__PURE__ */ new WeakMap();
     recordProcessor = (schema, ctx, _json, params) => {
-      const json8 = _json;
+      const json9 = _json;
       const def = schema._zod.def;
-      json8.type = "object";
+      json9.type = "object";
       const keyType = def.keyType;
       const patterns = aggregateChecks(keyType).patterns;
       if (def.mode === "loose" && patterns && patterns.size > 0) {
@@ -16711,13 +16711,13 @@ var init_json_schema_processors = __esm({
           ...params,
           path: [...params.path, "patternProperties", "*"]
         });
-        json8.patternProperties = {};
+        json9.patternProperties = {};
         for (const pattern of patterns) {
-          assignProp(json8.patternProperties, exactPattern(pattern).source, valueSchema);
+          assignProp(json9.patternProperties, exactPattern(pattern).source, valueSchema);
         }
       } else {
         if (ctx.target === "draft-07" || ctx.target === "draft-2020-12") {
-          json8.propertyNames = processSchema(def.keyType, ctx, {
+          json9.propertyNames = processSchema(def.keyType, ctx, {
             ...params,
             path: [...params.path, "propertyNames"]
           });
@@ -16729,7 +16729,7 @@ var init_json_schema_processors = __esm({
           }
           pending.push(schema);
         }
-        json8.additionalProperties = processSchema(def.valueType, ctx, {
+        json9.additionalProperties = processSchema(def.valueType, ctx, {
           ...params,
           path: [...params.path, "additionalProperties"]
         });
@@ -16739,19 +16739,19 @@ var init_json_schema_processors = __esm({
       if (keyValues && !def.partial && !omittableOnInput) {
         const validKeyValues = [...keyValues].filter((v) => typeof v === "string" || typeof v === "number");
         if (validKeyValues.length > 0) {
-          json8.required = validKeyValues.map(String);
+          json9.required = validKeyValues.map(String);
         }
       }
     };
-    nullableProcessor = (schema, ctx, json8, params) => {
+    nullableProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       const inner = processSchema(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       if (ctx.target === "openapi-3.0") {
         seen.ref = def.innerType;
-        json8.nullable = true;
+        json9.nullable = true;
       } else {
-        json8.anyOf = [inner, { type: "null" }];
+        json9.anyOf = [inner, { type: "null" }];
       }
     };
     nonoptionalProcessor = (schema, ctx, _json, params) => {
@@ -16761,27 +16761,27 @@ var init_json_schema_processors = __esm({
       seen.ref = def.innerType;
     };
     UNREPRESENTABLE_DEFAULT = /* @__PURE__ */ Symbol();
-    defaultProcessor = (schema, ctx, json8, params) => {
+    defaultProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       processSchema(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       seen.ref = def.innerType;
-      const value2 = serializeDefaultValue(def.defaultValue, schema, ctx, json8, params);
+      const value2 = serializeDefaultValue(def.defaultValue, schema, ctx, json9, params);
       if (value2 !== UNREPRESENTABLE_DEFAULT)
-        json8.default = value2;
+        json9.default = value2;
     };
-    prefaultProcessor = (schema, ctx, json8, params) => {
+    prefaultProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       processSchema(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       seen.ref = def.innerType;
       if (ctx.io !== "input")
         return;
-      const value2 = serializeDefaultValue(def.defaultValue, schema, ctx, json8, params);
+      const value2 = serializeDefaultValue(def.defaultValue, schema, ctx, json9, params);
       if (value2 !== UNREPRESENTABLE_DEFAULT)
-        json8._prefault = value2;
+        json9._prefault = value2;
     };
-    catchProcessor = (schema, ctx, json8, params) => {
+    catchProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       processSchema(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
@@ -16790,10 +16790,10 @@ var init_json_schema_processors = __esm({
       try {
         catchValue = def.catchValue(void 0);
       } catch {
-        handleUnrepresentable(schema, ctx, json8, params, "Dynamic catch values are not supported in JSON Schema");
+        handleUnrepresentable(schema, ctx, json9, params, "Dynamic catch values are not supported in JSON Schema");
         return;
       }
-      json8.default = catchValue;
+      json9.default = catchValue;
     };
     pipeProcessor = (schema, ctx, _json, params) => {
       const def = schema._zod.def;
@@ -16803,12 +16803,12 @@ var init_json_schema_processors = __esm({
       const seen = ctx.seen.get(schema);
       seen.ref = innerType;
     };
-    readonlyProcessor = (schema, ctx, json8, params) => {
+    readonlyProcessor = (schema, ctx, json9, params) => {
       const def = schema._zod.def;
       processSchema(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       seen.ref = def.innerType;
-      json8.readOnly = true;
+      json9.readOnly = true;
     };
     promiseProcessor = (schema, ctx, _json, params) => {
       const def = schema._zod.def;
@@ -18283,7 +18283,7 @@ var init_schemas2 = __esm({
       (inst, def) => {
         $ZodString.init(inst, def);
         ZodType.init(inst, def);
-        inst._zod.processJSONSchema = (ctx, json8, params) => stringProcessor(inst, ctx, json8, params);
+        inst._zod.processJSONSchema = (ctx, json9, params) => stringProcessor(inst, ctx, json9, params);
       },
       /* @__PURE__ */ util_exports.derived({
         format: (inst) => aggregateChecks(inst).format ?? null,
@@ -18537,7 +18537,7 @@ var init_schemas2 = __esm({
       (inst, def) => {
         $ZodNumber.init(inst, def);
         ZodType.init(inst, def);
-        inst._zod.processJSONSchema = (ctx, json8, params) => numberProcessor(inst, ctx, json8, params);
+        inst._zod.processJSONSchema = (ctx, json9, params) => numberProcessor(inst, ctx, json9, params);
         inst.isFinite = true;
       },
       /* @__PURE__ */ util_exports.derived({
@@ -18609,14 +18609,14 @@ var init_schemas2 = __esm({
     ZodBoolean = /* @__PURE__ */ $constructor("ZodBoolean", (inst, def) => {
       $ZodBoolean.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => booleanProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => booleanProcessor(inst, ctx, json9, params);
     });
     ZodBigInt = /* @__PURE__ */ $constructor(
       "ZodBigInt",
       (inst, def) => {
         $ZodBigInt.init(inst, def);
         ZodType.init(inst, def);
-        inst._zod.processJSONSchema = (ctx, json8, params) => bigintProcessor(inst, ctx, json8, params);
+        inst._zod.processJSONSchema = (ctx, json9, params) => bigintProcessor(inst, ctx, json9, params);
       },
       /* @__PURE__ */ util_exports.derived({
         minValue: (inst) => aggregateChecks(inst).minimum ?? null,
@@ -18665,44 +18665,44 @@ var init_schemas2 = __esm({
     ZodSymbol = /* @__PURE__ */ $constructor("ZodSymbol", (inst, def) => {
       $ZodSymbol.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => symbolProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => symbolProcessor(inst, ctx, json9, params);
     });
     ZodUndefined = /* @__PURE__ */ $constructor("ZodUndefined", (inst, def) => {
       $ZodUndefined.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => undefinedProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => undefinedProcessor(inst, ctx, json9, params);
     });
     ZodNull = /* @__PURE__ */ $constructor("ZodNull", (inst, def) => {
       $ZodNull.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => nullProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => nullProcessor(inst, ctx, json9, params);
     });
     ZodAny = /* @__PURE__ */ $constructor("ZodAny", (inst, def) => {
       $ZodAny.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => anyProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => anyProcessor(inst, ctx, json9, params);
     });
     ZodUnknown = /* @__PURE__ */ $constructor("ZodUnknown", (inst, def) => {
       $ZodUnknown.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => unknownProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => unknownProcessor(inst, ctx, json9, params);
     });
     ZodNever = /* @__PURE__ */ $constructor("ZodNever", (inst, def) => {
       $ZodNever.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => neverProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => neverProcessor(inst, ctx, json9, params);
     });
     ZodVoid = /* @__PURE__ */ $constructor("ZodVoid", (inst, def) => {
       $ZodVoid.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => voidProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => voidProcessor(inst, ctx, json9, params);
     });
     ZodDate = /* @__PURE__ */ $constructor(
       "ZodDate",
       (inst, def) => {
         $ZodDate.init(inst, def);
         ZodType.init(inst, def);
-        inst._zod.processJSONSchema = (ctx, json8, params) => dateProcessor(inst, ctx, json8, params);
+        inst._zod.processJSONSchema = (ctx, json9, params) => dateProcessor(inst, ctx, json9, params);
         inst.min = (value2, params) => inst.check(_gte(value2, params));
         inst.max = (value2, params) => inst.check(_lte(value2, params));
       },
@@ -18721,7 +18721,7 @@ var init_schemas2 = __esm({
       _ensureDefaultMemoizer();
       $ZodArray.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => arrayProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => arrayProcessor(inst, ctx, json9, params);
       inst.element = def.element;
     }, {
       min(n, params) {
@@ -18744,7 +18744,7 @@ var init_schemas2 = __esm({
       _ensureDefaultMemoizer();
       $ZodObjectJIT.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => objectProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => objectProcessor(inst, ctx, json9, params);
       util_exports.installLazyProp(inst, "shape", (self) => self._zod.def.shape, false);
     }, {
       keyof() {
@@ -18793,13 +18793,13 @@ var init_schemas2 = __esm({
     ZodUnion = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
       $ZodUnion.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => unionProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => unionProcessor(inst, ctx, json9, params);
       inst.options = def.options;
     });
     ZodXor = /* @__PURE__ */ $constructor("ZodXor", (inst, def) => {
       ZodUnion.init(inst, def);
       $ZodXor.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => unionProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => unionProcessor(inst, ctx, json9, params);
       inst.options = def.options;
     });
     ZodDiscriminatedUnion = /* @__PURE__ */ $constructor("ZodDiscriminatedUnion", (inst, def) => {
@@ -18809,13 +18809,13 @@ var init_schemas2 = __esm({
     ZodIntersection = /* @__PURE__ */ $constructor("ZodIntersection", (inst, def) => {
       $ZodIntersection.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => intersectionProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => intersectionProcessor(inst, ctx, json9, params);
     });
     ZodTuple = /* @__PURE__ */ $constructor("ZodTuple", (inst, def) => {
       _ensureDefaultMemoizer();
       $ZodTuple.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => tupleProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => tupleProcessor(inst, ctx, json9, params);
     }, {
       rest(rest) {
         return this.clone({
@@ -18837,7 +18837,7 @@ var init_schemas2 = __esm({
       _ensureDefaultMemoizer();
       $ZodRecord.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => recordProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => recordProcessor(inst, ctx, json9, params);
       inst.keyType = def.keyType;
       inst.valueType = def.valueType;
     });
@@ -18845,7 +18845,7 @@ var init_schemas2 = __esm({
       _ensureDefaultMemoizer();
       $ZodMap.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => mapProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => mapProcessor(inst, ctx, json9, params);
       inst.keyType = def.keyType;
       inst.valueType = def.valueType;
       inst.min = (...args) => inst.check(_minSize(...args));
@@ -18857,7 +18857,7 @@ var init_schemas2 = __esm({
       _ensureDefaultMemoizer();
       $ZodSet.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => setProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => setProcessor(inst, ctx, json9, params);
       inst.min = (...args) => inst.check(_minSize(...args));
       inst.nonempty = (params) => inst.check(_minSize(1, params));
       inst.max = (...args) => inst.check(_maxSize(...args));
@@ -18866,7 +18866,7 @@ var init_schemas2 = __esm({
     ZodEnum = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
       $ZodEnum.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => enumProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => enumProcessor(inst, ctx, json9, params);
       inst.enum = def.entries;
       inst.options = [...inst._zod.values];
       const keys = new Set(Object.keys(def.entries));
@@ -18904,7 +18904,7 @@ var init_schemas2 = __esm({
     ZodLiteral = /* @__PURE__ */ $constructor("ZodLiteral", (inst, def) => {
       $ZodLiteral.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => literalProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => literalProcessor(inst, ctx, json9, params);
       inst.values = new Set(def.values);
       Object.defineProperty(inst, "value", {
         get() {
@@ -18918,7 +18918,7 @@ var init_schemas2 = __esm({
     ZodFile = /* @__PURE__ */ $constructor("ZodFile", (inst, def) => {
       $ZodFile.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => fileProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => fileProcessor(inst, ctx, json9, params);
       inst.min = (size, params) => inst.check(_minSize(size, params));
       inst.max = (size, params) => inst.check(_maxSize(size, params));
       inst.mime = (types, params) => inst.check(_mime(Array.isArray(types) ? types : [types], params));
@@ -18927,7 +18927,7 @@ var init_schemas2 = __esm({
       _ensureDefaultMemoizer();
       $ZodTransform.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => transformProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => transformProcessor(inst, ctx, json9, params);
       inst._zod.parse = (payload, _ctx) => {
         if (_ctx.direction === "backward") {
           throw new $ZodEncodeError(inst.constructor.name);
@@ -18960,62 +18960,62 @@ var init_schemas2 = __esm({
     ZodOptional = /* @__PURE__ */ $constructor("ZodOptional", (inst, def) => {
       $ZodOptional.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => optionalProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => optionalProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodExactOptional = /* @__PURE__ */ $constructor("ZodExactOptional", (inst, def) => {
       $ZodExactOptional.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => optionalProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => optionalProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodNullable = /* @__PURE__ */ $constructor("ZodNullable", (inst, def) => {
       $ZodNullable.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => nullableProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => nullableProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodDefault = /* @__PURE__ */ $constructor("ZodDefault", (inst, def) => {
       $ZodDefault.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => defaultProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => defaultProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
       inst.removeDefault = inst.unwrap;
     });
     ZodPrefault = /* @__PURE__ */ $constructor("ZodPrefault", (inst, def) => {
       $ZodPrefault.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => prefaultProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => prefaultProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodNonOptional = /* @__PURE__ */ $constructor("ZodNonOptional", (inst, def) => {
       $ZodNonOptional.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => nonoptionalProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => nonoptionalProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodSuccess = /* @__PURE__ */ $constructor("ZodSuccess", (inst, def) => {
       $ZodSuccess.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => successProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => successProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodCatch = /* @__PURE__ */ $constructor("ZodCatch", (inst, def) => {
       $ZodCatch.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => catchProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => catchProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
       inst.removeCatch = inst.unwrap;
     });
     ZodNaN = /* @__PURE__ */ $constructor("ZodNaN", (inst, def) => {
       $ZodNaN.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => nanProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => nanProcessor(inst, ctx, json9, params);
     });
     ZodPipe = /* @__PURE__ */ $constructor("ZodPipe", (inst, def) => {
       $ZodPipe.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => pipeProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => pipeProcessor(inst, ctx, json9, params);
       inst.in = def.in;
       inst.out = def.out;
     });
@@ -19030,35 +19030,35 @@ var init_schemas2 = __esm({
     ZodReadonly = /* @__PURE__ */ $constructor("ZodReadonly", (inst, def) => {
       $ZodReadonly.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => readonlyProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => readonlyProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodTemplateLiteral = /* @__PURE__ */ $constructor("ZodTemplateLiteral", (inst, def) => {
       $ZodTemplateLiteral.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => templateLiteralProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => templateLiteralProcessor(inst, ctx, json9, params);
     });
     ZodLazy = /* @__PURE__ */ $constructor("ZodLazy", (inst, def) => {
       $ZodLazy.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => lazyProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => lazyProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.getter();
     });
     ZodPromise = /* @__PURE__ */ $constructor("ZodPromise", (inst, def) => {
       $ZodPromise.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => promiseProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => promiseProcessor(inst, ctx, json9, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     ZodFunction = /* @__PURE__ */ $constructor("ZodFunction", (inst, def) => {
       $ZodFunction.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => functionProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => functionProcessor(inst, ctx, json9, params);
     });
     ZodCustom = /* @__PURE__ */ $constructor("ZodCustom", (inst, def) => {
       $ZodCustom.init(inst, def);
       ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json8, params) => customProcessor(inst, ctx, json8, params);
+      inst._zod.processJSONSchema = (ctx, json9, params) => customProcessor(inst, ctx, json9, params);
     });
     describe2 = describe;
     meta2 = meta;
@@ -21414,7 +21414,7 @@ function markersPair(parts) {
   }
   return !open2;
 }
-function spans(line, titles, groupInlinePvp = false) {
+function spans(line, titles, options = {}) {
   const parts = markupInlineParts(line, "preview").map((part) => part.text);
   const tinting = parts.length > 1 && markersPair(parts);
   let tint;
@@ -21444,7 +21444,7 @@ function spans(line, titles, groupInlinePvp = false) {
     }
     const text = part.replace(elementTextMarkers, "");
     if (!text) continue;
-    for (const span2 of lineSpans(text, titles, groupInlinePvp)) {
+    for (const span2 of lineSpans(text, titles, options)) {
       if (tint && span2.text !== void 0 && !span2.classNames) {
         const spaces = lead >= 0 ? out.splice(lead).map((s) => s.text).join("") : "";
         lead = -1;
@@ -21460,16 +21460,21 @@ function spans(line, titles, groupInlinePvp = false) {
   }
   return out;
 }
-function lineSpans(text, titles, groupInlinePvp) {
+function lineSpans(text, titles, { styleRuns: styleRuns2, legacyEnhancedGlyph }) {
   if (text === "\u{1F845}") return [{ text, classNames: ["enhancedArrow"] }];
   const wrapper2 = text.match(/<\w+/)?.[0].slice(1);
   if (wrapper2 === void 0) return [{ text }];
   if ([...parserColors, "background", "bold"].includes(wrapper2)) {
     const inner = text.replace(new RegExp(`^<${wrapper2} | />$`, "g"), "");
-    if (inner.includes("<arrow/>")) {
-      const pvpTag = groupInlinePvp && wrapper2 === "pvp" ? /* @__PURE__ */ Symbol() : void 0;
-      return inner.split(/(<arrow\/>)/).filter(Boolean).map(
-        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...pvpTag ? { pvpTag } : {} } : { text: part, classNames: [wrapper2], ...pvpTag ? { pvpTag } : {} }
+    const glyph = !legacyEnhancedGlyph && inner.includes("\u{1F845}");
+    if (inner.includes("<arrow/>") || glyph) {
+      const styleRun = styleRuns2 ? /* @__PURE__ */ Symbol() : void 0;
+      return inner.split(glyph ? /(<arrow\/>|🡅)/u : /(<arrow\/>)/).filter(Boolean).map(
+        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...styleRun ? { styleRun } : {} } : part === "\u{1F845}" ? {
+          text: part,
+          classNames: [wrapper2, "enhancedArrow"],
+          ...styleRun ? { styleRun } : {}
+        } : { text: part, classNames: [wrapper2], ...styleRun ? { styleRun } : {} }
       );
     }
     return [{ text: text.replace(new RegExp(`<${wrapper2} | />`, "g"), ""), classNames: [wrapper2] }];
@@ -21483,7 +21488,7 @@ function lineSpans(text, titles, groupInlinePvp) {
     return [{ text: label.replace("<title ", ""), title: titles[target], classNames: ["title"] }];
   return [];
 }
-function tableRow(line, titles) {
+function tableRow(line, titles, options) {
   const { classNames, cleanLine } = lineClasses(line, markupEmpty);
   return {
     classNames,
@@ -21501,18 +21506,18 @@ function tableRow(line, titles) {
         colSpan: colSpan ? Number(colSpan) : void 0,
         rowSpan: rowSpan ? -Number(rowSpan) : void 0,
         classNames: cell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => classes[char]).map((char) => classes[char]),
-        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles).flatMap(
-          (part) => {
-            if (!part.text?.trim() && !part.classNames?.some((name2) => typeof name2 === "string"))
-              return [];
-            return [{ text: part.text, classNames: part.classNames, title: part.title }];
-          }
-        )
+        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles, {
+          legacyEnhancedGlyph: options.legacyEnhancedGlyph
+        }).flatMap((part) => {
+          if (!part.text?.trim() && !part.classNames?.some((name2) => typeof name2 === "string"))
+            return [];
+          return [{ text: part.text, classNames: part.classNames, title: part.title }];
+        })
       };
     })
   };
 }
-function parseLines(text, titles, groupInlinePvp = false) {
+function parseLines(text, titles, options = {}) {
   const blocks = weaponSectionHeadings(text).match(/(< table [^]+?\n<\$>\n?)|(.+\n?|\n)/g) ?? [];
   return blocks.flatMap((block) => {
     block = block.trimEnd();
@@ -21522,7 +21527,7 @@ function parseLines(text, titles, groupInlinePvp = false) {
       const names = rows[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((name2) => markupTableClasses.includes(name2));
       return [
         {
-          table: rows.slice(1, -1).map((row) => tableRow(row, titles)),
+          table: rows.slice(1, -1).map((row) => tableRow(row, titles, options)),
           classNames: [...names ?? [], "table"],
           isFormula: names?.includes("formula")
         }
@@ -21536,7 +21541,7 @@ function parseLines(text, titles, groupInlinePvp = false) {
         linesContent: spans(
           trimMarked(cleanLine, !block.includes("<breakSpaces/>")),
           titles,
-          groupInlinePvp
+          options
         )
       }
     ];
@@ -24703,7 +24708,7 @@ var init_publishRequest = __esm({
 
 // scripts/publisher/cli.ts
 import { execFileSync as execFileSync3 } from "node:child_process";
-import { createHash as createHash9 } from "node:crypto";
+import { createHash as createHash10 } from "node:crypto";
 import { mkdtempSync as mkdtempSync3, readFileSync as readFileSync2, writeFileSync as writeFileSync2, mkdirSync as mkdirSync2, rmSync as rmSync3, realpathSync as realpathSync2 } from "node:fs";
 import { tmpdir as tmpdir3 } from "node:os";
 import { dirname, join as join4, resolve as resolve3 } from "node:path";
@@ -24793,15 +24798,15 @@ var LocalRepository = class {
     const tree = Object.fromEntries(
       this.git(["ls-tree", "-rz", "--full-tree", commit2]).split("\0").filter(Boolean).map((line) => {
         const tab = line.indexOf("	");
-        const [mode, type, oid5] = line.slice(0, tab).split(" ");
+        const [mode, type, oid6] = line.slice(0, tab).split(" ");
         if (!this.preserveModes && (mode !== "100644" || type !== "blob"))
           throw new Error("Only plain blob trees supported");
-        return [line.slice(tab + 1), oid5];
+        return [line.slice(tab + 1), oid6];
       })
     );
     this.trees.set(commit2, tree);
     const bulk = Object.keys(tree).filter((path) => bulkPath.test(path)).map((path) => tree[path]);
-    for (const oid5 of bulk) this.bulk.set(oid5, bulk);
+    for (const oid6 of bulk) this.bulk.set(oid6, bulk);
     return { ...tree };
   }
   /**
@@ -24809,45 +24814,45 @@ var LocalRepository = class {
    * that is missing or not a blob stays uncached, so blob() still fails on it when it is used.
    */
   readBulk(bulk) {
-    const oids = [...new Set(bulk)].filter((oid5) => !this.blobs.has(oid5));
-    const output2 = this.gitBytes(["cat-file", "--batch"], oids.map((oid5) => `${oid5}
+    const oids = [...new Set(bulk)].filter((oid6) => !this.blobs.has(oid6));
+    const output2 = this.gitBytes(["cat-file", "--batch"], oids.map((oid6) => `${oid6}
 `).join(""));
     const read = /* @__PURE__ */ new Map();
     let at = 0;
-    for (const oid5 of oids) {
+    for (const oid6 of oids) {
       const end = output2.indexOf("\n", at);
       const header = end < 0 ? "" : output2.toString("latin1", at, end);
       at = end + 1;
-      if (header === `${oid5} missing`) continue;
+      if (header === `${oid6} missing`) continue;
       const [, named, type, size] = /^([0-9a-f]{40}) ([a-z]+) (\d+)$/.exec(header) ?? [];
       const stop = at + Number(size);
-      if (named !== oid5 || output2[stop] !== 10) throw new Error("Unexpected Git batch output");
-      if (type === "blob") read.set(oid5, output2.toString("utf8", at, stop));
+      if (named !== oid6 || output2[stop] !== 10) throw new Error("Unexpected Git batch output");
+      if (type === "blob") read.set(oid6, output2.toString("utf8", at, stop));
       at = stop + 1;
     }
     if (at !== output2.length) throw new Error("Unexpected Git batch output");
-    for (const [oid5, bytes] of read) this.blobs.set(oid5, bytes);
+    for (const [oid6, bytes] of read) this.blobs.set(oid6, bytes);
   }
   treeModes(commit2) {
     return Object.fromEntries(
       this.git(["ls-tree", "-rtz", "--full-tree", commit2]).split("\0").filter(Boolean).flatMap((line) => {
         const tab = line.indexOf("	");
-        const [mode, type, oid5] = line.slice(0, tab).split(" ");
-        return type === "tree" && oid5 !== emptyTreeOid ? [] : [[line.slice(tab + 1), mode]];
+        const [mode, type, oid6] = line.slice(0, tab).split(" ");
+        return type === "tree" && oid6 !== emptyTreeOid ? [] : [[line.slice(tab + 1), mode]];
       })
     );
   }
-  blob(oid5) {
-    if (!this.blobs.has(oid5) && this.bulk.has(oid5)) this.readBulk(this.bulk.get(oid5));
-    if (!this.blobs.has(oid5)) this.blobs.set(oid5, this.git(["cat-file", "blob", oid5]));
-    return this.blobs.get(oid5);
+  blob(oid6) {
+    if (!this.blobs.has(oid6) && this.bulk.has(oid6)) this.readBulk(this.bulk.get(oid6));
+    if (!this.blobs.has(oid6)) this.blobs.set(oid6, this.git(["cat-file", "blob", oid6]));
+    return this.blobs.get(oid6);
   }
   writeBlob(bytes) {
     const buffer = Buffer.from(bytes);
-    const oid5 = createHash("sha1").update(`blob ${buffer.length}\0`).update(buffer).digest("hex");
-    if (!this.blobs.has(oid5)) this.unwritten.set(oid5, buffer);
-    this.blobs.set(oid5, bytes);
-    return oid5;
+    const oid6 = createHash("sha1").update(`blob ${buffer.length}\0`).update(buffer).digest("hex");
+    if (!this.blobs.has(oid6)) this.unwritten.set(oid6, buffer);
+    this.blobs.set(oid6, bytes);
+    return oid6;
   }
   /** Import the waiting blobs (no refs). Git itself must name every one of them. */
   writeBlobs() {
@@ -24866,7 +24871,7 @@ get-mark :${index + 1}
       ["fast-import", "--quiet", "--done"],
       Buffer.concat([...stream, Buffer.from("done\n")])
     );
-    if (stored.toString() !== [...this.unwritten.keys()].map((oid5) => `${oid5}
+    if (stored.toString() !== [...this.unwritten.keys()].map((oid6) => `${oid6}
 `).join(""))
       throw new Error("Unexpected Git import output");
     this.unwritten.clear();
@@ -24892,9 +24897,9 @@ get-mark :${index + 1}
       this.git(["read-tree", "--empty"], void 0, env);
       this.git(
         ["update-index", "-z", "--index-info"],
-        Object.entries(tree).sort().map(([p, oid5]) => {
+        Object.entries(tree).sort().map(([p, oid6]) => {
           if (/[\0\n\t]/.test(p)) throw new Error("Invalid tree path");
-          return `${modes.get(p) ?? "100644"} ${oid5}	${p}\0`;
+          return `${modes.get(p) ?? "100644"} ${oid6}	${p}\0`;
         }).join(""),
         env
       );
@@ -24923,20 +24928,22 @@ get-mark :${index + 1}
       throw new RefRace(`Ref raced: ${ref}`);
     }
   }
-  casMany(updates) {
-    if (updates.length !== 2 || new Set(updates.map((update) => update.ref)).size !== 2 || updates.some(
-      ({ ref, old, next }) => !/^refs\/heads\/[A-Za-z0-9/_-]+$/.test(ref) || !/^[a-f0-9]{40}$/.test(old) || !/^[a-f0-9]{40}$/.test(next)
-    ))
+  casMany(updates, verify4 = []) {
+    const refs = [...updates, ...verify4].map(({ ref }) => ref);
+    if (updates.length !== 2 || new Set(refs).size !== refs.length || refs.some((ref) => !/^refs\/heads\/[A-Za-z0-9/_-]+$/.test(ref)) || updates.some(
+      ({ old, next }) => !/^[a-f0-9]{40}$/.test(old) || !/^[a-f0-9]{40}$/.test(next)
+    ) || verify4.some(({ oid: oid6 }) => !/^[a-f0-9]{40}$/.test(oid6)))
       throw new Error("Invalid atomic publication");
+    const commands = [
+      "start",
+      ...updates.map(({ ref, old, next }) => `update ${ref} ${next} ${old}`),
+      ...verify4.map(({ ref, oid: oid6 }) => `verify ${ref} ${oid6}`),
+      "prepare",
+      "commit",
+      ""
+    ];
     try {
-      this.git(
-        ["update-ref", "--stdin"],
-        `start
-${updates.map(({ ref, old, next }) => `update ${ref} ${next} ${old}
-`).join("")}prepare
-commit
-`
-      );
+      this.git(["update-ref", "--stdin"], commands.join("\n"));
     } catch {
       throw new RefRace("Atomic publication raced");
     }
@@ -25671,10 +25678,10 @@ function parseWith(text, globals, lower2, numbered2 = false, indexed = false) {
         diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
       }
     }
-    titles[name2] = parseLines(format(tidy(body2)), {}, globals.groupInlinePvp);
+    titles[name2] = parseLines(format(tidy(body2)), {}, globals);
   }
   return {
-    lines: parseLines(format(tidy(prepared.text)), titles, globals.groupInlinePvp),
+    lines: parseLines(format(tidy(prepared.text)), titles, globals),
     diagnostics
   };
 }
@@ -27798,9 +27805,9 @@ function composeGlobalTranslation(live, lang, entry) {
   return { ...live, definitions };
 }
 function verifyTranslationPublishTree(before, after, allowed2) {
-  for (const [path, oid5] of allowed2) {
+  for (const [path, oid6] of allowed2) {
     const actual = Object.hasOwn(after, path) ? after[path] : null;
-    if (actual !== oid5) return { ok: false, path };
+    if (actual !== oid6) return { ok: false, path };
   }
   for (const path of Object.keys(before)) {
     if (!allowed2.has(path) && (!Object.hasOwn(after, path) || before[path] !== after[path]))
@@ -27894,6 +27901,37 @@ var currentSaveStagePaths = {
 init_legacy();
 init_languages();
 init_schemas3();
+function migrateLegacy(intermediate) {
+  const database = legacyDatabaseSchema.parse(intermediate);
+  return Object.values(database.perks).map((perk) => {
+    const { hash: hash2, name: name2, type, editor, updateTracker } = perk;
+    const legacy = {
+      uploadedBy: perk.uploadedBy,
+      lastUpload: perk.lastUpload,
+      inLiveDatabase: perk.inLiveDatabase,
+      uploadToLive: perk.uploadToLive,
+      ...updateTracker ? { updateTracker: { descriptions: updateTracker.descriptions } } : {}
+    };
+    const text = {};
+    for (const language of languages2) {
+      const entry = editor[language];
+      if (!entry) continue;
+      const tracker = legacy.updateTracker?.descriptions[language];
+      text[language] = {
+        text: entry.main,
+        updatedAt: new Date(tracker?.lastUpdate ?? 0).toISOString(),
+        updatedBy: tracker?.updatedBy ?? ""
+      };
+    }
+    return tooltipSchema.parse({
+      hash: hash2,
+      text,
+      associated: [],
+      ...hash2 <= 3 ? { custom: { name: name2, categoryId: type } } : {},
+      legacy
+    });
+  });
+}
 
 // packages/core/src/exportEngine.ts
 var exportEnginePath = ".exports/engine.mjs";
@@ -28339,6 +28377,72 @@ function declarations(raw, kind2) {
     throw new Error("Aggregate needs manual mapping: unparsed source");
   return found;
 }
+function inventoryGlobals(aggregates, source2, allocateId) {
+  if (!source2.repository.trim()) throw new Error("Missing repository provenance");
+  globalRevisionSchema.parse(source2.revision);
+  const entries = [];
+  const layouts = [];
+  for (const input2 of aggregates) {
+    const { text, ...document } = tooltipSchema.parse(input2);
+    const kind2 = globalAggregateKind(document.hash);
+    const layout = { document, languages: {} };
+    for (const [language, cell] of Object.entries(text)) {
+      const lang = language;
+      const { text: raw, ...metadata } = cell;
+      const segments = [];
+      let last = 0;
+      for (const declaration of declarations(raw, kind2)) {
+        let entry = entries.find((v) => v.kind === kind2 && v.name === declaration.name);
+        if (!entry) {
+          entry = {
+            version: 1,
+            id: allocateId(),
+            kind: kind2,
+            name: declaration.name,
+            revision: source2.revision,
+            definitions: {},
+            nameHistory: []
+          };
+          entries.push(entry);
+        }
+        entry.definitions[lang] = {
+          body: declaration.body,
+          ...metadata,
+          revision: source2.revision,
+          provenance: {
+            repository: source2.repository,
+            revision: source2.revision,
+            ...source2.locate(document.hash, lang),
+            spanConvention: "decoded-utf16",
+            hash: globalAggregateHash(kind2),
+            lang,
+            from: declaration.from,
+            to: declaration.to
+          }
+        };
+        segments.push({ literal: raw.slice(last, declaration.from) });
+        segments.push({
+          entryId: entry.id,
+          beforeName: declaration.beforeName,
+          afterName: declaration.afterName,
+          afterBody: declaration.afterBody
+        });
+        last = declaration.to;
+      }
+      segments.push({ literal: raw.slice(last) });
+      layout.languages[lang] = { metadata, segments };
+    }
+    layouts.push(layout);
+  }
+  const store = globalStoreSchema.parse({ version: 1, entries, aggregates: layouts });
+  const projected = projectGlobals(store);
+  for (const input2 of aggregates) {
+    const output2 = projected[String(input2.hash)];
+    if (stableStringify(output2.text) !== stableStringify(input2.text))
+      throw new Error(`Aggregate ${input2.hash} did not round-trip exactly`);
+  }
+  return store;
+}
 function projectGlobals(input2) {
   const store = globalStoreSchema.parse(input2);
   const entries = new Map(store.entries.map((entry) => [entry.id, entry]));
@@ -28747,7 +28851,7 @@ var join2 = (parts) => {
 };
 async function gitTreeOid(entries) {
   const seen = /* @__PURE__ */ new Set();
-  const sorted = entries.map(({ nameRaw, mode, oid: oid5 }) => {
+  const sorted = entries.map(({ nameRaw, mode, oid: oid6 }) => {
     const name2 = atob(nameRaw);
     if (!name2 || name2.includes("/") || name2.includes("\0") || seen.has(name2))
       throw new Error("Invalid Git tree filename");
@@ -28758,7 +28862,7 @@ async function gitTreeOid(entries) {
         encoder.encode(`${mode.toString(8)} `),
         Uint8Array.from(name2, (byte) => byte.charCodeAt(0)),
         new Uint8Array(1),
-        Uint8Array.from(oid5.match(/../g), (byte) => parseInt(byte, 16))
+        Uint8Array.from(oid6.match(/../g), (byte) => parseInt(byte, 16))
       ])
     };
   });
@@ -30429,20 +30533,33 @@ var reportAnchorSchema = external_exports.object({
   end: external_exports.number().int().min(1).max(4096),
   line: external_exports.number().int().min(0).max(4096)
 }).strict().refine((a) => a.end > a.start && a.end - a.start === a.exact.length, "Invalid selector bounds");
-var httpsUrl = reportText(2048).url().refine((s) => {
+var httpsUrl = reportText(2048).url({ abort: true }).refine((s) => {
   const u = new URL(s);
   return u.protocol === "https:" && !u.username && !u.password;
 }, "An https URL is required");
 var reportVideoHosts = [
   "youtube.com",
   "youtu.be",
+  "twitch.tv",
   "clips.twitch.tv",
   "streamable.com",
   "imgur.com",
   "i.imgur.com"
 ];
+var allowedReportVideoHosts = /* @__PURE__ */ new Set([
+  ...reportVideoHosts,
+  "www.youtube.com",
+  "m.youtube.com",
+  "music.youtube.com",
+  "www.twitch.tv",
+  "m.twitch.tv",
+  "www.streamable.com",
+  "m.streamable.com",
+  "www.imgur.com",
+  "m.imgur.com"
+]);
 var reportVideoSchema = httpsUrl.refine(
-  (s) => reportVideoHosts.includes(new URL(s).hostname),
+  (s) => allowedReportVideoHosts.has(new URL(s).hostname),
   "Use YouTube, Twitch clips, Streamable, or imgur; Discord links expire"
 );
 var reportSubmissionSchema = external_exports.object({
@@ -31041,7 +31158,8 @@ var nativeDescription = (descriptionData, description) => {
     titles,
     imports,
     type: markupTypeFor(type, isEnhancedOrigin),
-    lang: numberLanguage(descriptionData)
+    lang: numberLanguage(descriptionData),
+    legacyEnhancedGlyph: true
   });
   if (!native) return void 0;
   const error62 = parsed.diagnostics.find((diagnostic) => diagnostic.severity === "error");
@@ -31871,6 +31989,7 @@ var isSandboxItem = (item) => item.definitionType === "DestinySandboxPerkDefinit
 
 // packages/export/src/v2/transform.ts
 init_elementTags();
+init_braces();
 var emptyNotes = () => ({
   unchosen: /* @__PURE__ */ new Set(),
   retired: /* @__PURE__ */ new Set(),
@@ -31891,7 +32010,10 @@ var unique = (names) => [
     (names ?? []).filter((name2) => typeof name2 === "string").map((name2) => name2 === "yellow" ? "exotic" : name2)
   )
 ];
-var replaceArrow = { mode: "replace", text: "\u2192" };
+var textArrows = {
+  arrow: { mode: "replace", text: "\u2192" },
+  enhancedArrow: { mode: "replace", text: enhancedArrowGlyph }
+};
 var glyphText = (rule) => rule.text ?? (rule.before ?? "") + (rule.after ?? "");
 function rebracket(parts, rule) {
   let first = 0;
@@ -31904,8 +32026,7 @@ function rebracket(parts, rule) {
   const start = parts[first]?.text;
   const end = parts[last]?.text;
   if (start === void 0 || end === void 0) return void 0;
-  const prefix = leadingArrow ? /^\s*/ : /^🡅\s*/;
-  const offset = prefix.exec(start)?.[0].length ?? 0;
+  const offset = leadingArrow ? start.length - start.trimStart().length : 0;
   if (start[offset] !== "[" || !end.endsWith("]")) return void 0;
   const open2 = (rule.before ?? "") + (rule.open ?? "[");
   const close = (rule.close ?? "]") + (rule.after ?? "");
@@ -31928,11 +32049,35 @@ function inlinePvpBrackets(parts, rule) {
       continue;
     }
     let last = first;
-    const tag = part.pvpTag;
-    while (tag && parts[last + 1]?.pvpTag === tag) last++;
+    const tag = part.styleRun;
+    while (tag && parts[last + 1]?.styleRun === tag) last++;
     const run = parts.slice(first, last + 1);
     result.push(...rebracket(run, rule) ?? run);
     first = last;
+  }
+  return result;
+}
+function styleRuns(parts, context2) {
+  const result = [];
+  for (let first = 0; first < parts.length; first++) {
+    const run = parts[first].styleRun;
+    let last = first;
+    while (run && parts[last + 1]?.styleRun === run) last++;
+    const group = parts.slice(first, last + 1);
+    first = last;
+    const tag = group[0].classNames?.[0];
+    const [style] = unique([tag]);
+    const rule = group.length > 1 && style ? ruleFor(style, context2.format, context2.notes) : void 0;
+    if (rule?.mode !== "replace") result.push(...group);
+    else
+      result.push(
+        { text: rule.before ?? "" },
+        ...group.map((part) => ({
+          ...part,
+          classNames: part.classNames?.filter((name2) => name2 !== tag)
+        })),
+        { text: rule.after ?? "" }
+      );
   }
   return result;
 }
@@ -31942,7 +32087,8 @@ function span(input2, context2) {
   const names = unique(input2.classNames);
   const tint = names.includes("elementText") ? names.find((name2) => elementTagNames.includes(name2)) : void 0;
   if (tint) names.splice(names.indexOf(tint), 1);
-  if (names.includes("arrow")) names.unshift(...names.splice(names.indexOf("arrow"), 1));
+  for (const arrow of ["enhancedArrow", "arrow"])
+    if (names.includes(arrow)) names.unshift(...names.splice(names.indexOf(arrow), 1));
   if (names.includes("link") && input2.link !== void 0) {
     const rule = format.links;
     if (rule.mode === "keep" && shape === "lines")
@@ -31971,9 +32117,11 @@ function span(input2, context2) {
     }
     return [{ text }];
   }
-  let out = input2.text === void 0 ? {} : { text };
+  let out = input2.text === void 0 || names.includes("enhancedArrow") ? {} : { text };
   for (const name2 of names) {
-    const rule = name2 === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? replaceArrow : ruleFor(name2, format, context2.notes);
+    let rule = ruleFor(name2, format, context2.notes);
+    if (rule?.mode === "keep" && shape === "text" && Object.hasOwn(textArrows, name2))
+      rule = textArrows[name2];
     if (rule?.mode === "keep" && shape === "lines") {
       out = { ...out, classNames: [...out.classNames ?? [], name2] };
     } else if (rule?.mode === "replace") {
@@ -31981,9 +32129,6 @@ function span(input2, context2) {
         ...out,
         text: isGlyphSymbol(name2) ? glyphText(rule) : (rule.before ?? "") + (out.text ?? "") + (rule.after ?? "")
       };
-    } else if (name2 === "enhancedArrow") {
-      out = { ...out };
-      delete out.text;
     }
   }
   if (tint && out.classNames?.includes("elementText")) out.classNames.push(tint);
@@ -32019,25 +32164,27 @@ function lines(input2, context2) {
       const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
       parts = wholeLine ?? inlinePvpBrackets(parts, brackets);
     }
-    const arrowRule = context2.format.symbols.arrow ?? (context2.shape === "text" ? replaceArrow : { mode: "keep" });
-    if (arrowRule.mode !== "keep" && parts.some((part) => part.classNames?.includes("arrow"))) {
+    for (const symbol2 of ["arrow", "enhancedArrow"]) {
+      if (!parts.some((part) => part.classNames?.includes(symbol2))) continue;
+      const arrowRule = symbol2 === "arrow" ? context2.format.symbols.arrow ?? (context2.shape === "text" ? textArrows.arrow : { mode: "keep" }) : ruleFor(symbol2, context2.format, context2.notes) ?? { mode: "drop" };
+      if (arrowRule.mode === "keep") continue;
       const joined = [];
       for (const input3 of parts) {
-        const arrow = input3.classNames?.includes("arrow");
+        const arrow = input3.classNames?.includes(symbol2);
         if (arrow && arrowRule.mode === "drop") continue;
         const part = arrow ? {
           ...input3,
           text: arrowRule.mode === "replace" ? glyphText(arrowRule) : "",
-          classNames: input3.classNames?.filter((name2) => name2 !== "arrow")
+          classNames: input3.classNames?.filter((name2) => name2 !== symbol2)
         } : input3;
         const last = joined.at(-1);
-        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
+        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && last.styleRun === part.styleRun && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
           joined[joined.length - 1] = { ...last, text: last.text + part.text };
         else joined.push(part);
       }
       parts = joined;
     }
-    let content = parts.flatMap((part) => span(part, context2));
+    let content = styleRuns(parts, context2).flatMap((part) => span(part, context2));
     const classNames = [];
     for (const name2 of names) {
       const rule = ruleFor(name2, context2.format, context2.notes);
@@ -32145,7 +32292,6 @@ function showcaseSource(input2) {
 }
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
-  const groupInlinePvp = format.pvpBrackets !== void 0;
   const notices = [];
   const ran = [];
   validateReferences(input2.perks);
@@ -32170,7 +32316,7 @@ function compileStyle(input2, file2, options) {
       const markupGlobals = {
         ...globalsForCell(globals, language, cell.englishFallback),
         type: markupTypeFor(perk.type, perk.isEnhancedOrigin),
-        groupInlinePvp
+        styleRuns: true
       };
       const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
       if (lines2.length) rows[language] = lines2;
@@ -32269,7 +32415,7 @@ ${language}`;
   if (data.includeShowcase) {
     const { lines: lines2, diagnostics } = parseMarkup(
       format.elementTags ? sample.text : lowerConsumerMarkup(sample.text),
-      { ...showcaseGlobals, groupInlinePvp }
+      { ...showcaseGlobals, styleRuns: true }
     );
     if (diagnostics.length || !lines2.length) throw new Error("Invalid feature showcase markup");
     showcase = transform2(lines2, format, shape, notes);
@@ -34135,15 +34281,15 @@ var MissingPublishedSnapshot = class extends Error {
 function globalTreeEntries(tree, prefix, modes = {}) {
   const entries = Object.entries(tree).filter(([path]) => path.startsWith(`${prefix}/`));
   const files = /* @__PURE__ */ new Map(), directories = /* @__PURE__ */ new Set();
-  for (const [path, oid5] of entries) {
+  for (const [path, oid6] of entries) {
     const rest = path.slice(prefix.length + 1), slash = rest.indexOf("/");
-    if (slash < 0) files.set(rest, oid5);
+    if (slash < 0) files.set(rest, oid6);
     else directories.add(rest.slice(0, slash));
   }
   return [
-    ...[...files].map(([name2, oid5]) => ({
+    ...[...files].map(([name2, oid6]) => ({
       name: name2,
-      oid: oid5,
+      oid: oid6,
       mode: modes[`${prefix}/${name2}`] ?? "100644"
     })),
     ...[...directories].map((name2) => ({
@@ -34163,7 +34309,7 @@ function globalTreeOid(tree, prefix, modes = {}) {
   if (!parts.length) return emptyGitTree;
   const bytes = Buffer.concat(
     parts.map(
-      ({ name: name2, oid: oid5, mode }) => Buffer.concat([Buffer.from(`${mode} ${name2}\0`), Buffer.from(oid5, "hex")])
+      ({ name: name2, oid: oid6, mode }) => Buffer.concat([Buffer.from(`${mode} ${name2}\0`), Buffer.from(oid6, "hex")])
     )
   );
   return createHash3("sha1").update(`tree ${bytes.length}\0`).update(bytes).digest("hex");
@@ -34206,9 +34352,9 @@ var GlobalsPublisher = class _GlobalsPublisher {
       throw new Error("Installed publisher lacks globalsExportsV1");
     const modes = this.git.treeModes?.(head ?? this.publisher.head(this.options.dataBranch)) ?? {};
     const config2 = pin.capabilities.includes(globalsConfigWithoutMarks) ? await globalConfigIdentity(
-      globalTreeEntries(tree, "config", modes).map(({ name: name2, oid: oid5, mode }) => ({
+      globalTreeEntries(tree, "config", modes).map(({ name: name2, oid: oid6, mode }) => ({
         nameRaw: Buffer.from(name2).toString("base64"),
-        oid: oid5,
+        oid: oid6,
         mode: parseInt(mode, 8)
       }))
     ) : globalTreeOid(tree, "config", modes);
@@ -35101,12 +35247,12 @@ function verifiedSource(pub, raw) {
   const tree = pub.git.tree(intent.sourceCommit);
   const batch = batchSchema.parse(pub.read(tree, `schedule/batches/${intent.batchId}/batch.json`));
   const members3 = batchMembers(pub, tree, intent.batchId);
-  const oid5 = members3.length ? globalTreeOid(
+  const oid6 = members3.length ? globalTreeOid(
     tree,
     `schedule/batches/${intent.batchId}/tooltips`,
     pub.git.treeModes?.(intent.sourceCommit)
   ) : null;
-  if (batch.id !== intent.batchId || batch.revision !== intent.expectedRevision || batch.contentRevision !== intent.contentRevision || oid5 !== intent.memberTreeOid || batch.claim || (intent.kind === "save" ? batch.status !== intent.returnStatus : intent.savedChangesDigest ? batch.status !== "needs_attention" || batch.preparation?.kind !== "schedule" : !["draft", "scheduled"].includes(batch.status)))
+  if (batch.id !== intent.batchId || batch.revision !== intent.expectedRevision || batch.contentRevision !== intent.contentRevision || oid6 !== intent.memberTreeOid || batch.claim || (intent.kind === "save" ? batch.status !== intent.returnStatus : intent.savedChangesDigest ? batch.status !== "needs_attention" || batch.preparation?.kind !== "schedule" : !["draft", "scheduled"].includes(batch.status)))
     throw new InvalidScheduleIntent("Signed schedule source identity mismatch");
   if (intent.kind === "schedule" && intent.savedChangesDigest) {
     const previousId = batch.preparation.requestId;
@@ -35146,9 +35292,9 @@ function verifiedRequest(pub, tree, path) {
     const changes = [];
     let message2;
     for (let part = 0; part < manifest.parts; part++) {
-      const oid5 = source2.tree[scheduleIntentPaths.stagedPart(intent.batchId, manifest.id, part)];
-      if (!oid5) throw new InvalidScheduleIntent("Missing staged save part");
-      const raw = pub.git.blob(oid5);
+      const oid6 = source2.tree[scheduleIntentPaths.stagedPart(intent.batchId, manifest.id, part)];
+      if (!oid6) throw new InvalidScheduleIntent("Missing staged save part");
+      const raw = pub.git.blob(oid6);
       if (Buffer.byteLength(raw) > 300 * 1024)
         throw new InvalidScheduleIntent("Staged save part exceeds the request budget");
       const chunk = JSON.parse(raw);
@@ -36921,15 +37067,15 @@ function translationRoots(pub, tree, liveCommit, input2, previous) {
     if (index?.liveCommit === previous.liveCommit && index.destination === pub.options.liveBranch && index.roots) {
       const before = liveTranslationAliases(liveGlobalsInput(pub, previous.liveCommit));
       const markers = pushedSchema.parse(pub.read(previous.data, "live/pushed.json"));
-      canReuse = (hash2, oid5) => index.roots[hash2] === oid5 && !!pushed[hash2] && markers[hash2] === pushed[hash2] && same(incomingAliases(hash2, before), incomingAliases(hash2, aliases));
+      canReuse = (hash2, oid6) => index.roots[hash2] === oid6 && !!pushed[hash2] && markers[hash2] === pushed[hash2] && same(incomingAliases(hash2, before), incomingAliases(hash2, aliases));
     }
   }
   const roots = {};
   for (const [key, perk] of Object.entries(input2.perks)) {
     const hash2 = Number(key);
     if (hash2 >= 1 && hash2 <= 3 || !("editor" in perk)) continue;
-    const oid5 = tree[snapshotPath(hash2)];
-    if (oid5 && (canReuse(hash2, oid5) || active(hash2))) roots[key] = oid5;
+    const oid6 = tree[snapshotPath(hash2)];
+    if (oid6 && (canReuse(hash2, oid6) || active(hash2))) roots[key] = oid6;
   }
   return { destination: pub.options.liveBranch, liveCommit, roots };
 }
@@ -38685,8 +38831,8 @@ var Publisher = class _Publisher {
           if (reviewed[requested] && reviewed[requested] !== peer.requestBlob) continue;
           if (this.git.tree(peer.sourceCommit)[requested] !== peer.requestBlob) continue;
           peerWrites.set(requested, null);
-          for (const [key, oid5] of Object.entries(peer.translations.data))
-            if (tree[key] === oid5) peerWrites.set(key, oid5);
+          for (const [key, oid6] of Object.entries(peer.translations.data))
+            if (tree[key] === oid6) peerWrites.set(key, oid6);
           if (candidate === live && tree[translationRootsPath]) {
             const index = this.read(
               tree,
@@ -38729,14 +38875,14 @@ var Publisher = class _Publisher {
       if (batch) rebuild = true;
       return batch;
     };
-    for (const [path, oid5] of Object.entries(reviewed)) {
+    for (const [path, oid6] of Object.entries(reviewed)) {
       if (!Object.hasOwn(tree, path)) {
         if (!(regular(reviewedModes, path) && nameProofRequest(reviewed, path)) && !acceptChange(path))
           return "blocked";
       } else {
         if (currentModes && (!Object.hasOwn(currentModes, path) || currentModes[path] !== reviewedModes?.[path]))
           return "blocked";
-        if (tree[path] !== oid5 && !acceptChange(path)) return "blocked";
+        if (tree[path] !== oid6 && !acceptChange(path)) return "blocked";
       }
     }
     for (const path of Object.keys(tree)) {
@@ -39150,7 +39296,7 @@ var Publisher = class _Publisher {
   assertTranslationModes(parent, candidate, paths3) {
     if (!this.git.treeModes) return;
     const regular = new Map(
-      [...paths3].map(([path, oid5]) => [path, oid5 === null ? null : "100644"])
+      [...paths3].map(([path, oid6]) => [path, oid6 === null ? null : "100644"])
     );
     assertTranslationTree(this.git.treeModes(parent), this.git.treeModes(candidate), regular);
   }
@@ -39405,9 +39551,9 @@ var Publisher = class _Publisher {
             path
           ))
             throw new ConsumerOutputRejected(`Unexpected shared text proof path ${path}`);
-          const oid5 = proofTree[path] ?? null;
-          proofWrites.set(path, oid5);
-          if (oid5) tree[path] = oid5;
+          const oid6 = proofTree[path] ?? null;
+          proofWrites.set(path, oid6);
+          if (oid6) tree[path] = oid6;
           else delete tree[path];
         }
       } else if (receipt && inPlace) {
@@ -39472,7 +39618,7 @@ var Publisher = class _Publisher {
         if (duplicatePath) allowed2.set(duplicatePath, tree[duplicatePath]);
         if (tree[translationRootsPath])
           allowed2.set(translationRootsPath, tree[translationRootsPath]);
-        for (const [path, oid5] of proofWrites) allowed2.set(path, oid5);
+        for (const [path, oid6] of proofWrites) allowed2.set(path, oid6);
         assertTranslationTree(beforeRecord, this.git.tree(c), allowed2);
         this.assertTranslationModes(h, c, allowed2);
       }
@@ -39767,11 +39913,11 @@ var Publisher = class _Publisher {
           const stored = this.movesAt(tree);
           const sources = new Map(
             push.hashes.map((hash2) => {
-              const canonical = resolveAlias(hash2, aliases), oid5 = tree[`tooltips/${canonical}.json`];
+              const canonical = resolveAlias(hash2, aliases), oid6 = tree[`tooltips/${canonical}.json`];
               return [
                 canonical,
                 tooltipSchema.safeParse(
-                  oid5 ? JSON.parse(this.git.blob(oid5)) : isMovedInactive(canonical, stored) ? { hash: canonical, text: {}, associated: [] } : void 0
+                  oid6 ? JSON.parse(this.git.blob(oid6)) : isMovedInactive(canonical, stored) ? { hash: canonical, text: {}, associated: [] } : void 0
                 )
               ];
             })
@@ -39796,7 +39942,7 @@ var Publisher = class _Publisher {
             return;
           }
           for (const hash2 of push.hashes) {
-            const canonical = resolveAlias(hash2, aliases), oid5 = tree[`tooltips/${canonical}.json`];
+            const canonical = resolveAlias(hash2, aliases), oid6 = tree[`tooltips/${canonical}.json`];
             const tooltip = sources.get(canonical);
             if (!tooltip.success || tooltip.data.hash !== canonical) {
               outcomes.push({ hash: canonical, status: "missing" });
@@ -39812,7 +39958,7 @@ var Publisher = class _Publisher {
             if (!seen.has(canonical)) {
               entries.push({
                 ...entry,
-                tooltipBlob: oid5 ?? this.git.writeBlob(json6(tooltip.data))
+                tooltipBlob: oid6 ?? this.git.writeBlob(json6(tooltip.data))
               });
               tooltips.push(tooltip.data);
               seen.add(canonical);
@@ -40921,14 +41067,14 @@ var RemoteRepository = class extends LocalRepository {
       throw new TransportUnresolved("Invalid remote ref advertisement");
     if (super.head(ref) === advertisedOid) return advertisedOid;
     this.remoteGit(["fetch", "--no-tags", this.remote, ref]);
-    const oid5 = this.git(["rev-parse", "--verify", "FETCH_HEAD"]).trim();
-    this.git(["update-ref", ref, oid5]);
-    return oid5;
+    const oid6 = this.git(["rev-parse", "--verify", "FETCH_HEAD"]).trim();
+    this.git(["update-ref", ref, oid6]);
+    return oid6;
   }
   cas(ref, old, next) {
     this.validate(ref);
-    for (const oid5 of [old, next])
-      if (oid5 !== void 0 && !/^[0-9a-f]{40}$/.test(oid5)) throw new Error("Invalid object ID");
+    for (const oid6 of [old, next])
+      if (oid6 !== void 0 && !/^[0-9a-f]{40}$/.test(oid6)) throw new Error("Invalid object ID");
     const candidate = ref.startsWith("refs/heads/publish-candidate/");
     if (!candidate && (!next || old && !this.ancestor(old, next)))
       throw new Error("Data/live/bundle refs must advance monotonically");
@@ -41103,9 +41249,9 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
       "refs/remotes/origin/"
     ]);
     for (const line of refs.trim().split("\n")) {
-      const [ref, oid5] = line.split(" ");
+      const [ref, oid6] = line.split(" ");
       if (ref.endsWith("/HEAD")) continue;
-      command(["update-ref", ref.replace("refs/remotes/origin/", "refs/heads/"), oid5]);
+      command(["update-ref", ref.replace("refs/remotes/origin/", "refs/heads/"), oid6]);
     }
     const remoteNames = new Set(
       refs.split("\n").map((l) => l.split(" ")[0].replace("refs/remotes/origin/", "refs/heads/"))
@@ -41371,6 +41517,160 @@ function createTranslationWork(runtime, previewTimeout = 12e4, planTimeout = tra
 // scripts/publisher/globalsMigration.ts
 import { isDeepStrictEqual } from "node:util";
 init_schedule();
+
+// scripts/publisher/productionGlobalsBaseline.ts
+init_zod();
+import { createHash as createHash9 } from "node:crypto";
+
+// scripts/globals/census.ts
+init_contentHash();
+init_zod();
+init_aliases();
+init_associations();
+init_legacy();
+function legacySnapshot(input2, source2) {
+  const stub = external_exports.object({
+    hash: hashSchema,
+    aliasOf: hashSchema,
+    aliasKind: external_exports.enum(["name", "frame", "sandbox"]),
+    name: external_exports.string().optional(),
+    type: external_exports.string().optional(),
+    itemHash: hashSchema.optional(),
+    itemName: external_exports.string().optional()
+  }).strict();
+  const raw = external_exports.object({
+    perks: external_exports.record(
+      external_exports.string().regex(/^(0|[1-9]\d*)$/),
+      external_exports.union([stub, legacyPerkSchema.extend({ associated: external_exports.array(associationSchema).optional() })])
+    ),
+    databaseSettings: legacyDatabaseSchema.shape.databaseSettings
+  }).strict().parse(input2);
+  const aliases = aliasesSchema.parse(
+    Object.fromEntries(
+      Object.entries(raw.perks).filter(([, value2]) => "aliasOf" in value2).map(([key, value2]) => [
+        key,
+        {
+          to: value2.aliasOf,
+          kind: value2.aliasKind
+        }
+      ])
+    )
+  );
+  for (const [key, value2] of Object.entries(raw.perks)) {
+    if (key !== String(value2.hash)) throw new Error(`Legacy key/hash mismatch: ${key}`);
+    if ("aliasOf" in value2 && (!raw.perks[value2.aliasOf] || "aliasOf" in raw.perks[value2.aliasOf]))
+      throw new Error(`Missing canonical live alias target: ${key}`);
+    resolveAlias(value2.hash, aliases);
+  }
+  const canonical = Object.fromEntries(
+    Object.entries(raw.perks).filter(([, value2]) => !("aliasOf" in value2)).map(([key, value2]) => {
+      const { associated: _associated, ...perk } = value2;
+      void _associated;
+      return [key, perk];
+    })
+  );
+  const { path, ...identity } = source2;
+  void path;
+  const migrated = migrateLegacy({ ...raw, perks: canonical }).map((tooltip) => {
+    const original = raw.perks[tooltip.hash];
+    if ("aliasOf" in original) throw new Error("Alias cannot own a published snapshot");
+    for (const [lang, cell] of Object.entries(original.editor))
+      if (cell.englishFallback)
+        throw new Error(
+          `English-fallback provenance requires a published authored snapshot: ${tooltip.hash}/${lang}`
+        );
+    return { ...tooltip, associated: original.associated ?? [] };
+  });
+  return {
+    ...identity,
+    tooltips: Object.fromEntries(migrated.map((v) => [v.hash, v])),
+    aliases,
+    types: Object.fromEntries(
+      Object.values(raw.perks).filter(
+        (v) => v.type !== void 0 || "aliasOf" in v && [v.name, v.itemHash, v.itemName].some((fact) => fact !== void 0)
+      ).map((v) => [v.hash, v.type ?? ""])
+    ),
+    mode: "live"
+  };
+}
+
+// scripts/publisher/productionGlobalsBaseline.ts
+var testBranch = "converter-v2-test";
+var productionBranch = "converter";
+var oid5 = external_exports.string().regex(/^[0-9a-f]{40}$/);
+var productionFenceInputs = external_exports.object({ data: oid5, live: oid5, test: oid5 }).strict();
+var json7 = (value2) => JSON.stringify(value2, null, 2) + "\n";
+function productionGlobalsBaseline(pub, original, heads) {
+  const { live, test } = heads;
+  if (pub.options.liveBranch !== productionBranch || pub.options.dataBranch !== "editor-data" || pub.head(testBranch) !== test)
+    throw new Error("Production Globals requires the pinned DATA, production, and TEST branches.");
+  const testFence = globalsInPlaceFenceSchema.parse(pub.read(original, globalsInPlacePath));
+  const publishedPath = globalsReleasePaths.published(productionBranch);
+  if (testFence.destination !== testBranch || testFence.state !== "active" || !pub.git.ancestor(testFence.migratedLive, test) || original[publishedPath])
+    throw new Error(
+      "Production Globals requires the active TEST fence and no production baseline."
+    );
+  const source2 = { repository: pub.options.repo, revision: live, path: "liveDescriptions.json" };
+  const { tooltips, aliases } = legacySnapshot(liveGlobalsInput(pub, live), source2);
+  const globals = new GlobalsPublisher(pub);
+  const saved = globals.store(original);
+  const testPublished = globalPublishedSchema.parse(
+    pub.read(original, globalsReleasePaths.published(testBranch))
+  );
+  if (testPublished.destination !== testBranch)
+    throw new Error("TEST published global destination mismatch.");
+  let temporaryId = 0;
+  const store = inventoryGlobals(
+    [1, 2, 3].flatMap((hash2) => tooltips[hash2] ? [tooltips[hash2]] : []),
+    {
+      ...source2,
+      locate: (hash2, lang) => ({
+        path: source2.path,
+        selector: ["perks", String(hash2), "editor", lang, "main"]
+      })
+    },
+    () => `g_production_${++temporaryId}`
+  );
+  const identities = /* @__PURE__ */ new Map();
+  for (const entry of store.entries) {
+    const matches2 = new Set(
+      [...saved.entries, ...testPublished.store.entries].filter(
+        (known) => known.kind === entry.kind && (known.name === entry.name || known.nameHistory.some(({ name: name2 }) => name2 === entry.name))
+      ).map(({ id }) => id)
+    );
+    if (matches2.size !== 1)
+      throw new Error(
+        `Production shared definition ${entry.kind}/${entry.name} needs a reviewed identity.`
+      );
+    identities.set(entry.id, [...matches2][0]);
+    entry.id = [...matches2][0];
+  }
+  for (const aggregate of store.aggregates)
+    for (const layout of Object.values(aggregate.languages))
+      for (const segment of layout.segments)
+        if ("entryId" in segment) segment.entryId = identities.get(segment.entryId);
+  const published = globalPublishedSchema.parse({
+    version: 1,
+    destination: productionBranch,
+    store
+  });
+  const tree = { ...original, [publishedPath]: pub.git.writeBlob(json7(published)) };
+  delete tree[globalsInPlacePath];
+  const markers = {};
+  for (const document of Object.values(tooltips)) {
+    const { hash: hash2 } = document;
+    if (hash2 >= 1 && hash2 <= 3) continue;
+    const path = `live/tooltips/${hash2}.json`;
+    if (stableStringify(pub.read(original, path) ?? null) !== stableStringify(document))
+      tree[path] = pub.git.writeBlob(json7(document));
+    if (hasTooltipText(document))
+      markers[hash2] = createHash9("sha256").update(publishableHashInput(document, aliases)).digest("hex");
+  }
+  tree["live/pushed.json"] = pub.git.writeBlob(json7(markers));
+  return tree;
+}
+
+// scripts/publisher/globalsMigration.ts
 function proveMigrationFiles(before, after, inputs) {
   const { catalog, inventoryItems, sandboxPerks } = inputs;
   if (!Object.keys(inventoryItems).length || !Object.keys(catalog.items).length || !catalog.categories.length)
@@ -41413,7 +41713,7 @@ function assertDisposable(pub) {
     throw new Error("Migration is available only in a disposable local clone.");
   return pub.git;
 }
-function assertDrained(pub, git, data) {
+function assertDrained(pub, git, data, test) {
   const tree = git.tree(data);
   for (const path of Object.keys(tree)) {
     if (path.startsWith("publish/requests/") || path.startsWith("globals/intents/"))
@@ -41436,35 +41736,20 @@ function assertDrained(pub, git, data) {
   }
   if (git.git(["for-each-ref", "--format=%(refname)", "refs/heads/publish-candidate/"]).trim())
     throw new Error("Recover old publisher candidates before migration.");
-  const live = git.tree(pub.head(pub.options.liveBranch));
-  for (const path of Object.keys(live).filter((file2) => file2.startsWith(".publish/receipts/"))) {
-    const log = pub.read(
-      tree,
-      path.replace(".publish/receipts/", "publish/log/")
-    );
-    if (log?.result?.status !== "done" && log?.result?.status !== "unchanged")
-      throw new Error(`Recover the RECORD for ${path} with the old publisher first.`);
-  }
+  for (const head of [pub.head(pub.options.liveBranch), ...test ? [test] : []])
+    for (const path of Object.keys(git.tree(head)).filter(
+      (file2) => file2.startsWith(".publish/receipts/")
+    )) {
+      const log = pub.read(
+        tree,
+        path.replace(".publish/receipts/", "publish/log/")
+      );
+      if (log?.result?.status !== "done" && log?.result?.status !== "unchanged")
+        throw new Error(`Recover the RECORD for ${path} with the old publisher first.`);
+    }
 }
-var json7 = (value2) => JSON.stringify(value2, null, 2) + "\n";
-async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
-  const git = assertDisposable(pub);
-  const dataRef2 = `refs/heads/${pub.options.dataBranch}`;
-  const liveRef = `refs/heads/${pub.options.liveBranch}`;
-  const source2 = pub.head(pub.options.dataBranch);
-  const tree = git.tree(source2);
-  const installed = pub.read(tree, ".publisher/PIN");
-  if (!installed?.capabilities.includes(globalsInPlaceCapability))
-    throw new Error("Install the in-place publisher PIN before migration.");
-  let journal = globalsFence(pub, tree);
-  let hold = source2;
-  const legacyLive = journal?.legacyLive ?? pub.head(pub.options.liveBranch);
-  const legacyData = journal?.legacyData ?? source2;
-  const legacyTree = git.tree(legacyData);
-  if (journal && (Object.keys(tree).length !== Object.keys(legacyTree).length + 1 || Object.keys(legacyTree).some((path) => tree[path] !== legacyTree[path])))
-    throw new Error(
-      "Editor Data moved during the shared text migration. Preserve those saves and plan again."
-    );
+var json8 = (value2) => JSON.stringify(value2, null, 2) + "\n";
+function proveGlobalsMigration(pub, legacyTree, legacyData, legacyLive, inputs) {
   const { saved, published, authored, live } = new GlobalsPublisher(pub).capture(
     legacyTree,
     legacyData,
@@ -41517,17 +41802,92 @@ async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
   const next = migrateInPlace(before);
   const files = proveMigrationFiles(before, next, inputs);
   const olderSecondaries = historicalSecondaryUses(before, liveDefinitions);
-  if (!journal) {
-    assertDrained(pub, git, source2);
-    const migratedLive2 = git.commit(
-      legacyLive,
+  return { next, files, olderSecondaries };
+}
+function commitMigratedLive(git, legacyLive, next) {
+  return git.commit(
+    legacyLive,
+    { ...git.tree(legacyLive), "liveDescriptions.json": git.writeBlob(json8(next)) },
+    "Inline shared text in existing LIVE tooltips",
+    appCredits
+  );
+}
+async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
+  const git = assertDisposable(pub);
+  const dataRef2 = `refs/heads/${pub.options.dataBranch}`;
+  const liveRef = `refs/heads/${pub.options.liveBranch}`;
+  const source2 = pub.head(pub.options.dataBranch);
+  const tree = git.tree(source2);
+  const installed = pub.read(tree, ".publisher/PIN");
+  if (!installed?.capabilities.includes(globalsInPlaceCapability))
+    throw new Error("Install the in-place publisher PIN before migration.");
+  if (inputs.productionFence !== void 0) {
+    const heads = productionFenceInputs.parse(inputs.productionFence);
+    if (heads.data !== source2 || heads.live !== pub.head(pub.options.liveBranch))
+      throw new Error("Production Globals heads moved. Review a new baseline.");
+    const bundleHead = pub.head("editor-data-bundle");
+    const bundle = pub.read(git.tree(bundleHead), "bundle.json");
+    if (bundle?.sourceCommit !== source2)
+      throw new Error("Editor Data bundle source differs from the production migration base.");
+    const due = dueSchema.parse(pub.read(tree, schedulePaths.due) ?? { entries: [] });
+    if (due.entries.length) throw new Error("Drain the scheduled publication queue first.");
+    assertDrained(pub, git, source2, heads.test);
+    const baseline = productionGlobalsBaseline(pub, tree, heads);
+    const { next: next2, files: files2, olderSecondaries: olderSecondaries2 } = proveGlobalsMigration(
+      pub,
+      baseline,
+      source2,
+      heads.live,
+      inputs
+    );
+    const live = commitMigratedLive(git, heads.live, next2);
+    const fence2 = globalsInPlaceFenceSchema.parse({
+      state: "active",
+      destination: pub.options.liveBranch,
+      legacyData: source2,
+      legacyLive: heads.live,
+      migratedLive: live
+    });
+    const record4 = git.commit(
+      source2,
       {
-        ...git.tree(legacyLive),
-        "liveDescriptions.json": git.writeBlob(json7(next))
+        ...baseline,
+        [globalsInPlacePath]: git.writeBlob(json8(fence2))
       },
-      "Inline shared text in existing LIVE tooltips",
+      "Switch shared text and published sources to production",
       appCredits
     );
+    git.casMany(
+      [
+        { ref: dataRef2, old: source2, next: record4 },
+        { ref: liveRef, old: heads.live, next: live }
+      ],
+      [
+        { ref: "refs/heads/converter-v2-test", oid: heads.test },
+        { ref: "refs/heads/editor-data-bundle", oid: bundleHead }
+      ]
+    );
+    return { record: record4, live, files: files2, olderSecondaries: olderSecondaries2 };
+  }
+  let journal = globalsFence(pub, tree);
+  let hold = source2;
+  const legacyLive = journal?.legacyLive ?? pub.head(pub.options.liveBranch);
+  const legacyData = journal?.legacyData ?? source2;
+  const legacyTree = git.tree(legacyData);
+  if (journal && !sameMigrationTree(tree, legacyTree))
+    throw new Error(
+      "Editor Data moved during the shared text migration. Preserve those saves and plan again."
+    );
+  const { next, files, olderSecondaries } = proveGlobalsMigration(
+    pub,
+    legacyTree,
+    legacyData,
+    legacyLive,
+    inputs
+  );
+  if (!journal) {
+    assertDrained(pub, git, source2);
+    const migratedLive2 = commitMigratedLive(git, legacyLive, next);
     journal = globalsInPlaceFenceSchema.parse({
       state: "hold",
       destination: pub.options.liveBranch,
@@ -41539,7 +41899,7 @@ async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
       source2,
       {
         ...tree,
-        [globalsInPlacePath]: git.writeBlob(json7(journal))
+        [globalsInPlacePath]: git.writeBlob(json8(journal))
       },
       "Hold publication for shared text migration",
       appCredits
@@ -41550,7 +41910,7 @@ async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
   const { migratedLive } = journal;
   const originalTree = git.tree(legacyLive);
   const migratedTree = git.tree(migratedLive);
-  if (git.blob(migratedTree["liveDescriptions.json"]) !== json7(next) || !git.ancestor(legacyLive, migratedLive) || Object.keys(originalTree).length !== Object.keys(migratedTree).length || Object.keys(originalTree).some(
+  if (git.blob(migratedTree["liveDescriptions.json"]) !== json8(next) || !git.ancestor(legacyLive, migratedLive) || Object.keys(originalTree).length !== Object.keys(migratedTree).length || Object.keys(originalTree).some(
     (path) => path !== "liveDescriptions.json" && originalTree[path] !== migratedTree[path]
   ) || !git.ancestor(journal.legacyData, hold))
     throw new Error("Migration journal differs from its proven inputs.");
@@ -41566,7 +41926,7 @@ async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
     throw new Error("LIVE moved during the shared text migration.");
   }
   const fence = { ...journal, state: "active" };
-  const recordTree = { ...git.tree(hold), [globalsInPlacePath]: git.writeBlob(json7(fence)) };
+  const recordTree = { ...git.tree(hold), [globalsInPlacePath]: git.writeBlob(json8(fence)) };
   const record3 = journal.state === "active" ? hold : git.commit(hold, recordTree, "Record shared text migration and enable Review", appCredits);
   publishedGlobals(pub, recordTree);
   if (journal.state === "hold") {
@@ -41575,7 +41935,10 @@ async function dryRunGlobalsMigration(pub, inputs, checkpoint) {
   }
   return { record: record3, live: migratedLive, files, olderSecondaries };
 }
-function restoreGlobalsMigration(pub) {
+function sameMigrationTree(tree, before) {
+  return Object.keys(before).length + 1 === Object.keys(tree).length && Object.keys(before).every((path) => tree[path] === before[path]);
+}
+function restoreGlobalsMigration(pub, production) {
   const git = assertDisposable(pub);
   const data = pub.head(pub.options.dataBranch);
   const live = pub.head(pub.options.liveBranch);
@@ -41583,15 +41946,21 @@ function restoreGlobalsMigration(pub) {
   const fence = globalsFence(pub, tree);
   if (!fence) return;
   const { legacyData, legacyLive, migratedLive } = fence;
-  const before = git.tree(legacyData);
-  if (!git.ancestor(legacyData, data) || live !== legacyLive && live !== migratedLive || Object.keys(before).length + 1 !== Object.keys(tree).length || Object.keys(before).some((path) => tree[path] !== before[path]))
+  let before = git.tree(legacyData);
+  if (production !== void 0) {
+    const heads = productionFenceInputs.parse(production);
+    if (heads.data !== legacyData || heads.live !== legacyLive || fence.state !== "active" || live !== migratedLive || !isDeepStrictEqual(git.commitParents(data), [legacyData]) || !isDeepStrictEqual(git.commitParents(live), [legacyLive]))
+      throw new Error("Production Globals restore requires the exact migration pair.");
+    before = productionGlobalsBaseline(pub, before, heads);
+  }
+  if (!git.ancestor(legacyData, data) || live !== legacyLive && live !== migratedLive || !sameMigrationTree(tree, before))
     throw new Error("Publication or a save advanced after migration; restore is unavailable.");
   const update = { ref: `refs/heads/${pub.options.dataBranch}`, old: data, next: legacyData };
   if (live === migratedLive)
-    git.casMany([
-      update,
-      { ref: `refs/heads/${pub.options.liveBranch}`, old: live, next: legacyLive }
-    ]);
+    git.casMany(
+      [update, { ref: `refs/heads/${pub.options.liveBranch}`, old: live, next: legacyLive }],
+      production && [{ ref: "refs/heads/converter-v2-test", oid: production.test }]
+    );
   else git.cas(update.ref, update.old, update.next);
 }
 
@@ -41616,7 +41985,7 @@ async function main() {
         ...options,
         publisherDigest: pin.sha256,
         verifierDigest: pin.verifierSha256,
-        publisherConfigDigest: flag === "--pipeline-publish" ? createHash9("sha256").update(bytes).digest("hex") : void 0
+        publisherConfigDigest: flag === "--pipeline-publish" ? createHash10("sha256").update(bytes).digest("hex") : void 0
       },
       output2,
       flag === "--pipeline-publish",
@@ -41662,11 +42031,11 @@ async function main() {
         const originalLive = publisher.head(options.liveBranch);
         const inputs = JSON.parse(readFileSync2(migrationInput, "utf8"));
         migration = await dryRunGlobalsMigration(publisher, inputs);
-        restoreGlobalsMigration(publisher);
+        restoreGlobalsMigration(publisher, inputs.productionFence);
         restored = publisher.head(options.dataBranch) === originalData && publisher.head(options.liveBranch) === originalLive;
         if (!restored) throw new Error("Migration restore did not recover the original refs.");
         migration = await dryRunGlobalsMigration(publisher, inputs);
-        await publisher.publishBundle();
+        await publisher.publishBundle(inputs.productionFence === void 0);
       } else await publisher.run();
     } catch (e) {
       failure2 = e;
