@@ -37809,6 +37809,7 @@ var NamedPartRefusal = class extends ConsumerOutputRejected {
 };
 var sha2565 = (text) => createHash7("sha256").update(text).digest("hex");
 var aliasUploadStampCapability = "aliasUploadStampV1";
+var referenceUploadStampCapability = "referenceUploadStampV1";
 var removalMarker = (hash2) => sha2565(inactiveRemovalInput(hash2));
 var Publisher = class _Publisher {
   constructor(git, options, translationWork) {
@@ -37831,16 +37832,39 @@ var Publisher = class _Publisher {
   read(tree, path) {
     return tree[path] ? JSON.parse(this.git.blob(tree[path])) : void 0;
   }
+  /**
+   * referenceUploadStampV1: the published references a row's reference change is held at, when
+   * its saved references differ from its readable published snapshot (not for a removal).
+   */
+  heldReferences(tree, document, digest6) {
+    try {
+      const snapshot = tooltipSchema.parse(this.read(tree, `live/tooltips/${document.hash}.json`));
+      return snapshot.hash === document.hash && !sameAssociations(snapshot.associated, document.associated) && digest6 !== removalMarker(document.hash) ? snapshot.associated : void 0;
+    } catch {
+      return void 0;
+    }
+  }
   /** The stamp decision is shared by inspection, publication, and frozen receipt verification. */
-  async uploadStampHashes(tree, entries, documents, baseline, exported, neutral) {
+  async uploadStampHashes(tree, entries, documents, baseline, exported, digestOf, neutral) {
     const pushed = pushedSchema.parse(this.read(tree, "live/pushed.json"));
+    const pin = this.read(tree, ".publisher/PIN");
+    const capable = (name2) => Array.isArray(pin?.capabilities) && pin.capabilities.includes(name2);
+    const byHash = new Map(documents.map((tooltip) => [tooltip.hash, tooltip]));
+    if (capable(referenceUploadStampCapability) && pinProjectsDormantAssociations(pin))
+      entries = await Promise.all(
+        entries.map(async (entry) => {
+          const document = byHash.get(entry.hash);
+          const associated = this.heldReferences(tree, document, entry.digest);
+          if (!associated) return entry;
+          const held = { ...document, associated };
+          byHash.set(entry.hash, held);
+          return { ...entry, digest: await digestOf(held) };
+        })
+      );
     const changed = entries.filter(
       ({ hash: hash2, digest: digest6 }) => !neutral?.has(hash2) && pushed[hash2] !== digest6
     );
-    const pin = this.read(tree, ".publisher/PIN");
-    if (!Array.isArray(pin?.capabilities) || !pin.capabilities.includes(aliasUploadStampCapability))
-      return changed.map(({ hash: hash2 }) => hash2);
-    const byHash = new Map(documents.map((tooltip) => [tooltip.hash, tooltip]));
+    if (!capable(aliasUploadStampCapability)) return changed.map(({ hash: hash2 }) => hash2);
     let liveAliases;
     const aliasOnly = async (hash2, digest6) => {
       const marker2 = pushed[hash2];
@@ -38703,6 +38727,17 @@ var Publisher = class _Publisher {
           referenceDocuments
         )
       );
+      const pin2 = this.read(sourceTree, ".publisher/PIN");
+      if (referenceDocuments && !r.translations && Array.isArray(pin2?.capabilities) && pin2.capabilities.includes(referenceUploadStampCapability)) {
+        const changed = new Set(r.changed);
+        for (const [index, document] of referenceDocuments.entries()) {
+          const { hash: hash2, digest: digest6 } = ordinaryEntries[index];
+          const old = live.perks[hash2];
+          const next = perks[hash2];
+          if (!changed.has(hash2) && old && "editor" in old && next && "editor" in next && !sameAssociations(old.associated ?? [], next.associated ?? []) && this.heldReferences(sourceTree, document, digest6))
+            perks[hash2] = { ...next, lastUpload: r.now, uploadedBy: r.requester.login };
+        }
+      }
       if (openedReferences || hasTypedAssociations(perks))
         requireDormantAssociationsEngine(this.git, tree);
       hasMoves ||= openedReferences;
@@ -39200,6 +39235,7 @@ var Publisher = class _Publisher {
           documents,
           inPlace.baseline,
           output2.exported,
+          (tooltip) => inactivePublishableHash(tooltip, aliases, moves),
           neutral
         )
       ) !== stableStringify(receipt.changed))
@@ -40051,6 +40087,7 @@ var Publisher = class _Publisher {
               tooltips,
               inPlace.baseline,
               checked.exported,
+              (tooltip) => inactivePublishableHash(tooltip, aliases, moves),
               neutral
             ),
             requester: push.requester,
@@ -40492,7 +40529,8 @@ var Publisher = class _Publisher {
         entries,
         tooltips,
         inPlace.baseline,
-        checked.exported
+        checked.exported,
+        (tooltip) => inactivePublishableHash(tooltip, aliases, moves)
       ),
       inPlace: checked.inPlace
     };
