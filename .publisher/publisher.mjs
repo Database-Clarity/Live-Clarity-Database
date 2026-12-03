@@ -32146,6 +32146,21 @@ function compact(spans2) {
   }
   return output2;
 }
+function withoutTagSymbols(parts) {
+  return parts.map((part, index) => {
+    if (part.text !== void 0 || part.classNames?.length !== 1) return part;
+    const element = part.classNames[0];
+    if (!elementTagNames.includes(element)) return part;
+    for (let at = index + 1; at < parts.length; at++) {
+      const next = parts[at];
+      if (next.classNames?.[0] === "enhancedArrow" || next.text?.trim() === "" && !next.classNames?.length)
+        continue;
+      if (next.classNames?.[0] === "elementText" && next.classNames[1] === element) return {};
+      break;
+    }
+    return part;
+  });
+}
 function lines(input2, context2) {
   const output2 = [];
   for (const line of input2) {
@@ -32159,6 +32174,8 @@ function lines(input2, context2) {
       continue;
     }
     let parts = line.linesContent ?? [];
+    if (context2.format.elementTags && context2.format.elementSymbols === false)
+      parts = withoutTagSymbols(parts);
     const brackets = context2.format.pvpBrackets;
     if (brackets) {
       const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
