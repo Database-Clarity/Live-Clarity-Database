@@ -27807,7 +27807,7 @@ var partDocs = {
     ]
   },
   element: {
-    description: "Tints a word in its element colour. The element symbol before it is a separate part.",
+    description: "Tints a word in its element colour. The element symbol before it is a separate part, unless the file turns Tag symbols off.",
     lines: [[-1, 17]]
   },
   link: {

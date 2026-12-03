@@ -26709,6 +26709,7 @@ var isValidId = (id) => idPattern.test(id) && !reservedIds.has(id) && !/^v\d+$/.
 var isLegacyFile = (file2) => legacyPresets.includes(file2.preset);
 var isPerLanguage = (file2) => !isLegacyFile(file2) && file2.data.languageFiles === "perLanguage";
 var filePath = (projectId, file2) => `${projectId}/v${file2.formatVersion}/${file2.id}${file2.data?.languageFiles === "perLanguage" ? "" : ".json"}`;
+var formatOptions = ["elementSymbols"];
 function fileUrls(projectId, file2) {
   const key = filePath(projectId, file2);
   if (isLegacyFile(file2)) return [{ path: key, languages: [...exportLanguages] }];
@@ -27020,6 +27021,21 @@ function compact(spans2) {
   }
   return output2;
 }
+function withoutTagSymbols(parts) {
+  return parts.map((part, index) => {
+    if (part.text !== void 0 || part.classNames?.length !== 1) return part;
+    const element = part.classNames[0];
+    if (!elementTagNames.includes(element)) return part;
+    for (let at = index + 1; at < parts.length; at++) {
+      const next = parts[at];
+      if (next.classNames?.[0] === "enhancedArrow" || next.text?.trim() === "" && !next.classNames?.length)
+        continue;
+      if (next.classNames?.[0] === "elementText" && next.classNames[1] === element) return {};
+      break;
+    }
+    return part;
+  });
+}
 function lines(input2, context) {
   const output2 = [];
   for (const line of input2) {
@@ -27033,6 +27049,8 @@ function lines(input2, context) {
       continue;
     }
     let parts = line.linesContent ?? [];
+    if (context.format.elementTags && context.format.elementSymbols === false)
+      parts = withoutTagSymbols(parts);
     const brackets = context.format.pvpBrackets;
     if (brackets) {
       const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
@@ -27744,6 +27762,7 @@ export {
   filePath,
   fileStatus,
   fileUrls,
+  formatOptions,
   glyphSymbols,
   iconSymbols,
   idPattern,
