@@ -1,27 +1,37 @@
 {
-  "associated": [],
   "hash": 1421772400,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1766247889006,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Passively grants <enhanced/>${20+#d} Ammo Generation Stat. #g  \n\nBeing Airborne grants the following benefits:\n• <enhanced/>${30+#f} Reload Speed\n• 20% decreased Reload Animation Duration\n• 15?% decreased Accuracy Cone Size\n• 20?% decreased Auto Aim Cone Size\n\nvar g = (Equivalent of 1 Ammo Generation Armor Mod)\nenhanced (\nvar d = 10\nvar f = 5\nvar g = (Equivalent of 1 Ammo Generation Armor Mod + 1 Non-Enhanced Abundant Ammo Weapon Mod)\n<enhanced/> Ammo Generation bonus is increased by 10 and Reload Speed bonus is increased by 5?.\n)",
-      "updatedAt": "2026-11-11T22:42:23.000Z",
-      "updatedBy": "StardustD2"
+      "text": "Passively grants <enhanced/>{{20}{30}} Ammo Generation Stat. #g  \n\nBeing Airborne grants the following benefits:\n• <enhanced/>{{50}{55}} Reload Speed\n• 20% decreased Reload Animation Duration\n• <enhanced/>{{20%}{75%}} decreased Accuracy Cone Size and <title Growth [G_conegrowth] />\n• 35% decreased Auto Aim Cone Size\n\nvar g = (Equivalent of 1 Ammo Generation Armor Mod)\nenhanced (\nvar d = 10\nvar f = 5\nvar g = (Equivalent of 1 Ammo Generation Armor Mod + 1 Non-Enhanced Abundant Ammo Weapon Mod)\n<enhanced/> Ammo Generation bonus is increased by 10, Reload Speed bonus is increased by 5, and Accuracy Cone benefits are increased by... uh... 375% (20%<arrow/>75%).\n)",
+      "updatedAt": "2026-12-04T01:53:16.382Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          13,
+          14,
+          15,
+          16,
+          3,
+          17,
+          18,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "next": 24,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Air Trigger",
@@ -109,6 +119,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-04T01:53:16.384Z"
+  },
+  "bungieSnapshot": {
+    "description": "Increased ammo generation. When airborne, accuracy and reload speed are increased but target acquisition is decreased.",
+    "snapshotAt": "2026-12-04T01:53:16.383Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1766247889006,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }
