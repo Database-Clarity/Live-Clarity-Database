@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "ef21bbb79f9422fff01e881abf77b7765f5978dd",
-  "generatedAt": "2026-12-04T00:34:32.124Z",
+  "sourceCommit": "8ade762017b57d615006e80ae17d529713a25fc9",
+  "generatedAt": "2026-12-04T01:53:54.193Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -2473,9 +2473,23 @@
       "hash": 11612903,
       "text": {
         "en": {
-          "text": "Weapon Kills grant 1 Stack of Adrenaline Junkie for <enhanced/>${4.5+#d} seconds. Grenade Kills grant all 5 Stacks instantly even if the weapon is stowed.\n\nAdrenaline Junkie benefits:\n• 20 Handling\n• 6.7%|13.3%|20%|26.6%|33.3% increased damage at 1|2|3|4|5 Stacks\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
-          "updatedAt": "2024-07-31T10:45:32.797Z",
-          "updatedBy": "Stardust"
+          "text": "Weapon Kills grant 1 stack of Adrenaline Junkie for <enhanced/>${4.5+#d} seconds. Grenade Kills grant all 5 stacks instantly, even if the weapon is stowed.\n\nAdrenaline Junkie benefits:\n• 15 Handling\n• 6.7%|13.3%|20%|26.6%|33.3% increased damage at 1|2|3|4|5 stacks\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+          "updatedAt": "2026-12-04T01:53:16.382Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              9,
+              2,
+              10,
+              4,
+              5,
+              11,
+              7,
+              8
+            ],
+            "next": 12,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -2581,7 +2595,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-04T01:53:16.384Z"
+      },
+      "bungieSnapshot": {
+        "description": "This weapon gains increased damage and handling from final blows with grenades or this weapon.",
+        "snapshotAt": "2026-12-04T01:53:16.383Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -187152,9 +187170,33 @@
       "hash": 1421772400,
       "text": {
         "en": {
-          "text": "Passively grants <enhanced/>${20+#d} Ammo Generation Stat. #g  \n\nBeing Airborne grants the following benefits:\n• <enhanced/>${30+#f} Reload Speed\n• 20% decreased Reload Animation Duration\n• 15?% decreased Accuracy Cone Size\n• 20?% decreased Auto Aim Cone Size\n\nvar g = (Equivalent of 1 Ammo Generation Armor Mod)\nenhanced (\nvar d = 10\nvar f = 5\nvar g = (Equivalent of 1 Ammo Generation Armor Mod + 1 Non-Enhanced Abundant Ammo Weapon Mod)\n<enhanced/> Ammo Generation bonus is increased by 10 and Reload Speed bonus is increased by 5?.\n)",
-          "updatedAt": "2026-11-11T22:42:23.000Z",
-          "updatedBy": "StardustD2"
+          "text": "Passively grants <enhanced/>{{20}{30}} Ammo Generation Stat. #g  \n\nBeing Airborne grants the following benefits:\n• <enhanced/>{{50}{55}} Reload Speed\n• 20% decreased Reload Animation Duration\n• <enhanced/>{{20%}{75%}} decreased Accuracy Cone Size and <title Growth [G_conegrowth] />\n• 35% decreased Auto Aim Cone Size\n\nvar g = (Equivalent of 1 Ammo Generation Armor Mod)\nenhanced (\nvar d = 10\nvar f = 5\nvar g = (Equivalent of 1 Ammo Generation Armor Mod + 1 Non-Enhanced Abundant Ammo Weapon Mod)\n<enhanced/> Ammo Generation bonus is increased by 10, Reload Speed bonus is increased by 5, and Accuracy Cone benefits are increased by... uh... 375% (20%<arrow/>75%).\n)",
+          "updatedAt": "2026-12-04T01:53:16.382Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              13,
+              14,
+              15,
+              16,
+              3,
+              17,
+              18,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "next": 24,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -187245,7 +187287,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-04T01:53:16.384Z"
+      },
+      "bungieSnapshot": {
+        "description": "Increased ammo generation. When airborne, accuracy and reload speed are increased but target acquisition is decreased.",
+        "snapshotAt": "2026-12-04T01:53:16.383Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -469063,9 +469109,23 @@
       "hash": 3722653512,
       "text": {
         "en": {
-          "text": "Passively grants <enhanced/>${10+#d} Airborne Effectiveness.\n\nGrants <enhanced/>${30+#d} Airborne Effectiveness per stack for 5 seconds. Maximum of 2 Stacks. \n\nGrounded Weapon Kills grant 1 Stack while airborne kills grant 2 Stacks. Buff is removed on stow.\n\nenhanced (\nvar d = 2\n<enhanced/> Grants 2 more Airborne Effectiveness passively and per Stack.\n)",
-          "updatedAt": "2024-07-16T15:26:41.213Z",
-          "updatedBy": "Stardust"
+          "text": "Passively grants <enhanced/>${10+#d} Airborne Effectiveness.\n\nGrounded Weapon Kills grant 1 stack of 'Air Assault' for 5 seconds. Airborne kills grant 2 stacks. Maximum of 2 stacks. Stacks are removed on stow.\n\nGrants <enhanced/>${30+#d} Airborne Effectiveness per stack.\n\nenhanced (\nvar d = 2\n<enhanced/> Grants 2 more Airborne Effectiveness both passively and per Stack.\n)",
+          "updatedAt": "2026-12-04T01:53:16.382Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              9,
+              10,
+              11,
+              12,
+              13,
+              7,
+              8
+            ],
+            "next": 14,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -469157,7 +469217,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-04T01:53:16.385Z"
+      },
+      "bungieSnapshot": {
+        "description": "Final blows grant a stacking bonus to airborne effectiveness. Final blows while airborne grant increased stacks.",
+        "snapshotAt": "2026-12-04T01:53:16.383Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -596399,15 +596463,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "16cd7d600ee7e6b82716e83d1e5686ad2cf2d90c",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
