@@ -1,4 +1,28 @@
 {
+  "hash": 3324494224,
+  "text": {
+    "en": {
+      "text": "Elemental Pickup Interactions grant <pve <enhanced/>${30*#d}% /> <pvp [<enhanced/>${10*#d}%] /> increased damage for a variable duration based on the pickup. Can be activated while stowed.\n\n<arc Ionic Traces />, <stasis Stasis Shards />, and <strand Tangle /> Detonations grant the buff for 4 seconds. Throwing a held <strand Tangle /> grants 4 additional seconds. <solar Firesprites /> and <void Void Breaches /> grant the buff for 8 seconds.\n\nAdditional Pickups can extend the duration up to the maximum of 16 seconds.\n\nElemental Pickup Interactions:\n• Destroying a <strand Tangle /> (or Elemental Orbs), either by shooting or throwing.\n• Collecting <solar Firesprites />, <arc Ionic Traces />, <stasis Stasis Shards />, or <void Void Breaches />\n\nDoes not trigger with <stasis Stasis Shards /> generated from <prismatic Facet of Awakening /> or <prismatic Facet of Command />.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Damage buff is increased by 10%. (e.g. 30%⁠<arrow/>⁠33%)\n)",
+      "updatedAt": "2026-12-04T00:00:02.175Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          10
+        ],
+        "next": 12,
+        "retired": {}
+      }
+    }
+  },
   "associated": [
     {
       "hash": 124726497,
@@ -29,28 +53,6 @@
       "kind": "related"
     }
   ],
-  "hash": 3324494224,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1782527694253,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
-  "text": {
-    "en": {
-      "text": "Elemental Pickup Interactions grant <pve <enhanced/>${30*#d}% /> <pvp [<enhanced/>${10*#d}%] /> increased damage for a variable duration based on the pickup. Can be activated while stowed.\n\n<arc Ionic Traces />, <stasis Stasis Shards />, and <strand Tangle /> Detonations grant the buff for 4 seconds. Throwing a held <strand Tangle /> grants 4 additional seconds. <solar Firesprites /> and <void Void Breaches /> grant the buff for 8 seconds.\n\nAdditional Pickups can extend the duration up to the maximum of 16 seconds.\n\nElemental Pickup Interactions:\n• Destroying a <strand Tangle /> (or Elemental Orbs), either by shooting or throwing.\n• Collecting <solar Firesprites />, <arc Ionic Traces />, <stasis Stasis Shards />, or <void Void Breaches />\n\nDoes not trigger with <stasis Stasis Shards /> generated from <prismatic Facet of Awakening /> or <prismatic Facet of Command />.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Damage is increased by 10%. (30%⁠<arrow/>⁠33%)\n)",
-      "updatedAt": "2026-06-27T02:34:54.253Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Collective Action",
@@ -266,6 +268,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-04T00:00:02.176Z"
+  },
+  "bungieSnapshot": {
+    "description": "Collecting an Elemental pickup or destroying a Tangle grants this weapon a stacking period of increased damage. Throwing a Tangle provides additional time.\n\nElemental pickups include [Solar]Firesprites, [Void]Void Breaches, [Arc]Ionic Traces, [Stasis]Stasis Shards, and [Strand]Strand Tangles.",
+    "snapshotAt": "2026-12-04T00:00:02.176Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1782527694253,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }
