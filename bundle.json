@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "9dc5c0186e3cbb6f5ebcf5159c0c3fa411ebbd41",
-  "generatedAt": "2026-12-05T00:47:45.928Z",
+  "sourceCommit": "0f47032cffaf9398f4f10c9f25de1aff54efcdfb",
+  "generatedAt": "2026-12-05T10:02:03.190Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -65632,9 +65632,24 @@
       "hash": 454085387,
       "text": {
         "en": {
-          "text": "Upon dealing Melee damage while an Enemy is within 15 meters:\nGrants <pve 500% /> <pvp [100%] /> increased damage and 100 Handling for the next full burst within <enhanced/>${10+#d} seconds.\n\n4 second cooldown after buff expires. Can be activated while stowed. Stowing the weapon removes the buff.\n\nAny Powered Melee that requires sprinting, sliding, or performs a slam will not activate the perk.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
-          "updatedAt": "2024-09-28T13:01:26.965Z",
-          "updatedBy": "Stardust"
+          "text": "Dealing Melee damage while an enemy is within 15 meters grants the following benefits for <enhanced/>${10+#{d}} seconds:\n• <pve 500% /> <pvp [100%] /> increased weapon damage\n• 30 Handling\n• 50% decreased Ready/Stow Animation Duration\n\nThe buff is removed immediately after firing a full burst.\n\n2 second cooldown after buff expires. Can be activated while stowed. Stowing the weapon removes the buff.\n\nAny Powered Melee that requires sprinting, sliding, or performs a slam will not activate the perk.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              7,
+              16
+            ],
+            "next": 17,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -65747,7 +65762,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-05T10:01:25.302Z"
+      },
+      "bungieSnapshot": {
+        "description": "Damaging nearby combatants with melee abilities dramatically increases handling and damage. Expires after a short duration or the next shot.",
+        "snapshotAt": "2026-12-05T10:01:25.299Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -133003,9 +133022,9 @@
       "hash": 1017229899,
       "text": {
         "en": {
-          "text": "Dealing Explosive Weapon damage grants a stack of 'Blast Distributor' for 5 seconds. Maximum of 5 stacks.\n\n'Blast Distributor' grants <enhanced/>${10+#d} Grenade Stat per stack.\n\nenhanced (\nvar d = 3\n<enhanced/> Grants 3 more Grenade Stat per stack.\n)",
-          "updatedAt": "2025-12-27T16:36:13.351Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Dealing Explosive Weapon damage grants a stack of 'Blast Distributor' for 5 seconds. Maximum of 5 stacks.\n\nBlast Distributor grants <enhanced/>${10+#d} Grenade Stat per stack.\n\nenhanced (\nvar d = 3\n<enhanced/> Grants 3 more Grenade Stat per stack.\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -133103,7 +133122,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-05T10:01:25.302Z"
+      },
+      "bungieSnapshot": {
+        "description": "Dealing splash damage grants a bonus to Grenade stat.",
+        "snapshotAt": "2026-12-05T10:01:25.299Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -136706,9 +136729,27 @@
       "hash": 1048183818,
       "text": {
         "en": {
-          "text": "Hits against Barrier Champions, Subjugator <link Bosses [#CombatantClassifications] />, or non-matching Elemental Shields deal increasingly higher damage.\n\nBuff is removed upon hitting a matching shield or an unshielded enemy.\n\nDamage increase by Weapon Archetype:\n• Fusion Rifles: untested //#e${ * #d}% per hit, up to #e${ * #d}%\n• Machine Guns, Auto/Pulse/Trace Rifles: <enhanced/>${10 * #d}% per hit, up to <enhanced/>${50 * #d}%\n• Linear Fusion Rifles: <enhanced/>${22 * #d}% per hit, up to <enhanced/>${44 * #d}%\n• Bows, Glaives, Hand Cannons, Scout Rifles: <enhanced/>${25 * #d}% per hit, up to <enhanced/>${50 * #d}%\n\nenhanced (\nvar d = 1.4\n<enhanced/> The damage buff is increased by ~40%.\n)",
-          "updatedAt": "2026-01-10T19:23:42.408Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Hits against Barrier Champions, Subjugator <link Bosses [#CombatantClassifications] />, or Elemental Shields not matching the weapon's element deal increasingly higher damage, up to a {{50}{<enhanced/>70}}% increase.\n\nBuff is removed upon hitting a matching Elemental Shield or an unshielded enemy.\n\nDamage increase by Weapon Archetype:\n• Auto Rifles, Fusion Rifles, Machine Guns, Pulse Rifles, Sidearms, Shotguns, Submachine Guns, Trace Rifles: {{10}{<enhanced/>14}}% per hit (5 hits to max)\n• Bows, Glaives, Hand Cannons, Linear Fusion Rifles, Scout Rifles, Sniper Rifles, Swords: {{25}{<enhanced/>35}}% per hit (2 hits to max)\n\nenhanced (\nvar d = 1.4\n<enhanced/> The damage buff is increased by ~40% (50%<arrow/>70%).\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              7,
+              17,
+              18,
+              19
+            ],
+            "next": 20,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -136717,7 +136758,7 @@
         "rowKey": "Adaptive Munitions",
         "section": "Weapon Traits",
         "snapshot": {
-          "plain": "Scoring hits against Non-Matching Combatant Shields or Barrier Champion Shields grants a stacking Shield Damage Buff.\nShield Damage Buff scales up to 50% ↑70% at 15 stacks, with each Weapon Archetype granting different stacks per hit.\nBuff is removed upon hitting a Matching Shield or an Unshielded Combatant.\n\nDamage Buff per Hit | Stacking Behavior | Weapon Archetypes\n10% ↑14% | x3 Stacks or 5 Hits to Max | Auto Rifles, Machine Guns, Pulse Rifles, Trace Rifles\nFusion Rifles.\n10% ↑14% per hit, up to 50% ↑69.5%:  22% ↑31% per hit, up to 44.5% ↑61.5%: Linear Fusion Rifles.\n25% ↑34.5% per hit, up to 50% ↑69.5%: Bows, Glaives, Hand Cannons, and Scout Rifles.",
+          "plain": "Scoring hits against Non-Matching Combatant Shields or Barrier Champion Shields grants a stacking Shield Damage Buff.\nShield Damage Buff scales up to 50% ↑70% at 15 stacks, with each Weapon Archetype granting different stacks per hit.\nBuff is removed upon hitting a Matching Shield or an Unshielded Combatant.\n\nDamage Buff per Hit | Stacking Behavior | Weapon Archetypes\n10% ↑14% | 5 Hits to Max | Auto Rifles, Fusion Rifles, Machine Guns, Pulse Rifles, Sidearm, Shotgun, SMG, Trace Rifles\n25% ↑35% | 2 Hits to Max | Bow, Glaive, Hand Cannon, Linear Fusion Rifle, Scout Rifle, Sniper Rifle, Sword",
           "runs": [
             {
               "textAlign": "center",
@@ -136933,7 +136974,21 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " | x3 Stacks or 5 Hits to Max | Auto Rifles, "
+              "text": " | 5 Hits to Max | Auto Rifles, "
+            },
+            {
+              "textAlign": "center",
+              "color": "#63d275",
+              "bold": true,
+              "sizePt": 9,
+              "text": "Fusion Rifles"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": ", "
             },
             {
               "textAlign": "center",
@@ -136947,130 +137002,32 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": ", Pulse Rifles, "
+              "text": ", Pulse Rifles, Sidearm, "
             },
             {
               "textAlign": "center",
-              "color": "#93c47d",
+              "color": "#63d275",
+              "bold": true,
+              "sizePt": 9,
+              "text": "Shotgun"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": ", SMG, "
+            },
+            {
+              "textAlign": "center",
+              "color": "#63d275",
               "bold": true,
               "sizePt": 9,
               "text": "Trace Rifles\n"
             },
             {
               "textAlign": "center",
-              "color": "#93c47d",
-              "sizePt": 9,
-              "text": "Fusion Rifles"
-            },
-            {
-              "textAlign": "center",
-              "color": "#cccccc",
-              "sizePt": 9,
-              "text": ".\n"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": "10% "
-            },
-            {
-              "textAlign": "center",
-              "color": "#ffd966",
-              "bold": true,
-              "sizePt": 9,
-              "text": "↑14%"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": " per hit, up to 50% "
-            },
-            {
-              "textAlign": "center",
-              "color": "#ffd966",
-              "bold": true,
-              "sizePt": 9,
-              "text": "↑69.5%"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": ":"
-            },
-            {
-              "textAlign": "center",
-              "color": "#cccccc",
-              "sizePt": 9,
-              "text": " "
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "sizePt": 9,
-              "text": " "
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": "22% "
-            },
-            {
-              "textAlign": "center",
-              "color": "#ffd966",
-              "bold": true,
-              "sizePt": 9,
-              "text": "↑31%"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": " per hit, up to 44.5% "
-            },
-            {
-              "textAlign": "center",
-              "color": "#ffd966",
-              "bold": true,
-              "sizePt": 9,
-              "text": "↑61.5%"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": ":"
-            },
-            {
-              "textAlign": "center",
-              "color": "#cccccc",
-              "sizePt": 9,
-              "text": " "
-            },
-            {
-              "textAlign": "center",
-              "color": "#a481e1",
-              "sizePt": 9,
-              "text": "Linear Fusion Rifles"
-            },
-            {
-              "textAlign": "center",
-              "color": "#cccccc",
-              "sizePt": 9,
-              "text": ".\n"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
+              "color": "#a4c2f4",
               "bold": true,
               "sizePt": 9,
               "text": "25% "
@@ -137080,50 +137037,71 @@
               "color": "#ffd966",
               "bold": true,
               "sizePt": 9,
-              "text": "↑34.5%"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": " per hit, up to 50% "
-            },
-            {
-              "textAlign": "center",
-              "color": "#ffd966",
-              "bold": true,
-              "sizePt": 9,
-              "text": "↑69.5%"
-            },
-            {
-              "textAlign": "center",
-              "color": "#d5a6bd",
-              "bold": true,
-              "sizePt": 9,
-              "text": ":"
+              "text": "↑35%"
             },
             {
               "textAlign": "center",
               "color": "#cccccc",
+              "bold": true,
               "sizePt": 9,
-              "text": " Bows, "
+              "text": " | 2 Hits to Max | Bow, "
             },
             {
               "textAlign": "center",
-              "color": "#93c47d",
+              "color": "#63d275",
+              "bold": true,
               "sizePt": 9,
-              "text": "Glaives"
+              "text": "Glaive"
             },
             {
               "textAlign": "center",
               "color": "#cccccc",
+              "bold": true,
               "sizePt": 9,
-              "text": ", Hand Cannons, and Scout Rifles."
+              "text": ", Hand Cannon, "
+            },
+            {
+              "textAlign": "center",
+              "color": "#a481e1",
+              "bold": true,
+              "sizePt": 9,
+              "text": "Linear Fusion Rifle"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": ", Scout Rifle, "
+            },
+            {
+              "textAlign": "center",
+              "color": "#63d275",
+              "bold": true,
+              "sizePt": 9,
+              "text": "Sniper Rifle"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": ", "
+            },
+            {
+              "textAlign": "center",
+              "color": "#a481e1",
+              "bold": true,
+              "sizePt": 9,
+              "text": "Sword"
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-05T10:01:25.303Z"
+      },
+      "bungieSnapshot": {
+        "description": "This weapon adapts its damage output and effectiveness against energy shields that don't match the weapon's damage type.",
+        "snapshotAt": "2026-12-05T10:01:25.299Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -246966,9 +246944,19 @@
       "hash": 1918398421,
       "text": {
         "en": {
-          "text": "Grants the following benefits while <void Void Overshield />, <stasis Frost Armor />, or <strand Woven Mail /> is active:\n• 30 Stability\n• ? Aim Assist\n• ?% Flinch Resistance\n\nenhanced (\n<enhanced/> Effect lingers for 2 seconds once conditions are no longer met.\n)",
-          "updatedAt": "2026-07-02T20:24:55.087Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Grants the following benefits while <void Void Overshield />, <stasis Frost Armor />, or <strand Woven Mail /> is active:\n• 30 Stability\n• 10 Aim Assist\n• 20% Flinch Resistance\n\nenhanced (\n<enhanced/> Effect lingers for 2 seconds once conditions are no longer met.\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "next": 5,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -247075,7 +247063,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-05T10:01:25.303Z"
+      },
+      "bungieSnapshot": {
+        "description": "Gain aim assist, stability, and flinch resistance while you have Woven Mail, Frost Armor, or Void Overshield.",
+        "snapshotAt": "2026-12-05T10:01:25.299Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -323578,9 +323570,22 @@
       "hash": 2551157718,
       "text": {
         "en": {
-          "text": "Aiming Down Sights for <enhanced/>${1.5-#d} seconds without firing grants the following for a single shot:\n• 10% increased Aim Assist Falloff Distance\n• 40% increased precision damage (35% for <<primary/>Scout Rifles, 30% for <heavy/>Heavy Ammo Sniper Rifles)\n\nTimer starts as soon as the ADS input is pressed. Unscoping immediately removes the buff.\n\nFor glaives (Greasy Luck), the projectile must strike the target's critical hitbox in order to recieve the 40% <pvp [35%] /> damage bonus. \n\n//The precision damage of Scout Rifles is decreased by 5% while Box Breathing is active. (This part of the perk is inconsistent and often doesn't get applied). \n\nenhanced (\nvar d = 0.1\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
-          "updatedAt": "2026-06-29T03:01:17.079Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Aiming Down Sights for {{1.5}{<enhanced/>${1.5-#{d}}}} seconds without firing while the magazine is not empty grants the following for the next shot:\n• 10% increased Auto-Aim and Magnetism Strength Falloff Distance\n• 40% increased Weakspot Damage (30% for <heavy/>Heavy Sniper Rifles and Glaives)\n\nThe timer starts as soon as the Aim Down Sights input is pressed. Unscoping immediately removes the buff.\n\nBuffs Weakspot hits against Shielded Combatants and works on weapons without Precision Multipliers as long as they hit the Weakspot. Weakspot buffs do not work on a Divinity Bubble.\n\nenhanced (\nvar d = 0.1\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              8,
+              9
+            ],
+            "next": 15,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -323800,7 +323805,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-05T10:01:25.304Z"
+      },
+      "bungieSnapshot": {
+        "description": "Aiming this weapon for a short period without firing grants bonus range and precision damage that resets after firing or exiting zoom.",
+        "snapshotAt": "2026-12-05T10:01:25.302Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -465264,20 +465273,20 @@
       "hash": 3673922083,
       "text": {
         "en": {
-          "text": "Weapon Kills grant the following for <enhanced/>${7+#d} seconds:\n• 10 Range\n• 30% increased damage\n• 20% longer Firing Delay/Charge Time/Draw Time\n\nHand Cannons only recieve a 27% damage increase. Buff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
-          "updatedAt": "2026-11-26T12:13:52.078Z",
+          "text": "Weapon Kills grant the following for <enhanced/>${7+#d} seconds:\n• 10 Range\n• 30% increased damage\n• 20% increased Firing Delay/Charge Time/Draw Time\n\nHand Cannons only receive a 27% damage increase. Buff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
           "updatedBy": "StardustD2",
           "numbers": {
             "ids": [
               1,
               2,
               3,
-              4,
-              5,
+              9,
+              10,
               6,
               8
             ],
-            "next": 9,
+            "next": 11,
             "retired": {}
           }
         }
@@ -465363,11 +465372,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-26T12:13:52.080Z"
+        "snapshotAt": "2026-12-05T10:01:25.304Z"
       },
       "bungieSnapshot": {
         "description": "After defeating a target, this weapon fires, charges, or draws more slowly and deals increased damage for a brief time.",
-        "snapshotAt": "2026-11-26T12:13:52.079Z"
+        "snapshotAt": "2026-12-05T10:01:25.302Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -504840,9 +504849,26 @@
       "hash": 4042220767,
       "text": {
         "en": {
-          "text": "Picking up a Crossbow Bolt grants ? Handling and ? Reload Speed for 4 seconds.\n\nPicking up additional Bolts adds 3? seconds to the buff duration up to the maximum of 15 seconds.\n\nenhanced (\n<enhanced/> Buff duration is increased.\n)",
-          "updatedAt": "2025-12-27T18:01:48.642Z",
-          "updatedBy": "Stardust"
+          "text": "Picking up a Crossbow Bolt grants the following for {{4}{<enhanced/>${4.25}}} seconds:\n• 30 Handling and Reload Speed\n• 30% decreased Handling Animation Duration\n• 20% decreased Reload Animation Duration\n• 25% decreased Nocking Animation Duration\n\nPicking up additional Bolts adds {{3}{<enhanced/>${3.25}}} seconds to the buff duration, up to a maximum of 15 seconds.\n\nenhanced (\n<enhanced/> Buff duration is increased by 0.25 seconds, and each additional Bolt collected adds 0.25 more seconds.\n)",
+          "updatedAt": "2026-12-05T10:01:25.295Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "next": 15,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -504941,7 +504967,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-05T10:01:25.304Z"
+      },
+      "bungieSnapshot": {
+        "description": "Recovering a bolt increases reload speed and handling.",
+        "snapshotAt": "2026-12-05T10:01:25.302Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -596700,15 +596730,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "16cd7d600ee7e6b82716e83d1e5686ad2cf2d90c",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
