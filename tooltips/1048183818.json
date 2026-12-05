@@ -1,33 +1,37 @@
 {
-  "associated": [],
   "hash": 1048183818,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1768073022408,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Hits against Barrier Champions, Subjugator <link Bosses [#CombatantClassifications] />, or non-matching Elemental Shields deal increasingly higher damage.\n\nBuff is removed upon hitting a matching shield or an unshielded enemy.\n\nDamage increase by Weapon Archetype:\n• Fusion Rifles: untested //#e${ * #d}% per hit, up to #e${ * #d}%\n• Machine Guns, Auto/Pulse/Trace Rifles: <enhanced/>${10 * #d}% per hit, up to <enhanced/>${50 * #d}%\n• Linear Fusion Rifles: <enhanced/>${22 * #d}% per hit, up to <enhanced/>${44 * #d}%\n• Bows, Glaives, Hand Cannons, Scout Rifles: <enhanced/>${25 * #d}% per hit, up to <enhanced/>${50 * #d}%\n\nenhanced (\nvar d = 1.4\n<enhanced/> The damage buff is increased by ~40%.\n)",
-      "updatedAt": "2026-01-10T19:23:42.408Z",
-      "updatedBy": "Hawkmoona"
+      "text": "Hits against Barrier Champions, Subjugator <link Bosses [#CombatantClassifications] />, or Elemental Shields not matching the weapon's element deal increasingly higher damage, up to a {{50}{<enhanced/>70}}% increase.\n\nBuff is removed upon hitting a matching Elemental Shield or an unshielded enemy.\n\nDamage increase by Weapon Archetype:\n• Auto Rifles, Fusion Rifles, Machine Guns, Pulse Rifles, Sidearms, Shotguns, Submachine Guns, Trace Rifles: {{10}{<enhanced/>14}}% per hit (5 hits to max)\n• Bows, Glaives, Hand Cannons, Linear Fusion Rifles, Scout Rifles, Sniper Rifles, Swords: {{25}{<enhanced/>35}}% per hit (2 hits to max)\n\nenhanced (\nvar d = 1.4\n<enhanced/> The damage buff is increased by ~40% (50%<arrow/>70%).\n)",
+      "updatedAt": "2026-12-05T10:01:25.295Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          7,
+          17,
+          18,
+          19
+        ],
+        "next": 20,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Adaptive Munitions",
     "section": "Weapon Traits",
     "snapshot": {
-      "plain": "Scoring hits against Non-Matching Combatant Shields or Barrier Champion Shields grants a stacking Shield Damage Buff.\nShield Damage Buff scales up to 50% ↑70% at 15 stacks, with each Weapon Archetype granting different stacks per hit.\nBuff is removed upon hitting a Matching Shield or an Unshielded Combatant.\n\nDamage Buff per Hit | Stacking Behavior | Weapon Archetypes\n10% ↑14% | x3 Stacks or 5 Hits to Max | Auto Rifles, Machine Guns, Pulse Rifles, Trace Rifles\nFusion Rifles.\n10% ↑14% per hit, up to 50% ↑69.5%:  22% ↑31% per hit, up to 44.5% ↑61.5%: Linear Fusion Rifles.\n25% ↑34.5% per hit, up to 50% ↑69.5%: Bows, Glaives, Hand Cannons, and Scout Rifles.",
+      "plain": "Scoring hits against Non-Matching Combatant Shields or Barrier Champion Shields grants a stacking Shield Damage Buff.\nShield Damage Buff scales up to 50% ↑70% at 15 stacks, with each Weapon Archetype granting different stacks per hit.\nBuff is removed upon hitting a Matching Shield or an Unshielded Combatant.\n\nDamage Buff per Hit | Stacking Behavior | Weapon Archetypes\n10% ↑14% | 5 Hits to Max | Auto Rifles, Fusion Rifles, Machine Guns, Pulse Rifles, Sidearm, Shotgun, SMG, Trace Rifles\n25% ↑35% | 2 Hits to Max | Bow, Glaive, Hand Cannon, Linear Fusion Rifle, Scout Rifle, Sniper Rifle, Sword",
       "runs": [
         {
           "textAlign": "center",
@@ -243,7 +247,21 @@
           "color": "#cccccc",
           "bold": true,
           "sizePt": 9,
-          "text": " | x3 Stacks or 5 Hits to Max | Auto Rifles, "
+          "text": " | 5 Hits to Max | Auto Rifles, "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Fusion Rifles"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", "
         },
         {
           "textAlign": "center",
@@ -257,130 +275,32 @@
           "color": "#cccccc",
           "bold": true,
           "sizePt": 9,
-          "text": ", Pulse Rifles, "
+          "text": ", Pulse Rifles, Sidearm, "
         },
         {
           "textAlign": "center",
-          "color": "#93c47d",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Shotgun"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", SMG, "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
           "bold": true,
           "sizePt": 9,
           "text": "Trace Rifles\n"
         },
         {
           "textAlign": "center",
-          "color": "#93c47d",
-          "sizePt": 9,
-          "text": "Fusion Rifles"
-        },
-        {
-          "textAlign": "center",
-          "color": "#cccccc",
-          "sizePt": 9,
-          "text": ".\n"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": "10% "
-        },
-        {
-          "textAlign": "center",
-          "color": "#ffd966",
-          "bold": true,
-          "sizePt": 9,
-          "text": "↑14%"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": " per hit, up to 50% "
-        },
-        {
-          "textAlign": "center",
-          "color": "#ffd966",
-          "bold": true,
-          "sizePt": 9,
-          "text": "↑69.5%"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": ":"
-        },
-        {
-          "textAlign": "center",
-          "color": "#cccccc",
-          "sizePt": 9,
-          "text": " "
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "sizePt": 9,
-          "text": " "
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": "22% "
-        },
-        {
-          "textAlign": "center",
-          "color": "#ffd966",
-          "bold": true,
-          "sizePt": 9,
-          "text": "↑31%"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": " per hit, up to 44.5% "
-        },
-        {
-          "textAlign": "center",
-          "color": "#ffd966",
-          "bold": true,
-          "sizePt": 9,
-          "text": "↑61.5%"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": ":"
-        },
-        {
-          "textAlign": "center",
-          "color": "#cccccc",
-          "sizePt": 9,
-          "text": " "
-        },
-        {
-          "textAlign": "center",
-          "color": "#a481e1",
-          "sizePt": 9,
-          "text": "Linear Fusion Rifles"
-        },
-        {
-          "textAlign": "center",
-          "color": "#cccccc",
-          "sizePt": 9,
-          "text": ".\n"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
+          "color": "#a4c2f4",
           "bold": true,
           "sizePt": 9,
           "text": "25% "
@@ -390,49 +310,84 @@
           "color": "#ffd966",
           "bold": true,
           "sizePt": 9,
-          "text": "↑34.5%"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": " per hit, up to 50% "
-        },
-        {
-          "textAlign": "center",
-          "color": "#ffd966",
-          "bold": true,
-          "sizePt": 9,
-          "text": "↑69.5%"
-        },
-        {
-          "textAlign": "center",
-          "color": "#d5a6bd",
-          "bold": true,
-          "sizePt": 9,
-          "text": ":"
+          "text": "↑35%"
         },
         {
           "textAlign": "center",
           "color": "#cccccc",
+          "bold": true,
           "sizePt": 9,
-          "text": " Bows, "
+          "text": " | 2 Hits to Max | Bow, "
         },
         {
           "textAlign": "center",
-          "color": "#93c47d",
+          "color": "#63d275",
+          "bold": true,
           "sizePt": 9,
-          "text": "Glaives"
+          "text": "Glaive"
         },
         {
           "textAlign": "center",
           "color": "#cccccc",
+          "bold": true,
           "sizePt": 9,
-          "text": ", Hand Cannons, and Scout Rifles."
+          "text": ", Hand Cannon, "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Linear Fusion Rifle"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", Scout Rifle, "
+        },
+        {
+          "textAlign": "center",
+          "color": "#63d275",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Sniper Rifle"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": ", "
+        },
+        {
+          "textAlign": "center",
+          "color": "#a481e1",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Sword"
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T10:01:25.303Z"
+  },
+  "bungieSnapshot": {
+    "description": "This weapon adapts its damage output and effectiveness against energy shields that don't match the weapon's damage type.",
+    "snapshotAt": "2026-12-05T10:01:25.299Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1768073022408,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }

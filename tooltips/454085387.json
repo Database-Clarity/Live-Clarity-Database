@@ -1,27 +1,28 @@
 {
-  "associated": [],
   "hash": 454085387,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1727528486965,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Upon dealing Melee damage while an Enemy is within 15 meters:\nGrants <pve 500% /> <pvp [100%] /> increased damage and 100 Handling for the next full burst within <enhanced/>${10+#d} seconds.\n\n4 second cooldown after buff expires. Can be activated while stowed. Stowing the weapon removes the buff.\n\nAny Powered Melee that requires sprinting, sliding, or performs a slam will not activate the perk.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
-      "updatedAt": "2024-09-28T13:01:26.965Z",
-      "updatedBy": "Stardust"
+      "text": "Dealing Melee damage while an enemy is within 15 meters grants the following benefits for <enhanced/>${10+#{d}} seconds:\n• <pve 500% /> <pvp [100%] /> increased weapon damage\n• 30 Handling\n• 50% decreased Ready/Stow Animation Duration\n\nThe buff is removed immediately after firing a full burst.\n\n2 second cooldown after buff expires. Can be activated while stowed. Stowing the weapon removes the buff.\n\nAny Powered Melee that requires sprinting, sliding, or performs a slam will not activate the perk.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-12-05T10:01:25.295Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          7,
+          16
+        ],
+        "next": 17,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Blunt Execution Rounds",
@@ -131,6 +132,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T10:01:25.302Z"
+  },
+  "bungieSnapshot": {
+    "description": "Damaging nearby combatants with melee abilities dramatically increases handling and damage. Expires after a short duration or the next shot.",
+    "snapshotAt": "2026-12-05T10:01:25.299Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1727528486965,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }

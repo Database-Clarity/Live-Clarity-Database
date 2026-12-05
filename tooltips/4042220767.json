@@ -1,27 +1,30 @@
 {
-  "associated": [],
   "hash": 4042220767,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1766858508642,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Picking up a Crossbow Bolt grants ? Handling and ? Reload Speed for 4 seconds.\n\nPicking up additional Bolts adds 3? seconds to the buff duration up to the maximum of 15 seconds.\n\nenhanced (\n<enhanced/> Buff duration is increased.\n)",
-      "updatedAt": "2025-12-27T18:01:48.642Z",
-      "updatedBy": "Stardust"
+      "text": "Picking up a Crossbow Bolt grants the following for {{4}{<enhanced/>${4.25}}} seconds:\n• 30 Handling and Reload Speed\n• 30% decreased Handling Animation Duration\n• 20% decreased Reload Animation Duration\n• 25% decreased Nocking Animation Duration\n\nPicking up additional Bolts adds {{3}{<enhanced/>${3.25}}} seconds to the buff duration, up to a maximum of 15 seconds.\n\nenhanced (\n<enhanced/> Buff duration is increased by 0.25 seconds, and each additional Bolt collected adds 0.25 more seconds.\n)",
+      "updatedAt": "2026-12-05T10:01:25.295Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "next": 15,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Bolt Scavenger",
@@ -117,6 +120,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T10:01:25.304Z"
+  },
+  "bungieSnapshot": {
+    "description": "Recovering a bolt increases reload speed and handling.",
+    "snapshotAt": "2026-12-05T10:01:25.302Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1766858508642,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }
