@@ -1,27 +1,31 @@
 {
-  "associated": [],
   "hash": 744594675,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1734538769650,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Grenade Ability usage and Elemental Melee hits grant 1 Stack of Well-Rounded for 15 seconds. Super Ability usage grants 2 Stacks. Maximum of 2 Stacks.\n\nEach Stack grants <enhanced/>${10+#d} Range, <enhanced/>${10+#d} Stability, and <enhanced/>${10+#d} Handling.\n\n#MeleeAbilityDisambiguation\n\nenhanced (\nvar d = 2\n<enhanced/> Stat bonuses are increased by 2?.\n)",
-      "updatedAt": "2024-12-18T16:19:29.650Z",
-      "updatedBy": "Stardust"
+      "text": "Grenade Ability usage and Powered Melee hits grant 1 stack of Well-Rounded for 15 seconds. Super Ability usage grants 2 stacks. Maximum of 2 stacks.\n\nEach stack grants {{10}{<enhanced/>12}} Range, {{15}{<enhanced/>17}} Stability, and {{25}{<enhanced/>30}} Handling.\n\nenhanced (\n<enhanced/> Range and Stability bonuses are increased by 2, and Handling by 5.\n)",
+      "updatedAt": "2026-12-05T00:46:41.187Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          10,
+          2,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "next": 21,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Well-Rounded",
@@ -213,6 +217,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "bungieSnapshot": {
+    "description": "Throwing a grenade or hitting a target with a charged melee grants a stacking bonus to weapon stability, handling, and range.\n\nUsing a Super grants maximum stacks.",
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1734538769650,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }

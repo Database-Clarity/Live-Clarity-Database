@@ -1,38 +1,59 @@
 {
+  "hash": 2980589453,
+  "text": {
+    "en": {
+      "text": "Triggering 'Support Frame Boost' by healing allies with the weapon grants weapon element-matching effects to the user as well as the targeted ally. \n\nEffect granted based on Weapon Element:\n<solar Solar />: <solar Restoration x1 /> for <enhanced/>${4*#d} seconds (<enhanced/>${6*#d} with <solar Ember of Solace />)\n<arc Arc />: <arc Amplified /> for 5 seconds\n<stasis Stasis />: <stasis Frost Armor x2 /> for the user and the ally for 5 seconds\n<strand Strand />: The user also releases 4 <strand Unraveling /> threads\n<void Void />: Grants a ?HP <void Void Overshield /> for ? Seconds\n\nenhanced (\nvar d = 1.25\n<enhanced/> Buff duration is increased by 25%.\n)",
+      "updatedAt": "2026-12-05T00:46:41.187Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          10,
+          2,
+          3,
+          11,
+          12,
+          13,
+          14,
+          8,
+          9
+        ],
+        "next": 15,
+        "retired": {}
+      }
+    }
+  },
   "associated": [
     {
       "hash": 362132300,
       "kind": "related"
+    },
+    {
+      "hash": 3488482714,
+      "kind": "key-context"
+    },
+    {
+      "hash": 3291013836,
+      "kind": "key-context"
+    },
+    {
+      "hash": 106947924,
+      "kind": "key-context"
+    },
+    {
+      "hash": 945613349,
+      "kind": "key-context"
+    },
+    {
+      "hash": 2485406866,
+      "kind": "key-context"
     }
   ],
-  "hash": 2980589453,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1782529445592,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
-  "text": {
-    "en": {
-      "text": "Triggering 'Support Frame Boost' by healing allies with the weapon grants its element-matching effect to the user as well as the targeted ally. \n\nEffect granted based on Weapon Element:\n<solar/>Solar: Restoration x1 for <enhanced/>${4*#d} seconds (<enhanced/>${6*#d} with <solar Ember of Solace />)\n<arc/>Arc: Amplified for 5 seconds\n<stasis/>Stasis: x2 Frost Armor for 5 seconds\n<strand/>Strand: Releases 4 Unraveling Threads\n<void/>Void: Grants a ?HP Void Overshield for ? Seconds\n\nenhanced (\nvar d = 1.25\n<enhanced/> Buff duration is increased by 25%.\n)",
-      "updatedAt": "2026-06-27T03:04:05.592Z",
-      "updatedBy": "Hawkmoona"
-    }
-  },
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Physic",
     "section": "Weapon Traits",
     "snapshot": {
-      "plain": "Upon triggering Support Frame Boost:\nGrants the Support Auto Element-Matching buff to the user and the targeted ally.\n\n↑Enhanced effect:\nArc: Amplified for 5 seconds\nSolar: Restoration x1 for 5+2.5 sconds.\nStasis: x2 Frost Armor for the user AND ally for 5 seconds.\nStrand: User releases 4 Unraveling Threads.",
+      "plain": "Upon triggering Support Frame Boost:\nGrants the Support Auto Element-Matching buff to the user and the targeted ally.\n\n↑Enhanced effect:\nArc: Amplified for 5 seconds\nSolar: Restoration x1 for 5+2.5 sconds.\nStasis: x2 Frost Armor for the user AND ally for 5 seconds.\nStrand: User also releases 4 Unraveling Threads.",
       "runs": [
         {
           "textAlign": "center",
@@ -244,7 +265,7 @@
           "color": "#cccccc",
           "bold": true,
           "sizePt": 9,
-          "text": ": User releases "
+          "text": ": User also releases "
         },
         {
           "textAlign": "center",
@@ -262,6 +283,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T00:46:41.190Z"
+  },
+  "bungieSnapshot": {
+    "description": "Rapidly healing allies grants the intrinsic elemental benefit to you.",
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1782529445592,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }

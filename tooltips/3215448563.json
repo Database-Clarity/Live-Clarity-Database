@@ -1,27 +1,23 @@
 {
-  "associated": [],
   "hash": 3215448563,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1722190084542,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Scoring a Kill from any source matching the elemental alignment of the weapon grants 20% increased damage for <enhanced/>${6+#d} seconds.\n\nBuff can activate while stowed.\n\nLight Alignment: <arc/>Arc, <solar/>Solar, <void/>Void\nDarkness Alignment: <stasis/>Stasis, <strand/>Strand\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
-      "updatedAt": "2024-07-28T18:08:04.542Z",
-      "updatedBy": "Stardust"
+      "text": "Scoring a Kill from any source matching the elemental alignment of the weapon grants 20% increased damage for <enhanced/>${7+#{d}} seconds.\n\nBuff can activate while stowed.\n\nLight Alignment: <arc Arc />, <solar Solar />, <void Void />\nDarkness Alignment: <stasis Stasis />, <strand Strand />\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-12-05T00:46:41.187Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "next": 6,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Paracausal Affinity",
@@ -214,6 +210,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T00:46:41.190Z"
+  },
+  "bungieSnapshot": {
+    "description": "Final blows of energy types matching this weapon's alignment grant increased damage for a short period of time. Light final blows boost Arc, Solar, and Void weapons. Darkness final blows boost Stasis and Strand weapons.",
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1722190084542,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }

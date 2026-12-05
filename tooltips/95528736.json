@@ -1,27 +1,26 @@
 {
-  "associated": [],
   "hash": 95528736,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1748084982759,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Weapon Kills grant a Stack of 'Onslaught' for <enhanced/>${4.5+#d} seconds. Maximum of 3 Stacks.\n\nBenefits at 1|2|3 Stacks of Onslaught:\n• 16.7% | 28.6% | 37.5% decreased Firing Delay\n• 15 | 25 | 35 Reload Speed\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5? seconds.\n)",
-      "updatedAt": "2025-05-24T11:09:42.759Z",
-      "updatedBy": "Stardust"
+      "text": "Weapon Kills grant a stack of 'Onslaught' for <enhanced/>${4.5+#{d}} seconds. Maximum of 3 stacks.\n\nBenefits at 1|2|3 stacks:\n• 16.7% | 28.6% | 37.5% decreased Firing Delay\n• 10 | 20 | 30 Reload Speed\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-12-05T00:46:41.187Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          6,
+          7
+        ],
+        "next": 12,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Onslaught",
@@ -88,6 +87,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "bungieSnapshot": {
+    "description": "Final blows with this weapon increase its rate of fire.",
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1748084982759,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }

@@ -1,27 +1,24 @@
 {
-  "associated": [],
   "hash": 1168162263,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1782523280100,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Precision Kills grant 70 Reload Speed with 10% decreased Reload Animation Duration for <enhanced/>${6+#d} seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
-      "updatedAt": "2026-11-11T22:42:23.000Z",
-      "updatedBy": "StardustD2"
+      "text": "Precision Kills grant 70 Reload Speed with 10% decreased Reload Animation Duration for <enhanced/>${5+#{d}} seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-12-05T00:46:41.187Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "next": 7,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Outlaw",
@@ -89,6 +86,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "bungieSnapshot": {
+    "description": "Precision kills greatly decrease reload time.",
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1782523280100,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }

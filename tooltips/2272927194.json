@@ -1,27 +1,13 @@
 {
-  "associated": [],
   "hash": 2272927194,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1697804429127,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "After being in Combat for 6 seconds:\nGrants 30 Airborne Effectiveness and 35% Flinch Resistance for <enhanced/>${10+#d} seconds.\n\nCan activate while stowed. Dealing and receiving damage refreshes the buff duration.\n\nFor Pefect Float, being in Combat is defined as having either dealt or received damage within the last <enhanced/>${3+#f} seconds.\n\nenhanced (\nvar d = 2\nvar f = 0.5\n<enhanced/> Buff duration is increased by 2 seconds. Allowed time between damage exchanges is increased by 0.5 seconds.\n)",
-      "updatedAt": "2023-10-20T12:20:29.127Z",
-      "updatedBy": "Stardust"
+      "text": "After being in Combat for 6 seconds:\nGrants 30 Airborne Effectiveness and 35% Flinch Resistance for <enhanced/>${10+#d} seconds.\n\nCan activate while stowed. Dealing and receiving damage refreshes the buff duration.\n\nFor Perfect Float, being in Combat is defined as having either dealt damage to or received damage from enemies within the last <enhanced/>${3+#f} seconds.\n\nenhanced (\nvar d = 2\nvar f = 0.5\n<enhanced/> Buff duration is increased by 2 seconds. Allowed time between damage exchanges is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-12-05T00:46:41.187Z",
+      "updatedBy": "StardustD2"
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Perfect Float",
@@ -142,6 +128,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "bungieSnapshot": {
+    "description": "Being in combat for a moderate time increases airborne effectiveness and reduces flinch until you are out of combat.",
+    "snapshotAt": "2026-12-05T00:46:41.189Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1697804429127,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }
