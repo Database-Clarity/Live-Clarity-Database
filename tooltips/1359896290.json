@@ -1,27 +1,31 @@
 {
-  "associated": [],
   "hash": 1359896290,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1727528589333,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Each shot while holding down the trigger grants the following benefits:\n• <enhanced/>${1*#d} Stability\n//• #e${-5*#d}% Accuracy Cone Size\n• ?% decreased Accuracy Cone Size\n• <enhanced/>${10*#d}% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nReaches maximum strength after <enhanced/>${10/#d} shots, granting 10 Stability, ?% decreased Accuracy Cone Size, and 100% decreased Accuracy Cone Growth.\n\nenhanced (\nvar d = 1.25\n<enhanced/> Effect reaches maximum strength 2 shots sooner.\n)",
-      "updatedAt": "2024-09-28T13:03:09.333Z",
-      "updatedBy": "Stardust"
+      "text": "Each shot while holding down the trigger grants the following benefits:\n• {{0.5}{<enhanced/>0.67}} Stability\n• {{10}{<enhanced/>13.3}}% decreased Accuracy Cone Size\n\nAccuracy benefit reaches maximum strength after {{10}{<enhanced/>8}} shots, granting 100% decreased Accuracy Cone Size.\n\nStability benefit reaches maximum strength after {{20}{<enhanced/>15}} shots, granting 10 Stability.\n\nenhanced (\n<enhanced/> Accuracy and Stability benefits reach maximum strength 2 and 5 shots sooner, respectively.\n)",
+      "updatedAt": "2026-12-06T00:23:14.844Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "next": 20,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Dynamic Sway Reduction",
@@ -94,6 +98,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-06T00:23:14.846Z"
+  },
+  "bungieSnapshot": {
+    "description": "Improves accuracy and stability while continuously holding down the trigger.",
+    "snapshotAt": "2026-12-06T00:23:14.846Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1727528589333,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }

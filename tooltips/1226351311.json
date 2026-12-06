@@ -1,27 +1,30 @@
 {
-  "associated": [],
   "hash": 1226351311,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1782524783635,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Picking up a <special/>Special ammo brick refills the magazine and grants 100 Reload and <pve 35% /> <pvp [15%] /> increased damage for <enhanced/>${6+#d} seconds. <heavy/>Heavy ammo bricks grants the buff for <enhanced/>${9+#d} seconds.\n\nTimer only decreases while the weapon is readied, and remains paused while stowed.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
-      "updatedAt": "2026-06-27T01:46:23.635Z",
-      "updatedBy": "Hawkmoona"
+      "text": "Picking up an ammo brick refills the magazine from reserves and grants 100 Reload Speed, 10% decreased Reload Animation Duration, and <pve 35% /> <pvp [15%] /> increased damage for <enhanced/>${6+#{d}} seconds. <heavy/>Heavy ammo bricks grant the buff for <enhanced/>${8+#{e}} seconds.\n\nAdditional ammo pickups extend the buff duration by their respective durations up to a maximum of 10 seconds.\n\nBuff timer is paused while the weapon is stowed.\n\nenhanced (\nvar d = 1\nvar e = 2\n<enhanced/> Default buff duration is increased by 1 second, and <heavy/>Heavy ammo brick duration by 2 seconds.\n)",
+      "updatedAt": "2026-12-06T00:23:14.844Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          8,
+          9,
+          2,
+          3,
+          4,
+          5,
+          10,
+          6,
+          11,
+          12,
+          13
+        ],
+        "next": 14,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "All-Star",
@@ -181,6 +184,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-06T00:23:14.846Z"
+  },
+  "bungieSnapshot": {
+    "description": "Collecting ammo loads this weapon from reserves and enhances its damage and reload speed for a duration.\n\nCollecting Heavy ammo grants more time.",
+    "snapshotAt": "2026-12-06T00:23:14.846Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1782524783635,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }
