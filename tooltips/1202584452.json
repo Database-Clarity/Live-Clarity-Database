@@ -1,27 +1,30 @@
 {
-  "associated": [],
   "hash": 1202584452,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1767714070412,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Killing Elemental-Debuffed targets or scoring 3 Elemental Kills within 4 seconds of each grants this weapon one stack of Ancillary Ordinance. Maximum of <enhanced/>${4+#d} stacks.\n\nStacks can be earned while stowed.\n\nKills consume a stack of Ancillary Ordinance to release a seeking Micro-Missile from the enemy's point of death, traveling up to 30 meters before dealing <pve 330 /> <pvp [100] /> damage in a small radius.\n\nKilling Elemental-Debuffed Targets with this weapon instantly spawns a missile.\n\nenhanced (\nvar d = 1\n<enhanced/> Increases maximum number of stacks.\n)",
-      "updatedAt": "2026-01-06T15:41:10.412Z",
-      "updatedBy": "Stardust"
+      "text": "Killing Elemental-debuffed targets or scoring 3 Elemental Kills within 4 seconds of each grants one stack of Ancillary Ordinance. Maximum of <enhanced/>${4+#d} stacks.\n\nStacks can be earned through Kills of any kind, even while stowed.\n\nDirect Weapon Kills consume a stack of Ancillary Ordinance to release a seeking Micro-Missile from the target's location, tracking the closest enemy within 30 meters before dealing <pve varying /> <pvp [100] /> <kinetic Kinetic /> damage in a small radius.\n\nPvE damage by weapon type:\n• <primary/>Primary weapons: <pve 383 />\n• <special/>Shotgun: <pve 435 />\n• <special/>Micro-Missile Sidearm (High Albedo): <pve 348 />\n• <special/>Grenade Launcher (Mountaintop): <pve 292 />\n• <heavy/>Heavy Sniper Rifle: <pve 76 />\n\nScoring a <kinetic Kinetic /> Weapon Kill against an Elemental-debuffed enemy also instantly spawns a micro-missile.\n\nenhanced (\nvar d = 1\n<enhanced/> Increases maximum number of stacks.\n)",
+      "updatedAt": "2026-12-06T19:53:58.132Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          8,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13,
+          7
+        ],
+        "next": 14,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Ancillary Ordinance",
@@ -501,6 +504,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-06T19:53:58.133Z"
+  },
+  "bungieSnapshot": {
+    "description": "Rapid elemental final blows and final blows on targets affected by elemental debuffs periodically prepare a homing micro-missile, which is launched from your target after this weapon's next final blow. Multiple missiles can be prepared.",
+    "snapshotAt": "2026-12-06T19:53:58.133Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1767714070412,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }
