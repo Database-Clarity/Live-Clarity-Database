@@ -25,7 +25,7 @@ to reuse its base exotic tooltip’s wording: that is the owner’s writing, rat
 - Blind: Champions, Hive Lightbearers, Bosses, and non-single-seater Vehicles are immune to Disoriented but still count as Blinded for other interactions; one Combatant Classifications link covers the list.
 - One-tick 0.03-second timings get `(one game tick)`. Needlestorm Damage Resistance applies during the cast animation. First Ascent's 6% has no approximately.
 - Drop "Void" from "Void Invisibility" for brevity; the void tagging stays. Write `<void Invisibility />`, never `<void Void Invisibility />`. This applies ONLY to Invisibility: keep `<void Void Overshield />`, because generic overshields exist and readers who cannot see symbols or element tints would not know which one is meant.
-- Enhanced explanations state the CHANGE in a separate enhanced-only arrow line; keep native value pairs. Add `(old<arrow/>new)` only when the change alone is ambiguous, such as whether a 30% buff rises to 33% or a 1.3x multiplier becomes 1.43x; otherwise the change sentence stands alone. No result-only explanation. Stunloader: `<enhanced/> Refill amount is increased by 10% (50%<arrow/>60%).`
+- Enhanced explanations state the CHANGE in a separate enhanced-only arrow line; keep native value pairs. Add `(old<arrow/>new)` only when the change alone is ambiguous, such as whether a 30% buff rises to 33% or a 1.3x multiplier becomes 1.43x; otherwise the change sentence stands alone. No result-only explanation. Name every value that changes ("reach maximum strength 2 and 5 shots sooner, respectively"), never a vague "bonuses are increased" or only some of the changes. Stunloader: `<enhanced/> Refill amount is increased by 10% (50%<arrow/>60%).`
 - No redundant `around the impact site`.
 - No conditional refresh requiring a block when raising the guard is sufficient.
 
@@ -54,7 +54,7 @@ to reuse its base exotic tooltip’s wording: that is the owner’s writing, rat
 |---|---|
 | `46 [20]` | `<pve 46 /> <pvp [20] />`, except item tiers explicitly identified by the owner |
 | damage with no PvP value | `<pve N /> <pvp [?] />` |
-| `7 ↑7.5` | categories with catalog-linked enhanced items only: `{{7}{<enhanced/>7.5}}` (plain numbers, never a `${…}` math block around a literal) plus enhanced block; all categories without enhanced items use base 7 |
+| `7 ↑7.5` | categories with catalog-linked enhanced items only: `{{7}{<enhanced/>7.5}}` (plain numbers, never a `${…}` math block around a literal; units and % stay outside the pair, `{{10}{<enhanced/>13.3}}%`, never `{{10%}{…}}`; the enhanced side always starts with `<enhanced/>`) plus enhanced block; all categories without enhanced items use base 7 |
 | calculated value | a math block only when the value is really computed (e.g. from a variable), and then on its own: `<enhanced/>${10+#{d}}`, never wrapped in a `{{…}{…}}` pair |
 | existing correct value (updates) | keep its markup form exactly: `<enhanced/>${10-#d}` stays as written; never convert between math blocks, `{{…}{…}}` pairs, and plain numbers |
 | enhanced-only line | enhanced-capable category: `<enhanced/> …` inside closing `enhanced ( … )`; categories without enhanced items drop it |
@@ -74,11 +74,11 @@ to reuse its base exotic tooltip’s wording: that is the owner’s writing, rat
 - Repeated time units may use `s` once the meaning is clear. Keep meaningful durations; omit redundant arithmetic-derived restatements if the owner requested it.
 
 ## A4. Terminology and structure
-- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire", "Elemental Melee". Expand SMG/HC to Submachine Gun/Hand Cannon. Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
+- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire", "Elemental Melee". Expand SMG/HC to Submachine Gun/Hand Cannon, and write the action out as "Aim Down Sights", not "ADS". Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
 - Drop positive + signs from stats; keep penalties. `-30% Accuracy Cone Size` becomes `30% decreased Accuracy Cone Size`. Use `<arrow/>`, not `→` or legacy arrow glyphs.
 - "Starting" for manual actions. "at the target's location". Match each statement's source-supported scope precisely.
 - Prefer direct damage to impact damage when they are the same hit component. Do not rename a distinct explosion or precision component. Describe falloff as "scaling down to N% … at the edge of the R meter splash radius", not "damage over R meters".
-- Trigger first, effect next, limits and exceptions beside their effect. Requirements first. Use bullets when several mechanics or stat bonuses stack; do not combine unrelated mechanics in one bullet.
+- Trigger first, effect next, limits and exceptions beside their effect. Requirements first. Use bullets when several mechanics or stat bonuses stack; do not combine unrelated mechanics in one bullet. Stats with the same value share one bullet: "• 30 Handling and Reload Speed". Never an "Upon X:" header line; fold the trigger into a real sentence: "Dealing Melee damage while an enemy is within 15 meters grants the following benefits for 10 seconds:".
 - Caps, cooldowns, refreshes, and expiry are short sentences. State the buff and player in lockouts: "You cannot regain 'Radiolaria Breach' until you have healed back to full HP."
 - Quote a named stacking buff once at first mention. Use "3 or more enemies"; retain 35+ meters and below-30% HP type thresholds. Explain geometry in plain directions.
 - Costs first: "Consumes 1 Ammo to fire a burst of 5 projectiles." Refill a weapon's MAGAZINE, not the weapon itself. Keep one buff name instead of swapping between a buff and an alternate bullet label.
