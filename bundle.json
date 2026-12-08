@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "339f2b55d978ae965a782e3e176eb4e6e657beed",
-  "generatedAt": "2026-12-06T19:54:54.735Z",
+  "sourceCommit": "37e74c72585e259ddcf7ac1dd4573e3cf716ba18",
+  "generatedAt": "2026-12-08T23:36:36.110Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -37741,9 +37741,30 @@
       "hash": 243981275,
       "text": {
         "en": {
-          "text": "Scoring multiple Hits against enemies within 5 seconds of each spawns an Orb of Power that grants <enhanced/>${0.8+#d}% Super Energy.\n\nDoes not require Direct Hits. Hit counter persists through stow.\n\nHit requirements for activation:\n• Rocket Launchers: 2 hits\n• Heavy Grenade Launchers: 3 Hits\n• Wave-Frame Grenade Launchers: 4 hits\n• Bows: 4 Hits\n• Swords: 5 Hits\n• Area-Denial Grenade Launchers: 26 Hits\n• Others: 55% of Magazine Size rounded down + 1\n\nSupport Frame Auto Rifle healing round Hits on damaged allies count as 2 Hits.\n\nenhanced (\nvar d = 0.3\n<enhanced/> Spawned Orbs grant 37.5?% more Super Energy (0.8%⁠<arrow/>⁠1.1?⁠%).\n)",
-          "updatedAt": "2026-07-08T21:12:08.423Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Scoring multiple Hits against enemies within 5 seconds of each spawns an Orb of Power that grants <enhanced/>${0.8+#d}% Super Energy.\n\nDoes not require Direct Hits. Hit counter persists through stow.\n\nHit requirements for activation:\n• Rocket Launchers: 2 hits\n• Grenade Launchers: 3 Hits\n• Bows: 4 Hits\n• Swords: 5 Hits\n• Area-Denial Grenade Launchers: 26 Hits\n• Others: 55.55% of Magazine Size rounded down + 1\n\nSupport Frame Auto Rifle healing round Hits on damaged allies count as 1.67 Hits.\n\n<solar Scorch /> ticks attributed to Weapon Perks do not count.\n\nHits within 0.5 seconds of Attrition Orbs Orb spawns are not counted.\n\nenhanced (\nvar d = 0.08\n<enhanced/> Spawned Orbs grant 9.1% more Super Energy (0.88%<arrow/>0.96%).\n)",
+          "updatedAt": "2026-12-08T23:35:46.292Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              3,
+              16,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              17,
+              12,
+              13,
+              18,
+              19
+            ],
+            "next": 20,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -37944,7 +37965,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-08T23:35:46.293Z"
+      },
+      "bungieSnapshot": {
+        "description": "Dealing sustained damage creates an Orb of Power.",
+        "snapshotAt": "2026-12-08T23:35:46.292Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -47738,9 +47763,45 @@
       "hash": 307683764,
       "text": {
         "en": {
-          "text": "Grants linearly decreasing benefits as Weapon Heat increases from 0% to 50%:\n• <enhanced/>${20*#d} to <enhanced/>${10*#d} Range\n• ? to ? Handling\n• ? to ? decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nenhanced (\nvar d = 1.1\n<enhanced/> Stat Benefits are increased by 10%.\n)",
-          "updatedAt": "2025-12-27T18:25:07.120Z",
-          "updatedBy": "Stardust"
+          "text": "Grants the following benefits at low Weapon Heat:\n• {{20}{<enhanced/>22}} Range\n• {{50}{<enhanced/>55}} Handling\n• 20% decreased Handling Animation Duration\n• {{10%}{<enhanced/>11%}} decreased Accuracy Cone Size and <title Growth [G_conegrowth] />\n\n<special/>Special weapons receive halved benefits.\n\nThese values scale down as you generate more Heat:\n• 0% to 10% Heat: 100%\n• 15% Heat: 76%\n• 20% Heat: 72.3%\n• 25% Heat: 68.6%\n• 30% Heat: 64.8%\n• 35% Heat: 61.1%\n• 40% Heat: 57.4%\n• 45% Heat: 53.7%\n• 49% Heat: 50%\n• 50% to 100% Heat: 0%\n\nenhanced (\n<enhanced/> Stat benefits are increased by 10%.\n)",
+          "updatedAt": "2026-12-08T23:35:46.292Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              6
+            ],
+            "next": 36,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -47749,7 +47810,7 @@
         "rowKey": "Delicate Tuning",
         "section": "Weapon Traits",
         "snapshot": {
-          "plain": "Grants up to +20 ↑+22 Range, +50 ↑+55 Handling, 0.8x Handling Duration Multiplier, and -10% ↑-11% Accuracy Cone Size, and -10% ↑-11% Hipfire Accuracy Cone Size at 0% Heat.\nPerk strength decreases in steps of 10% for every 10% Heat generated, providing NO EFFECT at 50% Heat.\n\nSpecial Weapons receive halved benefits.",
+          "plain": "Grants up to +20 ↑+22 Range, +50 ↑+55 Handling, 0.8x Handling Duration Multiplier, and -10% ↑-11% Accuracy Cone Size, and -10% ↑-11% Accuracy Cone Growth at 0% Heat.\nPerk strength decreases as Heat is generated, providing NO EFFECT beyond 50% Heat.\n0% = 1x | 10% = 1x | 15% = 0.76x | 20% = 0.723x | 25% = 0.686x | 30% = 0.648x | 35% = 0.611x | 40% = 0.574x | 45% = 0.537x | 49% = 0.5x\n\nSpecial Weapons receive halved benefits.",
           "runs": [
             {
               "textAlign": "center",
@@ -47812,7 +47873,7 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " Hipfire Accuracy Cone Size at "
+              "text": " Accuracy Cone Growth at "
             },
             {
               "textAlign": "center",
@@ -47840,21 +47901,21 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " in steps of 10% for every "
+              "text": " as "
             },
             {
               "textAlign": "center",
               "color": "#e0a261",
               "bold": true,
               "sizePt": 9,
-              "text": "10% Heat"
+              "text": "Heat"
             },
             {
               "textAlign": "center",
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " generated, providing "
+              "text": " is generated, providing "
             },
             {
               "textAlign": "center",
@@ -47868,7 +47929,7 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " at "
+              "text": " beyond "
             },
             {
               "textAlign": "center",
@@ -47882,7 +47943,154 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": ".\n\n"
+              "text": ".\n"
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "0%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 1x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "10%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 1x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "15%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.76x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "20%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.723x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "25%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.686x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "30%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.648x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "35%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.611x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "40%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.574x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "45%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#f6b26b",
+              "bold": true,
+              "sizePt": 9,
+              "text": " "
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": "= 0.537x | "
+            },
+            {
+              "textAlign": "center",
+              "color": "#e0a261",
+              "bold": true,
+              "sizePt": 9,
+              "text": "49%"
+            },
+            {
+              "textAlign": "center",
+              "color": "#cccccc",
+              "bold": true,
+              "sizePt": 9,
+              "text": " = 0.5x\n\n"
             },
             {
               "textAlign": "center",
@@ -47893,7 +48101,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-08T23:35:46.293Z"
+      },
+      "bungieSnapshot": {
+        "description": "While at low heat, this weapon has improved range, handling, and accuracy.",
+        "snapshotAt": "2026-12-08T23:35:46.292Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -51032,9 +51244,20 @@
       "hash": 354401740,
       "text": {
         "en": {
-          "text": "Grants the following on Weapon Kills for <enhanced/>${5+#d} seconds:\n• 15% increased damage\n• Maximized Movement Speed \n\nRemains active even if stowed.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
-          "updatedAt": "2024-04-11T23:35:19.100Z",
-          "updatedBy": "Stardust"
+          "text": "Weapon Kills grant the following for {{5}{<enhanced/>6}} seconds:\n• 15% increased damage\n• 50% increased Movement Speed\n\nRemains active even if stowed.\n\nenhanced (\n<enhanced/> Buff duration is increased by 1 second.\n)",
+          "updatedAt": "2026-12-08T23:35:46.292Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "next": 10,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -51082,7 +51305,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-08T23:35:46.293Z"
+      },
+      "bungieSnapshot": {
+        "description": "Sword final blows boost movement speed and damage.",
+        "snapshotAt": "2026-12-08T23:35:46.292Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -210268,9 +210495,23 @@
       "hash": 1600092898,
       "text": {
         "en": {
-          "text": "Grants the following for <enhanced/>${2+#d} seconds upon readying:\n• 30% decreased Charge Time\n• 20% decreased damage\n• 100 Handling\n\nWeapon must be stowed for 3 seconds before readying for the perk to activate.\n\nLinear Fusion Rifles only: firing the weapon refreshes the buff duration (but only at higher framerates).\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
-          "updatedAt": "2024-12-24T17:38:27.872Z",
-          "updatedBy": "Stardust"
+          "text": "Readying the weapon after keeping it stowed for 3 seconds grants the following for <enhanced/>${2+#d} seconds:\n• 30% decreased Charge Time\n• 20% decreased damage\n• 100 Handling\n• 20% decreased Ready Animation Duration\n\nLinear Fusion Rifles only: firing the weapon refreshes the buff duration (but only at higher frame rates).\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+          "updatedAt": "2026-12-08T23:35:46.292Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              6,
+              7
+            ],
+            "next": 14,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -210332,7 +210573,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-08T23:35:46.293Z"
+      },
+      "bungieSnapshot": {
+        "description": "Grants reduced charge time and increased handling speed for a short time immediately after swapping to this weapon.",
+        "snapshotAt": "2026-12-08T23:35:46.292Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -359764,9 +360009,35 @@
       "hash": 2779035018,
       "text": {
         "en": {
-          "text": "Weapon Kills grant 1 Stack of Feeding Frenzy for 3.5 seconds, increasing the Reload Speed of the weapon. Maximum of 5 Stacks.\n\nBonuses at 1|2|3|4|5 Stacks:\n• <enhanced/>${8+#d}|<enhanced/>${50+#d}|<enhanced/>${60+#d}|<enhanced/>${75+#f}|100 Reload Speed\n• 2.5%|10%|13%|16%|20% decreased Reload Animation Duration\n\nenhanced (\nvar d = 5\nvar f = 10\n<enhanced/> Increases Reload Speed stat bonus by 5 at 1-3 Stacks and by 10 at 4 Stacks.\n)",
-          "updatedAt": "2025-12-27T18:30:39.853Z",
-          "updatedBy": "Stardust"
+          "text": "Weapon Kills grant 1 Stack of Feeding Frenzy for 3.5 seconds, increasing the Reload Speed of the weapon. Maximum of 5 Stacks.\n\nBonuses at 1|2|3|4|5 Stacks:\n• <enhanced/>${10+#{d}}|<enhanced/>${50+#d}|<enhanced/>${63+#{g}}|<enhanced/>${79+#{f}}|100 Reload Speed\n• 2.5%|10%|13%|16%|20% decreased Reload Animation Duration\n\nenhanced (\nvar d = 5\nvar g = 2\nvar f = 6\n<enhanced/> Increases Reload Speed stat bonus by 5 at 1-2 Stacks, by 2 at 3 Stacks and by 6 at 4 Stacks.\n)",
+          "updatedAt": "2026-12-08T23:35:46.292Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              18,
+              12,
+              13,
+              14,
+              19,
+              20,
+              21,
+              16,
+              17
+            ],
+            "next": 22,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -359775,7 +360046,7 @@
         "rowKey": "Feeding Frenzy",
         "section": "Weapon Traits",
         "snapshot": {
-          "plain": "On Weapon Kill:\nGrants Reload Speed and Reload Duration Multiplier per stack for 3.5 seconds, up to a maximum of 5 stacks.\nBuff persist through stow.\n\n+8 ↑+13 | +50 ↑+55 | +60 ↑+65 | +75 ↑+85 | +100 ↑+100 Reload Speed.\n0.975x | 0.9x | 0.87x | 0.84x | 0.8x Reload Duration Multiplier.",
+          "plain": "On Weapon Kill:\nGrants Reload Speed and Reload Duration Multiplier per stack for 3.5 seconds, up to a maximum of 5 stacks.\nBuff persist through stow.\n\n+10 ↑+15 | +50 ↑+55 | +63 ↑+65 | +79 ↑+85 | +100 ↑+100 Reload Speed.\n0.975x | 0.9x | 0.87x | 0.84x | 0.8x Reload Duration Multiplier.",
           "runs": [
             {
               "textAlign": "center",
@@ -359833,14 +360104,14 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": "+8 "
+              "text": "+10 "
             },
             {
               "textAlign": "center",
               "color": "#ffd966",
               "bold": true,
               "sizePt": 9,
-              "text": "↑+13 "
+              "text": "↑+15 "
             },
             {
               "textAlign": "center",
@@ -359861,7 +360132,7 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " | +60 "
+              "text": " | +63 "
             },
             {
               "textAlign": "center",
@@ -359875,7 +360146,7 @@
               "color": "#cccccc",
               "bold": true,
               "sizePt": 9,
-              "text": " | +75 "
+              "text": " | +79 "
             },
             {
               "textAlign": "center",
@@ -359907,7 +360178,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-08T23:35:46.293Z"
+      },
+      "bungieSnapshot": {
+        "description": "Each rapid kill with this weapon progressively increases reload speed for a short time.",
+        "snapshotAt": "2026-12-08T23:35:46.292Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -431086,9 +431361,23 @@
       "hash": 3414324643,
       "text": {
         "en": {
-          "text": "Hip-fire Precision Hits grant the following benefits for <enhanced/>${4+#d} seconds:\n• 60% decreased Draw Time\n• 100 Reload Speed\n• ? Reload Duration Multiplier\n\nHip-fire Precision Hits extend the buff duration by 4 seconds up to the maximum of 8 seconds.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1? second.\n)",
-          "updatedAt": "2025-12-24T17:25:35.968Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Hip-fire Precision Hits grant the following benefits for {{4}{<enhanced/>4.5}} seconds:\n• 60% decreased Draw Time\n• 50 Reload Speed\n• 10% decreased Reload Animation Duration\n\nHip-fire Precision Hits extend the buff duration by 4 seconds up to the maximum of 8 seconds.\n\nenhanced (\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+          "updatedAt": "2026-12-08T23:35:46.292Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "next": 16,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -431180,7 +431469,11 @@
             }
           ]
         },
-        "snapshotAt": "2026-11-28T20:23:12.671Z"
+        "snapshotAt": "2026-12-08T23:35:46.293Z"
+      },
+      "bungieSnapshot": {
+        "description": "Hipfire precision hits grant a massive draw-speed bonus for a short duration.",
+        "snapshotAt": "2026-12-08T23:35:46.292Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -596792,15 +597085,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "16cd7d600ee7e6b82716e83d1e5686ad2cf2d90c",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
