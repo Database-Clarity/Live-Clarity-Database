@@ -1,27 +1,34 @@
 {
-  "associated": [],
   "hash": 243981275,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1783545128423,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Scoring multiple Hits against enemies within 5 seconds of each spawns an Orb of Power that grants <enhanced/>${0.8+#d}% Super Energy.\n\nDoes not require Direct Hits. Hit counter persists through stow.\n\nHit requirements for activation:\n• Rocket Launchers: 2 hits\n• Heavy Grenade Launchers: 3 Hits\n• Wave-Frame Grenade Launchers: 4 hits\n• Bows: 4 Hits\n• Swords: 5 Hits\n• Area-Denial Grenade Launchers: 26 Hits\n• Others: 55% of Magazine Size rounded down + 1\n\nSupport Frame Auto Rifle healing round Hits on damaged allies count as 2 Hits.\n\nenhanced (\nvar d = 0.3\n<enhanced/> Spawned Orbs grant 37.5?% more Super Energy (0.8%⁠<arrow/>⁠1.1?⁠%).\n)",
-      "updatedAt": "2026-07-08T21:12:08.423Z",
-      "updatedBy": "Hawkmoona"
+      "text": "Scoring multiple Hits against enemies within 5 seconds of each spawns an Orb of Power that grants <enhanced/>${0.8+#d}% Super Energy.\n\nDoes not require Direct Hits. Hit counter persists through stow.\n\nHit requirements for activation:\n• Rocket Launchers: 2 hits\n• Grenade Launchers: 3 Hits\n• Bows: 4 Hits\n• Swords: 5 Hits\n• Area-Denial Grenade Launchers: 26 Hits\n• Others: 55.55% of Magazine Size rounded down + 1\n\nSupport Frame Auto Rifle healing round Hits on damaged allies count as 1.67 Hits.\n\n<solar Scorch /> ticks attributed to Weapon Perks do not count.\n\nHits within 0.5 seconds of Attrition Orbs Orb spawns are not counted.\n\nenhanced (\nvar d = 0.08\n<enhanced/> Spawned Orbs grant 9.1% more Super Energy (0.88%<arrow/>0.96%).\n)",
+      "updatedAt": "2026-12-08T23:35:46.292Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          16,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          17,
+          12,
+          13,
+          18,
+          19
+        ],
+        "next": 20,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Attrition Orbs",
@@ -219,6 +226,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-08T23:35:46.293Z"
+  },
+  "bungieSnapshot": {
+    "description": "Dealing sustained damage creates an Orb of Power.",
+    "snapshotAt": "2026-12-08T23:35:46.292Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1783545128423,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }

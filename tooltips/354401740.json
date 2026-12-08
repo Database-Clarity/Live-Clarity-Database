@@ -1,27 +1,24 @@
 {
-  "associated": [],
   "hash": 354401740,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1712878519100,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Grants the following on Weapon Kills for <enhanced/>${5+#d} seconds:\n• 15% increased damage\n• Maximized Movement Speed \n\nRemains active even if stowed.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
-      "updatedAt": "2024-04-11T23:35:19.100Z",
-      "updatedBy": "Stardust"
+      "text": "Weapon Kills grant the following for {{5}{<enhanced/>6}} seconds:\n• 15% increased damage\n• 50% increased Movement Speed\n\nRemains active even if stowed.\n\nenhanced (\n<enhanced/> Buff duration is increased by 1 second.\n)",
+      "updatedAt": "2026-12-08T23:35:46.292Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "next": 10,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Assassin's Blade",
@@ -66,6 +63,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-08T23:35:46.293Z"
+  },
+  "bungieSnapshot": {
+    "description": "Sword final blows boost movement speed and damage.",
+    "snapshotAt": "2026-12-08T23:35:46.292Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1712878519100,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }

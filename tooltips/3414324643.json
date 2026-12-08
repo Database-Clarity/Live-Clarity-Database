@@ -1,27 +1,27 @@
 {
-  "associated": [],
   "hash": 3414324643,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1766597135968,
-          "updatedBy": "Hawkmoona"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Hip-fire Precision Hits grant the following benefits for <enhanced/>${4+#d} seconds:\n• 60% decreased Draw Time\n• 100 Reload Speed\n• ? Reload Duration Multiplier\n\nHip-fire Precision Hits extend the buff duration by 4 seconds up to the maximum of 8 seconds.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1? second.\n)",
-      "updatedAt": "2025-12-24T17:25:35.968Z",
-      "updatedBy": "Hawkmoona"
+      "text": "Hip-fire Precision Hits grant the following benefits for {{4}{<enhanced/>4.5}} seconds:\n• 60% decreased Draw Time\n• 50 Reload Speed\n• 10% decreased Reload Animation Duration\n\nHip-fire Precision Hits extend the buff duration by 4 seconds up to the maximum of 8 seconds.\n\nenhanced (\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+      "updatedAt": "2026-12-08T23:35:46.292Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "next": 16,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Archer's Gambit",
@@ -110,6 +110,24 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-08T23:35:46.293Z"
+  },
+  "bungieSnapshot": {
+    "description": "Hipfire precision hits grant a massive draw-speed bonus for a short duration.",
+    "snapshotAt": "2026-12-08T23:35:46.292Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1766597135968,
+          "updatedBy": "Hawkmoona"
+        }
+      }
+    }
   }
 }
