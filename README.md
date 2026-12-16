@@ -1,24 +1,24 @@
 # Editor data
 
-Authored Clarity editor v2 data. Do not hand-edit unless you know what you are
-doing: normally the editor backend validates and writes this branch.
+The authored data of the Clarity editor (v2). The editor's server and its
+publishing Action write this branch. Do not edit it by hand unless you know what
+you are doing.
 
-- `tooltips/<hash>.json`: one core `Tooltip` per hash; 2-space JSON and a newline.
-  Reserved hashes (including globals 2 and 3) are retained.
-- `config/permissions.json`: roles keyed by numeric GitHub user ID.
-- `live/pushed.json`: core publishable hashes of the last exported live tooltips.
-  A current tooltip whose publishable hash differs is pending.
-- `scripts/build-bundle.mjs`: dependency-free Node 22 bundle builder.
-- `.github/workflows/bundle.yml`: publishes on pushes to `editor-data`.
+**Never run the old migration (`scripts/migrate` in the editor repository) against
+this branch.** It built the first version of this data from the old site. Running it
+again would replace every tooltip written since then.
 
-The generated bundle is the **only file** on the separate orphan
-`editor-data-bundle` branch. It contains `sourceCommit`, `generatedAt`,
-`tooltips`, `permissions` and `pushed`. Bot commits never land on `editor-data`.
-Concurrent bundle runs cancel older runs.
+- `tooltips/<hash>.json`: one tooltip per item, 2-space JSON and a newline.
+- `globals/`: shared texts and values that tooltips use, one file per entry.
+- `config/`: permissions (roles by numeric GitHub user ID), alias groups, inactive
+  items, entry marks, snippets, and shared Compendium decisions.
+- `live/`: what was last published, used to find the changes still waiting.
+- `exports/projects/`: the export settings of each partner project.
+- `ai/style-guide.md`: the writing rules that AI drafts follow.
+- `.publisher/` and `.github/workflows/`: the publishing Action. It is built and
+  installed from the editor repository; do not change it here.
 
-Migration is maintained in `Description-editor`, branch `v2`, under
-`scripts/migrate`. Re-run it at cut-over with fresh intermediate and converter
-data. Migration replaces authored tooltips and resets permissions/pushed state;
-do not run it after v2 editing starts without coordinating with the owner.
-Legacy compatibility metadata is preserved but excluded from pending hashes.
-Only per-language text strings, associations and custom facts affect pending.
+Every change here builds the data files the site downloads, on the separate
+`editor-data-bundle` branch. Those files are generated: never edit them.
+
+The code lives in https://github.com/Database-Clarity/Clarity-Control.
