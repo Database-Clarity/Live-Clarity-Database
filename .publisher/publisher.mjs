@@ -2394,16 +2394,16 @@ function handleUnionResults(results, final, inst, ctx) {
   return final;
 }
 function handleExclusiveUnionResults(results, final, inst, ctx) {
-  const matches2 = [];
+  const matches3 = [];
   for (let i = 0; i < results.length; i++) {
     if (results[i].issues.length === 0)
-      matches2.push(i);
+      matches3.push(i);
   }
-  if (matches2.length === 1) {
-    final.value = results[matches2[0]].value;
+  if (matches3.length === 1) {
+    final.value = results[matches3[0]].value;
     return final;
   }
-  if (matches2.length === 0) {
+  if (matches3.length === 0) {
     final.issues.push({
       code: "invalid_union",
       input: final.value,
@@ -2417,7 +2417,7 @@ function handleExclusiveUnionResults(results, final, inst, ctx) {
       inst,
       errors: [],
       inclusive: false,
-      matches: matches2
+      matches: matches3
     });
   }
   return final;
@@ -19309,20 +19309,20 @@ function checkArrayGuards(arraySchema, guards) {
     if (guards.containsSchema) {
       const minContains = guards.minContains ?? 1;
       const ceiling = guards.maxContains !== void 0 ? guards.maxContains + 1 : Number.POSITIVE_INFINITY;
-      let matches2 = 0;
+      let matches3 = 0;
       for (const item of items) {
-        if (guards.containsSchema.safeParse(item).success && ++matches2 >= ceiling)
+        if (guards.containsSchema.safeParse(item).success && ++matches3 >= ceiling)
           break;
       }
-      if (matches2 < minContains) {
+      if (matches3 < minContains) {
         payload.issues.push({
           code: "custom",
-          message: `Array must contain at least ${minContains} matching ${plural(minContains)}; found ${matches2}`,
+          message: `Array must contain at least ${minContains} matching ${plural(minContains)}; found ${matches3}`,
           input: items,
           continue: true
         });
       }
-      if (guards.maxContains !== void 0 && matches2 > guards.maxContains) {
+      if (guards.maxContains !== void 0 && matches3 > guards.maxContains) {
         payload.issues.push({
           code: "custom",
           message: `Array must contain at most ${guards.maxContains} matching ${plural(guards.maxContains)}`,
@@ -20573,6 +20573,9 @@ var init_categoryKeys = __esm({
 function isEnhancedOriginCategory(categoryId) {
   const id = historicalCategoryKey(categoryId ?? "");
   return id === "weapon-trait-origin-enhanced" || id === "weapon-trait-origin-enhanced-exotic";
+}
+function categoryMarkupType(category2) {
+  return isEnhancedOriginCategory(category2?.id) ? enhancedMarkupType : category2?.legacyType;
 }
 function markupTypeFor(type, isEnhancedOrigin) {
   return isEnhancedOrigin ? enhancedMarkupType : type;
@@ -21891,12 +21894,12 @@ function prepareMarkup(text, globals2, diagnostics, onCondition) {
     }
   }
   for (const [keyword, type] of markupConditions) {
-    const matches2 = markupConditionMatches(text, keyword);
-    for (const [block] of matches2) onCondition?.(keyword, block);
-    if (matches2.length && globals2.type !== type) {
+    const matches3 = markupConditionMatches(text, keyword);
+    for (const [block] of matches3) onCondition?.(keyword, block);
+    if (matches3.length && globals2.type !== type) {
       let at = 0;
       let kept = "";
-      for (const match of matches2) {
+      for (const match of matches3) {
         kept += text.slice(at, match.index);
         at = match.index + match[0].length;
       }
@@ -22763,10 +22766,10 @@ function lowerExoticMarkup(text) {
     return text;
   if (!commentsOrCR.test(text)) return text.replace(exoticTagPattern, "<yellow");
   const context2 = markupCommentContext(text);
-  const matches2 = [...context2.text.matchAll(exoticTagPattern)];
-  if (!matches2.length) return text;
+  const matches3 = [...context2.text.matchAll(exoticTagPattern)];
+  if (!matches3.length) return text;
   const characters = text.split("");
-  for (const match of matches2)
+  for (const match of matches3)
     for (let index = 0; index < 6; index++)
       characters[context2.offsets[match.index + 1 + index]] = "yellow"[index];
   return characters.join("");
@@ -31826,7 +31829,7 @@ function* usageSteps(data, entries, only) {
   const ids = new Map(live.map((entry) => [keyOf(entry.kind, entry.name), entry.id]));
   const bodyOf = (entry, lang) => (entry.definitions[lang] ?? entry.definitions.en)?.body;
   const declared = /* @__PURE__ */ new Map();
-  const globalsFor = (lang, without) => {
+  const globalsFor2 = (lang, without) => {
     const cacheKey = `${lang}:${without?.id ?? ""}`;
     let globals3 = declared.get(cacheKey);
     if (globals3) return globals3;
@@ -31858,15 +31861,15 @@ ${body2}
     return globals3;
   };
   function* render(text, globals3) {
-    const rendered = [];
+    const rendered2 = [];
     for (const type of conditionTypes) {
-      rendered.push(JSON.stringify(parseMarkup(text, { ...globals3, type }).lines));
+      rendered2.push(JSON.stringify(parseMarkup(text, { ...globals3, type }).lines));
       yield;
     }
-    return rendered;
+    return rendered2;
   }
   function* usedBy(text, lang, self) {
-    const globals3 = globalsFor(lang);
+    const globals3 = globalsFor2(lang);
     const variables = /* @__PURE__ */ new Set();
     const reads = /* @__PURE__ */ new Set();
     const baseline = yield* render(text, {
@@ -31882,14 +31885,14 @@ ${body2}
         }
       )
     });
-    const titled = baseline.some((rendered) => rendered.includes('"title":'));
+    const titled = baseline.some((rendered2) => rendered2.includes('"title":'));
     const used = /* @__PURE__ */ new Set();
     for (const entry of targets) {
       if (entry === self) continue;
       const candidate = entry.kind === "variables" ? variables.has(entry.name) : entry.kind === "exports" ? reads.has("1") || reads.has("global") : titled;
       if (!candidate) continue;
-      const without = yield* render(text, globalsFor(lang, entry));
-      if (without.some((rendered, type) => rendered !== baseline[type]))
+      const without = yield* render(text, globalsFor2(lang, entry));
+      if (without.some((rendered2, type) => rendered2 !== baseline[type]))
         used.add(keyOf(entry.kind, entry.name));
     }
     return used;
@@ -31988,6 +31991,132 @@ function bundleGlobalUsages(data, entries) {
   return Object.fromEntries(
     entries.filter((entry) => !entry.tombstone).map(({ id }) => [id, index.of(id)])
   );
+}
+
+// apps/web/src/features/navigation/catalogItem.ts
+function tooltipFor(hash2, data) {
+  return data.bundle.tooltips[hash2] ?? { hash: hash2, text: {}, associated: [] };
+}
+function itemFor(hash2, data) {
+  const item = data.items[hash2];
+  if (item) return item;
+  const custom2 = data.bundle.tooltips[hash2]?.custom;
+  if (!custom2) return void 0;
+  return {
+    hash: hash2,
+    ...custom2,
+    categoryId: historicalCategoryKey(custom2.categoryId),
+    icon: "",
+    inGameDescription: ""
+  };
+}
+
+// apps/web/src/features/tooltip/variantForm.ts
+function categoryOf(variant, data) {
+  const categoryId = data.items[variant]?.categoryId;
+  return data.categories.find((category2) => category2.id === categoryId);
+}
+var importCatalogs = /* @__PURE__ */ new WeakMap();
+function importsFor(data, lang) {
+  let catalogs = importCatalogs.get(data);
+  if (!catalogs) importCatalogs.set(data, catalogs = /* @__PURE__ */ new Map());
+  let imports = catalogs.get(lang);
+  if (!imports) {
+    imports = tooltipImports(data.bundle.tooltips, {}, lang, data.aliases);
+    catalogs.set(lang, imports);
+  }
+  return imports;
+}
+function globalsFor(variant, lang, data) {
+  const imports = importsFor(data, lang);
+  return {
+    variables: imports[2] ?? "",
+    titles: imports[3] ?? "",
+    imports,
+    type: categoryMarkupType(categoryOf(variant, data))
+  };
+}
+function rendered(text, globals2) {
+  return JSON.stringify(parseMarkup(text, globals2).lines);
+}
+function baseText(base, lang, data) {
+  return tooltipFor(base, data).text[lang]?.text ?? "";
+}
+function ownText(variant, lang, data) {
+  return tooltipFor(variant, data).text[lang]?.text ?? "";
+}
+function variantMatchesBase(base, variant, lang, data) {
+  const own2 = ownText(variant, lang, data);
+  const inherited = baseText(base, lang, data);
+  if (own2 === inherited) return true;
+  const globals2 = globalsFor(variant, lang, data);
+  return rendered(own2, globals2) === rendered(inherited, globals2);
+}
+var matches2 = /* @__PURE__ */ new WeakMap();
+function matchesBase(base, variant, data) {
+  let cache = matches2.get(data);
+  if (!cache) matches2.set(data, cache = /* @__PURE__ */ new Map());
+  const key = `${base}:${variant}`;
+  let same2 = cache.get(key);
+  if (same2 === void 0) {
+    same2 = languages2.every((lang) => variantMatchesBase(base, variant, lang, data));
+    cache.set(key, same2);
+  }
+  return same2;
+}
+function variantForm(base, variant, data) {
+  return !isRemoved(variant, data) && matchesBase(base, variant, data) ? "derived" : "override";
+}
+var isRemoved = (variant, data) => Boolean(data.bundle.aliasGroups?.removed?.[variant]);
+
+// apps/web/src/features/reports/reportItems.ts
+var reportItemsFile = "report-items.json";
+var reportItemsWorkerFile = "report-items.worker.json";
+function reportItemFiles(input2, sourceCommit, generatorCommit) {
+  const categories = input2.categories.map((c) => ({ ...c, id: historicalCategoryKey(c.id) }));
+  const items = {};
+  for (const [hash2, item] of Object.entries(input2.items)) {
+    if (typeof item.icon !== "string") throw new Error(`Generator item ${hash2} has no icon`);
+    items[hash2] = { ...item, icon: item.icon, categoryId: historicalCategoryKey(item.categoryId) };
+  }
+  const data = {
+    items,
+    categories,
+    aliases: input2.aliases,
+    bundle: { tooltips: input2.tooltips, aliasGroups: input2.aliasGroups }
+  };
+  const worker = {};
+  const picker = {};
+  const keys = /* @__PURE__ */ new Set([
+    ...Object.keys(data.items),
+    ...Object.keys(data.aliases),
+    ...Object.keys(input2.tooltips)
+  ]);
+  for (const key of keys) {
+    const hash2 = Number(key);
+    if (!Number.isInteger(hash2) || hash2 < 0 || hash2 > 4294967295) throw new Error("Invalid hash");
+    const owner = canonicalHash(hash2, data);
+    const resolved = resolveAlias(hash2, data.aliases);
+    if ([hash2, owner, resolved].includes(showcaseTooltipHash)) continue;
+    const form = resolved === owner ? "base" : variantForm(owner, resolved, data);
+    const variant = form === "base" ? "base" : form === "derived" ? "enhanced" : `override:${resolved}`;
+    const tooltip = input2.tooltips[form === "override" ? resolved : owner];
+    if (!tooltip || tooltip.archive) continue;
+    const langs = languages2.filter((lang) => tooltip.text[lang]?.text?.trim());
+    const item = itemFor(hash2, data) ?? itemFor(resolved, data) ?? itemFor(owner, data);
+    if (!langs.length || !item) continue;
+    const category2 = currentCategoryKey(item.categoryId);
+    worker[hash2] = { owner, langs, variant };
+    picker[hash2] = {
+      ...worker[hash2],
+      name: item.name,
+      icon: item.icon,
+      category: category2,
+      type: categories.find(({ id }) => id === item.categoryId)?.legacyType ?? category2
+    };
+  }
+  const file2 = (items2) => JSON.stringify({ v: 1, sourceCommit, generatorCommit, items: items2 }) + "\n";
+  return { [reportItemsFile]: file2(picker), [reportItemsWorkerFile]: file2(worker) };
 }
 
 // apps/web/src/features/globals/usageStamp.ts
@@ -32830,7 +32959,7 @@ function compileStyle(input2, file2, options) {
   const sandbox = new Set(data.sandboxPerks.map(currentCategoryKey));
   const uncategorised = [];
   const selected = [];
-  const categoryOf = /* @__PURE__ */ new Map();
+  const categoryOf2 = /* @__PURE__ */ new Map();
   for (const [hash2, raw] of Object.entries(input2.perks)) {
     const perk = lookup[hash2];
     if (perk === void 0 || Number(hash2) < 50) continue;
@@ -32854,7 +32983,7 @@ function compileStyle(input2, file2, options) {
     if (perLanguage ? !languages3.every((language) => rows[language] ?? rows.en) : !languages3.some((language) => rows[language]))
       continue;
     selected.push(hash2);
-    categoryOf.set(hash2, category2);
+    categoryOf2.set(hash2, category2);
   }
   if (uncategorised.length)
     notices.push({ kind: "uncategorised", hashes: uncategorised.sort((a, b) => a - b) });
@@ -32869,7 +32998,7 @@ function compileStyle(input2, file2, options) {
       item.parentHash = perk.itemHash;
     if ((keys.has("parentItem") || keys.has("itemName")) && perk.itemName)
       item.parentItem = perk.itemName;
-    if (keys.has("category")) item.category = categoryOf.get(hash2);
+    if (keys.has("category")) item.category = categoryOf2.get(hash2);
     picked.set(hash2, item);
   }
   const editedOf = (hash2, source2) => {
@@ -37622,8 +37751,8 @@ function activeSource(pub, tree, input2, aliases = liveTranslationAliases(input2
     if (!raw || raw.hash !== hash2) return;
     try {
       if (!raw.text.en?.text.trim()) return;
-      const matches2 = (context2) => createHash7("sha256").update(publishableHashInput(raw, context2)).digest("hex") === pushed[hash2];
-      if (matches2(aliases) || incomingAliases(hash2, aliases).length > 0 && matches2({}))
+      const matches3 = (context2) => createHash7("sha256").update(publishableHashInput(raw, context2)).digest("hex") === pushed[hash2];
+      if (matches3(aliases) || incomingAliases(hash2, aliases).length > 0 && matches3({}))
         return raw;
     } catch {
     }
@@ -41492,16 +41621,28 @@ var Publisher = class _Publisher {
       )
     };
     delete nextTree[globalUsagesFile];
-    if (catalog && aliasFacts?.generatorSha === this.options.generatorSha && aliasFacts.items) {
+    const pinned = aliasFacts?.generatorSha === this.options.generatorSha && aliasFacts.items;
+    let composed;
+    if (pinned) {
       try {
         const groups = bundle.aliasGroups === void 0 ? void 0 : aliasGroupsSchema.parse(bundle.aliasGroups);
-        const aliases = composeAliases(
-          this.options.aliases,
+        composed = {
           groups,
-          aliasFacts.items,
-          this.options.sandboxConflicts,
-          bundle.sandboxPointers
-        ).aliases;
+          aliases: composeAliases(
+            this.options.aliases,
+            groups,
+            aliasFacts.items,
+            this.options.sandboxConflicts,
+            bundle.sandboxPointers
+          ).aliases
+        };
+      } catch (error62) {
+        console.warn("Could not compose alias groups for derived bundle files:", error62);
+      }
+    }
+    if (catalog && pinned && composed) {
+      try {
+        const { groups, aliases } = composed;
         const { items, aliases: importAliases } = globalUsageStampInputs(
           aliasFacts.items,
           aliases,
@@ -41523,6 +41664,25 @@ var Publisher = class _Publisher {
         );
       } catch (error62) {
         console.warn("Could not precompute global usages:", error62);
+      }
+    }
+    if (pinned && composed && aliasFacts.categories?.length) {
+      try {
+        const files = reportItemFiles(
+          {
+            items: aliasFacts.items,
+            categories: aliasFacts.categories,
+            aliases: composed.aliases,
+            tooltips: bundle.tooltips,
+            aliasGroups: composed.groups
+          },
+          h,
+          this.options.generatorSha
+        );
+        for (const [path, text] of Object.entries(files)) nextTree[path] = this.git.writeBlob(text);
+      } catch (error62) {
+        console.warn("::warning::Feedback item lists not rebuilt");
+        console.warn("Could not build the Feedback item lists:", error62);
       }
     }
     const c = this.git.commit(old, nextTree, `Bundle ${h}`, appCredits);
@@ -42258,17 +42418,17 @@ function productionGlobalsBaseline(pub, original, heads) {
   );
   const identities = /* @__PURE__ */ new Map();
   for (const entry of store.entries) {
-    const matches2 = new Set(
+    const matches3 = new Set(
       [...saved.entries, ...testPublished.store.entries].filter(
         (known) => known.kind === entry.kind && (known.name === entry.name || known.nameHistory.some(({ name: name2 }) => name2 === entry.name))
       ).map(({ id }) => id)
     );
-    if (matches2.size !== 1)
+    if (matches3.size !== 1)
       throw new Error(
         `Production shared definition ${entry.kind}/${entry.name} needs a reviewed identity.`
       );
-    identities.set(entry.id, [...matches2][0]);
-    entry.id = [...matches2][0];
+    identities.set(entry.id, [...matches3][0]);
+    entry.id = [...matches3][0];
   }
   for (const aggregate of store.aggregates)
     for (const layout of Object.values(aggregate.languages))
