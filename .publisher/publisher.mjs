@@ -24328,7 +24328,7 @@ async function verifyScheduleRequest(value2, body2, key, target) {
     throw new Error("Schedule request does not match its signed intent");
   return { request, intent };
 }
-var schedulePreparationCapability, savedChangesAcknowledgementCapability, draftBatchStagingCapability, scheduledBatchStagingCapability, batchRemoveChunkSize, preparedDraftSave, stagedPartsPrefix, draftStagingInputSchema, scheduleIntentPaths, revision, oid2, digest, scheduledStagingSchema, common, scheduleIntentSchema, scheduleEnvelopeSchema, preparationReasonSchema, scheduleRequestSchema;
+var batchRemoveChunkSize, preparedDraftSave, stagedPartsPrefix, draftStagingInputSchema, scheduleIntentPaths, revision, oid2, digest, scheduledStagingSchema, common, scheduleIntentSchema, scheduleEnvelopeSchema, preparationReasonSchema, scheduleRequestSchema;
 var init_intent = __esm({
   "packages/core/src/schedule/intent.ts"() {
     "use strict";
@@ -24337,10 +24337,6 @@ var init_intent = __esm({
     init_publishRequest();
     init_schemas3();
     init_schemas4();
-    schedulePreparationCapability = "schedulePreparationV1";
-    savedChangesAcknowledgementCapability = "savedChangesAcknowledgementV1";
-    draftBatchStagingCapability = "draftBatchStagingV1";
-    scheduledBatchStagingCapability = "scheduledBatchStagingV1";
     batchRemoveChunkSize = 4;
     preparedDraftSave = { changes: 100, bytes: 96 * 1024 };
     stagedPartsPrefix = (batchId, id) => `schedule/batches/${batchId}/staged/${id}/`;
@@ -24471,7 +24467,6 @@ __export(schedule_exports, {
   checkNotBefore: () => checkNotBefore,
   compose: () => compose,
   composeParsed: () => composeParsed,
-  draftBatchStagingCapability: () => draftBatchStagingCapability,
   draftStagingInputSchema: () => draftStagingInputSchema,
   dueSchema: () => dueSchema,
   existsField: () => existsField,
@@ -24492,7 +24487,6 @@ __export(schedule_exports, {
   preparedDraftSave: () => preparedDraftSave,
   reconcileScheduledNumbers: () => reconcileScheduledNumbers,
   resolveActivation: () => resolveActivation,
-  savedChangesAcknowledgementCapability: () => savedChangesAcknowledgementCapability,
   savedChangesApprovalDigest: () => savedChangesApprovalDigest,
   scheduleBodyDigest: () => scheduleBodyDigest,
   scheduleEnvelopeSchema: () => scheduleEnvelopeSchema,
@@ -24502,9 +24496,7 @@ __export(schedule_exports, {
   scheduleIntentSchema: () => scheduleIntentSchema,
   scheduleLimits: () => scheduleLimits,
   schedulePaths: () => schedulePaths,
-  schedulePreparationCapability: () => schedulePreparationCapability,
   scheduleRequestSchema: () => scheduleRequestSchema,
-  scheduledBatchStagingCapability: () => scheduledBatchStagingCapability,
   scheduledStagingSchema: () => scheduledStagingSchema,
   signScheduleIntent: () => signScheduleIntent,
   verifyScheduleIntent: () => verifyScheduleIntent,
@@ -30582,6 +30574,51 @@ init_numbers();
 // packages/core/src/dataVersion.ts
 var dataVersion = 1;
 
+// packages/core/src/publisherVersion.ts
+var publisherVersion1Capabilities = [
+  "elementTags",
+  "sandboxPointers",
+  "scheduledBatches",
+  "markupBraces",
+  "prismaticTags",
+  "inactiveMoves",
+  "arrowSymbol",
+  "numberTokens",
+  "aliasGroups",
+  "globalsRelease",
+  "globalsExportsV1",
+  "globalsConfigWithoutMarksV1",
+  "globalsSaveV1",
+  "scheduledGlobalsV1",
+  "schedulePreparationV1",
+  "savedChangesAcknowledgementV1",
+  "draftBatchStagingV1",
+  "scheduledBatchStagingV1",
+  "currentSaveStagingV1",
+  "exoticTags",
+  "aliasGroupRemovals",
+  "globalsInPlaceV1",
+  "translationPublishV1",
+  "clearedRemovals",
+  "wholeSelectionV1",
+  "enhancedSymbolV1",
+  "enhancedPairPublishV1",
+  "generatedPublishImpactV1",
+  "stagedPublishV1",
+  "aliasUploadStampV1",
+  "testNativeBaseEnhancedV1",
+  "dormantAssociationsV1",
+  "editableShowcaseV1",
+  "referenceUploadStampV1"
+];
+function pinVersion(pin) {
+  if (pin === null || typeof pin !== "object") return 0;
+  const { publisherVersion: version2, capabilities } = pin;
+  if (version2 !== void 0)
+    return typeof version2 === "number" && Number.isSafeInteger(version2) && version2 > 0 ? version2 : 0;
+  return Array.isArray(capabilities) && publisherVersion1Capabilities.every((name2) => capabilities.includes(name2)) ? 1 : 0;
+}
+
 // packages/export/src/converter/converterFunctions/validateReferences.ts
 var validateReferences = (database) => {
   for (const hash2 of [1, 2, 3]) {
@@ -35616,12 +35653,7 @@ var publisher_default = {
 // apps/worker/src/elementTags.ts
 var reservedMarker2 = /[\uE000\uE001]/;
 var publisherPinPath = ".publisher/PIN";
-var elementTagsCapability = "elementTags";
-var markupBracesCapability = "markupBraces";
-var prismaticTagsCapability = "prismaticTags";
-var arrowSymbolCapability = "arrowSymbol";
-var numberTokensCapability = "numberTokens";
-var exoticTagsCapability = "exoticTags";
+var olderPublisher = (version2) => `${publisherPinPath} is older than publisher version ${version2}`;
 function hasExoticText(tooltip) {
   return Object.values(tooltip.text).some((entry) => entry && hasExoticMarkup(entry.text));
 }
@@ -35634,18 +35666,6 @@ function hasArrowSymbol(tooltip) {
 var exporter = {
   publisherEnabled: () => publisher_default.enabled
 };
-function pinLowersElementTags(pin) {
-  const capabilities = pin?.capabilities;
-  return Array.isArray(capabilities) && capabilities.includes(elementTagsCapability);
-}
-function pinLowersMarkupBraces(pin) {
-  const capabilities = pin?.capabilities;
-  return Array.isArray(capabilities) && capabilities.includes(markupBracesCapability);
-}
-function pinLowersPrismaticTags(pin) {
-  const capabilities = pin?.capabilities;
-  return Array.isArray(capabilities) && capabilities.includes(elementTagsCapability) && capabilities.includes(prismaticTagsCapability);
-}
 function firstDelimited(tooltip) {
   for (const [lang, entry] of Object.entries(tooltip.text)) {
     if (!hasDelimitedMarkup(entry.text)) continue;
@@ -35661,7 +35681,7 @@ function refuseUnlowerableDelimited(tooltip, lowers, action) {
   if (!found) return;
   throw new HttpError(
     422,
-    `Tooltip ${tooltip.hash} (${found.lang}) contains "${found.text}", which can't be ${action}: the publisher installed in the data branch does not lower it yet (${publisherPinPath} lacks the "${markupBracesCapability}" capability). Write #name or #e for now.`
+    `Tooltip ${tooltip.hash} (${found.lang}) contains "${found.text}", which can't be ${action}: the publisher installed in the data branch does not lower it yet (${olderPublisher(1)}). Write #name or #e for now.`
   );
 }
 function refuseReservedNames(tooltip) {
@@ -35676,7 +35696,7 @@ function refuseReservedNames(tooltip) {
 }
 function refuseUnlowerable(tooltip, pin, action, head) {
   if (tooltip.hash === showcaseTooltipHash) {
-    if (!pinSupportsShowcase(pin?.value))
+    if (pinVersion(pin?.value) < 1)
       throw new HttpError(409, "Update the installed publisher before changing the Feature showcase.");
     refuseReservedMarkers(tooltip);
     refuseReservedNames(tooltip);
@@ -35689,45 +35709,28 @@ function refuseUnlowerable(tooltip, pin, action, head) {
   }
   const issue2 = validateNumberTooltip(tooltip, head)[0];
   if (issue2) throw new HttpError(422, `Tooltip ${tooltip.hash} (${issue2.lang}): ${issue2.message}`);
-  if (exporter.publisherEnabled() && hasExoticText(tooltip)) {
-    const capabilities = pin?.value?.capabilities;
-    if (!Array.isArray(capabilities) || !capabilities.includes(exoticTagsCapability))
-      throw new HttpError(
-        422,
-        `Tooltip ${tooltip.hash} contains <exotic \u2026 />, which can't be ${action}: the publisher installed in the data branch does not lower it yet (${publisherPinPath} lacks the "${exoticTagsCapability}" capability). Update the installed publisher first.`
-      );
-  }
-  if (hasNumberTokens(tooltip)) {
-    const capabilities = pin?.value?.capabilities;
-    if (!exporter.publisherEnabled() || !Array.isArray(capabilities) || !capabilities.includes(numberTokensCapability))
-      throw new HttpError(
-        422,
-        `Tooltip ${tooltip.hash} contains number tokens, which can't be ${action}: an enabled publisher and ${publisherPinPath} with the "${numberTokensCapability}" capability are required.`
-      );
-  }
-  if (hasArrowSymbol(tooltip)) {
-    const capabilities = pin?.value?.capabilities;
-    if (!exporter.publisherEnabled() || !Array.isArray(capabilities) || !capabilities.includes(arrowSymbolCapability))
-      throw new HttpError(
-        422,
-        `Tooltip ${tooltip.hash} contains <arrow/>, which can't be ${action}: an enabled publisher and ${publisherPinPath} with the "${arrowSymbolCapability}" capability are required.`
-      );
-  }
-  refuseUnlowerableTags(
-    tooltip,
-    pin === void 0 || pinLowersElementTags(pin.value),
-    action,
-    pin === void 0 || pinLowersPrismaticTags(pin.value)
-  );
-  refuseUnlowerableDelimited(
-    tooltip,
-    pin === void 0 || pinLowersMarkupBraces(pin.value),
-    action
-  );
+  const current2 = pinVersion(pin?.value) >= 1;
+  if (exporter.publisherEnabled() && hasExoticText(tooltip) && !current2)
+    throw new HttpError(
+      422,
+      `Tooltip ${tooltip.hash} contains <exotic \u2026 />, which can't be ${action}: the publisher installed in the data branch does not lower it yet (${olderPublisher(1)}). Update the installed publisher first.`
+    );
+  if (hasNumberTokens(tooltip) && (!exporter.publisherEnabled() || !current2))
+    throw new HttpError(
+      422,
+      `Tooltip ${tooltip.hash} contains number tokens, which can't be ${action}: an enabled publisher of version 1 or later is required.`
+    );
+  if (hasArrowSymbol(tooltip) && (!exporter.publisherEnabled() || !current2))
+    throw new HttpError(
+      422,
+      `Tooltip ${tooltip.hash} contains <arrow/>, which can't be ${action}: an enabled publisher of version 1 or later is required.`
+    );
+  refuseUnlowerableTags(tooltip, pin === void 0 || current2, action);
+  refuseUnlowerableDelimited(tooltip, pin === void 0 || current2, action);
 }
-function firstTag(tooltip, element) {
+function firstTag(tooltip) {
   for (const [lang, entry] of Object.entries(tooltip.text)) {
-    const tag = findElementTags(entry.text).find((found) => !element || found.element === element);
+    const [tag] = findElementTags(entry.text);
     if (tag) return { lang, tag, text: entry.text.slice(tag.from, tag.to) };
   }
   return void 0;
@@ -35741,15 +35744,14 @@ function refuseReservedMarkers(tooltip) {
       );
   }
 }
-function refuseUnlowerableTags(tooltip, lowers, action, lowersPrismatic = lowers) {
+function refuseUnlowerableTags(tooltip, lowers, action) {
   refuseReservedMarkers(tooltip);
-  if (lowers && lowersPrismatic) return;
-  const found = lowers ? firstTag(tooltip, "prismatic") : firstTag(tooltip);
+  if (lowers) return;
+  const found = firstTag(tooltip);
   if (!found) return;
-  const capability = lowers ? prismaticTagsCapability : elementTagsCapability;
   throw new HttpError(
     422,
-    `Tooltip ${tooltip.hash} (${found.lang}) contains element-tagged text "${found.text}", which can't be ${action}: the publisher installed in the data branch does not lower it yet (${publisherPinPath} lacks the "${capability}" capability). Write "<${found.tag.element}/>${found.tag.text}" for now.`
+    `Tooltip ${tooltip.hash} (${found.lang}) contains element-tagged text "${found.text}", which can't be ${action}: the publisher installed in the data branch does not lower it yet (${olderPublisher(1)}). Write "<${found.tag.element}/>${found.tag.text}" for now.`
   );
 }
 
