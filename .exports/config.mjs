@@ -20646,7 +20646,7 @@ var init_legacy = __esm({
 });
 
 // packages/core/src/compendium/types.ts
-var compendiumStyleSchema, compendiumRunSchema, compendiumCellSchema, compendiumTabSchema, compendiumPositionSchema, compendiumGridCellSchema, compendiumCellOffsetSchema, compendiumCellOffsetsSchema, compendiumRowSchema, compendiumSheetSchema, compendiumDataSchema, compendiumLinkSchema;
+var compendiumStyleSchema, compendiumRunSchema, compendiumCellSchema, compendiumTabSchema, compendiumPositionSchema, compendiumGridCellSchema, compendiumCellOffsetSchema, compendiumCellOffsetsSchema, compendiumRowSchema, compendiumSheetSchema, compendiumDataSchema, compendiumLinkSchema, compendiumLinkRefSchema, compendiumCopiesSchema;
 var init_types = __esm({
   "packages/core/src/compendium/types.ts"() {
     "use strict";
@@ -20720,6 +20720,11 @@ var init_types = __esm({
       parts: external_exports.array(external_exports.string()).optional(),
       setBonusPieces: external_exports.union([external_exports.literal(2), external_exports.literal(4)]).optional()
     }).strict();
+    compendiumLinkRefSchema = compendiumLinkSchema.omit({ snapshot: true }).extend({ copy: external_exports.string().regex(/^[0-9a-f]{32}$/) });
+    compendiumCopiesSchema = external_exports.object({
+      sourceCommit: external_exports.string().min(1),
+      copies: external_exports.record(external_exports.string(), compendiumCellSchema)
+    });
   }
 });
 
@@ -20806,6 +20811,8 @@ var init_schemas3 = __esm({
       ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
+        /** Absent in snapshots from before names were stored. */
+        name: external_exports.string().optional(),
         description: external_exports.string(),
         snapshotAt: timestampSchema
       }).strict().optional(),
@@ -21428,7 +21435,7 @@ var init_publishRequest = __esm({
       tooltips: impactCount,
       globals: impactCount
     }).strict().refine(
-      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+      ({ parts, tooltips, globals: globals2 }) => Number.isSafeInteger(tooltips + globals2) && parts === Math.ceil((tooltips + globals2) / publishSelectionPartSize)
     );
     stagedPublishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
@@ -21859,6 +21866,9 @@ init_model();
 init_prepare();
 init_aliases();
 
+// packages/core/src/globals/inPlace.ts
+init_numbers();
+
 // packages/core/src/exportLegacy.ts
 var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 
@@ -21958,16 +21968,18 @@ var translationPublishPayloadSchema = translationPublishBodySchema.extend({
 // packages/core/src/currentSaveStage.ts
 init_zod();
 init_publishRequest();
+init_model();
 init_schemas3();
 var currentSavePartBytes = 32 * 1024;
 var currentSaveMaxParts = 512;
-var currentSaveStartsPerHour = 30;
+var currentSaveStartsPerHour = 120;
 var currentSaveStartWindow = 60 * 6e4;
 var currentSaveStageLifetime = 24 * 60 * 6e4;
 var currentSaveSha = external_exports.string().regex(/^[0-9a-f]{40}$/);
 var digest2 = external_exports.string().regex(/^[0-9a-f]{64}$/);
 var ordinal = external_exports.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 var partCount = ordinal.min(1).max(currentSaveMaxParts);
+var globals = external_exports.literal(true).optional();
 var requester2 = external_exports.object({
   id: external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER),
   login: external_exports.string().regex(/^[a-z0-9][a-z0-9-]{0,38}$/i)
@@ -21978,9 +21990,10 @@ var currentSaveStageInput = external_exports.union([
     part: ordinal,
     content: external_exports.string().min(4).max(Math.ceil(currentSavePartBytes / 3) * 4).regex(/^[A-Za-z0-9+/]+={0,2}$/).refine(
       (content) => content.length % 4 === 0 && content.length / 4 * 3 - (content.endsWith("==") ? 2 : Number(content.endsWith("="))) <= currentSavePartBytes
-    )
+    ),
+    globals
   }).strict(),
-  external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest2 }).strict()
+  external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest2, globals }).strict()
 ]);
 var currentSaveIntent = external_exports.object({
   version: external_exports.literal(1),
@@ -21997,6 +22010,11 @@ var envelope = external_exports.object({
   sig: external_exports.string().regex(/^[A-Za-z0-9+/]{86}==$/)
 }).strict();
 var record2 = external_exports.object({ requester: requester2, updatedAt: timestampSchema }).strict();
+var currentSaveRefusal = external_exports.union([
+  external_exports.object({ hash: external_exports.number().int().nonnegative() }).strict(),
+  external_exports.object({ global: globalIdSchema }).strict()
+]);
+var failure2 = { error: external_exports.string().max(2e3), details: currentSaveRefusal.optional() };
 var outcome = external_exports.discriminatedUnion("status", [
   external_exports.object({
     status: external_exports.literal("saved"),
@@ -22004,7 +22022,7 @@ var outcome = external_exports.discriminatedUnion("status", [
     savedAt: external_exports.number().int().positive()
   }),
   external_exports.object({ status: external_exports.literal("conflicts"), head: currentSaveSha }),
-  external_exports.object({ status: external_exports.literal("failed"), error: external_exports.string().max(2e3) }),
+  external_exports.object({ status: external_exports.literal("failed"), ...failure2 }),
   external_exports.object({ status: external_exports.literal("queued") })
 ]);
 var currentSaveStageRecord = external_exports.discriminatedUnion("status", [
@@ -22016,7 +22034,7 @@ var currentSaveStageRecord = external_exports.discriminatedUnion("status", [
     savedAt: external_exports.number().int().positive()
   }),
   record2.extend({ status: external_exports.literal("conflicts") }),
-  record2.extend({ status: external_exports.literal("failed"), error: external_exports.string().max(2e3) })
+  record2.extend({ status: external_exports.literal("failed"), ...failure2 })
 ]);
 var currentSaveUploadUsage = external_exports.object({
   active: external_exports.object({ requestId: publishOpIdSchema, parts: partCount }).strict().nullable(),
@@ -22117,12 +22135,31 @@ var globalImpactHeaderSchema = external_exports.object({
   mode: external_exports.enum(["authored", "live"])
 }).strict();
 
+// packages/core/src/globals/document.ts
+init_zod();
+
+// packages/core/src/globalsRelease/compose.ts
+init_languages();
+init_contentHash();
+init_model();
+
 // packages/core/src/globals/projection.ts
 init_contentHash();
 init_prepare();
 init_syntax();
 init_schemas3();
 init_model();
+
+// packages/core/src/globals/document.ts
+init_languages();
+init_braces();
+init_syntax();
+init_schemas3();
+init_model();
+var globalChangeSchema = external_exports.object({ id: globalIdSchema, base: tooltipSchema.nullable(), next: tooltipSchema }).strict().refine(
+  ({ base, next }) => [1, 2, 3].includes(next.hash) && !!next.custom?.name && (!base || base.hash === next.hash && !!base.custom?.name && !base.archive),
+  { message: "Invalid global change" }
+);
 
 // packages/core/src/globals/transition.ts
 init_contentHash();
@@ -22148,20 +22185,6 @@ init_inPlaceReview();
 // packages/core/src/globalsRelease/model.ts
 init_zod();
 init_model();
-var oid2 = external_exports.string().regex(/^[a-f0-9]{40}$/);
-var digest3 = external_exports.string().regex(/^[a-f0-9]{64}$/);
-var globalSourcesSchema = external_exports.object({
-  authored: oid2,
-  definitions: oid2,
-  projections: oid2,
-  config: oid2,
-  live: oid2,
-  upcoming: oid2,
-  aliases: oid2,
-  generator: oid2,
-  fallback: digest3,
-  resolver: digest3
-}).strict();
 var globalLayoutSchema = external_exports.object({ version: external_exports.literal(1), aggregates: globalStoreSchema.shape.aggregates }).strict().refine(
   (layout) => (layout.aggregates.length === 2 || layout.aggregates.length === 3) && new Set(layout.aggregates.map((aggregate) => aggregate.document.hash)).size === layout.aggregates.length && layout.aggregates.every((aggregate) => [1, 2, 3].includes(aggregate.document.hash)) && [2, 3].every(
     (hash2) => layout.aggregates.some((aggregate) => aggregate.document.hash === hash2)
@@ -22178,124 +22201,6 @@ var globalPublishedSchema = external_exports.object({
   ),
   "Both published compatibility libraries are required"
 );
-
-// packages/core/src/globalsRelease/compose.ts
-init_languages();
-init_contentHash();
-init_model();
-
-// packages/core/src/globalsRelease/configTree.ts
-init_zod();
-
-// packages/core/src/marks.ts
-init_zod();
-init_legacy();
-init_languages();
-var marksPath = "config/marks.json";
-var maxMarksBytes = 7e5;
-var maxMarkedEntries = 1500;
-var maxEntryMarks = 1500;
-var maxMarkNoteChars = 2e3;
-var markColours = ["neutral", "blue", "green", "amber", "red", "purple"];
-var markRoles = ["maintainer", "editor", "trial", "translator"];
-var markScope = external_exports.object({
-  roles: external_exports.array(external_exports.enum(markRoles)).max(markRoles.length).optional(),
-  languages: external_exports.array(langSchema).max(languages.length).optional()
-}).strict().optional();
-var markIdSchema = external_exports.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
-var stamp = { by: external_exports.number().int().positive(), at: external_exports.string().datetime({ offset: true }) };
-var markTypeSchema = external_exports.object({
-  id: markIdSchema,
-  label: external_exports.string().trim().min(1).max(64),
-  colour: external_exports.enum(markColours),
-  scope: markScope,
-  ...stamp
-}).strict();
-var entryMarkSchema = external_exports.object({
-  type: markIdSchema,
-  note: external_exports.string().trim().max(maxMarkNoteChars).optional(),
-  ...stamp
-}).strict();
-var compendiumDecisionKindSchema = external_exports.enum(["no-match", "not-needed"]);
-var compendiumDecisionSchema = external_exports.object({ kind: compendiumDecisionKindSchema, ...stamp }).strict();
-var marksSchema = external_exports.object({
-  types: external_exports.array(markTypeSchema).max(32),
-  entries: external_exports.record(inactiveHashKey, external_exports.array(entryMarkSchema).min(1).max(32)).refine(
-    (entries) => Object.keys(entries).length <= maxMarkedEntries,
-    "Too many marked entries"
-  ),
-  compendium: external_exports.record(inactiveHashKey, compendiumDecisionSchema).optional()
-}).strict().superRefine((value2, ctx) => {
-  const ids = new Set(value2.types.map((type) => type.id));
-  if (ids.size !== value2.types.length)
-    ctx.addIssue({ code: "custom", message: "Duplicate mark type IDs" });
-  const labels = new Set(value2.types.map((type) => type.label.toLowerCase()));
-  if (labels.size !== value2.types.length)
-    ctx.addIssue({ code: "custom", message: "Duplicate mark type labels" });
-  let count = 0;
-  for (const marks of Object.values(value2.entries)) {
-    count += marks.length;
-    if (new Set(marks.map((mark) => mark.type)).size !== marks.length)
-      ctx.addIssue({ code: "custom", message: "Duplicate entry marks" });
-    if (marks.some((mark) => !ids.has(mark.type)))
-      ctx.addIssue({ code: "custom", message: "Unknown mark type" });
-  }
-  if (count > maxEntryMarks)
-    ctx.addIssue({ code: "custom", message: `Too many entry marks (maximum ${maxEntryMarks})` });
-});
-var marksFileSchema = marksSchema.superRefine((value2, ctx) => {
-  if (new TextEncoder().encode(JSON.stringify(value2, null, 2) + "\n").length > maxMarksBytes)
-    ctx.addIssue({ code: "custom", message: `Marks file exceeds ${maxMarksBytes} bytes` });
-});
-var decisionHashes = external_exports.array(hashSchema).min(1);
-var markActionSchema = external_exports.discriminatedUnion("action", [
-  external_exports.object({
-    action: external_exports.literal("mark"),
-    hash: hashSchema,
-    type: markIdSchema,
-    note: external_exports.string().trim().max(maxMarkNoteChars).optional()
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("unmark"), hash: hashSchema, type: markIdSchema }).strict(),
-  external_exports.object({
-    action: external_exports.literal("create-type"),
-    id: markIdSchema,
-    label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour,
-    scope: markScope
-  }).strict(),
-  external_exports.object({
-    action: external_exports.literal("edit-type"),
-    id: markIdSchema,
-    label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour,
-    scope: markScope
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("remove-type"), id: markIdSchema, force: external_exports.boolean().optional() }).strict(),
-  external_exports.object({
-    action: external_exports.literal("compendium-set"),
-    kind: compendiumDecisionKindSchema,
-    hashes: decisionHashes
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("compendium-clear"), hashes: decisionHashes }).strict()
-]);
-var marksRevisionSchema = external_exports.string().regex(/^[0-9a-f]{40}$/).nullable();
-var updateMarksSchema = external_exports.object({
-  revision: marksRevisionSchema,
-  change: markActionSchema
-}).strict();
-
-// packages/core/src/globalsRelease/configTree.ts
-var treeModes = /* @__PURE__ */ new Set([16384, 33188, 33261, 40960, 57344]);
-var treeEntry = external_exports.object({
-  nameRaw: external_exports.string(),
-  mode: external_exports.number().int().transform(
-    (mode) => treeModes.has(mode) || !/^[0-7]+$/.test(String(mode)) ? mode : parseInt(String(mode), 8)
-  ).refine((mode) => treeModes.has(mode)),
-  oid: external_exports.string().regex(/^[0-9a-f]{40}$/)
-}).strict();
-var entriesSchema = external_exports.array(treeEntry);
-var encoder = new TextEncoder();
-var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
 init_aliases();
@@ -23595,14 +23500,15 @@ init_categoryKeys();
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
 init_legacy();
+init_schemas3();
 var commit = external_exports.string().regex(/^[0-9a-f]{40}$/);
-var digest4 = external_exports.string().regex(/^[0-9a-f]{64}$/);
+var digest3 = external_exports.string().regex(/^[0-9a-f]{64}$/);
 var members2 = external_exports.array(hashSchema).min(2).max(256).refine((v) => new Set(v).size === v.length);
 var selection = {
   canonical: hashSchema,
   members: members2,
   /** Compare with server-recomputed membership/facts digest, never trust client eligibility. */
-  factsDigest: digest4,
+  factsDigest: digest3,
   /** Single-group only. Server still refuses loss of a locale absent from canonical text. */
   acknowledgeConflicts: external_exports.literal(true).optional(),
   note: external_exports.string().max(500).optional()
@@ -23613,7 +23519,7 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
   external_exports.object({
     op: external_exports.literal("reject"),
     members: members2,
-    factsDigest: digest4,
+    factsDigest: digest3,
     reason: external_exports.string().max(500).optional()
   }).strict(),
   external_exports.object({ op: external_exports.literal("ungroup"), canonical: hashSchema }).strict(),
@@ -23624,7 +23530,17 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
     acknowledgeConflicts: external_exports.literal(true).optional()
   }).strict(),
   /** One non-canonical member leaves; it starts as a copy of the group's current tooltip. */
-  external_exports.object({ op: external_exports.literal("removeMember"), canonical: hashSchema, member: hashSchema }).strict()
+  external_exports.object({ op: external_exports.literal("removeMember"), canonical: hashSchema, member: hashSchema }).strict(),
+  /** A perk joins the entry that has its name today, whose text wins in every language. */
+  external_exports.object({
+    op: external_exports.literal("join"),
+    canonical: hashSchema,
+    member: hashSchema,
+    /** The enhanced versions the confirm named. The server refuses any other set. */
+    enhanced: external_exports.object({ canonical: hashSchema, members: external_exports.array(hashSchema).min(1).max(64) }).strict().optional(),
+    /** The confirm showed the text that gives way, and the languages the entry lacks. */
+    acknowledgeConflicts: external_exports.literal(true).optional()
+  }).strict()
 ]).superRefine((op, ctx) => {
   if ((op.op === "accept" || op.op === "split") && !op.members.includes(op.canonical))
     ctx.addIssue({ code: "custom", message: "Canonical must be a selected member" });
@@ -23632,10 +23548,28 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
     ctx.addIssue({ code: "custom", message: "Canonical must change" });
   if (op.op === "removeMember" && op.canonical === op.member)
     ctx.addIssue({ code: "custom", message: "The main entry cannot leave its own group" });
+  if (op.op === "join" && op.canonical === op.member)
+    ctx.addIssue({ code: "custom", message: "A perk cannot join itself" });
 });
 var aliasGroupsRequestSchema = external_exports.object({
   expectedHead: commit,
   ops: external_exports.array(aliasGroupOperationSchema).min(1).max(100)
+}).strict();
+var aliasJoinPreviewSchema = external_exports.object({
+  head: commit,
+  /** The perk and the entry first, then each enhanced version with the one it joins. */
+  pairs: external_exports.array(
+    external_exports.object({
+      member: hashSchema,
+      canonical: hashSchema,
+      before: tooltipSchema.nullable(),
+      after: tooltipSchema.nullable()
+    }).strict()
+  ).min(1),
+  /** Languages with a saved text that the entry lacks. */
+  missing: external_exports.array(external_exports.string()),
+  /** Enhanced versions that stay as they are, and why. */
+  notes: external_exports.array(external_exports.string())
 }).strict();
 
 // packages/core/src/aliasGroups.ts
@@ -23676,7 +23610,10 @@ var aliasGroupsSchema = external_exports.object({
   archives: external_exports.array(aliasGroupArchiveSchema).optional(),
   /** Members a maintainer took out of a group. Adoption tools never regroup them silently;
    * a manual accept that includes one clears its entry. */
-  removed: external_exports.record(hashKey3, external_exports.object({ canonical: hashSchema, by: actor, at: timestampSchema }).strict()).optional()
+  removed: external_exports.record(hashKey3, external_exports.object({ canonical: hashSchema, by: actor, at: timestampSchema }).strict()).optional(),
+  /** Grouped perks a maintainer joined by hand (op `join`): only these may be taken out again
+   * while another item shares their sandbox perk (owner 2026-12-20). */
+  joined: external_exports.record(hashKey3, external_exports.object({ by: actor, at: timestampSchema }).strict()).optional()
 }).strict().superRefine((value2, ctx) => {
   const seen = /* @__PURE__ */ new Set();
   const paths = value2.archives?.map((archive) => archive.path) ?? [];
@@ -24354,7 +24291,7 @@ var legacyPresets = [
 var deployedLegacyPresets = legacyPresets.filter(
   (preset) => preset !== "clarityV2"
 );
-var encoder2 = new TextEncoder();
+var encoder = new TextEncoder();
 
 // packages/export/src/v2/vocabulary.ts
 var configSchemaVersion = 1;

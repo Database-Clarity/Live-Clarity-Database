@@ -20647,7 +20647,7 @@ var init_legacy = __esm({
 });
 
 // packages/core/src/compendium/types.ts
-var compendiumStyleSchema, compendiumRunSchema, compendiumCellSchema, compendiumTabSchema, compendiumPositionSchema, compendiumGridCellSchema, compendiumCellOffsetSchema, compendiumCellOffsetsSchema, compendiumRowSchema, compendiumSheetSchema, compendiumDataSchema, compendiumLinkSchema;
+var compendiumStyleSchema, compendiumRunSchema, compendiumCellSchema, compendiumTabSchema, compendiumPositionSchema, compendiumGridCellSchema, compendiumCellOffsetSchema, compendiumCellOffsetsSchema, compendiumRowSchema, compendiumSheetSchema, compendiumDataSchema, compendiumLinkSchema, compendiumLinkRefSchema, compendiumCopiesSchema;
 var init_types = __esm({
   "packages/core/src/compendium/types.ts"() {
     "use strict";
@@ -20721,6 +20721,11 @@ var init_types = __esm({
       parts: external_exports.array(external_exports.string()).optional(),
       setBonusPieces: external_exports.union([external_exports.literal(2), external_exports.literal(4)]).optional()
     }).strict();
+    compendiumLinkRefSchema = compendiumLinkSchema.omit({ snapshot: true }).extend({ copy: external_exports.string().regex(/^[0-9a-f]{32}$/) });
+    compendiumCopiesSchema = external_exports.object({
+      sourceCommit: external_exports.string().min(1),
+      copies: external_exports.record(external_exports.string(), compendiumCellSchema)
+    });
   }
 });
 
@@ -20807,6 +20812,8 @@ var init_schemas3 = __esm({
       ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
+        /** Absent in snapshots from before names were stored. */
+        name: external_exports.string().optional(),
         description: external_exports.string(),
         snapshotAt: timestampSchema
       }).strict().optional(),
@@ -21429,7 +21436,7 @@ var init_publishRequest = __esm({
       tooltips: impactCount,
       globals: impactCount
     }).strict().refine(
-      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+      ({ parts, tooltips, globals: globals2 }) => Number.isSafeInteger(tooltips + globals2) && parts === Math.ceil((tooltips + globals2) / publishSelectionPartSize)
     );
     stagedPublishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
@@ -21863,6 +21870,9 @@ init_model();
 init_prepare();
 init_aliases();
 
+// packages/core/src/globals/inPlace.ts
+init_numbers();
+
 // packages/core/src/exportLegacy.ts
 var translationMaxAge = 90 * 24 * 60 * 60 * 1e3;
 
@@ -21962,16 +21972,18 @@ var translationPublishPayloadSchema = translationPublishBodySchema.extend({
 // packages/core/src/currentSaveStage.ts
 init_zod();
 init_publishRequest();
+init_model();
 init_schemas3();
 var currentSavePartBytes = 32 * 1024;
 var currentSaveMaxParts = 512;
-var currentSaveStartsPerHour = 30;
+var currentSaveStartsPerHour = 120;
 var currentSaveStartWindow = 60 * 6e4;
 var currentSaveStageLifetime = 24 * 60 * 6e4;
 var currentSaveSha = external_exports.string().regex(/^[0-9a-f]{40}$/);
 var digest2 = external_exports.string().regex(/^[0-9a-f]{64}$/);
 var ordinal = external_exports.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 var partCount = ordinal.min(1).max(currentSaveMaxParts);
+var globals = external_exports.literal(true).optional();
 var requester2 = external_exports.object({
   id: external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER),
   login: external_exports.string().regex(/^[a-z0-9][a-z0-9-]{0,38}$/i)
@@ -21982,9 +21994,10 @@ var currentSaveStageInput = external_exports.union([
     part: ordinal,
     content: external_exports.string().min(4).max(Math.ceil(currentSavePartBytes / 3) * 4).regex(/^[A-Za-z0-9+/]+={0,2}$/).refine(
       (content) => content.length % 4 === 0 && content.length / 4 * 3 - (content.endsWith("==") ? 2 : Number(content.endsWith("="))) <= currentSavePartBytes
-    )
+    ),
+    globals
   }).strict(),
-  external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest2 }).strict()
+  external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest2, globals }).strict()
 ]);
 var currentSaveIntent = external_exports.object({
   version: external_exports.literal(1),
@@ -22001,6 +22014,11 @@ var envelope = external_exports.object({
   sig: external_exports.string().regex(/^[A-Za-z0-9+/]{86}==$/)
 }).strict();
 var record2 = external_exports.object({ requester: requester2, updatedAt: timestampSchema }).strict();
+var currentSaveRefusal = external_exports.union([
+  external_exports.object({ hash: external_exports.number().int().nonnegative() }).strict(),
+  external_exports.object({ global: globalIdSchema }).strict()
+]);
+var failure2 = { error: external_exports.string().max(2e3), details: currentSaveRefusal.optional() };
 var outcome = external_exports.discriminatedUnion("status", [
   external_exports.object({
     status: external_exports.literal("saved"),
@@ -22008,7 +22026,7 @@ var outcome = external_exports.discriminatedUnion("status", [
     savedAt: external_exports.number().int().positive()
   }),
   external_exports.object({ status: external_exports.literal("conflicts"), head: currentSaveSha }),
-  external_exports.object({ status: external_exports.literal("failed"), error: external_exports.string().max(2e3) }),
+  external_exports.object({ status: external_exports.literal("failed"), ...failure2 }),
   external_exports.object({ status: external_exports.literal("queued") })
 ]);
 var currentSaveStageRecord = external_exports.discriminatedUnion("status", [
@@ -22020,7 +22038,7 @@ var currentSaveStageRecord = external_exports.discriminatedUnion("status", [
     savedAt: external_exports.number().int().positive()
   }),
   record2.extend({ status: external_exports.literal("conflicts") }),
-  record2.extend({ status: external_exports.literal("failed"), error: external_exports.string().max(2e3) })
+  record2.extend({ status: external_exports.literal("failed"), ...failure2 })
 ]);
 var currentSaveUploadUsage = external_exports.object({
   active: external_exports.object({ requestId: publishOpIdSchema, parts: partCount }).strict().nullable(),
@@ -22121,12 +22139,31 @@ var globalImpactHeaderSchema = external_exports.object({
   mode: external_exports.enum(["authored", "live"])
 }).strict();
 
+// packages/core/src/globals/document.ts
+init_zod();
+
+// packages/core/src/globalsRelease/compose.ts
+init_languages();
+init_contentHash();
+init_model();
+
 // packages/core/src/globals/projection.ts
 init_contentHash();
 init_prepare();
 init_syntax();
 init_schemas3();
 init_model();
+
+// packages/core/src/globals/document.ts
+init_languages();
+init_braces();
+init_syntax();
+init_schemas3();
+init_model();
+var globalChangeSchema = external_exports.object({ id: globalIdSchema, base: tooltipSchema.nullable(), next: tooltipSchema }).strict().refine(
+  ({ base, next }) => [1, 2, 3].includes(next.hash) && !!next.custom?.name && (!base || base.hash === next.hash && !!base.custom?.name && !base.archive),
+  { message: "Invalid global change" }
+);
 
 // packages/core/src/globals/transition.ts
 init_contentHash();
@@ -22152,20 +22189,6 @@ init_inPlaceReview();
 // packages/core/src/globalsRelease/model.ts
 init_zod();
 init_model();
-var oid2 = external_exports.string().regex(/^[a-f0-9]{40}$/);
-var digest3 = external_exports.string().regex(/^[a-f0-9]{64}$/);
-var globalSourcesSchema = external_exports.object({
-  authored: oid2,
-  definitions: oid2,
-  projections: oid2,
-  config: oid2,
-  live: oid2,
-  upcoming: oid2,
-  aliases: oid2,
-  generator: oid2,
-  fallback: digest3,
-  resolver: digest3
-}).strict();
 var globalLayoutSchema = external_exports.object({ version: external_exports.literal(1), aggregates: globalStoreSchema.shape.aggregates }).strict().refine(
   (layout) => (layout.aggregates.length === 2 || layout.aggregates.length === 3) && new Set(layout.aggregates.map((aggregate) => aggregate.document.hash)).size === layout.aggregates.length && layout.aggregates.every((aggregate) => [1, 2, 3].includes(aggregate.document.hash)) && [2, 3].every(
     (hash2) => layout.aggregates.some((aggregate) => aggregate.document.hash === hash2)
@@ -22182,124 +22205,6 @@ var globalPublishedSchema = external_exports.object({
   ),
   "Both published compatibility libraries are required"
 );
-
-// packages/core/src/globalsRelease/compose.ts
-init_languages();
-init_contentHash();
-init_model();
-
-// packages/core/src/globalsRelease/configTree.ts
-init_zod();
-
-// packages/core/src/marks.ts
-init_zod();
-init_legacy();
-init_languages();
-var marksPath = "config/marks.json";
-var maxMarksBytes = 7e5;
-var maxMarkedEntries = 1500;
-var maxEntryMarks = 1500;
-var maxMarkNoteChars = 2e3;
-var markColours = ["neutral", "blue", "green", "amber", "red", "purple"];
-var markRoles = ["maintainer", "editor", "trial", "translator"];
-var markScope = external_exports.object({
-  roles: external_exports.array(external_exports.enum(markRoles)).max(markRoles.length).optional(),
-  languages: external_exports.array(langSchema).max(languages.length).optional()
-}).strict().optional();
-var markIdSchema = external_exports.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
-var stamp = { by: external_exports.number().int().positive(), at: external_exports.string().datetime({ offset: true }) };
-var markTypeSchema = external_exports.object({
-  id: markIdSchema,
-  label: external_exports.string().trim().min(1).max(64),
-  colour: external_exports.enum(markColours),
-  scope: markScope,
-  ...stamp
-}).strict();
-var entryMarkSchema = external_exports.object({
-  type: markIdSchema,
-  note: external_exports.string().trim().max(maxMarkNoteChars).optional(),
-  ...stamp
-}).strict();
-var compendiumDecisionKindSchema = external_exports.enum(["no-match", "not-needed"]);
-var compendiumDecisionSchema = external_exports.object({ kind: compendiumDecisionKindSchema, ...stamp }).strict();
-var marksSchema = external_exports.object({
-  types: external_exports.array(markTypeSchema).max(32),
-  entries: external_exports.record(inactiveHashKey, external_exports.array(entryMarkSchema).min(1).max(32)).refine(
-    (entries) => Object.keys(entries).length <= maxMarkedEntries,
-    "Too many marked entries"
-  ),
-  compendium: external_exports.record(inactiveHashKey, compendiumDecisionSchema).optional()
-}).strict().superRefine((value2, ctx) => {
-  const ids = new Set(value2.types.map((type) => type.id));
-  if (ids.size !== value2.types.length)
-    ctx.addIssue({ code: "custom", message: "Duplicate mark type IDs" });
-  const labels = new Set(value2.types.map((type) => type.label.toLowerCase()));
-  if (labels.size !== value2.types.length)
-    ctx.addIssue({ code: "custom", message: "Duplicate mark type labels" });
-  let count = 0;
-  for (const marks of Object.values(value2.entries)) {
-    count += marks.length;
-    if (new Set(marks.map((mark) => mark.type)).size !== marks.length)
-      ctx.addIssue({ code: "custom", message: "Duplicate entry marks" });
-    if (marks.some((mark) => !ids.has(mark.type)))
-      ctx.addIssue({ code: "custom", message: "Unknown mark type" });
-  }
-  if (count > maxEntryMarks)
-    ctx.addIssue({ code: "custom", message: `Too many entry marks (maximum ${maxEntryMarks})` });
-});
-var marksFileSchema = marksSchema.superRefine((value2, ctx) => {
-  if (new TextEncoder().encode(JSON.stringify(value2, null, 2) + "\n").length > maxMarksBytes)
-    ctx.addIssue({ code: "custom", message: `Marks file exceeds ${maxMarksBytes} bytes` });
-});
-var decisionHashes = external_exports.array(hashSchema).min(1);
-var markActionSchema = external_exports.discriminatedUnion("action", [
-  external_exports.object({
-    action: external_exports.literal("mark"),
-    hash: hashSchema,
-    type: markIdSchema,
-    note: external_exports.string().trim().max(maxMarkNoteChars).optional()
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("unmark"), hash: hashSchema, type: markIdSchema }).strict(),
-  external_exports.object({
-    action: external_exports.literal("create-type"),
-    id: markIdSchema,
-    label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour,
-    scope: markScope
-  }).strict(),
-  external_exports.object({
-    action: external_exports.literal("edit-type"),
-    id: markIdSchema,
-    label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour,
-    scope: markScope
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("remove-type"), id: markIdSchema, force: external_exports.boolean().optional() }).strict(),
-  external_exports.object({
-    action: external_exports.literal("compendium-set"),
-    kind: compendiumDecisionKindSchema,
-    hashes: decisionHashes
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("compendium-clear"), hashes: decisionHashes }).strict()
-]);
-var marksRevisionSchema = external_exports.string().regex(/^[0-9a-f]{40}$/).nullable();
-var updateMarksSchema = external_exports.object({
-  revision: marksRevisionSchema,
-  change: markActionSchema
-}).strict();
-
-// packages/core/src/globalsRelease/configTree.ts
-var treeModes = /* @__PURE__ */ new Set([16384, 33188, 33261, 40960, 57344]);
-var treeEntry = external_exports.object({
-  nameRaw: external_exports.string(),
-  mode: external_exports.number().int().transform(
-    (mode) => treeModes.has(mode) || !/^[0-7]+$/.test(String(mode)) ? mode : parseInt(String(mode), 8)
-  ).refine((mode) => treeModes.has(mode)),
-  oid: external_exports.string().regex(/^[0-9a-f]{40}$/)
-}).strict();
-var entriesSchema = external_exports.array(treeEntry);
-var encoder = new TextEncoder();
-var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
 init_aliases();
@@ -23599,14 +23504,15 @@ init_categoryKeys();
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
 init_legacy();
+init_schemas3();
 var commit = external_exports.string().regex(/^[0-9a-f]{40}$/);
-var digest4 = external_exports.string().regex(/^[0-9a-f]{64}$/);
+var digest3 = external_exports.string().regex(/^[0-9a-f]{64}$/);
 var members2 = external_exports.array(hashSchema).min(2).max(256).refine((v) => new Set(v).size === v.length);
 var selection = {
   canonical: hashSchema,
   members: members2,
   /** Compare with server-recomputed membership/facts digest, never trust client eligibility. */
-  factsDigest: digest4,
+  factsDigest: digest3,
   /** Single-group only. Server still refuses loss of a locale absent from canonical text. */
   acknowledgeConflicts: external_exports.literal(true).optional(),
   note: external_exports.string().max(500).optional()
@@ -23617,7 +23523,7 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
   external_exports.object({
     op: external_exports.literal("reject"),
     members: members2,
-    factsDigest: digest4,
+    factsDigest: digest3,
     reason: external_exports.string().max(500).optional()
   }).strict(),
   external_exports.object({ op: external_exports.literal("ungroup"), canonical: hashSchema }).strict(),
@@ -23628,7 +23534,17 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
     acknowledgeConflicts: external_exports.literal(true).optional()
   }).strict(),
   /** One non-canonical member leaves; it starts as a copy of the group's current tooltip. */
-  external_exports.object({ op: external_exports.literal("removeMember"), canonical: hashSchema, member: hashSchema }).strict()
+  external_exports.object({ op: external_exports.literal("removeMember"), canonical: hashSchema, member: hashSchema }).strict(),
+  /** A perk joins the entry that has its name today, whose text wins in every language. */
+  external_exports.object({
+    op: external_exports.literal("join"),
+    canonical: hashSchema,
+    member: hashSchema,
+    /** The enhanced versions the confirm named. The server refuses any other set. */
+    enhanced: external_exports.object({ canonical: hashSchema, members: external_exports.array(hashSchema).min(1).max(64) }).strict().optional(),
+    /** The confirm showed the text that gives way, and the languages the entry lacks. */
+    acknowledgeConflicts: external_exports.literal(true).optional()
+  }).strict()
 ]).superRefine((op, ctx) => {
   if ((op.op === "accept" || op.op === "split") && !op.members.includes(op.canonical))
     ctx.addIssue({ code: "custom", message: "Canonical must be a selected member" });
@@ -23636,10 +23552,28 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
     ctx.addIssue({ code: "custom", message: "Canonical must change" });
   if (op.op === "removeMember" && op.canonical === op.member)
     ctx.addIssue({ code: "custom", message: "The main entry cannot leave its own group" });
+  if (op.op === "join" && op.canonical === op.member)
+    ctx.addIssue({ code: "custom", message: "A perk cannot join itself" });
 });
 var aliasGroupsRequestSchema = external_exports.object({
   expectedHead: commit,
   ops: external_exports.array(aliasGroupOperationSchema).min(1).max(100)
+}).strict();
+var aliasJoinPreviewSchema = external_exports.object({
+  head: commit,
+  /** The perk and the entry first, then each enhanced version with the one it joins. */
+  pairs: external_exports.array(
+    external_exports.object({
+      member: hashSchema,
+      canonical: hashSchema,
+      before: tooltipSchema.nullable(),
+      after: tooltipSchema.nullable()
+    }).strict()
+  ).min(1),
+  /** Languages with a saved text that the entry lacks. */
+  missing: external_exports.array(external_exports.string()),
+  /** Enhanced versions that stay as they are, and why. */
+  notes: external_exports.array(external_exports.string())
 }).strict();
 
 // packages/core/src/aliasGroups.ts
@@ -23680,7 +23614,10 @@ var aliasGroupsSchema = external_exports.object({
   archives: external_exports.array(aliasGroupArchiveSchema).optional(),
   /** Members a maintainer took out of a group. Adoption tools never regroup them silently;
    * a manual accept that includes one clears its entry. */
-  removed: external_exports.record(hashKey3, external_exports.object({ canonical: hashSchema, by: actor, at: timestampSchema }).strict()).optional()
+  removed: external_exports.record(hashKey3, external_exports.object({ canonical: hashSchema, by: actor, at: timestampSchema }).strict()).optional(),
+  /** Grouped perks a maintainer joined by hand (op `join`): only these may be taken out again
+   * while another item shares their sandbox perk (owner 2026-12-20). */
+  joined: external_exports.record(hashKey3, external_exports.object({ by: actor, at: timestampSchema }).strict()).optional()
 }).strict().superRefine((value2, ctx) => {
   const seen = /* @__PURE__ */ new Set();
   const paths = value2.archives?.map((archive) => archive.path) ?? [];
@@ -24358,7 +24295,7 @@ var legacyPresets = [
 var deployedLegacyPresets = legacyPresets.filter(
   (preset) => preset !== "clarityV2"
 );
-var encoder2 = new TextEncoder();
+var encoder = new TextEncoder();
 
 // packages/export/src/v2/vocabulary.ts
 var configurableFormatVersion = 2;
@@ -24461,6 +24398,364 @@ function markerChange(baseline, current2) {
   };
   const added = current2.filter((marker2) => changed(marker2, before, after));
   const removed = baseline.filter((marker2) => changed(marker2, after, before));
+  return added.length || removed.length ? { added, removed } : void 0;
+}
+
+// packages/export/src/site/reference/features.ts
+var symbolDescription = {
+  kinetic: "Kinetic damage",
+  arc: "Arc damage",
+  solar: "Solar damage",
+  stasis: "Stasis damage",
+  void: "Void damage",
+  strand: "Strand damage",
+  prismatic: "Prismatic",
+  heavy: "Heavy ammo",
+  primary: "Primary ammo",
+  special: "Special ammo",
+  barrier: "Barrier champion",
+  overload: "Overload champion",
+  unstoppable: "Unstoppable champion",
+  hunter: "Hunter",
+  titan: "Titan",
+  warlock: "Warlock"
+};
+var feature = (id, description, example2, fallback) => ({
+  id,
+  anchor: "#part-" + id,
+  description,
+  example: example2,
+  fallback
+});
+var features = [
+  feature(
+    "text",
+    "Plain text, including bullets. No HTML is interpreted.",
+    { text: "\u2022 Bullets are text." },
+    "\u2022 Bullets are text."
+  ),
+  ...["bold", "exotic", "pve", "pvp"].map(
+    (style) => feature(
+      "style-" + style,
+      `${style} on a part or a whole line.`,
+      { text: style === "pvp" ? "[15%]" : "30%", style: [style] },
+      style === "pvp" ? "[15%]" : "30%"
+    )
+  ),
+  feature(
+    "line-style",
+    "A style applies to the whole line.",
+    { style: ["bold"], parts: [{ text: "A bold line." }] },
+    "A bold line."
+  ),
+  feature(
+    "symbol",
+    "The 16 game symbols. Use the accessible name when artwork is unavailable.",
+    { parts: iconSymbols.flatMap((symbol2) => [{ symbol: symbol2 }, { text: symbol2 + " " }]) },
+    iconSymbols.map((symbol2) => "[" + symbol2 + "]").join(" ")
+  ),
+  feature("symbol-arrow", "A value changes into another value.", { symbol: "arrow" }, "\u2192"),
+  feature("symbol-enhanced-arrow", "An enhanced value.", { symbol: "enhancedArrow" }, "\u{1F845}"),
+  feature(
+    "element",
+    "Text carries an element tint. The matching symbol is a separate preceding part.",
+    { text: "Scorch", element: "solar" },
+    "Scorch"
+  ),
+  feature(
+    "link",
+    "A labelled web address. Reject unsafe URL schemes.",
+    { text: "Clarity", link: "https://d2clarity.com" },
+    "Clarity (https://d2clarity.com)"
+  ),
+  feature(
+    "note",
+    "Extra lines for a word. Nested notes are written inline.",
+    { text: "refills", note: [{ parts: [{ text: "Refills the magazine from reserves." }] }] },
+    "refills (Refills the magazine from reserves.)"
+  ),
+  feature("spacer", "A gap between lines.", { spacer: true }, "\n")
+];
+var documentedSymbols = {
+  ...Object.fromEntries(Object.keys(symbolDescription).map((id) => [id, "#part-symbol"])),
+  arrow: "#part-symbol-arrow",
+  enhancedArrow: "#part-symbol-enhanced-arrow",
+  bold: "#part-style-bold",
+  exotic: "#part-style-exotic",
+  pve: "#part-style-pve",
+  pvp: "#part-style-pvp",
+  elementText: "#part-element"
+};
+function featureTable(symbols2 = symbolIds) {
+  for (const symbol2 of symbols2)
+    if (!Object.hasOwn(documentedSymbols, symbol2))
+      throw new Error("Undocumented symbol: " + symbol2);
+  return {
+    format: configurableFormatVersion,
+    parts: features,
+    symbols: symbols2.map((id) => ({
+      id,
+      anchor: documentedSymbols[id],
+      description: symbolDescription[id] || id,
+      example: id === "elementText" ? { text: "Scorch", element: "solar" } : symbolDescription[id] || id === "arrow" || id === "enhancedArrow" ? { symbol: id } : { text: "30%", style: [id] },
+      fallback: id === "elementText" ? "Scorch" : id === "arrow" ? "\u2192" : id === "enhancedArrow" ? "\u{1F845}" : symbolDescription[id] ? "[" + id + "]" : "30%"
+    })),
+    keys: [
+      ...[
+        "format",
+        "shape",
+        "languages",
+        "descriptions",
+        "perks",
+        "description",
+        ...itemKeys.filter((key) => key !== "editedBy" && key !== "references"),
+        "buildsOn",
+        "references"
+      ].map((key) => [key, "#file"]),
+      ...["edited.<lang>.at", "edited.<lang>.by"].map((key) => [key, "#file"]),
+      ...["parts", "spacer", "style"].map((key) => [key, "#lines"]),
+      ...["text", "symbol", "element", "link", "note"].map((key) => [key, "#parts"]),
+      ...[
+        "project",
+        "id",
+        "path",
+        "sha256",
+        "bytes",
+        "updatedAt",
+        "status",
+        "updatesUntil",
+        "files",
+        "notices"
+      ].map((key) => [key, "#updates"])
+    ].map(([id, anchor2]) => ({
+      id,
+      anchor: anchor2,
+      example: keyExamples[id],
+      fallback: JSON.stringify(keyExamples[id])
+    })),
+    values: Object.fromEntries(
+      Object.entries({
+        styles: ["bold", "exotic", "pve", "pvp"],
+        elements: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"],
+        languages: exportLanguages,
+        shape: ["lines", "text"],
+        status: ["current", "stale", "frozen"]
+      }).map(([group, values]) => [
+        group,
+        values.map((value2) => ({
+          value: value2,
+          anchor: group === "styles" ? "#part-style-" + value2 : group === "elements" ? "#part-element" : group === "languages" ? "#languages" : group === "status" ? "#updates" : "#file",
+          example: group === "styles" ? { text: "30%", style: [value2] } : group === "elements" ? { text: "Scorch", element: value2 } : value2,
+          fallback: group === "styles" ? "30%" : group === "elements" ? "Scorch" : value2
+        }))
+      ])
+    )
+  };
+}
+var keyExamples = {
+  format: configurableFormatVersion,
+  shape: "lines",
+  languages: ["en"],
+  descriptions: [{ en: [{ parts: [{ text: "Research." }] }] }],
+  perks: { "1001": { name: "Example perk", description: 0 } },
+  description: 0,
+  name: "Example perk",
+  parentHash: 1001,
+  parentItem: "Example item",
+  category: "weapon-trait",
+  edited: { en: { at: "2026-11-18T00:00:00.000Z", by: "Clarity" } },
+  buildsOn: [1002],
+  references: [1003],
+  "edited.<lang>.at": "2026-11-18T00:00:00.000Z",
+  "edited.<lang>.by": "Clarity",
+  parts: [{ text: "Research." }],
+  spacer: true,
+  style: ["bold"],
+  text: "Research.",
+  symbol: "solar",
+  element: "solar",
+  link: "https://d2clarity.com",
+  note: [{ parts: [{ text: "A note." }] }],
+  project: "reference",
+  id: "lines",
+  path: "reference/v2/lines/en.json",
+  sha256: "0".repeat(64),
+  bytes: 1234,
+  updatedAt: "2026-11-18T00:00:00.000Z",
+  status: "current",
+  updatesUntil: "2027-02-18T00:00:00.000Z",
+  files: [],
+  notices: []
+};
+function formatSchema() {
+  const ref = (name) => ({ $ref: "#/$defs/" + name });
+  const string4 = { type: "string" };
+  const associatedHashes = {
+    type: "array",
+    minItems: 1,
+    items: { type: "integer" },
+    uniqueItems: true
+  };
+  const languageMap = (value2) => ({
+    type: "object",
+    properties: Object.fromEntries(exportLanguages.map((lang) => [lang, value2])),
+    additionalProperties: false,
+    minProperties: 1
+  });
+  const file2 = (shape) => ({
+    type: "object",
+    required: ["format", "shape", "languages", "descriptions", "perks"],
+    properties: {
+      format: { const: configurableFormatVersion },
+      shape: { const: shape },
+      languages: {
+        type: "array",
+        minItems: 1,
+        uniqueItems: true,
+        items: { enum: exportLanguages }
+      },
+      descriptions: { type: "array", items: languageMap(shape === "text" ? string4 : ref("lines")) },
+      perks: { type: "object", additionalProperties: ref("perk") }
+    }
+  });
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    $id: "https://data.d2clarity.com/reference/format-v2.schema.json",
+    title: "Clarity format v2 file or project index",
+    oneOf: [file2("lines"), file2("text"), ref("index")],
+    $defs: {
+      style: {
+        type: "array",
+        uniqueItems: true,
+        items: { enum: ["bold", "exotic", "pve", "pvp"] }
+      },
+      lines: { type: "array", items: ref("line") },
+      line: {
+        oneOf: [
+          {
+            type: "object",
+            required: ["spacer"],
+            properties: { spacer: { const: true } },
+            not: { required: ["parts"] }
+          },
+          {
+            type: "object",
+            required: ["parts"],
+            properties: { parts: { type: "array", items: ref("part") }, style: ref("style") },
+            not: { required: ["spacer"] }
+          }
+        ]
+      },
+      part: {
+        type: "object",
+        anyOf: [{ required: ["text"] }, { required: ["symbol"] }],
+        additionalProperties: false,
+        properties: {
+          text: string4,
+          symbol: { enum: [...iconSymbols, "arrow", "enhancedArrow"] },
+          style: ref("style"),
+          element: { enum: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"] },
+          link: string4,
+          note: ref("lines")
+        }
+      },
+      perk: {
+        type: "object",
+        required: ["description"],
+        additionalProperties: false,
+        properties: {
+          description: { type: "integer", minimum: 0 },
+          name: string4,
+          parentHash: { type: "integer" },
+          parentItem: string4,
+          category: string4,
+          edited: languageMap({
+            type: "object",
+            properties: { at: { type: "string", format: "date-time" }, by: string4 }
+          }),
+          buildsOn: { ...associatedHashes, description: "Tooltip context in authored order." },
+          references: { ...associatedHashes, description: "Further reading in authored order." }
+        }
+      },
+      index: {
+        type: "object",
+        required: ["project", "name", "files", "notices"],
+        properties: {
+          project: string4,
+          name: string4,
+          notices: { type: "array", items: { type: "object" } },
+          files: {
+            type: "array",
+            items: {
+              type: "object",
+              required: [
+                "id",
+                "format",
+                "path",
+                "languages",
+                "sha256",
+                "bytes",
+                "updatedAt",
+                "status"
+              ],
+              properties: {
+                id: string4,
+                format: { type: "integer", minimum: 1 },
+                path: string4,
+                languages: { type: "array", items: { enum: exportLanguages } },
+                sha256: { type: "string", pattern: "^[0-9a-f]{64}$" },
+                bytes: { type: "integer", minimum: 0 },
+                updatedAt: { type: "string", format: "date-time" },
+                status: { enum: ["current", "stale", "frozen"] },
+                updatesUntil: { type: "string", format: "date-time" }
+              }
+            }
+          }
+        }
+      }
+    }
+  };
+}
+
+// packages/export/src/site/format-change.ts
+var flattenNotes = (marker2) => marker2.replaceAll(".parts[].note[]", "");
+function formatMarkers() {
+  const schema = formatSchema();
+  const markers = /* @__PURE__ */ new Set();
+  const visit2 = (node2, path) => {
+    if (node2.$ref) return visit2(schema.$defs[node2.$ref.slice("#/$defs/".length)], path);
+    if (node2.oneOf) return node2.oneOf.forEach((option) => visit2(option, path));
+    const type = node2.type ?? typeof (node2.const ?? node2.enum?.[0]);
+    markers.add(`${path}:${type === "integer" ? "number" : type}`);
+    for (const value2 of node2.enum ?? []) markers.add(`class ${path}=${value2}`);
+    if (node2.items && !path.endsWith(".note")) visit2(node2.items, `${path}[]`);
+    for (const [key, child] of Object.entries(node2.properties ?? {}))
+      visit2(child, `${path}.${isDataKeyed(path, true) ? "*" : key}`);
+    if (typeof node2.additionalProperties === "object")
+      visit2(node2.additionalProperties, `${path}.*`);
+  };
+  for (const shape of schema.oneOf) visit2(shape, "$");
+  return markers;
+}
+var pathOf = (marker2) => marker2.slice(0, marker2.lastIndexOf(":") + 1);
+function formatChange(served, current2, tokens) {
+  const before = new Set(served.map(flattenNotes));
+  const after = new Set(current2.map(flattenNotes));
+  const allowed2 = formatMarkers();
+  for (const token of tokens) allowed2.add(`token ${JSON.stringify(token)}`);
+  const knownPaths = new Set([...before].filter((marker2) => marker2.startsWith("$")).map(pathOf));
+  const categories = markerChange(
+    served.filter(isCategoryValueMarker),
+    current2.filter(isCategoryValueMarker)
+  );
+  const added = [...after].filter(
+    (marker2) => marker2.startsWith("$") && !before.has(marker2) && knownPaths.has(pathOf(marker2))
+  );
+  const removed = [...before].filter(
+    (marker2) => !after.has(marker2) && !allowed2.has(marker2) && !isCategoryValueMarker(marker2)
+  );
+  added.push(...categories?.added ?? []);
+  removed.push(...categories?.removed ?? []);
   return added.length || removed.length ? { added, removed } : void 0;
 }
 
@@ -26119,322 +26414,6 @@ thead th{background:var(--chrome)}tbody th{font-weight:normal}.symbol-rules :is(
   .copy-code pre{padding-top:44px}
 }
 `;
-
-// packages/export/src/site/reference/features.ts
-var symbolDescription = {
-  kinetic: "Kinetic damage",
-  arc: "Arc damage",
-  solar: "Solar damage",
-  stasis: "Stasis damage",
-  void: "Void damage",
-  strand: "Strand damage",
-  prismatic: "Prismatic",
-  heavy: "Heavy ammo",
-  primary: "Primary ammo",
-  special: "Special ammo",
-  barrier: "Barrier champion",
-  overload: "Overload champion",
-  unstoppable: "Unstoppable champion",
-  hunter: "Hunter",
-  titan: "Titan",
-  warlock: "Warlock"
-};
-var feature = (id, description, example2, fallback) => ({
-  id,
-  anchor: "#part-" + id,
-  description,
-  example: example2,
-  fallback
-});
-var features = [
-  feature(
-    "text",
-    "Plain text, including bullets. No HTML is interpreted.",
-    { text: "\u2022 Bullets are text." },
-    "\u2022 Bullets are text."
-  ),
-  ...["bold", "exotic", "pve", "pvp"].map(
-    (style) => feature(
-      "style-" + style,
-      `${style} on a part or a whole line.`,
-      { text: style === "pvp" ? "[15%]" : "30%", style: [style] },
-      style === "pvp" ? "[15%]" : "30%"
-    )
-  ),
-  feature(
-    "line-style",
-    "A style applies to the whole line.",
-    { style: ["bold"], parts: [{ text: "A bold line." }] },
-    "A bold line."
-  ),
-  feature(
-    "symbol",
-    "The 16 game symbols. Use the accessible name when artwork is unavailable.",
-    { parts: iconSymbols.flatMap((symbol2) => [{ symbol: symbol2 }, { text: symbol2 + " " }]) },
-    iconSymbols.map((symbol2) => "[" + symbol2 + "]").join(" ")
-  ),
-  feature("symbol-arrow", "A value changes into another value.", { symbol: "arrow" }, "\u2192"),
-  feature("symbol-enhanced-arrow", "An enhanced value.", { symbol: "enhancedArrow" }, "\u{1F845}"),
-  feature(
-    "element",
-    "Text carries an element tint. The matching symbol is a separate preceding part.",
-    { text: "Scorch", element: "solar" },
-    "Scorch"
-  ),
-  feature(
-    "link",
-    "A labelled web address. Reject unsafe URL schemes.",
-    { text: "Clarity", link: "https://d2clarity.com" },
-    "Clarity (https://d2clarity.com)"
-  ),
-  feature(
-    "note",
-    "Extra lines for a word. Nested notes are written inline.",
-    { text: "refills", note: [{ parts: [{ text: "Refills the magazine from reserves." }] }] },
-    "refills (Refills the magazine from reserves.)"
-  ),
-  feature("spacer", "A gap between lines.", { spacer: true }, "\n")
-];
-var documentedSymbols = {
-  ...Object.fromEntries(Object.keys(symbolDescription).map((id) => [id, "#part-symbol"])),
-  arrow: "#part-symbol-arrow",
-  enhancedArrow: "#part-symbol-enhanced-arrow",
-  bold: "#part-style-bold",
-  exotic: "#part-style-exotic",
-  pve: "#part-style-pve",
-  pvp: "#part-style-pvp",
-  elementText: "#part-element"
-};
-function featureTable(symbols2 = symbolIds) {
-  for (const symbol2 of symbols2)
-    if (!Object.hasOwn(documentedSymbols, symbol2))
-      throw new Error("Undocumented symbol: " + symbol2);
-  return {
-    format: configurableFormatVersion,
-    parts: features,
-    symbols: symbols2.map((id) => ({
-      id,
-      anchor: documentedSymbols[id],
-      description: symbolDescription[id] || id,
-      example: id === "elementText" ? { text: "Scorch", element: "solar" } : symbolDescription[id] || id === "arrow" || id === "enhancedArrow" ? { symbol: id } : { text: "30%", style: [id] },
-      fallback: id === "elementText" ? "Scorch" : id === "arrow" ? "\u2192" : id === "enhancedArrow" ? "\u{1F845}" : symbolDescription[id] ? "[" + id + "]" : "30%"
-    })),
-    keys: [
-      ...[
-        "format",
-        "shape",
-        "languages",
-        "descriptions",
-        "perks",
-        "description",
-        ...itemKeys.filter((key) => key !== "editedBy" && key !== "references"),
-        "buildsOn",
-        "references"
-      ].map((key) => [key, "#file"]),
-      ...["edited.<lang>.at", "edited.<lang>.by"].map((key) => [key, "#file"]),
-      ...["parts", "spacer", "style"].map((key) => [key, "#lines"]),
-      ...["text", "symbol", "element", "link", "note"].map((key) => [key, "#parts"]),
-      ...[
-        "project",
-        "id",
-        "path",
-        "sha256",
-        "bytes",
-        "updatedAt",
-        "status",
-        "updatesUntil",
-        "files",
-        "notices"
-      ].map((key) => [key, "#updates"])
-    ].map(([id, anchor2]) => ({
-      id,
-      anchor: anchor2,
-      example: keyExamples[id],
-      fallback: JSON.stringify(keyExamples[id])
-    })),
-    values: Object.fromEntries(
-      Object.entries({
-        styles: ["bold", "exotic", "pve", "pvp"],
-        elements: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"],
-        languages: exportLanguages,
-        shape: ["lines", "text"],
-        status: ["current", "stale", "frozen"]
-      }).map(([group, values]) => [
-        group,
-        values.map((value2) => ({
-          value: value2,
-          anchor: group === "styles" ? "#part-style-" + value2 : group === "elements" ? "#part-element" : group === "languages" ? "#languages" : group === "status" ? "#updates" : "#file",
-          example: group === "styles" ? { text: "30%", style: [value2] } : group === "elements" ? { text: "Scorch", element: value2 } : value2,
-          fallback: group === "styles" ? "30%" : group === "elements" ? "Scorch" : value2
-        }))
-      ])
-    )
-  };
-}
-var keyExamples = {
-  format: configurableFormatVersion,
-  shape: "lines",
-  languages: ["en"],
-  descriptions: [{ en: [{ parts: [{ text: "Research." }] }] }],
-  perks: { "1001": { name: "Example perk", description: 0 } },
-  description: 0,
-  name: "Example perk",
-  parentHash: 1001,
-  parentItem: "Example item",
-  category: "weapon-trait",
-  edited: { en: { at: "2026-11-18T00:00:00.000Z", by: "Clarity" } },
-  buildsOn: [1002],
-  references: [1003],
-  "edited.<lang>.at": "2026-11-18T00:00:00.000Z",
-  "edited.<lang>.by": "Clarity",
-  parts: [{ text: "Research." }],
-  spacer: true,
-  style: ["bold"],
-  text: "Research.",
-  symbol: "solar",
-  element: "solar",
-  link: "https://d2clarity.com",
-  note: [{ parts: [{ text: "A note." }] }],
-  project: "reference",
-  id: "lines",
-  path: "reference/v2/lines/en.json",
-  sha256: "0".repeat(64),
-  bytes: 1234,
-  updatedAt: "2026-11-18T00:00:00.000Z",
-  status: "current",
-  updatesUntil: "2027-02-18T00:00:00.000Z",
-  files: [],
-  notices: []
-};
-function formatSchema() {
-  const ref = (name) => ({ $ref: "#/$defs/" + name });
-  const string4 = { type: "string" };
-  const associatedHashes = {
-    type: "array",
-    minItems: 1,
-    items: { type: "integer" },
-    uniqueItems: true
-  };
-  const languageMap = (value2) => ({
-    type: "object",
-    properties: Object.fromEntries(exportLanguages.map((lang) => [lang, value2])),
-    additionalProperties: false,
-    minProperties: 1
-  });
-  const file2 = (shape) => ({
-    type: "object",
-    required: ["format", "shape", "languages", "descriptions", "perks"],
-    properties: {
-      format: { const: configurableFormatVersion },
-      shape: { const: shape },
-      languages: {
-        type: "array",
-        minItems: 1,
-        uniqueItems: true,
-        items: { enum: exportLanguages }
-      },
-      descriptions: { type: "array", items: languageMap(shape === "text" ? string4 : ref("lines")) },
-      perks: { type: "object", additionalProperties: ref("perk") }
-    }
-  });
-  return {
-    $schema: "https://json-schema.org/draft/2020-12/schema",
-    $id: "https://data.d2clarity.com/reference/format-v2.schema.json",
-    title: "Clarity format v2 file or project index",
-    oneOf: [file2("lines"), file2("text"), ref("index")],
-    $defs: {
-      style: {
-        type: "array",
-        uniqueItems: true,
-        items: { enum: ["bold", "exotic", "pve", "pvp"] }
-      },
-      lines: { type: "array", items: ref("line") },
-      line: {
-        oneOf: [
-          {
-            type: "object",
-            required: ["spacer"],
-            properties: { spacer: { const: true } },
-            not: { required: ["parts"] }
-          },
-          {
-            type: "object",
-            required: ["parts"],
-            properties: { parts: { type: "array", items: ref("part") }, style: ref("style") },
-            not: { required: ["spacer"] }
-          }
-        ]
-      },
-      part: {
-        type: "object",
-        anyOf: [{ required: ["text"] }, { required: ["symbol"] }],
-        additionalProperties: false,
-        properties: {
-          text: string4,
-          symbol: { enum: [...iconSymbols, "arrow", "enhancedArrow"] },
-          style: ref("style"),
-          element: { enum: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"] },
-          link: string4,
-          note: ref("lines")
-        }
-      },
-      perk: {
-        type: "object",
-        required: ["description"],
-        additionalProperties: false,
-        properties: {
-          description: { type: "integer", minimum: 0 },
-          name: string4,
-          parentHash: { type: "integer" },
-          parentItem: string4,
-          category: string4,
-          edited: languageMap({
-            type: "object",
-            properties: { at: { type: "string", format: "date-time" }, by: string4 }
-          }),
-          buildsOn: { ...associatedHashes, description: "Tooltip context in authored order." },
-          references: { ...associatedHashes, description: "Further reading in authored order." }
-        }
-      },
-      index: {
-        type: "object",
-        required: ["project", "name", "files", "notices"],
-        properties: {
-          project: string4,
-          name: string4,
-          notices: { type: "array", items: { type: "object" } },
-          files: {
-            type: "array",
-            items: {
-              type: "object",
-              required: [
-                "id",
-                "format",
-                "path",
-                "languages",
-                "sha256",
-                "bytes",
-                "updatedAt",
-                "status"
-              ],
-              properties: {
-                id: string4,
-                format: { type: "integer", minimum: 1 },
-                path: string4,
-                languages: { type: "array", items: { enum: exportLanguages } },
-                sha256: { type: "string", pattern: "^[0-9a-f]{64}$" },
-                bytes: { type: "integer", minimum: 0 },
-                updatedAt: { type: "string", format: "date-time" },
-                status: { enum: ["current", "stale", "frozen"] },
-                updatesUntil: { type: "string", format: "date-time" }
-              }
-            }
-          }
-        }
-      }
-    }
-  };
-}
 
 // packages/export/src/site/reference/overlays.ts
 var overlaySource = notePlacementSource + String.raw`
@@ -28343,6 +28322,9 @@ const showcaseName = ${JSON.stringify(showcaseName2)};`
   const wrapDocs = `When a game symbol touches the next word, keep them on the same line. The regular arrow (\u2192) always stays with the text on its left, even across a space. Keep the next word with it too if the whole group is ${arrowGlueLimit} characters or fewer, counting spaces and symbols. Longer groups can wrap after the arrow.`;
   const wrapExample = docExample("symbol-arrow");
   const wrapSection = `<h3 id="line-wrap">Line wrapping</h3><p>${wrapDocs}</p>${wrapExample ? `<div data-js><div class="tip wrap-example" data-feature="part-symbol-arrow"></div><small class="part-source">From ${html(wrapExample.from.join(" and "))} in a narrow tooltip</small></div>` : ""}`;
+  const arrowTipCss = "position: relative; top: -0.08em;";
+  const arrowTipDocs = "If your app shows the plain \u2192 as text on a web page, it sits a little below the middle of the text in most fonts. Wrap it in a span to raise it to the middle of the line with one line of CSS (the right amount depends on your font). In plain-text places such as Discord, the character cannot be moved.";
+  const arrowTipSection = `<h3 id="arrow-alignment">Plain arrow alignment</h3><p>${arrowTipDocs}</p>${code(arrowTipCss)}`;
   const sampleHashes = new Set(Object.keys(samplePerks));
   const publishedHashes = Object.keys(linesFile?.perks ?? {});
   const manifestHeaders = Object.fromEntries(
@@ -28435,7 +28417,7 @@ const lines = file.descriptions[perk.description].en;`;
         return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "symbol" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
       }).join(
         ""
-      )}<tr id="perk-references"><th scope="row">Builds on and References <small><code>buildsOn</code>, <code>references</code></small><p>Each list follows authored order. Builds on adds context. References offers further reading. Look up both in the same file, one level deep.</p></th><td>${code(JSON.stringify({ buildsOn: displayExamples[0].buildsOn, references: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Illustrative links between published perks</small></td></tr></tbody></table>${wrapSection}`
+      )}<tr id="perk-references"><th scope="row">Builds on and References <small><code>buildsOn</code>, <code>references</code></small><p>Each list follows authored order. Builds on adds context. References offers further reading. Look up both in the same file, one level deep.</p></th><td>${code(JSON.stringify({ buildsOn: displayExamples[0].buildsOn, references: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Illustrative links between published perks</small></td></tr></tbody></table>${wrapSection}${arrowTipSection}`
     ],
     [
       "text",
@@ -28459,7 +28441,7 @@ const lines = file.descriptions[perk.description].en;`;
     [
       "versions",
       "Versions and compatibility",
-      `<p>The header's <code>format</code> and the URL's <code>v2</code> identify the file format. Adding or removing a key, type, or symbol present in a file is a breaking vocabulary change. Your reader must ignore unknown keys. New engine symbols stay out of an existing partner file until its owner chooses them. Kept URLs freeze when their vocabulary would break.</p>`
+      `<p>The header's <code>format</code> and the URL's <code>v2</code> identify the file format. The format can gain new keys, styles, and symbols, but they appear in a file only if its owner turns them on. Ignore anything your reader does not know. Only removing, renaming, or changing the meaning of something needs a new format version. A kept URL stops updating if something it uses is removed, renamed, or changed.</p>`
     ],
     [
       "display",
@@ -28522,7 +28504,15 @@ const lines = file.descriptions[perk.description].en;`;
 
 ### Line wrapping
 
-${wrapDocs}${wrapExample ? "\n\n[See the narrow example](./#line-wrap)." : ""}`,
+${wrapDocs}${wrapExample ? "\n\n[See the narrow example](./#line-wrap)." : ""}
+
+### Plain arrow alignment
+
+${arrowTipDocs}
+
+\`\`\`
+${arrowTipCss}
+\`\`\``,
     text: textIntro + "\n\n" + markdownTable(["Style", "Shape", "Symbols and bold", "Notes and links"], textStyles) + "\n\n[Complete English text file](v2/text/en.json) \xB7 [Symbol rules](./#text)",
     display: "The [live display examples](./#display) show several ways to reveal notes and references. They are ideas to adapt, not a drop-in kit. Source: [display-examples.js](display-examples.js).",
     renderer: "Reference code to read and adapt. The renderer is an ES module with no dependencies.\n\n" + markdownTable(
@@ -28567,6 +28557,7 @@ ${wrapDocs}${wrapExample ? "\n\n[See the narrow example](./#line-wrap)." : ""}`,
       "The Reference file holds every published perk. A default project file holds the categories chosen for its project.",
       "The renderer and host behaviors are reference code to adapt, not a drop-in kit. Apps supply the item type name and icon from their own manifest.",
       wrapDocs,
+      `${arrowTipDocs} CSS: ${arrowTipCss}`,
       "",
       "The header contains format, shape, and languages. Each perk points to an entry in the shared descriptions table.",
       "The lines shape contains parts and spacers. The text shape contains one string per language.",
@@ -28652,6 +28643,51 @@ async function locate(options) {
     state.zeroDeployments ? "Pages project has zero deployments (bootstrap)" : `Served deployment ${state.deployment.id}`
   );
 }
+function withRemovedItems(generatorDir, generatorSha, items, perks) {
+  const lost = /* @__PURE__ */ new Set();
+  for (const [hash2, row] of Object.entries(perks)) {
+    const owner = "aliasOf" in row && row.aliasKind === "sandbox" ? String(row.aliasOf) : hash2;
+    const source = "aliasOf" in row ? perks[row.aliasOf] : row;
+    const text = source && "editor" in source && source.editor.en?.main.trim();
+    if (text && Number(owner) >= 50 && !items[owner]) lost.add(owner);
+  }
+  if (!lost.size) return items;
+  const path = "templates/v2/items.json";
+  const fail = (why) => {
+    throw new Error(
+      `Published tooltips are missing from the item list (${[...lost].slice(0, 10).join(", ")}${lost.size > 10 ? `, and ${lost.size - 10} more` : ""}), and their last known category cannot be read: ${why}`
+    );
+  };
+  if (git(generatorDir, ["rev-parse", "--is-shallow-repository"]).trim() === "true")
+    fail("the generator checkout is shallow. Check it out with its full history (fetch-depth: 0).");
+  const found = {};
+  const commits = git(generatorDir, [
+    "log",
+    "--format=%H",
+    "--diff-filter=AM",
+    generatorSha,
+    "--",
+    path
+  ]);
+  for (const commit2 of commits.split(/\r?\n/).filter(Boolean)) {
+    const bytes2 = gitShow(generatorDir, commit2, path);
+    if (!bytes2) fail(`${path} is missing at generator ${commit2}.`);
+    const older = JSON.parse(bytes2.toString("utf8"));
+    const entries = older && typeof older === "object" ? Object.entries(older) : [];
+    if (!entries.length || entries.some(
+      ([hash2, item]) => !/^\d+$/.test(hash2) || typeof item?.categoryId !== "string" || !item.categoryId
+    ))
+      fail(`${path} at generator ${commit2} is not a list of items with a categoryId.`);
+    for (const hash2 of lost)
+      if (older[hash2]) {
+        found[hash2] = older[hash2];
+        lost.delete(hash2);
+      }
+    if (!lost.size) break;
+  }
+  if (lost.size) fail(`no version of ${path} in the generator's history has them.`);
+  return { ...items, ...found };
+}
 async function buildSite(options) {
   const started = Date.now();
   const now = options.now ? new Date(options.now) : /* @__PURE__ */ new Date();
@@ -28706,7 +28742,15 @@ async function buildSite(options) {
     if (!bytes2) throw new Error(`templates/v2/${name} is missing at generator ${pin.generatorSha}`);
     return JSON.parse(bytes2.toString("utf8"));
   };
-  const catalog = { items: catalogPart("items.json"), categories: catalogPart("categories.json") };
+  const catalog = {
+    items: withRemovedItems(
+      generatorDir,
+      pin.generatorSha,
+      catalogPart("items.json"),
+      JSON.parse(inputBytes.toString("utf8")).perks
+    ),
+    categories: catalogPart("categories.json")
+  };
   const work = mkdtempSync(join3(tmpdir(), "build-site-"));
   const engineDir = join3(work, "engine");
   const exportsListing = git(converterDir, [
@@ -29123,9 +29167,10 @@ async function buildSite(options) {
           );
           baseline = [...baseline, ...markerSet(retained).filter(isCategoryValueMarker)].sort();
         }
-        const change = markerChange(baseline, output2.markers) ?? markerChange(
-          (old?.markers ?? []).filter(isCategoryValueMarker),
-          output2.markers.filter(isCategoryValueMarker)
+        const change = engine.isLegacyFile(entry.file) ? markerChange(baseline, output2.markers) : formatChange(
+          [...baseline, ...old?.markers ?? []],
+          output2.markers,
+          engine.outputTokens(entry.file)
         );
         if (change) {
           await carryOrDrop(
@@ -29175,7 +29220,7 @@ async function buildSite(options) {
     put(path, bytes2);
     files[path] = outcome2.file;
   }
-  const encoder3 = new TextEncoder();
+  const encoder2 = new TextEncoder();
   const record3 = (path, bytes2, outcome2 = "built") => {
     if (!safeSitePath(path)) throw new Error(`Generated site path ${path} is not manifest-safe`);
     const old = previous?.files[path];
@@ -29207,7 +29252,7 @@ async function buildSite(options) {
         (notice) => notice.detail ? { ...notice.detail, file: notice.file } : { kind: notice.kind, file: notice.file, message: notice.message }
       )
     );
-    record3(`${project.id}/index.json`, encoder3.encode(JSON.stringify(index)));
+    record3(`${project.id}/index.json`, encoder2.encode(JSON.stringify(index)));
   }
   for (const project of brokenProjects)
     if (previous?.files[`${project}/index.json`]) {
@@ -29230,7 +29275,7 @@ async function buildSite(options) {
     record3(path, bytes2);
   const changelogPath = join3(exportsDir, "changelog.json");
   const changelog = existsSync3(changelogPath) ? checkChangelog(readFileSync5(changelogPath, "utf8")) : { entries: [] };
-  if (changelog) record3("changelog.json", encoder3.encode(JSON.stringify(changelog)));
+  if (changelog) record3("changelog.json", encoder2.encode(JSON.stringify(changelog)));
   else {
     notices.push({
       kind: "invalid-changelog",
@@ -29239,7 +29284,7 @@ async function buildSite(options) {
     if (previous?.files["changelog.json"]) {
       put("changelog.json", await carried("changelog.json"));
       files["changelog.json"] = { ...previous.files["changelog.json"], outcome: "carried" };
-    } else record3("changelog.json", encoder3.encode(JSON.stringify({ entries: [] })));
+    } else record3("changelog.json", encoder2.encode(JSON.stringify({ entries: [] })));
   }
   const snapshots = [{ buildId, files: snapshotShas }];
   for (const name of snapshotNames) put(`_build/${buildId}/${name}`, snapshotBytes[name]);
@@ -29277,10 +29322,10 @@ async function buildSite(options) {
     attempts,
     snapshots
   };
-  put("_build/status.json", encoder3.encode(json2(status)));
-  put("_build/notices.json", encoder3.encode(json2(notices)));
-  put("_build/manifest.json", encoder3.encode(json2(manifest)));
-  put("_headers", encoder3.encode(headersFile(snapshots.map((snapshot) => snapshot.buildId))));
+  put("_build/status.json", encoder2.encode(json2(status)));
+  put("_build/notices.json", encoder2.encode(json2(notices)));
+  put("_build/manifest.json", encoder2.encode(json2(manifest)));
+  put("_headers", encoder2.encode(headersFile(snapshots.map((snapshot) => snapshot.buildId))));
   rmSync(work, { recursive: true, force: true });
   const counts = { built: 0, carried: 0, frozen: 0 };
   for (const [path, file2] of Object.entries(files))
