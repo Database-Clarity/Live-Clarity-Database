@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2272984664,
+  "english": "Grenade Ability Damage grants Melee Energy once per Damage Instance.\n\n'Damage Over Time' grenades only provide Melee Energy once per damage tick regardless of the number of enemies damaged. Other grenades only grant Melee Energy once per submunition.\n\nMelee Energy granted per Damage Instance:\n• 3%: <void Void Spike />, <void Void Wall />, <void Scatter Grenade />, and <void Vortex Grenade />\n• 8%: <void Axion Bolt />, <void Suppressor Grenade />, <void Magnetic Grenade /> (including when used with the <void Chaos Accelerant /> aspect), and <void Handheld Supernova />\n\nDoes not work with <void Unbreakable />.\n\n#ChunkEnergyScalars",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Void",
+    "gid": "1907852650",
+    "range": "D26:M26, N26",
+    "text": "Grenade Ability Damage grants Melee Energy.\nCan only activate once per damage instance. Hitting multiple enemies counts as 1 instance. Does not work with Unbreakable.\n\n3% Melee Energy: Scatter, Spike, Voidwall, Vortex\n8% Melee Energy: Axion, Handheld Supernova, Magnetic, Suppressor\n+10 Grenade"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:54:10.376Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grenade Ability Damage grants Melee Energy once per Damage Instance.\n\n'Damage Over Time' grenades only provide Melee Energy once per damage tick regardless of the number of enemies damaged. Other grenades only grant Melee Energy once per submunition.\n\nMelee Energy granted per Damage Instance:\n• 3%: <void Void Spike />, <void Void Wall />, <void Scatter Grenade />, and <void Vortex Grenade />\n• 8%: <void Axion Bolt />, <void Suppressor Grenade />, and <void Magnetic Grenade /> (including when used with the <void Chaos Accelerant /> aspect)\n\nDoes not work with <void Unbreakable />.\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Added Handheld Supernova to the 8% Melee Energy grenades.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

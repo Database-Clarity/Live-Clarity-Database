@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2626922120,
+  "english": "Grants up to <pve 15% /> <pvp [5%] /> Damage Resistance while within 15 meters of 3 enemies. Lingers for 2 seconds and is disabled while your Super is active.\n\nThe Damage Resistance is increased to <pve 25% /> <pvp [10%] /> while Transcendent.\n\nThe Damage Resistance is lowered based on your active Resist stacks:\n• No Resist: <pve 15% /> <pvp [0.95%] /> (<pve 25% /> <pvp [10%] /> while Transcendent)\n• Resist x1: <pve 7.5% /> <pvp [0%] /> (<pve 15% /> <pvp [0.95%] /> while Transcendent)\n• Resist x2 or higher: disabled",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Prismatic",
+    "gid": "1918152785",
+    "range": "D32:M32, N32",
+    "text": "While within 15 metres of 3 enemies:\nUp to 15% [5%] Damage Resist.\n25% [10%] Damage Resist while Transcendent. \nBuff lingers for 2 seconds. Disabled in Super Ability.\n\nFacet of Protection's Damage Resist is lowered based on the amount of Resist Stacks active.\nx0 = 15% [0.95%] | x1 = 7.5% [0%] | x2+ = DISABLED\n+Transcendence: x0 = 25% [10%] | x1 = 15% [0.95%] | x2 = DISABLED\n+10 Melee"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:59:16.414Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants <pve 15% /> <pvp [?%] /> Damage Resistance while within 15 meters of 3 enemies.\n\nThe Damage Resistance is NOT increased while Transcendent, it simply stacks with Transcendence's 20% Damage Resistance for a total of 32%.",
+  "mismatchNote": "Owner: Compendium gives 25% [10%] in Transcendence, not stacking to 32%; its PvP base reads 5% and 0.95%. Check both.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2440389870,
+  "english": "Rockets embed into targets, spewing three Napalm Pools every 0.75 seconds until detonation. Napalm Pools rapidly apply <solar/>40 Scorch (60 with <solar Ember of Ashes />) every ? seconds for 5 seconds.\n\nGain one stack of 'Composite Propellant' every 6 seconds. Maximum of 5 stacks. This weapon always has at least 1 stack. Ignitions within ? meters grant 2 stacks. Reaching 5 stacks <title refills [G_refill] /> the magazine. Firing this weapon consumes all stacks and triggers a 3 second cooldown on passive stack generation.\n\nComposite Propellant benefits at 1|2|3|4|5 stacks:\n• 1.5|2.25|3|3.75|4.5 second delay before detonation\n• 3|6|9|12|15 released incendiary pools\n• 0%|7.1%|14.3%|21.4%|28.6% increased detonation damage\n\nRockets leave a trail of Napalm behind them, applying <solar/>50 Scorch (70 with <solar Ember of Ashes />) every ? seconds for 2 seconds.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D126:I126",
+    "text": "Solar High-Impact Rocket Launcher\nUses a Fuel Counter to strengthen the effects of the Rocket. Always has x1 Fuel.\n\nPassively gains 1 Fuel every 6 seconds, up to a maximum of 5 Fuel after 24 seconds. Ignitions within ? metres grant 2 Fuel. Reaching 5 Fuel refills the weapon. \nShooting consumes all Fuel and halts passive Fuel generation for 3 seconds.\n\nRockets leave an Incendiary Trail as they travel.\nRockets embed themselves on direct impact, triggering small explosive bursts every 0.75 seconds that deal 70 [15] damage and release 3 Incendiary Pools each time.\nFuel increases the embed duration of the rocket, allowing it to Scorch more and spreading more Incendiary Pools, as well as granting it increased explosive damage.\n\nIncendiary Pools deal 41 [74] damage and inflicts x40+20 Scorch every ? seconds in a ? meter radius for ? seconds.\nRockets' Incendiary Trail inflicts inflicts x50+20 Scorch.\n\n1 | 2 | 3 | 4 | 5 Fuel Stacks\n1.5s | 2.25s | 3s | 3.75s | 4.5s Embed Duration\n0% | 7.1% | 14.3% | 21.4% | 28.6% Increased Explosive Damage\n3 | 6 | 9 | 12 | 15 Total Incendiary Pools\n\n↑Pyromancer:\nTime between passively gaining stacks of Fuel is decreased to 3 seconds, reaching 5 Fuel after 15 seconds. (It's not 12 seconds as shooting halts passive fuel generation for 3 seconds).\nKills spawn Firesprites without any cooldown between each pickup."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:15:52.147Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Rockets embed into targets, spewing three Napalm Pools every 0.75 seconds until detonation. Napalm Pools rapidly apply <solar/>40 Scorch (60 with <solar Ember of Ashes />) every ? seconds for 5 seconds.\n\nGain one stack of 'Composite Propellant' every 6 seconds. Maximum of 5 stacks. Firing this weapon triggers a 3 second cooldown on passive stack generation.\n\nComposite Propellant benefits at 1|2|3|4|5 stacks:\n• 1.5|2.25|3|3.75|4.5 second delay before detonation\n• 3|6|9|12|15 released incendiary pools\n• 0%|7%|14%|21%|29% increased detonation damage\n\nAt 5 stacks of Composite Propellant, rockets leave a trail of Napalm behind them, applying <solar/>50 Scorch (70 with <solar Ember of Ashes />) every ? seconds for 2 seconds.",
+  "mismatchNote": "Owner: Compendium puts the trail on every rocket, not only at 5 stacks. Adds the stack rules and exact damage steps.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

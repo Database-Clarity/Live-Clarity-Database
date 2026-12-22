@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2642597904,
+  "english": "Base Grenade Cooldown is set to 121 seconds while equipped.\n\nHolding [Grenade] charges your grenade and converts it into a throwable <stasis/>'Stasis Turret' that targets enemies within a 35 meter radius.\n\n<stasis/>Stasis Turret fires a burst of 5 seeking projectiles over 0.7 seconds every 2 seconds. Each projectile applies <pve x20 /> <pvp [x10] /> <stasis Slow /> for <pve 4.5 /> <pvp [2] /> seconds on hit (<pve 9 /> <pvp [3.75] /> seconds with <stasis Whisper of Durance />).\n\nTurret lasts for 25 seconds (30 seconds with <stasis Whisper of Durance />), has 150 Construct HP, and has 67% Damage Resistance until it has fired.\n\n<stasis/>Stasis Turret counts as a Grenade Ability and is buffed by, and triggers, grenade-specific effects.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Stasis",
+    "gid": "1088259962",
+    "range": "D103:M103",
+    "text": "Grenade Base Cooldown and Chunk Scalar is set to Glacier Grenade's while this Aspect is equipped.\n\nHold [Grenade] to convert the Grenade Ability into a Stasis Turret. \n\nStasis Turret:\nAutomatically shoots a burst of 5 seeking projectiles over 0.7 seconds every 2 seconds at enemies within 35 metres, inflicting x20 [x10] Slow for 4.5+4.5 [2+1.75] seconds per hit. \nLasts for 25+5 seconds, has 150 Construct HP, and 67% Damage Resist until it has fired.\nBleak Watcher damage counts as Stasis Grenade Ability Damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:44.502Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Base Grenade Cooldown is set to 121 seconds while equipped.\n\nHolding [Grenade] charges your grenade and converts it into a throwable <stasis/>'Stasis Turret' that targets enemies within a 35 meter radius.\n\n<stasis/>Stasis Turret fires a burst of 5 seeking projectiles over 0.7 seconds every 2 seconds. Each projectile applies <pve x20 /> <pvp [x10] /> <stasis Slow /> for <pve 4.5 /> <pvp [2] /> seconds on hit (<pve 9 /> <pvp [3.75] /> seconds with <stasis Whisper of Durance />).\n\nTurret lasts for 25 seconds (30 seconds with <stasis Whisper of Durance />) and has 67% Damage Resistance until it has fired.\n\n<stasis/>Stasis Turret counts as a Grenade Ability and is buffed by, and triggers, grenade-specific effects.",
+  "mismatchNote": "Added the turret's 150 Construct HP.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 362132292,
+  "english": "Applying certain buffs to allies grants 300% Additional Base Grenade, Melee, and Class Ability Regeneration Rate for <pve 7 /> <pvp [4] /> seconds.\n\nActivation Triggers:\n• Granting the <solar Cure />, <solar Radiant />, or <solar Restoration /> <solar/>Solar subclass buffs to allies\n• Healing (from most sources), or reviving allies\n• Your own Empowering or Well of Radiance Noble Seekers from <exotic Boots of the Assembler />\n\nWill NOT trigger <solar Ember of Benevolence />:\nEmpowering Rifts, Mods, <exotic Crest of Alpha Lupi />'s Healing Pulse, Mothkeeper's Wraps Overshield Moth, Non-Solar Support Frame Auto Rifles, 4 Piece Healing Initiative",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Solar",
+    "gid": "1186062409",
+    "range": "D17:M17, N17",
+    "text": "Upon bestowing cure, radiant, restoration, or reviving an ally:\n300% Additional Base Grenade, Melee, and Class Ability Regeneration Rate for 7 [4] seconds.\n\nTriggers Benevolence:\nWell of Radiance | Healing Rifts | Lumina/Boots of the Assembler's Noble Seekers | Edge of Intent's Seekers | Precious Scars On-Kill | Solar Support Frame's Restoration Burst\nCan self-trigger Benevolence with Empowering/Well of Radiance Seekers from Assembler Boots.\n\nDo NOT trigger Benevolence:\n Empowering Rifts | Crest of Alpha Lupi's Healing Pulse | Mothkeeper's Overshield Moth | Non-Solar Support Frame Auto Rifles | Armor Mods & Perks | 4 Piece Healing Initiative\n-10 Grenade"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:10:15.968Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Applying certain buffs to allies grants 300% Additional Base Grenade, Melee, and Class Ability Regeneration Rate for <pve 7 /> <pvp [3.5?] /> seconds.\n\nActivation Triggers:\n• Granting the <solar Cure />, <solar Radiant />, or <solar Restoration /> <solar/>Solar subclass buffs to allies\n• Healing (from most sources), or reviving allies\n\nWill NOT trigger <solar Ember of Benevolence />:\nEmpowering Rifts, Mods, <exotic Crest of Alpha Lupi />'s Healing Pulse, Mothkeeper's Wraps Overshield Moth, Non-Solar Support Frame Auto Rifles",
+  "mismatchNote": "PvP duration is 4 seconds; added the Boots of the Assembler self-trigger and the Healing Initiative exclusion.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

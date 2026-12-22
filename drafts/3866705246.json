@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3866705246,
+  "english": "Scoring <pve 1 /> <pvp [3] /> kills with <stasis/>Stasis Weapons, Abilities, or <stasis Shatter /> spawns a <stasis/>'Diamond Lance' at the enemy's death location. Enters a <pve 7 /> <pvp [17] /> second cooldown upon creation.\n\n<stasis Diamond Lance /> is a single-use weapon that stays on the ground for 25 seconds, can be picked up within 3 meters, and lasts for 10 seconds upon pickup. \n\nThrowing the Lance with [Fire] launches it forward, <stasis Freezing /> enemies and <stasis Shattering /> <stasis Stasis Crystals /> within a 5 meters radius of its impact.\n\nPressing [Melee] will instead slam the lance onto the ground below you, <stasis Freezing /> enemies within an <pve 8 /> <pvp [6.75?] /> meter radius and <stasis Shattering /> any <stasis Stasis Crystals /> it damages. Slamming the <stasis Diamond Lance /> grants you and allies within a ? meter radius x2 <stasis Frost Armor />.\n\n<stasis Diamond Lance /> damage counts as Generic <stasis/>Stasis Ability damage, not Grenade or Melee damage.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Stasis",
+    "gid": "1088259962",
+    "range": "D83:M83",
+    "text": "Creates a Stasis Lance upon scoring 1 [3] Stasis Weapon Kills, a Stasis Ability Kill, or a Shatter Kill.\n\nStasis Lance is a single-use weapon that can be picked up while it is within 3 meters and can held for up to 10 seconds.\nRemains for up to 25 seconds on the ground.\n\n[Fire] throws the Stasis Lance, freezing enemies within 5 metres of the impact, shattering crystals on direct impact, and dealing 136 [45] damage. \n[Melee] slams the Stasis Lance, freezing enemies within 8 [6.75?] metres, dealing up to 180 [90] damage, and bestowing the user and their allies within ? meters x2 Frost Armor.\nDiamond Lances instantly shatter Stasis Crystals upon damaging them.\nDiamond Lance Damage is considered Generic Stasis Ability Damage. Not Grenade nor Melee Damage.\n\nIncurs a 7 [17] second cooldown after spawning a Stasis Lance before another can be spawned."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:32.042Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring <pve 1 /> <pvp [3] /> kills with <stasis/>Stasis Weapons, Abilities, or <stasis Shatter /> spawns a <stasis/>'Diamond Lance' at the enemy's death location. Enters a <pve 7 /> <pvp [17] /> second cooldown upon creation.\n\n<stasis Diamond Lance /> stays on the ground for 25 seconds, and lasts for 10 seconds upon pickup. \n\nThrowing the Lance with [Fire] launches it forward, <stasis Freezing /> enemies and <stasis Shattering /> <stasis Stasis Crystals /> within a 5 meters radius of its impact.\n\nPressing [Melee] will instead slam the lance onto the ground below you, <stasis Freezing /> enemies within an <pve 8 /> <pvp [5?] /> meter radius and <stasis Shattering /> any <stasis Stasis Crystals /> it damages. Slamming the <stasis Diamond Lance /> grants you and allies within a ? meter radius x2 <stasis Frost Armor />.",
+  "mismatchNote": "Owner: PvP slam radius is 6.75? in the Compendium (was 5?). Added single use, 3 meter pickup, and the damage type.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

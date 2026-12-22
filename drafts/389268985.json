@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 389268985,
+  "english": "Grenades fired are Arc Traps that lay inactive for 30 seconds and connect to other bolts within 15 meters. Up to 6 Arc Traps can exist at a time. Traps do not link to allies' traps, and allies' traps deal their damage independently. \n\nEnemies within 2 meters of a trap activate all linked traps. Activated traps deal damage once every 0.5 seconds and detonate after 10 seconds.\n\nUnlinked Arc Bolts deal damage in a 4 meter radius after detecting an enemy within 5 meters. Linked Arc Bolts only damage enemies touching the tripwire.\n\nTraps that are linked together deal 100% bonus tick damage (compared to a single bolt).",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D121:I121",
+    "text": "Arc Rapid-Fire Trap Grenade Launcher\n\nFires Arc Bolts that stick to surfaces or enemies for up to 30 seconds. Up to 6 Arc Bolts can be simultaneously placed per Guardian.\nBolts that are within 15 metres of others will create an electrified tripwire between each linked bolt.\n Arc Bolts that are linked will all simultaneously trigger.\nBolts will not link to an ally's Anarchy Bolts.\n\nArc Bolts:\nDeal ticks of 218 [35] damage every 0.5 seconds, down to 30% damage over a 4 meter radius for 10 seconds once triggered by detecting an enemy within 5 meters.\nLinked Arc Bolts deal 435 [?] damage every 0.5 seconds to enemies touching the tripwire. Linked Arc Bolts only damage enemies in the tripwires.\nExplode after 10 seconds of being triggered, or upon expiring, dealing 223 [40] damage, down to 50% damage over 4 meters.\nBolts created by allies do not interfere with damage, allowing each Guardian to deal their own independent damage.\n\n↑Catalyst: Grants the Jolting Feedback trait.\nJolts on the 4th damage instance, 3 if Amplified. \nIncurs a 3 second cooldown upon inflicting jolt."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:44:22.143Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grenades fired are Arc Traps that lay inactive for 30 seconds and connect to other bolts within 15 meters. Up to 6 Arc Traps can exist at a time. \n\nEnemies within 2 meters of a trap activate all linked traps. Activated traps deal damage once every 0.5 seconds and detonate after 10 seconds.\n\nUnlinked Arc Bolts deal damage in a 4 meter radius after detecting an enemy within 5 meters. Linked Arc Bolts only damage enemies touching the tripwire.\n\nTraps that are linked together deal 100% bonus tick damage (compared to a single bolt).",
+  "mismatchNote": "Owner: added ally trap rules. Kept your 2 m linked trigger; the sheet only mentions detection within 5 m.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

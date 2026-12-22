@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 515704826,
+  "english": "Kills grant one stack of 'Gun And Run' for 10 (<enhanced/> 11) seconds. Maximum of 3 stacks. If the buff expires, the next kill will grant however many stacks were previously held.\n\nAfter sprinting for 0.75 seconds without a full magazine, consume one stack and <title refill [G_refill] /> 15% magazine capacity (25% for Submachine Guns and Auto Rifles) every 0.85 seconds, refreshing the buff duration.\n\nFor bows, this trait instead grants 20 Reload Speed and 10% decreased Draw Time for 3 (<enhanced/> 3.5) seconds, up to a maximum of 10 seconds.\n\nProvides no benefit to Swords.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C393:F393",
+    "text": "On Weapon Kill:\nGrants a stack of Gun and Run for 10 ↑11 seconds, up to a maximum of 3 stacks.\nIf Gun and Run expires, the next Weapon Kill will instead grant however many stacks were previously held.\n\nWhile sprinting for at least 0.75 seconds while Magazine isn't full:\nConsumes a stack, refilling 15% (25% SMG+Auto) of Magazine every 0.85 seconds and refreshing the buff duration. \nBows receive +20 Reload and 0.9x Draw Time Multiplier for 3 ↑3.5 seconds, up to a maximum of 10 seconds.\nDoes nothing for Swords (Chivalric Fire)"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:07:35.456Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Kills grant one stack of 'Gun And Run' for 10 (<enhanced/> 11) seconds. Maximum of 3 stacks. If the buff expires, the next kill will grant however many stacks were previously held.\n\nAfter sprinting for 0.75 seconds without a full magazine, consume one stack and <title refill [G_refill] /> 25% magazine capacity every 0.85 seconds.\n\nFor bows, this trait instead grants a 15% Faster Draw Time for ? seconds.\n\nProvides no benefit to Swords.",
+  "mismatchNote": "Owner: refill is 15% (25% SMG/Auto); bows get 20 Reload Speed and 10% Draw Time (was 15%) for 3 s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

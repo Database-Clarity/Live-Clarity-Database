@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 262821319,
+  "english": "<strand Threadling /> Kills can now spawn a <strand Tangle />, and reduce Tangle cooldown by 1 second per kill.\n\nShooting a <strand Tangle /> creates a delayed explosion that detonates after 1 second, dealing <pve 324 /> <pvp [?] /> damage and <strand Suspending /> all enemies within 6 meters for 7 seconds.\n\nThrown <strand Tangles /> are unaffected by gravity and aggressively seek targets, attaching to them and detonating after ? seconds. These detonations <strand Suspend /> enemies in a 6 meter radius for 7 seconds.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D105:M105",
+    "text": "Tangles trigger a Suspending Explosion after 1 second of exploding, dealing 324 [?] Damage and inflicting Suspension to enemies within 6 metres.\n\nThrown Tangles now seek and attach to enemies and are unaffected by Gravity.\n\nThreadling Kills spawn a Tangle and decrease the Tangle Cooldown by 1 second."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:39.096Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "<strand Threadling /> Kills can now spawn a <strand Tangle />, and reduce Tangle cooldown by 1 second per kill.\n\nShooting a <strand Tangle /> creates a delayed explosion that detonates after ? seconds, <strand Suspending /> all enemies hit for 7 seconds.\n\nThrown <strand Tangles /> are unaffected by gravity and aggressively seek targets, attaching to them and detonating after ? seconds. These detonations <strand Suspend /> enemies in a ? meter radius for 7 seconds.",
+  "mismatchNote": "Added the 1s delay, 324 damage, and 6m radius. The Compendium does not separate shot and thrown Tangles for these.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

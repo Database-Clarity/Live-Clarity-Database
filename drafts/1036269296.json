@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1036269296,
+  "english": "Grants increased damage, Stability, and Reload Speed at 25%|50%|75%|100% Beam Energy:\n• 48%|60.6%|73.3%|80% increased damage\n• 8|15|23|30 Stability\n• 18|35|53|70 Reload Speed\n\nBeam Energy is generated in two ways:\n• Dealing damage grants 40% energy over 1 second. Initially has a 0.267 second delay before this starts granting energy.\n• Collecting an <arc Ionic Trace /> grants 50% energy over 0.5 seconds\n\nNot generating energy for 1.05 seconds rapidly cools the weapon down to 0% over 0.2 seconds.\n\nReaching maximum energy grants 100 Stability, 100 Reload Speed, and 20% Flinch Resistance. Hits while at maximum energy spawn an <arc Ionic Trace /> up to once every 2 seconds.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D65:I65",
+    "text": "Arc Adaptive Trace Rifle\n\nDealing damage generates 40% Energy/s for 1 second. \nAll energy is removed over 0.2 seconds after not generating energy for 1.05 seconds.\nInitial Charge has a 0.267 second delay before it starts incrementing. \n\nGrants up to 80% increased damage, +30 Stability, and +70 Reload Speed as Energy is accumulated.\n25% Energy = +48% Damage, +8 Stability, +18 Reload Speed | 50% Energy = +60.6% Damage, +15 Stability, +35 Reload Speed\n75% Energy = +73.3% Damage, +23 Stability, +53 Reload Speed | 100% Energy = 80% Damage, +30 Stability, +70 Reload Speed\n\nUpon picking up an Ionic Trace:\nSlowly grants 50% Energy over 0.5 seconds.\n\nWhile in the maximum damage state:\n+100 Stability, +100 Reload Speed, and 20% Flinch Resist.\nHits spawn an Ionic Trace up to once every 2 seconds.\n\n↑Catalyst:\nPassively grants +20 Stability, +20 Reload Speed, and the Supercharged Magazine trait."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:45:38.414Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Linearly grants up to 80% increased damage as the beam is charged to 100% power.\n\nBeam Energy is generated in two ways:\n• Dealing damage grants 40% energy over 1 second. Initially has a 0.267 second delay before this starts granting energy.\n• Collecting an <arc Ionic Trace /> grants 50% energy over 0.5 seconds\n\nNot generating energy for 1.05 seconds rapidly cools the weapon down to 0% over 0.2 seconds.\n\nReaching maximum energy grants 100 Stability and 100 Reload Speed.",
+  "mismatchNote": "Damage is not linear (48% at 25% energy). Added Stability and Reload tiers, 20% Flinch Resist, and Ionic Trace spawning.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

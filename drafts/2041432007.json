@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2041432007,
+  "english": "Scoring multiple Kills with the weapon spawns a Dark Ether Charge at the target's location. ? second cooldown between Charge spawns. Charge spawn progress is paused while a Charge is spawned.\n\nCharge spawning progress on Kill by <link Enemy Rank [#CombatantClassifications] />:\nMinors and Players: {{25%}{<enhanced/>35%}} | Elites and higher: 100%\n\nDark Ether Charges last 4 seconds and can be detonated by shooting or coming into contact with them. Kills with Charges also progress the counter.\n\nDetonations deal up to <pve 386 /> <pvp [50] /> elemental damage in a 3? meter radius and match the weapon's element. This counts as Weapon Damage. Detonations inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nDamage is always attributed to the Charge's creator regardless of who destroys them.\n\nDetonating Charges <title refills [G_refill] /> and overfills the magazines of all equipped Dark Eather Reaper weapons from reserves up to 140% capacity (rounded up).\n\nenhanced (\n<enhanced/> Charge spawn progress on Minor and Player Kills is increased by 10% (25%<arrow/>35%).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C375:F375",
+    "text": "Upon reaching 100% Counter Progress by scoring Weapon Kills:\nRank-And-File = 25% ↑35% | Elite+ = 100% | Guardians = 25% ↑35%\nCounter persists through stow.\n\n Spawns an Element-Matching Dark Ether Charge that floats in the air for 4 seconds before expiring.\nDark Ether Charges can be detonated by either shooting at them or coming into contact with them.\nDark Ether Charges deal up to 386 [50] Element-Matching Weapon Damage over 3? meters. \nDamage against Combatants scales with Combatant Rank Modifiers. Kills with Dark Ether Charges progress the counter.\nDark Ether Charge damage counts as Weapon Damage. Damage is always attributed to the creator, regardless of who destroys the Dark Ether Charge.\n \nUpon interacting with a Dark Ether Charge:\nRefills the Magazine.\nGrants 40% Increased Magazine Capacity of all equipped Dark Ether Reaper Weapons.\nMagazine increases are rounded up.\n\nDark Ether Charge Progress is paused if a Dark Ether Charge has spawned."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:04.677Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring multiple Kills with the weapon spawns a Dark Ether Charge at the target's location. ? second cooldown between Charge spawns.\n\nCharge spawning progress on Kill by <link Enemy Rank [#CombatantClassifications] />:\nMinors and Players: 25% | Elites: ?% | Minibosses and higher: 100%\n\nDark Ether Charges last 5? seconds and can be detonated by shooting or coming into contact with them.\n\nDetonations deal up to <pve 386 /> <pvp [50] /> elemental damage in a 3? meter radius and match the weapon's element. Detonations inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nDamage is always attributed to the Charge's creator regardless of who destroys them.\n\nDetonating Charges <title refills [G_refill] /> and overfills the magazines of all equipped Dark Eather Reaper weapons from reserves up to 140% capacity (rounded up).",
+  "mismatchNote": "Charges last 4 seconds; all Elites give 100%. Added pause, Charge Kill progress, and Weapon Damage.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 692285813,
+  "english": "Replaces Dodge with Shift if you have a <stasis/>Stasis or <arc/>Arc Super equipped (<bold does not work /> with <solar Acrobat's Dodge />), and overrides base cooldown to that of Marksman's Dodge. \n\nShift effectively acts as a fast horizontal teleport with a travel distance of up to 12 meters. Shift renders you completely invisible (except for a trail) and invulnerable for the duration of the animation.\n\nCasting Shift grants one stack of 'Light Shift' for 11 seconds. Maximum of 3 stacks.\n\nLight Shift grants 10%|21%|33% increased <arc/>Arc, <stasis/>Stasis, and <exotic Lord of Wolves /> Weapon Damage at 1|2|3 Stacks.\n\nLight Shift additionally grants 10% increased Weapon Damage against <stasis/>Stasis-debuffed enemies.\n\nLight Shift's buff stacks with all other buff sources. It does not buff <exotic Riskrunner /> or <exotic Trinity Ghoul /> Chain Lightning.\n\nPassive Class Ability regeneration is disabled for the duration of Light Shift. Instead, Weapon Kills grant 60% Class Ability Energy while Light Shift is active.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C70:C72",
+    "text": "While an Arc or Stasis Super Ability is equipped:\nReplaces Dodge with Shift.\nDoes not replace Acrobat's Dodge. Overrides Cooldown and Chunk Scalar to Marksman's Dodge.\n\nOn Class Ability Usage:\nPerforms a quick shift that moves the user up to 12 meters away, rendering them invisible and invulnerable for the duration of the shift.\nGrants a stack of Light Shift for 11 seconds, up to a maximum of 3 stacks.\n\nLight Shift:\nx1 = 10% | x2 = 21% | x3 = 33% increased Arc, Stasis, and Lord of Wolves Weapon Damage.\n 10% Increased Weapon Damage against Stasis Debuffed Enemies.\nWeapon Kills grant 60% Class Ability Energy while active.\nDamage buffs stack with other buffs. Does not buff Riskrunner or Trinity Ghoul Chain Lightning."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:03.742Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Replaces Dodge with Shift if you have a <stasis/>Stasis or <arc/>Arc Super equipped (<bold does not work /> with <solar Acrobat's Dodge />), and overrides base cooldown to that of Marksman's Dodge. \n\nShift effectively acts as a fast horizontal teleport with a travel distance of 10 meters. Shift renders you completely invisible (except for a trail) and invulnerable for the duration of the animation.\n\nCasting Shift grants one stack of 'Light Shift' for 11 seconds. Maximum of 3 stacks.\n\nLight Shift grants 10%|21%|33% increased <arc/>Arc, <stasis/>Stasis, and <exotic Lord of Wolves /> Weapon Damage at 1|2|3 Stacks.\n\nLight Shift additionally grants 10% increased Weapon Damage against <stasis/>Stasis-debuffed enemies.\n\nLight Shift's buff stacks with all other buff sources.\n\nPassive Class Ability regeneration is disabled for the duration of Light Shift. Instead, Weapon Kills grant 60% Class Ability Energy while Light Shift is active.",
+  "mismatchNote": "Shift travels up to 12 meters, not 10. The buff does not apply to Riskrunner or Trinity Ghoul Chain Lightning.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

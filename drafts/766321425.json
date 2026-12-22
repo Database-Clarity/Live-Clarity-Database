@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 766321425,
+  "english": "Weapon Hits grant Grenade, Melee, and Class Ability Energy. Does not require Direct Hits. Amount gained decreases as Magazine Size increases.\n\nAbility Energy gains on Hits by weapon:\n• Trustee: {{0.31%}{<enhanced/>0.42%}}|{{0.27%}{<enhanced/>0.36%}} at 17|20 Magazine Size\n• Posterity: {{0.42%}{<enhanced/>0.55%}}|{{0.33%}{<enhanced/>0.43%}} at 13|17 Magazine Size\n• Commemoration: {{0.45%}{<enhanced/>0.62%}}|{{0.36%}{<enhanced/>0.49%}} at 59|75 Magazine Size\n• Heritage: {{0.9%}{<enhanced/>1.2%}}|{{0.78%}{<enhanced/>1%}}|{{0.68%}{<enhanced/>0.877%}} at 6|7|8 Magazine Size\n• Succession: {{1.8%}{<enhanced/>2.4%}}|{{1.36%}{<enhanced/>1.8%}}|{{1.1%}{<enhanced/>1.47%}} at 3|4|5 Magazine Size\n• Bequest: {{1.8%}{<enhanced/>2.4%}} (Grenade and Class Ability only)\n\n#ChunkEnergyScalars\n\nenhanced (\n<enhanced/> Ability Energy gains are increased by 33%.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C366:F366",
+    "text": "Grants Grenade, Melee, and Class Ability Energy per damage instance.\nAmount gained decreases as Magazine Size increases.\n\nAbility Energy % Gains at X Magazine Size:\nPosterity: 0.42% ↑0.55% at 13 | 0.33% ↑0.43% at 17\nTrustee: 0.31% ↑0.42% at 17 | 0.27% ↑0.36% at 20\n\nHeritage: 0.9% ↑1.2% at 6 | 0.78% ↑1% at 7 | 0.68% ↑0.877% at 8\nSuccession: 1.8% ↑2.4% at 3 | 1.36% ↑1.8% at 4 | 1.1% ↑1.47% at 5\n\nBequest: 1.8% ↑2.4% \nCommemoration: 0.45% ↑0.62% at 59 | 0.36% ↑0.49% at 75\n\n↑1.33x Ability Energy Gains."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:04.592Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Hits grant Grenade, Melee, and Class Ability Energy. Does not require Direct Hits.\n\nAbility Energy gains on Hits by weapon:\n• Trustee: 0.35%\n• Posterity: 0.45%\n• Commemoration: 0.4%\n• Heritage: 0.85%\n• Succession: 1.5%\n• Bequest: 2% (Grenade and Class Ability only)\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Owner: gains now by Magazine Size, plus enhanced values. Kept your Grenade and Class only note on Bequest.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 509074078,
+  "english": "Weapon Kills grant 100 Handling and 20% decreased Handling Animation Duration to all weapons for <enhanced/>${8.5+#d} seconds.\n\nAdditional kills while the perk is active refresh the duration to {{6}{<enhanced/>6.5}} seconds.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Initial and refreshed Buff Duration are increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C209:F209",
+    "text": "On Weapon Kill:\n+100 Handling and 0.8x Handling Duration Multiplier for all equipped weapons for 8.5 ↑9 seconds.\nAdditional Weapon Kills refresh the buff duration to 6 ↑6.5 seconds.\nBuff remains active while stowed."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:10:15.968Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant 100 Handling and 17.5% decreased Handling Animation Duration to all weapons for <enhanced/>${8.5+#d} seconds.\n\nAdditional kills while the perk is active refresh the duration to 6.5 seconds.\n\nenhanced (\nvar d = 1\n<enhanced/> Initial Buff Duration is increased by 1 second.\n)",
+  "mismatchNote": "Handling animation is 20% shorter; duration is 8.5 (9 enhanced) and refresh 6 (6.5 enhanced).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

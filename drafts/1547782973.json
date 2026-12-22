@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1547782973,
+  "english": "While you are <arc Amplified />, Overcharge Capacitor will continuously build at a rate of 7% charge per second and no longer passively decay. This adds to the charge built by actions, and manual reloads still empty it.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D62:I62",
+    "text": "Arc Precision Auto Rifle\n\nRefills 10% Ammo every 0.33 seconds while sprinting.\n\nSprinting, sliding, and shooting builds up charge, granting up to +25 Range, 0.75x Reload Duration Multiplier, +10% Auto Aim Cone, and 20% Increased Recoil.\nShooting = +20%/s after firing 3 rounds automatically | Sliding = +10% Charge per slide.\nSprinting = +20% Charge/s after a 0.25 second delay. Movement Speed must be above ~6m/s to build up charge.\nCharge decays at a rate of -33% per second after not doing any of those actions for 1.1 seconds. Manual Reloads instantly empty the charge.\n\nKills while at ≥40% Charge cause the enemy to explode, dealing up to 95 [76] Damage, down to 30% damage, and blind enemies for 10 seconds in a 7 meter radius.\nExplosions triggered while at 100% Charge deal 189 [?] Damage, down to 40% damage, and blind enemies for 10 seconds in a 8 meter radius.\n\n↑Static Buildup:\nPassively generates 7% Charge per second and removes Passive Decay while Amplified.\n Passive Charge is additive to Active Charge. Manual Reloads still empty the charge."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:37:20.489Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "While you are <arc Amplified />, Overcharge Capacitor will continuously build at a rate of 7% charge per second and no longer passively decay.",
+  "mismatchNote": "The passive charge stacks with active charge; manual reloads still empty it.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

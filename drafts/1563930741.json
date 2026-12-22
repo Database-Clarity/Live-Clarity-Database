@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1563930741,
+  "english": "Grants an Additional Melee Charge.\n\nUsing your Charged Melee Ability while sliding performs a <stasis/>Stasis Uppercut, dealing damage and <stasis/><pve freezing /> <pvp [slowing] /> targets within ? meters of the attack. Uppercut damage scales with Melee Stat and Melee damage buffs.\n\nDeals 50% increased damage against <stasis Frozen /> enemies other than Bosses. This does not apply while <exotic Wormgod Caress />'s Burning Fists is active.\n\n\nHowl of The Storm instantly spawns two lines of <stasis Stasis Crystals /> in a (V) Formation in front of you. Each line is comprised of one small, two medium, then one large <stasis Stasis Crystal />.\n\nSpawned <stasis Crystals /> are considered Powered Melees and inherent damage boosts, melee effects, and Exotic benefits. They deal <pve 158 /> <pvp [?] /> damage, scaling down to 45% at 8 meters, and do not scale with Melee Stat above 100.\n\nThis attack can also be used during <stasis Glacial Quake /> at the cost of 15% Super Energy per Uppercut.\n\nFiring your weapon during the slide disables this ability.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Stasis",
+    "gid": "1088259962",
+    "range": "D85:M85",
+    "text": "Grants an additional Melee Ability Charge.\nHowl of the Storm deals 1.5x Damage against Frozen Non-Boss Enemies.\nDoes not apply the 1.5x if Wormgod's Burning Fists is active.\n\nWhile Sliding:\n[Melee Ability] performs an uppercut, dealing 146 [?] Melee Damage, freezing [Slow x? for ? seconds] enemies within ? meters, and creating multiple Stasis Crystals.\nCreates 2 Small, 4 Medium, and 2 Large Crystal in a V formation ahead of the user. Uppercut damage scales with Melee Stat and Melee Damage Buffs.\nUnable to use during slide if user shoots.\n\nHowl of the Storm's Stasis Crystals deal 158 [?] Powered Stasis Melee Damage, down to 45% damage over 8 meters.\nHowl's Crystal Damage counts as Powered Stasis Melee Damage and scale normally with Melee Damage Buffs. DOES NOT SCALE WITH 100+ MELEE STAT.\n\nHowl of the Storm during Glacial Quake is complicated and is explained thoroughly in the Glacial Quake Super section."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:32.413Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants an Additional Melee Charge.\n\nUsing your Charged Melee Ability while sliding performs a <stasis/>Stasis Uppercut, dealing damage and <stasis/><pve freezing /> <pvp [slowing] /> targets within ? meters of the attack. \n\nHowl of The Storm instantly spawns two lines of <stasis Stasis Crystals /> in a (V) Formation in front of you. Each line is comprised of one small, two medium, then one large <stasis Stasis Crystal />.\n\nSpawned <stasis Crystals /> are considered Powered Melees and inherent damage boosts, melee effects, and Exotic benefits.\n\nThis attack can also be used during <stasis Glacial Quake /> at the cost of 15% Super Energy per Uppercut.\n\nFiring your weapon during the slide disables this ability.",
+  "mismatchNote": "Added the 50% bonus on Frozen non-Bosses (not with Burning Fists), damage scaling, and 158 crystal damage down to 45% at 8 meters.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

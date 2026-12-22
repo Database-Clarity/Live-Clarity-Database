@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2321824287,
+  "english": "Casting your Rift grants a 'Void Soul' for 25 seconds. Can stack up to 2 Void Souls.\n\nWeapon Hits send the <void/>Void Soul towards the target's location, projecting a 10 meter radius <void/>Weakening field upon arrival that lasts for 9.25 seconds. Void Soul continously deals <pve 41 /> <pvp [10] /> damage and applies <void Weaken /> every 0.7 seconds. The <void  Weaken /> lasts for <pve 4 /> <pvp [2.5] /> seconds after its last application. For the first <pve 4 /> <pvp [?] /> seconds of being tethered, targets are <void Suppressed /> as well. The Void Soul has 150 HP and can be destroyed.\n\nIf you have Healing Rift equipped, the <void/>Void Soul grants 4% Grenade and Melee Energy every other tick. If you have Empowering Rift equipped, the Void Soul grants 25 HP every other tick.\n\n//Chunks scalars? Fixed?\n\nDefeating targets within <void/>Void Soul's radius grant Class Ability Energy based on <link Combatant Tier [#CombatantClassifications] />:\n• Tier 1: 10%\n• Tier 2: 15%\n• Tier 3: 20%\n• Tier 4 or 5: 50%\n• Players: 33.4%\n\nVoid Soul counts as a Grenade Ability and is buffed by, and triggers, grenade-specific effects.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Void",
+    "gid": "1907852650",
+    "range": "D135:M135",
+    "text": "On Rift Cast:\nGrants Void Soul Ready for 25 seconds. Can stack up to 2 Void Souls.\n\nScoring a Weapon Hit on an enemy launches the Void Buddy to fly towards them, projecting a Draining Field upon arriving.\nThe Draining Field deals 41 [10] Void Grenade Ability Damage and inflicts weaken for 4 [2.5] seconds every 0.7 seconds for up to 9.25 seconds to enemies within 10 meters. \nCombatants within the Draining Field are additionally suppressed.\n\nThe Void Friend has 150 HP and can be, unfortunately, destroyed. Has ?% Damage Resist until it is actively draining.\n\nGrants different bonuses while the Void Soul is dealing damage, depending on the selected Class Ability:\nHealing Rift: Grants 4% Grenade and Melee Energy every 1.4 seconds.\nEmpowering Rift: Restores 25 HP every 1.4 seconds.\n\nEnemies killed within its Draining Field grant Class Ability Energy based on their Enemy Rank:\nTier 1 Combatant = 10% | T2 = 15% | T3 = 20% | T4+ = 50% | Guardian = 33.4%"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:31.942Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Casting your Rift grants a 'Void Soul' for 25 seconds. \n\nWeapon Hits send the <void/>Void Soul towards the target's location, projecting a 10 meter radius <void/>Weakening field upon arrival that lasts for 9.25 seconds. Void Soul continously deals damage and applies <void Weaken /> every 0.7 seconds. The <void  Weaken /> lasts for <pve 4 /> <pvp [2.5] /> seconds after its last application. For the first <pve 4 /> <pvp [?] /> seconds of being tethered, targets are <void Suppressed /> as well.\n\nIf you have Healing Rift equipped, the <void/>Void Soul grants 4% Grenade and Melee Energy every other tick. If you have Empowering Rift equipped, the Void Soul grants 25 HP every other tick.\n\n//Chunks scalars? Fixed?\n\nDefeating targets within <void/>Void Soul's radius grant Class Ability Energy based on <link Combatant Tier [#CombatantClassifications] />:\n• Tier 1: 10%\n• Tier 2: 15%\n• Tier 3: 20%\n• Tier 4 or 5: 50%\n• Players: 33.3%\n\nVoid Soul counts as a Grenade Ability and is buffed by, and triggers, grenade-specific effects.",
+  "mismatchNote": "Added 41 [10] damage, the 2 Void Soul stack limit, and that it has 150 HP and can be destroyed; Players give 33.4% (was 33.3%).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

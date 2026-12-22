@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4184589900,
+  "english": "Enhances your <stasis/>Stasis Grenade abilities:\n\n• <stasis  Coldsnap Grenades /> duplicate upon freezing an enemy, turning into two and then four additional seekers on hit. For each enemy hit, spawn a Small, Medium, and then Large <stasis Stasis Crystal /> on the 1st, 2nd, and 3rd stage of Seeker duplication\n• <stasis Duskfield Grenades /> gain 50% increased radius (6 meters) and spawn a Small <stasis Stasis Crystal /> on impact\n• <stasis/>Glacial Grenades now form in a heptagon pattern (7-sided circle) with two additional Large <stasis Stasis Crystals /> added to the formation\n• <stasis Shatter Grenades /> create 9 additional shrapnel upon detonating. Hitting <stasis Frozen /> targets with the <stasis Shatter Grenade /> refunds FPS-based Grenade Ability Energy: 42% at 30 FPS, 30% at 60 FPS, and 28% at 120+ FPS.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Stasis",
+    "gid": "1088259962",
+    "range": "D34:M34, N33:N34, D37:M37, N36:N37, D40:M40, N39:N40, D43:M43, N42:N43, D63:M63",
+    "text": "Seekers duplicate upon freezing an enemy. \nSeekers now spawn a Small, Medium, and Large Stasis Crystal on detonation upon chaining 1, 2, and 3 times respectively.\nBase Cooldown: 175.6 seconds\n\nChunk Scalar: 0.625x\nDuskfield Radius is increased by 50% to ↑6 meters.\nDuskfield now creates a Small Stasis Crystal on impact.\nBase Cooldown: 131.7 seconds\n\nChunk Scalar: 0.875x\nCreates ↑7 Stasis Crystals in a heptagon shape on impact.\nBase Cooldown: 175.6 seconds\n\nChunk Scalar: 0.625x\nCreates 9 additional Shrapnel.\nHitting Frozen Enemies grants FPS-based Grenade Ability Energy.\n42% at 30 FPS | 30% at 60FPS | 28% at 120+FPS\nBase Cooldown: 105 seconds\n\nChunk Scalar: 0.?x\nEnhances Stasis Grenades.\n\nColdsnap Grenade Seekers duplicate upon freezing an enemy. \nSeekers now spawn a Small, Medium, and Large Stasis Crystal on detonation upon chaining 1, 2, and 3 times respectively.\n\nDuskfield Grenade create a Small Stasis Crystal on impact, and their Slowing Field has 50% Increased Radius.\n\nGlacier Grenades form a heptagon hexagon, and creates an additional 2 Large Stasis Crystal.\n\nShatter Grenades release 9 additional Shrapnel and refund ~30% Grenade Ability Energy upon directly hitting a Frozen Enemy."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:39.648Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Enhances your <stasis/>Stasis Grenade abilities:\n\n• <stasis  Coldsnap Grenades /> duplicate upon freezing an enemy, turning into two and then four additional seekers on hit. For each enemy hit, spawn a Small, Medium, and then Large <stasis Stasis Crystal /> on the 1st, 2nd, and 3rd stage of Seeker duplication\n• <stasis Duskfield Grenades /> gain 50% increased radius and spawn a Small <stasis Stasis Crystal /> on impact\n• <stasis/>Glacial Grenades now form in a heptagon pattern (7-sided circle) with two additional Large <stasis Stasis Crystals /> added to the formation\n• <stasis Shatter Grenades /> create ? additional shrapnel upon detonating. Hitting <stasis Frozen /> targets with the <stasis Shatter Grenade /> refunds 20?% Grenade Ability Energy.",
+  "mismatchNote": "9 extra shrapnel, 6m Duskfield radius, and the Shatter refund depends on frame rate (42%, 30%, 28%), not 20%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

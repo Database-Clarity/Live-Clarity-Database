@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1731450287,
+  "english": "Passively grants 100 Guard Resistance and Guard Endurance to Swords.\n\nWhile Guarding:\n• Grants <pve 50% /> <pvp [10%] /> Damage Resistance (Stacks multiplicatively with the Damage Resistance provided by Sword Guard against blocked attacks)\n• Increases Forward Standing Movement Speed by 1m/s\n• Blocking a hit grants 2 Stacks of Perfect Guard. Maximum of 100 Stacks. (Cannot gain stacks while you have the <solar Restoration /> buff)\n• <heavy/>Heavy Ammo Sword Energy does not decay from holding guard\n\nAll Stacks are removed if no hits have been blocked in the last 10 seconds.\n\nDealing Sword Damage with active Perfect Guard Stacks grants <solar Restoration /> x2:\n<pve 4 /> <pvp [3] /> second duration at 1 Stack, scaling up to <pve 16 /> <pvp [6] /> seconds at 100 Stacks. (<solar Ember of Solace /> increases this by 50%, up to <pve 24 /> <pvp [9] /> seconds)\n\n// Guarding with Aggressive Frame Swords grants a total of <pve 95% /> <pvp [91%] /> Damage Resistance against blocked hits. These numbers drop to <pve 90% /> <pvp [82%] /> on other Sword Frames.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F124:F126",
+    "text": "Enables infinite guarding and grants +100 Guard Resistance to Heavy Ammo Swords.\n\nWhile Blocking:\n50% [10%] Damage Resistance and +1m/s Forward Standing Movement Speed.\nBlocking a hit grants x2 Perfect Guard, up to x100.\nHaving any Restoration effect disables stack accumulation. \nNot blocking any hits for 10 seconds removes all Perfect Guard Stacks.\n\nUpon dealing Sword damage while having Perfect Guard Stacks:\nGrants Restoration x2 for a varying amount of time.\nRestoration x2 lasts 4 seconds at x1, increasing up to 16+8 [6+3] seconds at x100."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:37:34.974Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 100 Guard Resistance and Guard Endurance to Swords.\n\nWhile Guarding:\n• Grants <pve 50% /> <pvp [10%] /> Damage Resistance (Stacks multiplicatively with the Damage Resistance provided by Sword Guard against blocked attacks)\n• Blocking a hit grants 2 Stacks of Perfect Guard. Maximum of 100 Stacks. (Cannot gain stacks while you have the <solar Restoration /> buff)\n• <heavy/>Heavy Ammo Sword Energy does not decay from holding guard\n\nAll Stacks are removed if no hits have been blocked in the last 10 seconds.\n\nDealing Sword Damage with active Perfect Guard Stacks grants <solar Restoration /> x2:\n<pve 4 /> <pvp [3] /> second duration at 1 Stack, scaling up to <pve 16 /> <pvp [6] /> seconds at 100 Stacks. (<solar Ember of Solace /> increases this by 50%, up to <pve 24 /> <pvp [9] /> seconds)\n\n// Guarding with Aggressive Frame Swords grants a total of <pve 95% /> <pvp [91%] /> Damage Resistance against blocked hits. These numbers drop to <pve 90% /> <pvp [82%] /> on other Sword Frames.",
+  "mismatchNote": "Adds the 1m/s Forward Standing Movement Speed bonus while guarding.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

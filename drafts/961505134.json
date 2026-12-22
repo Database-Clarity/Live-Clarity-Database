@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 961505134,
+  "english": "Accuracy Cone Size and <title Accuracy Cone Growth [G_conegrowth] /> are massively decreased while hip-firing. Crouching does not reduce recoil; instead, Hip-Firing grants 50% reduced recoil, which is carried into ADS if the trigger stays held down after initially hip-firing.\n\nFiring 20 rounds within 0.133 seconds of each begins 'Ignition Trigger'. Ignition Trigger grants <pve 99% /> <pvp [50%] /> increased damage, 100 Aim Assist, -30 Stability, and 3% reduced Accuracy Cone Growth size while active. In exchange, it drains 15 HP every 0.4 seconds until you reach Critical Health. The drain is decreased to 7.5 HP per tick while hip-firing. This self-damage bypasses <void Void Overshield /> and does not damage it.\n\n\nWhile Ignition Trigger is active, firing builds its meter at a rate of 20% per second. Meter drains at a rate of 25% per second when not firing. \n\nThis meter serves as a timed period in which Ignition Trigger can be resumed without warmup and provides no other benefits. Meter progress persists through reload.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D113:I113",
+    "text": "Solar Rapid-Fire Auto Rifle\n\nWhile hipfiring:\nGrants massively decreased Accuracy Cone Size and Accuracy Cone Growth.\nDoes not receive the -50% Recoil from crouching. Instead, it is triggered by starting to hipfire. The reduction carries over to ADS if the trigger is held after initially hipfiring.\n\nIgnition Trigger: Initially triggered by firing 20 rounds within 0.133 seconds of each.\nWhile active, holding down the trigger builds up 20% Heat per second. Constantly drains at -25% Heat per second while not firing.\n99% [50%] increased damage, -30 Stability, +100 Aim Assist, and a modified Accuracy Cone while active.\nDrains 15 HP from the wielder every 0.4 seconds until reaching Critical Health. Drain is decreased to 7.5 HP per tick while hipfiring.\nSelf-Damage bypasses Void Overshield and does not deal damage to it.\n\n↑Heat of the Moment: While Ignition Trigger is active:\nWeapon Kills grant Cure x1.\nEvery 5th shot applies x15+5 [x10+10] Scorch."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:46:12.189Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Accuracy Cone Size and <title Accuracy Cone Growth [G_conegrowth] /> are massively decreased while hip-firing. Hip-Firing grants 50% reduced recoil, which is carried into ADS if the trigger stays held down after initially hip-firing.\n\nFiring 20 rounds within 0.125 seconds of each begins 'Ignition Trigger'. Ignition Trigger grants <pve 100% /> <pvp [50%] /> increased damage and 3% reduced Accuracy Cone Growth size while active. In exchange, it drains 15 HP every 0.4 seconds until you reach Critical Health.\n\n\nWhile Ignition Trigger is active, firing builds its meter at a rate of 20% per second. Meter drains at a rate of 25% per second when not firing. \n\nThis meter serves as a timed period in which Ignition Trigger can be resumed without warmup and provides no other benefits. Meter progress persists through reload.",
+  "mismatchNote": "Owner: Compendium gives 99% (was 100%) and 0.133s (was 0.125s); added Aim Assist, Stability, drain, and crouch details.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

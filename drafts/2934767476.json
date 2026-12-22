@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2934767476,
+  "english": "Casting [Air Move] causes you to rapidly descend to the ground, instantly <stasis Shattering /> any <stasis Frozen /> targets or <stasis Stasis Crystals /> in a 8.5 meter radius. 4 second cooldown between activations.\n\nShatterdive deals up to <pve 50 /> <pvp [?] /> damage on impact, increased to <pve 180 /> <pvp [?] /> against <stasis Frozen /> enemies. <stasis Shattering /> a <stasis Frozen /> enemy deals an additional <pve 250 /> <pvp [?] /> damage.\n\n<stasis Shattering /> a <stasis Stasis Crystal /> or <stasis Frozen /> Target with Shatterdive grants x5 Stacks of <stasis Frost Armor /> in PvE (x7 with <stasis Whisper of Rime />), and x2 stacks in PvP.\n\nGrants Fall Damage Immunity and 90% Damage Resistance against <stasis Crystal /> Shatter Damage for 1 second upon diving.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Stasis",
+    "gid": "1088259962",
+    "range": "D61:M61",
+    "text": "[Air Move] activates Shatterdive.\nIncurs a 4 second cooldown between Shatterdive activations.\n\nShatterdive performs a dive, dealing up to 50 damage, and shattering frozen enemies and Stasis Crystals within 8.5 metres radius.\nShatterdive damage is increased to 180 against Frozen Enemies.\nShattering a Frozen Enemy deals an additional 250 Shatter Damage. Displayed in Yellow Numbers.\n\nShattering Stasis Crystals and Frozen Enemies grants maximum Frost Armor stacks.\n\nGrants 90% Stasis Shatter Damage Resist and Fall Damage Immunity for 1 second upon triggering Air Move."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:07.972Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Casting [Air Move] causes you to rapidly descend to the ground, instantly <stasis Shattering /> any <stasis Frozen /> targets or <stasis Stasis Crystals /> in a 8.5 meter radius.\n\nShatterdive deals a small amount of damage on impact, then deals an additional higher damage instance against <stasis Frozen /> enemies.\n\n<stasis Shattering /> a <stasis Stasis Crystal /> or <stasis Frozen /> Target with Shatterdive grants x5 Stacks of <stasis Frost Armor /> in PvE (x7 with <stasis Whisper of Rime />), and x2 stacks in PvP.\n\nGrants Fall Damage Immunity and ?% Damage Resistance against <stasis Crystal /> Shatter Damage while diving.",
+  "mismatchNote": "Added the 4 s cooldown and damage values; the resistance is 90% and lasts 1 second.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

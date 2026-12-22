@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1293395730,
+  "english": "Using your Charged Melee Ability while sliding teleports you 10 meters forward, calling down 5 lightning bolts around your exit point in a 7 meter radius. The bolts deal <pve 761 /> <pvp [152] /> damage and <arc Jolt /> enemies. \n\nGrants <arc Amplified /> upon use and x1 <arc Bolt Charge /> for each enemy hit.\n\nGrants ? damage resistance against Combatants for ? seconds upon use.\n\nFiring your weapon during the slide disables this ability.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Arc",
+    "gid": "618967225",
+    "range": "D136:M136",
+    "text": "While Sliding:\n[Melee Ability] warps the user forward 10 meters, calling down 5 lightning bolts in a ⬠-shape 7 meters away from the exit point, and granting x1 Bolt Charge per enemy hit.\nGrants Amplified on usage. Does not grant any Bolt Charge past x1 unless hits are scored.\nGrants ?% Damage Resist against Combatants for ? seconds after usage. Unable to use during slide if user shoots.\n\nLightning bolts deal 634 + 127 = 761 [105 + 47 = 152] damage simultaneously and inflict Jolt."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:07.713Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Using your Charged Melee Ability while sliding teleports you 10 meters forward, calling down 5 lightning bolts around your exit point in a 7 meter radius. \n\nGrants <arc Amplified /> upon use and x1 <arc Bolt Charge /> for each enemy hit.\n\nGrants ? damage resistance against Combatants for ? seconds upon use.\n\nFiring your weapon during the slide disables this ability.",
+  "mismatchNote": "Owner: added bolt damage and Jolt. Compendium also says no Bolt Charge past x1 without hits; does use itself grant 1?",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

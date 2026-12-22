@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2509860981,
+  "english": "Firing or swinging the weapon grants a stack of Nadir Focus for 2 seconds. Stowing the weapon removes the buff.\n\nMaximum number of Stacks by Weapon Type:\n• Auto Rifles, Submachine Guns: 12 stacks\n• Pulse Rifles, Sidearms: 6 stacks\n• Swords, Hand Cannons, Scout Rifles: 4 stacks\n• Grenade Launchers: 4 stacks\n\nBenefits scale linearly? with each stack, equalizing between Weapon Types at max stacks. (E.g.: you would gain 1/4 of the maximum benefit per stack with Hand Cannons)\n\nBenefits at max Stacks:\n• {{10}{<enhanced/> 11}} Range\n• {{5}{<enhanced/> 5.5}}% decreased Accuracy Cone Size\n• {{100}{<enhanced/> 110}}% increased Lunge Distance (Swords)\n• {{20}{<enhanced/> 22}} Velocity (Grenade Launchers)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C404:F404",
+    "text": "Upon firing a weapon or swinging a sword:\nGrants stacks of Nadir Focus for 2 seconds, up to 12 stacks.\nNadir Focus linearly grants up to +10 ↑+11 Range, -5% ↑-5.5% Accuracy Cone Size, +20 ↑+22 Velocity, and 100% ↑110% Increased Sword Lunge Distance.\nFiring or swinging refreshes the buff duration. \nBuff is removed on stow. Stack amount varies \n\nNADIR Focus\nAuto Rifles, Submachine Guns = +1 per shot, reaches maximum after 12. (+8.34% Effect per shot)\nPulse Rifles, Sidearms | +2 per shot, reaches maximum after 6. (+16.7% Effect per shot)\nEverything Else | +3 per shot, reaches maximum after 4 (+25% Effect per shot/swing)"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:14:13.327Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Firing or swinging the weapon grants a stack of Nadir Focus for 2 seconds. Stowing the weapon removes the buff.\n\nMaximum number of Stacks by Weapon Type:\n• Auto Rifles, Submachine Guns?: 11 stacks\n• Sidearms, Swords: 5 stacks\n• Hand Cannons, Scout Rifles: 4 stacks\n• Grenade Launchers: ? stacks\n\nBenefits scale linearly? with each stack, equalizing between Weapon Types at max stacks. (E.g.: you would gain 1/4 of the maximum benefit per stack with Hand Cannons)\n\nBenefits at max Stacks:\n• 10 Range\n• 7.5%? decreased Accuracy Cone Size\n• 100%? increased Lunge Distance (Swords)\n• ?% increased Projectile Velocity (Grenade Launchers)",
+  "mismatchNote": "Max stacks are 12, 6, or 4 by weapon; 5% cone, 20 Velocity, and enhanced values added.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

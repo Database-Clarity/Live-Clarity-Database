@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 626115084,
+  "english": "Hold [Reload] to switch between Create Turret Mode and regular fire. In Create Turret Mode, your next shot costs 3 ammo, launches an autonomous floating turret, and switches you to Ruinscribe Turret Mode.\n\nDeploying a turret <title refills [G_refill] /> the magazine.\n\nTurret lasts for 25 seconds and targets enemies in a 70 meter radius, firing a missile that deals up to <pve 359 /> <pvp [131] /> damage in a 4 meter radius at the closest target every 2 seconds.\n\nThe turret has ? HP, 50% Damage Resistance against Combatants, and 85% against its own explosions. It can destroy itself with its own missiles.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D129:I129",
+    "text": "Solar Turret-Placing Precision Linear Fusion Rifle\nHold [Reload] to switch between Create Turret Mode and Regular Linear Fusion Mode.\n\nWhile in Create Turret Mode:\nFiring consumes 3 Ammo, shooting a projectile that creates on impact Ruinscribe Turret and changing the firing mode to Ruinscribe Turret Mode.\nAutomatically refills magazine after creating a turret.\n\nRuinscribe Turret Mode:\nFiring paints enemies within a 5.5 meter radius if targeted at a surface, or paints the enemy it is pointed at for 30 seconds.\nDoes not utilize ammo to marks surfaces or enemies in Ruinscribe Turret Mode, and can be used even at 0 Ammo. Paint-Mode has +100 Stability.\nMarks persist through Turret despawn or death.\n\nRuinscribe Turret:\nMissile Turret that lasts for 25 seconds with a maximum targeting range of 70 meters. Turret has ? Construct HP, 50% Combatant DR, and 85% Self-Explosive DR.\nFires missiles that deal up to 359 [131] Solar Damage over 4 meters every 2 seconds. Targets the closest enemy in range.\nTurret prioritizes Painted Enemies, firing a 3-Round Salvo towards the target, with each missile dealing up to 137 x 2 = 274 [55 x ? = ?] Solar Damage every 1.65 seconds.\nTurret CAN self-destruct if hit by enough of its own missiles.\n\n↑Catalyst:\nGrants the Bait and Switch trait."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:46:07.416Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Hold [Reload] to switch to Ruinscribe Turret Mode and make your next shot launch an autonomous floating turret. Costs 3 ammo.\n\nDeploying a turret <title refills [G_refill] /> the magazine.\n\nTurret lasts for 25 seconds and targets enemies in a 70 meter radius, firing a <pve 359 /> <pvp [131] /> damage missile at the closest target every 2 seconds.",
+  "mismatchNote": "Hold Reload toggles Create Turret Mode (not straight to Turret Mode). Added splash radius, turret defences, self-destruct.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

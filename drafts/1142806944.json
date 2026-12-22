@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1142806944,
+  "english": "Increases Class Ability Regeneration Rate while 3 enemies are within 15 meters:\n250%|666%|1085%|1500% Additional Base Class Ability Regeneration Rate with 3|4|5|6+ enemies\n\n1 second after casting a Rift:\nThe Rift releases an <arc/>Arc Shockwave that deals <pve 360 /> <pvp [100] /> damage and knocks back enemies in a 7.5 meter radius. Additional <arc/>Arc Shockwaves are released every 5 seconds until the Rift expires.\n\nEnemies killed by Shockwaves explode, dealing up to <pve 180 /> <pvp [70] /> <arc/>Arc damage.\n\nWhile you have an <arc/>Arc Super equipped, Shockwaves and explosions <arc Blind /> nearby targets.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "I130:I132",
+    "text": "While within 15 meters of at least 3 enemies:\n Grants Additional Base Class Ability Regeneration Rate, scaling with enemy amount.\n3 Enemies = 250% | 4 = 666% | 5 = 1085% | 6 = 1500%\n\nAfter 1 second of placing a Rift:\nTriggers an Arc Shockwave that deals 360 [100] Arc Damage and staggers over 7.5 meters. \nAdditional shockwaves occur every 5 seconds, until the Rift expires.\n\nEnemies killed by the Shockwaves explode, dealing 180 [70] Arc Damage.\n\nWhile Chaos Reach or Stormtrance are equipped:\nRift Explosions and shockwaves blind."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:03.914Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Increases Class Ability Regeneration Rate while 3 enemies are within 15 meters:\n250%|666%|1085%|1500% Additional Base Class Ability Regeneration Rate with 3|4|5|6+ enemies\n\n1 second after casting a Rift:\nThe Rift releases an <arc/>Arc Shockwave that deals <pve 400 /> <pvp [100] /> damage and knocks back enemies in a 7.5 meter radius. Additional <arc/>Arc Shockwaves are released every 5 seconds.\n\nEnemies killed by Shockwaves explode, dealing up to <pve 200 /> <pvp [100?] /> <arc/>Arc damage.\n\nWhile you have an <arc/>Arc Super equipped, Shockwaves and explosions <arc Blind /> nearby targets.",
+  "mismatchNote": "Shockwave deals 360 PvE (not 400), explosions 180/70 (not 200/100?), and shockwaves stop when the Rift expires.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

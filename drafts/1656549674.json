@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1656549674,
+  "english": "Melee kills grant <arc Amplified />, begin Health Regneration, and restore a fixed amount of HP over 0.1 seconds based on <link Combatant Rank [#CombatantClassifications] />:\n• Minor: 50 HP\n• Elite: 75 HP\n• Miniboss and Bosses: 100 HP\n• Players: 30 HP\n\nBreaking a combatant or player shield, or dealing damage to a target below 30% HP, grants <arc/>'Knockout' for 6 seconds.\n\n<arc Knockout /> makes all Unpowered Melees count as Arc-Powered Melees and grants the following benefits:\n• <pve 160% /> <pvp [30%] /> Increased Uncharged Melee Damage\n• <pve 160% /> <pvp [20%] /> Increased Charged Melee Damage\n• Increases Melee Lunge distance against Combatants to 6 meters\n\n<bold/><pvp In PvP Only: /> \n<arc Spark of Feedback />'s damage increase is reduced to 15% while <arc Knockout /> is active.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Arc",
+    "gid": "618967225",
+    "range": "D106:M106",
+    "text": "On Melee Kill:\nQuickly restores a varying amount of Health over 0.1 seconds, begins Health Regeneration and grants Amplified.\nRank-and-File = 50 HP | Elite = 75 HP | Miniboss+ = 100 HP | Guardian = 30 HP \n\nUpon breaking an Enemy Shield, or dealing damage to an enemy below 30% HP:\nGrants Knockout for 6 seconds.\n\nKnockout:\n160% [30%] increased Basic/Glaive Melee Damage\n160% [20%] increased Charged Melee Damage\nBasic Melee Attacks count as Arc Powered Melee Hits.\nIncreases Melee Lunge Distance against Combatants to 6 metres"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:07.702Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Melee kills grant <arc Amplified />, begin Health Regneration, and restore a fixed amount of HP based on <link Combatant Rank [#CombatantClassifications] />:\n• Minor: 50 HP\n• Elite: 75 HP\n• Miniboss and Bosses: 100 HP\n• Players: 30 HP\n\nBreaking a combatant or player shield, or dealing damage to a target below 30% HP, grants <arc/>'Knockout' for 6 seconds.\n\n<arc Knockout /> makes all Unpowered Melees count as Arc-Powered Melees and grants the following benefits:\n• <pve 160% /> <pvp [30%] /> Increased Uncharged Melee Damage\n• <pve 160% /> <pvp [20%] /> Increased Charged Melee Damage\n• Increases Melee Lunge distance against Combatants to 6 meters\n\n<bold/><pvp In PvP Only: /> \n<arc Spark of Feedback />'s damage increase is reduced to 15% while <arc Knockout /> is active.",
+  "mismatchNote": "The heal is applied over 0.1 seconds.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

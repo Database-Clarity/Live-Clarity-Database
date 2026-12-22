@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 415411839,
+  "english": "Dealing damage with this weapon grants one stack of 'Fail-Deadly'. Maximum stacks are equal to this weapon's base magazine capacity. Rocket Launchers can hold stacks up to twice their Magazine Capacity: 2 stacks give 2 Rockets (3 with Bipod), and 4 stacks give 4 Rockets with Bipod. \n\nEach stack grants +1 Base Magazine Capacity, up to 100% Capacity. At maximum stacks, grants {{15}{<enhanced/>20}} Range and {{3}{<enhanced/>6}} Aim Assist.\n\nThis increased Base Magazine Capacity will be considered the baseline for all other magazine-modifying traits, such as Overflow. This also affects magazine-based effects, such as Shotgun Shells loaded and Bolt Charge gained.\n\nAll stacks are removed upon scoring a weapon kill.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C386:F386",
+    "text": "Each Damage Instance scored grant a stack of Fail-Deadly.\nMaximum stack amount is equal to the Magazine.\nRocket Launcher maximum stack is 2x its Magazine Capacity. Requires x2 for 2 (3 if Bipod) Rockets. x4 allows 4 Rockets with Bipod.\n\nFail-Deadly grants up to 100% increased Base Magazine Capacity, +15 ↑+20 Range, and +3 ↑+6 Aim Assist at maximum stacks.\nAll stacks are removed upon scoring a kill with the weapon.\nBuff persists through stow.\nBase Magazine Increases change the base value, meaning it stacks with Increased Magazine Capacity effects like Overflow and increases the amount of Shells loaded for Shotguns.\nThis also means it changes mag-based effects such as gaining Bolt Charge."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:07:34.870Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing damage with this weapon grants one stack of 'Fail-Deadly'. Maximum stacks are equal to this weapon's base magazine capacity. \n\nEach stack grants ? Range, ? Aim Assist, and +1 Base Magazine Capacity, up to 100% Capacity.\n\nThis increased Base Magazine Capacity will be considered the baseline for all other magazine-modifying traits, such as Overflow.\n\nAll stacks are removed upon scoring a weapon kill.",
+  "mismatchNote": "Added Rocket Launcher stack rule, Range and Aim Assist at max stacks, and magazine-based effects.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

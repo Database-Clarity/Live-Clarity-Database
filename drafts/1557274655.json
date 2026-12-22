@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1557274655,
+  "english": "Direct Weapon Hits grant a stack of Precision Instrument for 1.25 seconds, long enough to trigger Blight Launcher, fire it, and keep firing normally. Maximum of 6 stacks. Reloading the weapon or missing removes all stacks...usually.\n\nPrecision damage increase at 1|2|3... stacks:\n${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D51:I51",
+    "text": "Kinetic Rapid-Fire Scout Rifle\nHold [Reload] to trigger Blight Launcher once charged. Swap Speed is tied to Reload Speed.\nCounts as a Weapon of Sorrow.\n\nScoring Precision Hits grants a stack of Charged With Blight, up to a maximum of 10 stacks.\nCharged With Blight grants +2.5 Stability and +60 Reload Speed per stack, up to +25 Stability and +60 Reload Speed at 10 stacks.\nBlight Launcher Mode can be toggled once at 10 stacks. Does not refill the magazine.\n\nUpon reaching 100% Counter Progress through Weapon Kills within 8 seconds of each:\n Rank-And-File = 50% | Elites/Minibosses/Bosses = 100% | Guardians = 50%.\nBegins Health Regeneration and restores 100 HP.\n\nWhile Magazine = 1:\n132% [33%] increased damage, -15 Stability, drains 7 HP per shot, and refunds itself. Health Drain is not lethal.\nBlight Launcher's Damage benefits from the Final Round's Damage Increase. Health Drain is affected by Damage Resist, and is removed under the Grit modifier.\n\nBlight Launcher:\nShoots a slow moving Blight that deals 220 [113] Arc Damage on direct impact, and has a damaging field that deals 3 damage, blinds and corrupts enemies.\nCorrupt deals 27 [0.375?] Kinetic Damage every 0.5 seconds for 3.5 [2] seconds a total of 7 [4] times.\nEnemies hit by the Blight receive 50% increased damage taken from Weapons of Sorrow for 5 seconds.\nEntering Blight Launcher Mode begins Health Regeneration and restores 105 HP.\n\n↑Touch of Mercy:\nGrants the Precision Instrument trait.\nPrecision Instrument lasts long enough to trigger Blight Launcher, shoot it, and then keep firing normally."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:44:22.025Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Direct Weapon Hits grant a stack of Precision Instrument for 1.25 seconds. Maximum of 6 stacks. Reloading the weapon or missing removes all stacks...usually.\n\nPrecision damage increase at 1|2|3... stacks:\n${4.17*#d}% | ${8.33*#d}% | ${12.5*#d}% | ${16.67*#d}% | ${20.83*#d}% | ${25*#d}%",
+  "mismatchNote": "Added that Precision Instrument lasts long enough to use Blight Launcher and keep firing.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

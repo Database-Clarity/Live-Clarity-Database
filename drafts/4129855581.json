@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4129855581,
+  "english": "As the Magazine drops from full to 50% capacity:\nLinearly scales down from granting {{10}{<enhanced/>15}} Range and {{15}{<enhanced/>20}} Handling to 50% strength.\n\nAs the Magazine drops from 50% capacity to empty:\nLinearly grants {{1.5%}{<enhanced/>2.1%}} to {{3%}{<enhanced/>4%}} increased damage, reaching maximum strength with the second to last bullet.\n\nenhanced (\n<enhanced/> Range, Handling, and increased damage bonuses are increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C373:F373",
+    "text": "For the top 50% of the Magazine:\nLinearly grants +10 ↑+15 Range and +15 ↑+20 Handling, down to +5 ↑+7.5 Range and +7.5 ↑+10 Handling.\n\nFor the bottom 50% of the Magazine:\nLinearly grants 1.5% ↑2.1% increased damage, up to +3% ↑+4% increased damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:04.662Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "As the Magazine drops from full to 50% capacity:\nLinearly scales down from granting 10 Range and ? Handling to 50% strength.\n\nAs the Magazine drops from 50% capacity to empty:\nLinearly grants 1.5% to 3% increased damage, reaching maximum strength with the second to last bullet.",
+  "mismatchNote": "Handling is 15 (was ?); added the enhanced values.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

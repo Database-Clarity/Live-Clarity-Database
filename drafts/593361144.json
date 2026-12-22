@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 593361144,
+  "english": "Passively grants 10 Stability, 25 Handling, and 5% decreased Ready/Stow Animation Duration.\n\nCasting your Class Ability grants 'Wraithmetal Mail' for 15 seconds, collects all ammo bricks within 15 meters, and reloads your currently equipped weapon. #Reload\n\nWraithmetal Mail replaces the passive stat bonuses and grants the following benefits:\n• 25 Stability\n• 35 Handling\n• 10% decreased Ready/Stow Animation Duration\n• Increases Sprint Speed from 8.5 to 9 meters per second\n• Increases Slide Distance from 6.5 to 8.5 meters\n• 34% decreased ADS Movement Speed Penalty\n• 50 Super Stat\n\nDoes not grant any benefit to the Class stat, despite what the game says.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C28:C30",
+    "text": "Passively grants +10 Stability, +25 Handling, and 0.95x Ready/Stow Duration Multiplier.\n\nOn Class Ability Usage:\nGrants Wraithmetal Mail for 15 seconds.\nReloads equipped weapon. Activates On-Reload Perks.\nPicks up Ammo Bricks within 15 meters. \n\nWraithmetal Mail:\nStat Bonus becomes +25 Stability, +35 Handling, and 0.9x Ready/Stow Duration Multiplier.\nIncreases Sprint Speed from 8.5m/s to 9m/s.\nIncreases Slide Distance from 6.5 meters to 8.5 meters.\n-34% ADS Movement Speed Penalty.\n+50 Super Stat."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:37:20.381Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 10 Stability and ?% decreased Ready Animation Duration.\n\nCasting your Class Ability grants 'Wraithmetal Mail' for 15 seconds, collects all ammo bricks within 15 meters, and reloads your currently equipped weapon. #Reload\n\nWraithmetal Mail grants the following benefits:\n• 35 Stability\n• ? Handling\n• 12.5% increased Sprint Speed\n• 33% increased Slide Distance\n• ? Decreased ADS Movement Speed Penalty\n\nDoes not grant any benefit to the Class stat, despite what the game says.",
+  "mismatchNote": "Owner: stats now follow the cell (25 Stability, was 35; sprint and slide in meters, was 12.5% and 33%).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

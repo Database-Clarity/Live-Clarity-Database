@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 262821318,
+  "english": "Enhances your <strand/>Strand Grenade abilities:\n• <strand/>Grapple Melees create 3 <strand Threadlings /> on hit\n• <strand Threadling Grenade /> can be charged by holding [Grenade] to create a Threadling Nest on impact, which spawns 3 <strand Threadlings /> instantly and then one additional Threadling every 5 seconds for 17.5 seconds.\n• <strand Shackle Grenade /> can be consumed by holding [Grenade], granting <strand/>'Weaver's Trance' for 25 seconds. Kills while Weaver's Trance is active trigger a 6 meter radius explosion around the target that deals <pve 108 /> <pvp [?] /> damage and <strand Suspends /> enemies for 6? seconds\n• <strand Slicewire Grenade /> can be charged by holding [Grenade] to drop 4 additional explosion submunitions, and ends with the creation of a <strand Tangle /> (ignores global cooldowns)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D34:M34, N33:N34, D37:M37, N36:N37, D40:M40, N39:N40, D43:M43, N42:N43, D103:M103",
+    "text": "Grapple Melee creates 3 Threadlings on hit.\nBase Cooldown: 107.9 seconds\n\nChunk Scalar: 0.875x\nGrants Weaver's Trance for 25 seconds.\nKills while Weaver's Trance is active cause the enemy to trigger a Suspending explosion on death.\nSuspending Explosion deals 108 [?] Strand Grenade Ability Damage to enemies within 6 meters.\nBase Cooldown: 219.5 seconds\n\nChunk Scalar: 0.5x\nThe fourth explosion will release 4 submunition in a X formation, each dealing up to 64 [?] damage and spawning a Tangle.\nIgnores Tangle Creation Cooldown.\nBase Cooldown: 219.5 seconds\n\nChunk Scalar: 0.5x\nHold [Grenade] to prepare a Nest Grenade.\nNest Grenade creates a Teeming Nest on impact.\n\nTeeming Nest: 300 Construct HP. Lasts for 17.5 seconds, constantly draining 6.7% (-20) HP per second 1.5 seconds after reaching Full Health.\nGives birth to 3 Threadlings on deployment, followed by a Threadling every 5 seconds.\nBase Cooldown: 175.6 seconds\n\nChunk Scalar: 0.625x\nEnhances Strand Grenades:\n\nGrapple | Grapple Melees create 3 Threadlings.\n\nThreadling Grenade | Hold [Grenade] to throw a Threadling nest.\n\nShackle Grenade | Hold [Grenade] to consume a Grenade Charge, granting Weaver's Trance for 25 seconds. \nKills create a Suspending Explosion while Weaver's Trance is active that deals 108 [?] Strand Grenade Ability Damage to enemies within 6 meters.\n\nSlicewire Grenade: Hold [Grenade] to overcharge it.\n The fourth explosion will release 4 submunition in a X formation, each dealing up to 64 [?] damage and spawning a Tangle.\nIgnores Tangle Creation Cooldown."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:07.721Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Enhances your <strand/>Strand Grenade abilities:\n• <strand/>Grapple Melees create 3 <strand Threadlings /> on hit\n• <strand Threadling Grenade /> can be charged by holding [Grenade] to create a Threadling Nest on impact, which spawns 3 <strand Threadlings /> instantly and then one additional Threadling every 5 seconds for 17.5 seconds.\n• <strand Shackle Grenade /> can be consumed by holding [Grenade], granting <strand/>'Weaver's Trance' for 25 seconds. Kills while Weaver's Trance is active trigger a ? meter radius explosion around the target that <strand Suspends /> enemies for 6? seconds\n• <strand Slicewire Grenade /> can be charged by holding [Grenade] to drop 4 additional explosion submunitions, and ends with the creation of a <strand Tangle /> (ignores global cooldowns)",
+  "mismatchNote": "Suspending explosion radius (6 m) and damage (108) are known.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

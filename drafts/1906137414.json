@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1906137414,
+  "english": "Aiming Down Sights at an enemy within 60 meters without firing loads up a Micro-Rocket over 0.6 seconds.\n\nMicro-Rocket replaces a regular bullet, firing a tracking missile that matched the weapon's element and deals up to the following Explosive Damage, based on ammo type, scaling down to 0% at the edge of the 2 meter radius:\n• <primary/>Primary: {{<pve 435 />}{<enhanced/><pve 479 />}} <pvp [50] />\n• <special/>Special: {{<pve 710 />}{<enhanced/><pve 781 />}} <pvp [75] />\n• <heavy/>Heavy: {{<pve 651 />}{<enhanced/><pve 716 />}} <pvp [62.5] />\n\nThe shot that fires the missile has 100 Stability and 100 Recoil Direction.\n\n5.5 second cooldown before a new rocket can be loaded.\n\nenhanced (\n<enhanced/> PvE Explosive Damage is increased by 10%.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C382:F382",
+    "text": "Upon ADS near an enemy within 60 meters without firing:\nLoads up a Micro-Missile over 0.6 seconds.\n\nMicro-Missile replaces a regular shot, releasing a Weapon-Matching Missile that deals Ammo Type-Based Explosive Damage, down to 0% damage over 2 meters.\nThe shot that fires the missile has +100 Stability and +100 Recoil Direction.\n435 ↑479 [50] Primary | 710 ↑781 [75] Special | 651 ↑716 [62.5] Heavy.\nIncurs a 5.5 second cooldown after firing a missile before it is able to load another rocket."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:04.786Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Aiming Down Sights at an enemy within 60 meters loads up a Micro-Rocket over 0.6 seconds.\n\nMicro-Rocket replaces a regular bullet, firing a tracking missile that matched the weapon's element and deals up to ? Explosive Damage in a ? meter radius.\n\n5.5 second cooldown before a new rocket can be loaded.",
+  "mismatchNote": "Added damage by ammo type, 2 meter radius, the shot's stats, and the no-firing condition.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

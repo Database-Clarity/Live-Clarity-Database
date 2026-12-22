@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1211775759,
+  "english": "Requires <arc Stormtrance /> to be equipped to function.\n\nCasting your Super grants <arc Amplified /> for 15 seconds.\n\nWhile <arc Amplified />, <arc/>Arc Ability Hits grant x1 <arc Bolt Charge />. 0.6 second cooldown between activations.\n\nHits and Kills during <arc Stormtrance /> grant a Stack of 'Ascending Amplitude' for 8 seconds. Maximum of 30 Stacks.\n\nAscending Amplitude:\n• Decreases the Super Energy cost of <arc Stormtrance />'s Ionic Blink by 50% (6.25%<arrow/>3.125%).\n• Increases <arc Stormtrance />'s damage by 13.6%|32.6%|57.8%|90.6%|133.6%|200% at 5|10|15|20|25|30 Stacks.\n\nRefunds up to 30% of Super Energy based on the number of enemies killed with your Super, reaching the maximum at <pve 5 /> <pvp [10] /> kills.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "I115:I117",
+    "text": "On Super Cast:\nGrants Amplified for 15 seconds.\n\nWhile Amplified:\nArc Ability Hits grant x1 Bolt Charge up to once every 0.6 seconds.\n\nStormtrance Hits and Kills grant a stack of Ascending Amplitude, up to 30 stacks.\nDecreases the Super Cost of Stormtrance's Ionic Blink by 50%, to 3.125%.\n\nGrants increased Stormtrance Damage per stack, up to 200% at 30 Stacks.\nx5 = 13.6% | x10 = 32.6% | x15 = 57.8% | x20 = 90.6% | x25 = 133.6%\n\nRefunds up to 30% Stormtrance Super Energy after 5 [10] Kills.\n0.75% | 3.84% | 8.88% | 16.56% | 30%\n- | 0.75% | 2.04% | 3.84% | 6% | 8.88% | 12.45% | 16.56% | 22.26% | 30%"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:55.131Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Requires <arc Stormtrance /> to be equipped to function.\n\nCasting your Super grants <arc Amplified />.\n\nWhile <arc Amplified />, <arc/>Arc Ability Hits grant x1 <arc Bolt Charge />. 0.6 second cooldown between activations.\n\nHits and Kills during <arc Stormtrance /> grant a Stack of 'Ascending Amplitude' for 8 seconds. Maximum of 30 Stacks.\n\nAscending Amplitude:\n• Decreases the Super Energy cost of <arc Stormtrance />'s Ionic Blink by 50% (6.25%<arrow/>3.125%).\n• Increases <arc Stormtrance />'s damage by 6.7% per Stack, up to 200% bonus damage at maximum stacks.\n\nRefunds up to 30% of Super Energy based on the number of enemies killed with your Super.",
+  "mismatchNote": "Damage scales non-linearly, not 6.7% per stack. Added the 15 s Amplified and the 5 (PvP 10) kill refund cap.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

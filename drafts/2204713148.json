@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2204713148,
+  "english": "<kinetic/>Kinetic Weapon Kills cause enemies to explode, dealing up to <pve 252 /> <pvp [100] /> elemental damage matching your equipped Super in a 4 meter radius. Precision Kills increase the radius to 8 meters.\n\nKinetic Weapon Kills grant one stack of 'Crystalline Transitor' for 11 seconds. Maximum of 2 stacks. Stacks expire one at a time.\n\nCrystalline Transitor increases the radius of the explosion to 6|8 Meters, at 1|2 stacks.\n\nEnemies hit by the explosion receive an elemental debuff corresponding to your equipped Super:\n• <arc/>Arc: Blinds for <pve ? /> <pvp [1] /> seconds\n• <solar/>Solar: Applies 15 Scorch (20 with <solar Ember of Ashes />)\n• <stasis/>Stasis: Applies 30 Slow Stacks for 7 seconds (8 with <stasis Whisper of Durance />)\n• <strand/>Strand: Severs for 6 seconds (8 with <strand Thread of Continuity />)\n• <void/>Void: Weakens for 4 seconds",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "I22:I24",
+    "text": "On Kinetic Weapon Kill: \nEnemy explodes in a Super-Matching Explosion that inflicts an Elemental-Matching Debuff.\nGrants a stack of Crystalline Transistor for 11 seconds, up to a maximum of 2 stacks.\nLoses 1 Crystalline Transistor stack upon expiring, rather than all of them.\n\nElemental Explosion:\nDeals up to 252 [100] Elemental Damage and inflicts an Elemental Debuff based on the equipped Super.\nRadius is based on the amount of Crystalline Transistor stacks.\nBase = 4 meters | x1 = 6 meters | x2 OR Kinetic Precision Kill = 8 meters. \nArc: Blind for ? [1] seconds.\nSolar: x15+5 Scorch.\nVoid: Weaken for 4 seconds.\nStasis: x30 Slow for 7+1 seconds.\nStrand: Sever for 6+2 seconds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:13:08.615Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "<kinetic/>Kinetic Weapon Kills cause enemies to explode, dealing up to <pve 252 /> <pvp [100] /> elemental damage matching your equipped Super in a 4 meter radius. Precision Kills increase the radius to 8 meters.\n\nElemental Kills grant one stack of 'Crystalline Transitor' for 11 seconds. Maximum of 2 stacks. Stacks expire one at a time.\n\nCrystalline Transitor increases the radius of the explosion to 6|8 Meters, at 1|2 stacks.\n\nEnemies hit by the explosion receive an elemental debuff corresponding to your equipped Super:\n• <arc/>Arc: Blinds for <pve ? /> <pvp [1] /> seconds\n• <solar/>Solar: Applies 15 Scorch (20 with <solar Ember of Ashes />)\n• <stasis/>Stasis: Applies 30 Slow Stacks for 7 seconds (8 with <stasis Whisper of Durance />)\n• <strand/>Strand: Severs for 6 seconds (8 with <strand Thread of Continuity />)\n• <void/>Void: Weakens for 4 seconds",
+  "mismatchNote": "Stacks come from Kinetic Weapon Kills, not Elemental Kills.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

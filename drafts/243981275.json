@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 243981275,
+  "english": "Scoring multiple Hits against enemies within 5 seconds of each spawns an Orb of Power that grants <enhanced/>${0.88+#d}% Super Energy.\n\nDoes not require Direct Hits. Hit counter persists through stow.\n\nHit requirements for activation:\n• Rocket Launchers: 2 hits\n• Grenade Launchers: 3 Hits\n• Bows: 4 Hits\n• Swords: 5 Hits\n• Area-Denial Grenade Launchers: 26 Hits\n• Others: 55.55% of Magazine Size rounded down + 1\n\nSupport Frame Auto Rifle healing round Hits on damaged allies count as 1.67 Hits.\n\n<solar Scorch /> ticks attributed to Weapon Perks do not count.\n\nHits within 0.5 seconds of Attrition Orbs Orb spawns are not counted.\n\nenhanced (\nvar d = 0.08\n<enhanced/> Spawned Orbs grant 9.1% more Super Energy (0.88%<arrow/>0.96%).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C22:F22",
+    "text": "Upon scoring a Magazine-Based amount of damage instances within 5 seconds of each:\nThe next damage instance creates an Orb of Power that grants 0.88% ↑0.96% Super Energy.\nCounter persists through stow.\n\nDamage instances required to make the next damage instance spawn an Orb of Power:\n55.55% of Magazine + 1, rounded down.\nBows: 4 | Swords: 5 | Grenade Launchers: 3 | Rocket Launchers: 2 | Area-Denial Grenade Launchers: 26\nSupport Auto Rifles healing hits on injured teammates count as 1.67 hits. (33.5% of Magazine + 1), rounded down on healing hits on damaged allies.\nScorch ticks from Weapon Perks do not count.\n Incurs a 0.5 second cooldown upon spawning an Orb. Damage instances during the cooldown will not be counted."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:10:15.968Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring multiple Hits against enemies within 5 seconds of each spawns an Orb of Power that grants <enhanced/>${0.8+#d}% Super Energy.\n\nDoes not require Direct Hits. Hit counter persists through stow.\n\nHit requirements for activation:\n• Rocket Launchers: 2 hits\n• Grenade Launchers: 3 Hits\n• Bows: 4 Hits\n• Swords: 5 Hits\n• Area-Denial Grenade Launchers: 26 Hits\n• Others: 55.55% of Magazine Size rounded down + 1\n\nSupport Frame Auto Rifle healing round Hits on damaged allies count as 1.67 Hits.\n\n<solar Scorch /> ticks attributed to Weapon Perks do not count.\n\nHits within 0.5 seconds of Attrition Orbs Orb spawns are not counted.\n\nenhanced (\nvar d = 0.08\n<enhanced/> Spawned Orbs grant 9.1% more Super Energy (0.88%<arrow/>0.96%).\n)",
+  "mismatchNote": "Base Super Energy is 0.88% (was 0.8%), matching the enhanced line’s 0.88% to 0.96%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

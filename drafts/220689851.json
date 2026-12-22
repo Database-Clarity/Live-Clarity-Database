@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 220689851,
+  "english": "Grants the following for 7 seconds upon breaking an enemy's shield or destroying a <link Vehicle or Construct [#CombatantClassifications] />:\n• {{40}{<enhanced/>45}} Reload Speed\n• 5% decreased Reload Animation Duration\n• {{20}{<enhanced/>22}} Charge Rate\n\nenhanced (\n<enhanced/> Reload Speed is increased by 5 and Charge Rate by 2.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C427:F427",
+    "text": "Upon destroying a Vehicle Combatant, Construct, or breaking a Shield:\n+40 ↑+45 Reload Speed, 0.95x Reload Duration Multiplier, and +20 ↑+22 Charge Rate for 7 seconds.\nBuff persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:17.418Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants the following for 7 seconds upon breaking an enemy's shield or destroying a <link Vehicle or Construct [#CombatantClassifications] />:\n• 40 Reload Speed\n• 5% decreased Reload Animation Duration\n• 10% decreased Draw Time",
+  "mismatchNote": "Cell gives 20 (22) Charge Rate, not less Draw Time; added the enhanced Reload Speed.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

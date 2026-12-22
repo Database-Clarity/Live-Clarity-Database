@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 988980155,
+  "english": "Using your Charged Melee Ability while sliding launches you into the air, deals <pve 135 /> <pvp [66] /> damage and knocks enemies away, and consumes 50% melee energy.\n\nWhile Airborne after this attack, continued [Melee] input fires four <strand/>Unraveling Strand Projectiles at a cost of 50% melee energy per salvo. Attacks can be chained until Melee Energy is drained.\n\nGrants 25% Damage Resistance against non-melee combatant attacks during this animation.\n\nFiring your weapon during the slide disables this ability.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D85:M85",
+    "text": "While sliding:\n[Melee Ability] leaps into the air, draining 50% Melee Energy, knocking enemies within ? metres back, and dealing 135 [66] damage.\nUnable to use during slide if user shoots.\n\nWhile Airborne after using Melee Ability:\n[Melee Ability] drains 50% Melee Energy to launch a cluster of 4 Unraveling Projectiles, each dealing 171 [25.2] damage to enemies within ? metres.\n[Melee Ability] while airborne to chain additional throws.\n\nGrants 25% Damage Resist against Non-Melee while in the Melee Animation."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:32.369Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Using your Charged Melee Ability while sliding launches you into the air, deals damage and knocks enemies away, and consumes 50% melee energy.\n\nWhile Airborne after this attack, continued [Melee] input fires four <strand/>Unraveling Strand Projectiles at a cost of 50% melee energy per salvo. Attacks can be chained until Melee Energy is drained.\n\nGrants 25% Damage Resistance against non-melee combatant attacks during this animation.",
+  "mismatchNote": "Added the leap damage (135 [66]) and that firing during the slide disables it.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2120661319,
+  "english": "Hits and Kills with your Weapon grant you 'Points'. Hitting Point thresholds grants Stacks of Field Test.\n\nMaximum of 5 Stacks. Buff is only removed on death.\n\nStat Bonuses at 1|2|3|4|5 Stacks:\n• 2 | 4 | 8 | 14 | 20 Range\n• 5 | 10 | 20 | 35 | 50 Reload Speed\n• 4 | 8 | 16 | 28 | 40 Stability\n• 5 | 10 | 20 | 35 | 50 Handling\n• 5 | 10 | 20 | 35 | 50 Charge Rate (Swords)\n• 4 | 8 | 16 | 28 | 40 Guard Resistance (Swords)\n\nPoints required for 1|2|3|4|5 Stacks: 5|15|35|65|100\n\nPoints per damage instance:\n• <primary/>Primary Weapons: 0.1\n• Grenade Launchers: 0.2\n• Swords: 0.5\n• <special/>Special Weapons: 0.8\n\nDoes not require Direct Hits.\n\nPoints per Kill are based on <link Enemy Rank [#CombatantClassifications] />:\n• Rank-and-File Combatants: 0.5\n• Elites and higher: 2\n• Enemy Players: 5\n\nenhanced (\n<enhanced/> Stat bonuses are increased by 10%.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C388:F388",
+    "text": "Scoring damage instances and kills progress a Counter, which grants stacks of Field Test at the 5 | 15 | 35 | 65 | 100 point thresholds, up to a maximum of 5 stacks at 100 points. \n\nPoints x Damage Instance | Primary Weapons = +0.1 | Grenade Launchers = +0.2 | Sword = +0.5 | Special Weapons = +0.8\nPoints x Kill | RnF Combatants = +0.5 | Elite+ = +2 | Guardians = +5\n\nField Test grants up to +20 ↑+22 Range, +40 ↑+44 Stability, +50 ↑+55 Handling, and +50 ↑+55 Reload Speed. \nSwords are granted Guard Resistance (Stability) and +Charge Rate (Handling).\nBuff is only removed on death.\n\nField Test x1 at 5 Points | +2 Range, +4 Stability, +5 Handling, and +5 Reload Speed.\nField Test x2 at 15 Points | +4 Range, +8 Stability, +10 Handling, and +10 Reload Speed.\nField Test x1 at 35 Points | +8 Range, +16 Stability, +20 Handling, and +20 Reload Speed.\nField Test x1 at 65 Points | +14 Range, +28 Stability, +35 Handling, and +35 Reload Speed.\nField Test x1 at 100 Points | +20 Range, +40 Stability, +50 Handling, and +50 Reload Speed.\n↑Stat Increases are increased by 10%."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:07:35.041Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Hits and Kills with your Weapon grant you 'Points'. Hitting Point thresholds grants Stacks of Field Test.\n\nMaximum of 5 Stacks. Buff is only removed on death.\n\nStat Bonuses at 1|2|3|4|5 Stacks:\n• 3 | 6 | 9 | 12 | 20 Range\n• 5 | 10 | 20 | 35 | 50 Reload Speed\n• ? | ? | ? | ? | 30? Stability\n• ? | ? | ? | ? | ? Handling\n• 5 | 10 | 20 | 35 | 55 Charge Rate (Swords)\n• 5 | 10 | 20 | 30 | 40 Guard Resistance (Swords)\n\nPoints required for 1|2|3|4|5 Stacks:\n• <primary/>Primary Weapons: 51|151|351|651|1001\n• <special/>Special Weapons: 26|76|176|326|501\n• <heavy/>Power Weapons: 11|31|71|131|201\n\nEach Hit grants 1 Point regardless of Weapon Archetype and Enemy Rank. Does not require Direct Hits.\n\nPoints granted by Kills are based on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1-2 Minors: 1 Point\n• Tier 3-4 Minors, Tier 2+ Elites, and higher: 4 Points\n• Tier 1 Elites: 5 Points\n• Enemy Players: 10 Points\n\nKill Point Multipliers by Weapon Archetype:\n• <primary/>Primary Weapons and Shotguns: 5x\n• Sniper Rifles: 2.5x\n• Breech-Loaded Grenade Launchers: 2x ",
+  "mismatchNote": "Owner: points, thresholds, stats, and enhanced bonus now follow the cell (was 51-1001, 1 per hit); check testing.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

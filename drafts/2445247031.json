@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2445247031,
+  "english": "Passively grants 45% faster Base Class Ability Regeneration (does not function with <arc Thruster />).\nTowering Barricade cooldown goes from 101 to 70 seconds, and Rally Barricade from 55 to 38 seconds.\n\nReplaces Grenade Ability with Barri-Nade on Class Ability usage. Barri-Nade is lost if Class Ability fully recharges.\n\nBarri-Nade spawns your selected Barricade type on the impact location and inherits the benefits of Aspects such as <void Bastion /> and <strand Drengr's Lash />. Non-barricade class abilities default to Towering Barricade and match its cooldown.\n\nEnemies within 5? meters of the Barri-Nade's impact location are disoriented. Spawned Barricade deals no Contact damage within 2 seconds of its creation.\n\nCollecting three Orbs of Power grants 'Enhanced Barri-Nade', causing the next Barri-Nade to spawn three Barricades in a circular formation, spread out 120 degrees, on impact. Rally Barricades are placed close together, and Towering Barricades spread out.\n\nAspect effects of barricades stack outside of the <arc Storm's Keep />'s <arc Bolt Charge /> generation.\n\nBarri-Nade has no collision with enemies/* and objects that are not part of the map by default*/.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F19:F21",
+    "text": "Overwrites Barricade Cooldown to pre-EoF versions, resulting in ~1.45x Class Ability Regeneration Speed.\nTowering = 101s -> 70s | Rally = 55s -> 38s\n\nOn Class Ability Usage:\nReplaces Grenade Ability with Barri-Nade. \nBarri-Nade is lost if Class Ability fully recharges.\n\nBarri-Nade spawns a Barricade on impact. \nEnemies that are within 5 metres of impact are disoriented. \nBarricade does not deal Contact Damage within 2 seconds of it being created.\nBarricade Type uses selected Barricade and inherits Aspects such as Bastion and Lash.\nNon-Barricades default to Towering Barricade and its respective cooldown.\n\nAfter picking up 3 Orbs of Power:\nEnhances Barri-Nade, creating 3 Barricades in a ◯ formation, spread out 120 degrees.\nRally are placed close together, while Towering are placed spread out."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:13:08.608Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 45% faster Base Class Ability Regeneration (does not function with <arc Thruster />).\n\nReplaces Grenade Ability with Barri-Nade on Class Ability usage. Barri-Nade is lost if Class Ability fully recharges.\n\nBarri-Nade spawns your selected Barricade type on the impact location and inherits the benefits of Aspects such as <void Bastion /> and <strand Drengr's Lash />. Non-barricade class abilities default to Towering Barricade and match its cooldown.\n\nEnemies within 5? meters of the Barri-Nade's impact location are disoriented. Spawned Barricade deals no Contact damage within 2 seconds of its creation.\n\nCollecting three Orbs of Power grants 'Enhanced Barri-Nade', causing the next Barri-Nade to spawn three Barricades in a circular formation on impact.\n\nAspect effects of barricades stack outside of the <arc Storm's Keep />'s <arc Bolt Charge /> generation.\n\nBarri-Nade has no collision with enemies/* and objects that are not part of the map by default*/.",
+  "mismatchNote": "Added the old Towering (101 to 70s) and Rally (55 to 38s) cooldowns, and how Enhanced Barri-Nade places them.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2984351205,
+  "english": "<solar Hammer of Sol /> impacts, as well as kills with <solar/>Solar Abilities or killing <solar Scorched /> targets, create a <solar/>Sunspot at their location for 12 seconds. \n//Only one sunspot can spawn per ability -- Cooldown of 0.1 seconds?\n\n<solar/>Sunspots deal <pve 60 /> <pvp [22] /> damage and inflict 5 <solar Scorch /> (8 with <solar Ember of Ashes />) every 0.167 seconds to enemies within 3 meters.\n\nEntering a <solar/>Sunspot grants <solar Restoration /> x1 for 5 seconds (7.5 with <solar Ember of Solace />) and 'Sol Invictus'. Standing in the Sunspot continuously refreshes its duration, up to a maximum of 12 seconds. \n\nBuff remains active until you leave the <solar/>Sunspot, at which point it lasts for 5 seconds.\n\nSol Invictus grants 150% Increased Base Grenade and Melee Regeneration Rate, and 40% Decreased Passive Super Drain.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Solar",
+    "gid": "1186062409",
+    "range": "D117:M117",
+    "text": "Solar Ability Kills, Scorched Enemy Kills, and Hammer of Sol Impacts create a Sunspot for 12 seconds.\nStanding in a Sunspot refreshes its duration, up to a maximum duration of 12 seconds.\n\nSunspots deal 60 [22] damage and inflict x5+3 Scorch every 0.167 seconds over a 3 meter radius.\n\nSunspots grant Sol Invictus for 5 seconds and Restoration x1 for 5+2.5 seconds.\nSol Invictus grant 150% Additional Base Grenade and Melee Regeneration Rate, and 40% Decreased Passive Super Drain."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:07.982Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "<solar Hammer of Sol /> impacts, as well as kills with <solar/>Solar Abilities or killing <solar Scorched /> targets, create a <solar/>Sunspot at their location for 5 seconds. \n//Only one sunspot can spawn per ability -- Cooldown of 0.1 seconds?\n\n<solar/>Sunspots deal damage and inflict 5 <solar Scorch /> (8 with <solar Ember of Ashes />) every 0.167 seconds to enemies within them.\n\nEntering a <solar/>Sunspot grants <solar Restoration /> x1 for 5 seconds (7.5 with <solar Ember of Solace />) and 'Sol Invictus'. Standing in the Sunspot continuously extends its lifetime up to a maximum 12 seconds. \n\nBuff remains active until you leave the <solar/>Sunspot, at which point it lasts for 5 seconds.\n\nSol Invictus grants 100% Increased Base Grenade and Melee Regeneration Rate, and 40% Decreased Passive Super Drain.",
+  "mismatchNote": "Sunspots last 12 s (not 5), deal 60 [22] damage over 3 m, and Sol Invictus regen is 150% (not 100%).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1919923227,
+  "english": "Grenade or Class Ability usage and dealing Powered Melee damage grants the 'Empowered Abilities' buff to the other two abilities for 5 seconds (e.g.: Barricade usage <arrow/> Empowered Grenade and Melee Abilities). Casting your super removes all stacks.\n\nBuff display on the HUD is nonsensical and does not accurately represent the buff's behavior when chaining multiple abilities together.\n\nEmpowered Melee x1|x2 benefits:\n• 25% | 50% increased Melee damage\n• <pve 400% /> <pvp [100%] /> | <pve 800% /> <pvp [200%] /> Additional Base Melee Regeneration Rate\n\nEmpowered Grenade x1|x2 benefits:\n• <pve 20% /> <pvp [10%] /> | <pve 35% /> <pvp [20%] /> increased Grenade damage\n• <pve 400% /> <pvp [100%] /> | <pve 800% /> <pvp [200%] /> Additional Base Grenade Regeneration Rate\n\nEmpowered Class Ability x1|x2 benefits:\n• 25%|50% Additional Base Class Ability Regeneration Rate\n• Does not grant any measurable benefit to Barricade HP despite stating it does",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F58:F60",
+    "text": "On Grenade or Class Ability Usage, or upon dealing Powered Melee Damage:\nGrants a stack of Empowered Abilities for the other two abilities for 5 seconds, up to 2 stacks. \nSuper Ability Cast removes all stacks.\ne.g.: Dealing Thunderclap damage -> Increased Grenade and Class Ability Regeneration.\n\nx1 = 400% [100%] | x2 = 800% [200%] Additional Base Grenade and Melee Regeneration Rate. \nx1 = 25% | x2 = 50% Additional Base Class Ability Regeneration Rate.\nx1 = 20% [10%] | x2 = 35% [20%] Increased Grenade Damage.\nx1 = 25% | x2 = 50% Increased Melee Damage.\n\nBuff display is NOT accurate to the active ability regen. \nWith the example in mind, Class Ability Usage before Empowered x1 from Melee runs out will do the following:\nGrenade Empower will go to x2 and will have its duration refreshed. Melee will receive Empower x1 for 5 seconds, and Class Empower x1 won't be refreshed, despite the UI saying Empowered x2."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:03:27.913Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grenade or Class Ability usage and dealing Elemental Melee damage grants the 'Empowered Abilities' buff to the other two abilities for 5 seconds (e.g.: Barricade usage <arrow/> Empowered Grenade and Melee Abilities). Casting your super removes all stacks.\n\nBuff display on the HUD is nonsensical and does not accurately represent the buff's behavior when chaining multiple abilities together.\n\nEmpowered Melee x1|x2 benefits:\n• 10% | 50% increased Melee damage\n• <pve 400% /> <pvp [100%] /> | <pve 800% /> <pvp [200%] /> Additional Base Melee Regeneration Rate\n\nEmpowered Grenade x1|x2 benefits:\n• <pve 20% /> <pvp [10%] /> | <pve 35% /> <pvp [20%] /> increased Grenade damage\n• <pve 400% /> <pvp [100%] /> | <pve 800% /> <pvp [200%] /> Additional Base Grenade Regeneration Rate\n\nEmpowered Class Ability x1|x2 benefits:\n• 25%|50% Additional Base Class Ability Regeneration Rate\n• Does not grant any measurable benefit to Barricade HP despite stating it does",
+  "mismatchNote": "Owner: trigger is Powered Melee (was Elemental Melee); x1 Melee damage is 25% (was 10%).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

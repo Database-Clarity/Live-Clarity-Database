@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2984351206,
+  "english": "Using your Charged Melee Ability while sliding launches a <solar/>Solar Wave that travels 20 meters dealing <pve 40 /> <pvp [30] /> damage and applies 40 <solar Scorch /> (60 Scorch with <solar Ember of Ashes />) to all enemies hit. Consumes 50% Melee Energy on use, and grants 25% damage resistance against non-Melee Combatant damage during the animation.\n\nAfter launching the <solar/>Solar Wave, active your Melee Ability again to consume the remaining 50% and slam down, sending a second wave that travels the same distance, deals <pve 486 /> <pvp [120] /> damage, and shatters <stasis Stasis Crystals />. If this wave hits any <solar Scorched /> enemies, it deals <pve 472.5 /> <pvp [50] /> damage and they instantly <solar Ignite />.\n\nFiring your weapon during the slide disables this ability.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Solar",
+    "gid": "1186062409",
+    "range": "D111:M111",
+    "text": "While sliding:\n[Melee Ability] launches a wave of Solar Energy 20 meters forward, dealing 40 [30] damage and inflicting x40+20 Scorch. \nOnly consumes 50% Melee Ability Energy if the slam is not activated. Unable to use during slide if user shoots.\n\nWhile airborne from the Consecration Melee Ability:\n[Melee Ability] slams the ground, creating a second, wider wave that travels 20 meters forward, shatters crystals, and deals 486 [120] damage to Non-Scorched Enemies.\nHits against Scorched Enemies with the second wave deal 472.5 [50] damage and trigger an ignition.\n\nGrants 25% Damage Resist against Non-Melee Damage while in the Melee Animation."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:32.019Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Using your Charged Melee Ability while sliding launches a <solar/>Solar Wave that travels 20 meters and applies 40 <solar Scorch /> (60 Scorch with <solar Ember of Ashes />) to all enemies hit. Consumes 50% Melee Energy on use, and grants 25% damage resistance against non-Melee Combatant damage during the animation.\n\nAfter launching the <solar/>Solar Wave, active your Melee Ability again to consume the remaining 50% and slam down, sending a second wave that travels the same distance, deals damage, and shatters <stasis Stasis Crystals />. If this wave hits any <solar Scorched /> enemies, they instantly <solar Ignite />.\n\nFiring your weapon during the slide disables this ability.",
+  "mismatchNote": "Added the damage of the first wave (40 [30]) and second wave (486 [120], or 472.5 [50] against Scorched enemies).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

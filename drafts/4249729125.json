@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4249729125,
+  "english": "Base Class Ability Regeneration Speed is decreased by 40% while equipped.\n\nCasting your Class Ability spawns a <strand/>'Threaded Specter' decoy in your place for 12 seconds. \n\nDecoy has 175 HP, 70% Damage Resistance against Combatants, and lures enemy attacks for its duration. Players deal 150% bonus damage to the decoy.\n\nOnce destroyed, or if an enemy gets within ? meters of the decoy after it has been active for 3 seconds, the decoy explodes, dealing up to <pve 600 /> <pvp [60] /> damage (121 to objects) in a ? meter radius. If a nearby enemy triggers the explosion, it also releases two <strand/>Threadlings. The decoy does not activate any on-kill effects.\n\nDamage scales up to 65% increased damage at 200 Class Stat.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D61:M61",
+    "text": "On Class Ability Usage:\nSpawns a Strand Decoy. \n\nDecoy has 175 Construct HP and lasts for up to 12 seconds. Combatants are lured to attack it, and has 70% Damage Resist against Combatants. \nAllies and Caster deal 150% increased Ability and Weapon Damage towards it.\nDecoy always counts as hostile and can be damaged by allies, enemies, and the caster. Does not activate any On-Kill effect.\n\nUpon losing all HP or when an enemy is within ? metres:\n Deals up to 600 [60 Guardians | 121 Objects] damage in a ? metre radius.\nExplosions triggered by enemies being near it spawn 2 Threadlings.\n\nPassively applies 0.6x Class Ability Regeneration Speed while equipped."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:39.104Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Base Class Ability Regeneration Speed is decreased by 40% while equipped.\n\nCasting your Class Ability spawns a <strand/>'Threaded Specter' decoy in your place for 12 seconds. \n\nDecoy has 175 HP, 70% Damage Resistance against Combatants, and lures enemy attacks for its duration. Players deal 150% bonus damage to the decoy.\n\nOnce destroyed, or if an enemy gets within ? meters of the decoy after it has been active for 3 seconds, the decoy explodes for damage and releases two <strand/>Threadlings. \n\nDamage scales up to 65% increased damage at 200 Class Stat.",
+  "mismatchNote": "Added explosion damage; Threadlings spawn only when a nearby enemy triggers it; the decoy activates no on-kill effects.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

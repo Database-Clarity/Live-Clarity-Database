@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4249729124,
+  "english": "Detonating a <strand Tangle /> morphs it into a spinning, seeking, damaging construct that roams the environment. \n\nWhirling <strand/>Tangles last for 12 seconds and continually seek targets, dealing <pve 29 /> <pvp [?] /> damage to enemies in a 2 meter radius every 0.1 seconds.\n\nDefeating enemies with a <strand Whirling Maelstrom /> releases <strand/>Unraveling projectiles, and these kills count as Tangle Kills. It still counts as a Grapple Tangle.\n\nWhirling Maelstrom hits do not count as Tangle Hits or Ability Damage.\n\n//Thread of Fury: Works 100% of the time\n//Foetracer: Inconsistently works??? Literally just RNG lmao\n//<<Might just be tangles themselves without whirling that count? Test Foetracer with plain tangles? Tagles alone work in PvP, see Cammy Corrundum video @13:05>>",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D63:M63",
+    "text": "Upon destroying a regular, boring Tangle:\nSummons a Spinny Tangle, which seeks enemies within ? metres, accelerating as it gets closer, up to a maximum of 6m/s.\nBeyblade Tangles counts as a Grapple Tangle.\n\nWhirling Tangles have ? Construct HP, and last for 12 seconds.\n🛸UFO Tangles deal 29 [?] Strand damage every 0.1 seconds in a 2? meter radius, and release Unraveling Projectiles on kill.\nStabby Tangles kills count as Tangle Kills. Rotating Tangles Hits do not count as Tangle hits nor as Ability Damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:39.706Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Detonating a <strand Tangle /> morphs it into a spinning, seeking, damaging construct that roams the environment. \n\nWhirling <strand/>Tangles last for 12 seconds and continually seek targets, dealing damage to enemies in a 2 meter radius every 0.1 seconds.\n\nDefeating enemies with a <strand Whirling Maelstrom /> releases <strand/>Unraveling projectiles.\n\nWhirling Maelstrom counts as Tangle Hits and (inconsistently) counts as Ability Damage.\n\n//Thread of Fury: Works 100% of the time\n//Foetracer: Inconsistently works??? Literally just RNG lmao\n//<<Might just be tangles themselves without whirling that count? Test Foetracer with plain tangles? Tagles alone work in PvP, see Cammy Corrundum video @13:05>>",
+  "mismatchNote": "Owner: Compendium says hits are not Tangle or Ability damage (your text and test comments differ). Added 29 damage and kill and grapple rules.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

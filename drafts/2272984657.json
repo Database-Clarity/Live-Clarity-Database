@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2272984657,
+  "english": "Upon <void Suppressing /> an enemy:\n• <title Refills [G_refill] /> readied weapon from reserves\n• Grants 30 Weapons stat for 10 seconds\n• Increases Standing Movement Speed by 5% for 10s\n\n4 second cooldown between activations.\n\nKilling <void Suppressed /> enemies spawns a <void Void Breach />.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Void",
+    "gid": "1907852650",
+    "range": "D18:M18, N18",
+    "text": "Suppressing an enemy grants +30 Weapons and +5% Standing Movement Speed for 10 seconds and refills the readied weapon.\nIncurs a 4 second cooldown before it can be reactivated.\n\nKilling Suppressed Enemies spawns a Void Breach.\n+10 Grenade"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:10:15.968Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Upon <void Suppressing /> an enemy:\n• <title Refills [G_refill] /> readied weapon from reserves\n• Grants 30 Weapons stat for 10 seconds\n• Increases Forward Movement Speed by 4% for 10s\n\n10 second cooldown between activations.\n\nKilling <void Suppressed /> enemies spawns a <void Void Breach />.",
+  "mismatchNote": "Speed bonus is 5% Standing Movement Speed, not 4% Forward; the cooldown is 4 seconds, not 10.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

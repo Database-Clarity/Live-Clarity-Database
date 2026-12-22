@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3879154694,
+  "english": "After being within combat for 10 seconds, kills within 5 seconds of having entered combat grant stacks of 'Eyes Up' for 8 seconds. Maximum of 15 stacks. <primary/>Primary Ammo kills grant 1 stack, <special/>Special Ammo kills grant 2, and Guardian kills grant 3.\n\nBeing within combat is defined as having dealt or received damage within the specified window.\n\nAdditional kills increment the buff and add {{3}{<enhanced/>3.5}} seconds to the timer's duration, up to a maximum of 25 seconds.\n\n'Eyes Up' grants 3 Range, 8 Reload Speed, and {{2%}{<enhanced/> 2.5%}} decreased Reload Animation Duration per stack, plus 1.27% to 5% increased damage against Combatants, scaling with the amount of stacks.\n\nenhanced (\n<enhanced/> Additional kills add 0.5 seconds more, and each stack decreases Reload Animation Duration by 0.5% more.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C385:F385",
+    "text": "After having maintained a state of dealing or receiving damage for at least 10 seconds:\nScoring a kill within 5 seconds of having initially dealt or received damage grants stacks of Eyes Up for 8 seconds.\nAdditional Weapons Kills while Eyes Up is active grant stacks, up to a maximum of 15, and extend the buff duration by +3 ↑+3.5 seconds, up to a maximum 25 seconds.\nPrimary Kill = x1 | Special Kill = x2 | Guardian Kill = x3\nBuff persists through stow.\n\nEyes Up grants +3 Range, +8 Reload Speed, 0.98x ↑0.975x Reload Duration Multiplier, and increased damage against Combatants per stack.\nInitially grants 1.27% increased damage, scaling up to 5%."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:17.333Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "After being within combat for ? seconds, kills within ? seconds of having entered combat grant one stack of 'Eyes Up' for 8 seconds. Maximum of 15 stacks.\n\nBeing within combat is defined as having dealt or received damage within the specified window.\n\nAdditional kills increment the buff and add 4 seconds to the timer's duration.\n\n'Eyes Up' grants ? Range, ? Reload Speed, and 1.5% to 5% increased damage, scaling with the amount of stacks.",
+  "mismatchNote": "Owner: check the 10s and 5s windows the cell gives. Filled stacks per kill, timer, and per-stack bonuses.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

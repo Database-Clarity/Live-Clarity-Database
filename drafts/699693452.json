@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 699693452,
+  "english": "Receiving damage highlights the enemy that dealt it for 8 seconds. Highlighting cannot be transfered to a different target before it expires. The highlight is removed during your Super Ability or when the enemy dies.\n\nKilling the highlighted enemy grants the Vengeance buff for 6 seconds, restoring 50 HP and providing a 95 HP Overshield.\n\nHighlighting is disabled while Vengeance is active. After the kill, there is an 8 second cooldown before it highlights again. Casting your Super Ability removes this cooldown.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F91:F93",
+    "text": "Upon receiving damage:\nHighlights the first enemy that dealt damage for 8 seconds.\nOnly one enemy can be highlight at once. \nHighlight is removed during Super Ability, if the enemy is either <100 meters away, or if they die.\n\nUpon killing the highlighted enemy:\nRestores 50 HP and grants a 95 HP Overshield for 6 seconds.\nIncurs an 8 second cooldown before it highlights again. Super Cast removes the cooldown."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:37:20.279Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Receiving damage highlights the enemy that dealt it for 8 seconds. Highlighting cannot be transfered to a different target before it expires.\n\nKilling the highlighted enemy grants the Vengeance buff for 6 seconds, providing a 95 HP Overshield.\n\nHighlighting is disabled while Vengeance is active.",
+  "mismatchNote": "Owner: added heal, cooldown, and removal. The cell also removes it at \"<100 meters\" (likely >100), left out.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

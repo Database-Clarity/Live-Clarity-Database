@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 164468655,
+  "english": "Scoring multiple Hits within 6 seconds of each fires a Tracking Rocket that matches the weapon's element.\n\nRockets deal <pve 22.4 /> <pvp [14] /> Impact and <pve 24 /> <pvp [15] /> Explosive damage on Hit and inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />. On non-primary weapons, the Rockets receive an additional damage increase.\n\nHits required and the additional damage increase by weapon archetype:\n• Hand Cannons, Pulse Rifles, Submachine Guns: 40% Magazine Capacity + 1 Hit \\\\ 0% increased damage (Baseline)\n• Sniper Rifles: 40% of Magazine Capacity + 2 Hits \\\\ 100%\n• Grenade Launchers: 30% \\\\ 25%\n• Machine Guns: 25% + 1 Hit \\\\ 50%\n• Fusion Rifles: ?% \\\\ 150%\n• Shotguns: 5 Hits at Close Range, 3–4 at Medium Range \\\\ 150%\n\nCooldown after activation before further Hits provide activation progress again:\n• Primary Weapons: {{~2}{<enhanced/> ?}} seconds\n• Special Weapons: ? seconds\n• Power Weapons: {{3}{<enhanced/> 1.5}} seconds\n\nenhanced (\n<enhanced/> Power Weapon cooldown is decreased by 50% (3<arrow/>1.5 seconds).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C407:F407",
+    "text": "Upon scoring a Magazine-based amount of hits within 6 seconds of each:\nAutomatically shoots a Tracking Missile that matches Weapon's Damage Type. \nMissile deals 22.4 [14] Impact Damage and 24 [15] Explosive Damage on hit.\nDamage against Combatants scales with the Weapon Type, as well as Combatant Rank Multipliers.\nGrenade Launcher: 25% Increased Damage\n Machine Gun: 50% Increased Damage \nSniper Rifle: 100% Increased Damage\nFusion Rifle and Shotgun: 150% Increased Damage\n\nHits required to trigger Tracking Missile:\nHand Cannon, Pulse Rifle, and Submachine Gun: 40% of Magazine + 1.\nFusion Rifle: ?% of Magazine.\nShotgun: 5 at Close Range, 4–3 at Medium Range.\nSniper Rifle: 40% of Magazine + 2.\nGrenade Launcher: 30% of Magazine.\nMachine Gun: 25% of Magazine + 1.\n\nIncurs a cooldown between firing a missile and additional hits counting towards the next missile.\nPrimary Weapons = ~2 ↑? seconds.\nPower Weapons = 3 ↑1.5 seconds"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:10:15.968Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring multiple Hits within 6 seconds of each fires a Tracking Rocket that matches the weapon's element.\n\nRockets deal <pve 22.4 /> <pvp [14] /> Impact and <pve 24 /> <pvp [15] /> Explosive damage on Hit and inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />. On non-primary weapons, the Rockets receive an additional damage increase.\n\nHits required and the additional damage increase by weapon archetype:\n• Hand Cannons, Pulse Rifles, Submachine Guns: 45% Magazine Capacity \\\\ 0% increased damage (Baseline)\n• Sniper Rifles: 40% of Magazine Capacity + 2 Hits \\\\ 100%\n• Grenade Launchers: 30% \\\\ 25%\n• Machine Guns: 25% \\\\ 50%\n• Fusion Rifles: ?% \\\\ 150%\n• Shotguns: 5 Hits at Close Range, 3–4 at Medium Range \\\\ 150%\n\nCooldown after activation before further Hits provide activation progress again:\n• Primary Weapons: {{~2}{<enhanced/> ?}} seconds\n• Special Weapons: ? seconds\n• Power Weapons: {{3}{<enhanced/> 1.5}} seconds\n\nenhanced (\n<enhanced/> Power Weapon cooldown is decreased by 50% (3<arrow/>1.5 seconds).\n)",
+  "mismatchNote": "Owner: Compendium gives 40% of Magazine + 1 for Hand Cannons, Pulses, and SMGs (was 45%), and 25% + 1 for Machine Guns.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

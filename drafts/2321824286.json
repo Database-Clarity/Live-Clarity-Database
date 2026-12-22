@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2321824286,
+  "english": "Dealing damage with <void Pocket Singularity /> grants 'Soul Siphon Ready' for 20 seconds, replacing your melee ability with Soul Siphon. \n\n[Melee Input] while Soul Siphon is readied to tether up to four enemies within 20 meters in front of you, pulling them towards you and granting 15 HP of <void Void Overshield /> for 15 seconds (22.5 seconds with <void Echo of Persistence />) per enemy per tick of damage. \n\nSoul Siphon deals 8 ticks of increasingly higher melee damage over 3.2 seconds and restores ?% Class Ability energy per enemy per tick.\n\nThe final pull, 0.6 seconds after the first tick, is guaranteed to stagger enemies.\n\nAt the end of the drain, Soul Siphon triggers a final burst of damage.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Void",
+    "gid": "1907852650",
+    "range": "D139:M139",
+    "text": "On Powered Melee Hit:\nReplaces Melee Ability with Soul Siphon for 20 seconds.\n\nOn Soul Siphon Usage:\nTethers up to 4 enemies within 20 meters, dealing increasingly higher Melee Damage Ticks every 0.2 seconds and pulling enemies towards the user over 3.2 seconds.\nThe final pull (after 0.6 seconds from the first tick) is guaranteed to stagger enemies.\n\nGrants +15 Void Overshield for 15+7.5 seconds and ?% Class Ability Energy per enemy per tick.\nWith Echo of Persistence equipped, the Overshield Duration cannot be refreshed to 22.5s unless it is ≤15 seconds.\n\nSoul Siphon Damage is slightly randomized but averages ~1,320 Melee Damage per cast per enemy.\n2 | 11 | 26 | 62 | 100 | 137 Ticks + 879 Finish\n? | ?? | ?? | ?? | ?? | ?? Ticks + ? Finish"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:38.884Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing damage with <void Pocket Singularity /> grants 'Soul Siphon Ready' for 20 seconds, replacing your melee ability with Soul Siphon. \n\n[Melee Input] while Soul Siphon is readied to tether up to four enemies within 20 meters in front of you, granting 15 HP of <void Void Overshield /> for 15 seconds (23 seconds with <void Echo of Persistence />) per tick of damage. \n\nSoul Siphon deals 8 ticks of increasingly higher melee damage over 3.2 seconds and restores ?% Class Ability energy per tick.\n\nAt the end of the drain, Soul Siphon triggers a final burst of damage that staggers any surviving combatants.",
+  "mismatchNote": "Owner: stagger moved to the pull at 0.6s; added pull and per enemy. Compendium ticks every 0.2s over 3.2s, which does not fit 8 ticks; 8 kept.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

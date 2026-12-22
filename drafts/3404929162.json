@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3404929162,
+  "english": "Finishing a reload after having dealt damage with the weapon grants a Stack of Splicer Surge. Maximum of 3 Stacks.\n\nSplicer Surge grants the following at 1|2|3 Stacks:\n• {{17}{<enhanced/>18}} | {{33}{<enhanced/>36}} | {{50}{<enhanced/>55}} Handling\n• {{10}{<enhanced/>11}} | {{20}{<enhanced/>23}} | {{30}{<enhanced/>35}} Reload Speed\n• 10% decreased Reload Animation Duration\n\nStowing the weapon removes the buff.\n\nenhanced (\n<enhanced/> Handling and Reload Speed are higher at every Stack.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C424:F424",
+    "text": "Upon finishing a reload after having dealt damage:\nGrants a stack of Splicer Surge, up to 3 stacks.\nBuff is removed on stow.\n\nSplicer Surge x1 = +17 ↑+18 Handling, +10 ↑+11 Reload Speed, and 0.9x Reload Duration Multiplier.\nSplicer Surge x2 = +33 ↑+36 Handling, +20 ↑+23 Reload Speed, and 0.9x Reload Duration Multiplier.\nSplicer Surge x3 = +50 ↑+55 Handling, +30 ↑+35 Reload Speed, and 0.9x Reload Duration Multiplier."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:17.391Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload after having dealt damage with the weapon grants a Stack of Splicer Surge. Maximum of 3 Stacks.\n\nSplicer Surge grants the following at 1|2|3 Stacks:\n• 10? | 20? | 45? Handling\n• 10 | 20 | 45 Reload Speed\n• 3.3% | 6.6% | 10% decreased Reload Animation Duration\n\nStowing the weapon removes the buff.",
+  "mismatchNote": "Owner: cell gives 0.9x Reload Duration at all three stacks, the tooltip had 3.3/6.6/10%. Updated stats.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 934928524,
+  "english": "Scoring kills within 4 seconds of another kill each grant a stack of Contending Cascade. Maximum of {{12}{<enhanced/>10}} stacks. Kills from any source count. Stacks are lost on death.\n\nEach stack of Contending Cascade grants increased Handling and Reload Speed, up to 50 Handling and 50 Reload Speed at maximum stacks.\n\nAt maximum stacks, Weapon Kills trigger an explosion matching this weapon's element. Explosions deal up to <pve 102 /> <pvp [?] /> damage with Grenade Launchers and <pve 258 /> <pvp [?] /> damage with Bows, scaling down to 0% at the edge of the 6 meter radius.\n\nenhanced (\n<enhanced/> Maximum stacks are reduced by 2 (12<arrow/>10).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C372:F372",
+    "text": "Grants a stack of Contending Cascade for each kill scored within 4 seconds of each from any source, up to a maximum of 12 ↑10 stacks.\nRenames to Crowning Cascade upon reaching 12 ↑10 stacks.\nStacks are lost on death.\n\nContending Cascade grants increased Handling and Reload Speed, up to a maximum of +50 Handling and +50 Reload Speed at 12 ↑10 stacks.\nScoring a Weapon Kill while Crowning Cascade is active triggers an Elemental Explosion, dealing 102 GL | 258 Bow [?] Damage, down to 0% damage over 6 meters.\n\n↑The requirement to be impressed is lowered to 10 rapid kills."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:04.654Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring kills within 4 seconds of another kill each grant a stack of Contending Cascade. Maximum of ? stacks. Kills from any source count.\n\nEach stack of Contending Cascade grants increased Handling and Reload Speed.\n\nStarting at 15 stacks, kills trigger an explosion matching this weapon's element. //Explosions deal ? damage in a ? meter radius.",
+  "mismatchNote": "Owner: the sheet caps stacks at 12 (10 enhanced), so the explosion cannot start at 15.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

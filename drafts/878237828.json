@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 878237828,
+  "english": "Dealing damage or scoring kills increments continuously scales up stat bonuses. Stacks displayed on-screen are only visual aides, the buff ramps up continuously.\n\nMaximum effect is displayed as x5 Willing Vessel, at 72 points of a 90-point counter. The counter decays by 2 points every second, and reaching 90 points allows a 9 second grace period before decaying under x5.\n\nPoints gained:\n• Primary or Special Weapon Kill: <pve 3 /> <pvp [30] />\n• Heavy Weapon Kill: <pve 12 /> <pvp [30] />\n• 1 point per 35 Primary, 45 Special, or 65 Heavy damage dealt, ignoring Power Level Delta\n• Kill and damage points are 50% increased with an ally within 15 meters, or 100% increased with 2 or more allies\n\nStat bonuses reach up to these values at 1|2|3|4|5 stacks (more than 4.5 points, then 18|36|54|72):\n• {{6|14|22|30|30}{<enhanced/> 7|17|26|35|35}} Stability\n• {{6|14|22|30|30}{<enhanced/> 7|17|26|35|35}} Handling\n• {{6|14|22|30|30}{<enhanced/> 7|17|26|35|35}} Reload Speed\n• {{3|7|11|15|15}{<enhanced/> 4|9|15|20|20}}% decreased Draw/Charge Time\n• {{12|28|44|60|60}{<enhanced/> 13|31|48|65|65}} Charge Rate (Swords)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C440:F440",
+    "text": "Dealing damage or scoring kills increments a 90-point counter that grants various stat bonuses.\nReaching the 72 point threshold displays as x5 Willing Vessel and maximizes the stat bonuses.\nCounter constantly decays at a rate of -1 point every 0.5 seconds (-2/s), fully emptying after 45 seconds. \nReaching 90 points allows a grace period of 9 seconds before decaying under x5.\n\nPrimary/Special Weapon Kills grant +3 [+30] Points. Heavy Weapon Kills grant +12 [+30] Points.\nx1 = >4.5 points | x2 = 18 points | x3 = 36 points | x4 = 54 points | x5 = 72 points.\nGrants +1 Point for every 35 Primary | 45 Special | 65 Heavy damage dealt. Ignores Power Level Delta.\nCounter Progress for Kills and Damage are both increased by 50% while an ally is within 15 meters, and by 100% while 2+ allies are within 15 meters.\n\nWilling Vessel:\nScales up to +30 ↑+35 Stability, +30 ↑+35 Handling, +30 ↑+35 Reload Speed, 0.85x ↑0.8x Draw/Charge Time Multiplier, and +60 ↑+65 Charge Rate at x5 stacks (72 Points).\n\nWilling Vessel x1 = Up to +6 ↑+7 Stability, Handling, Reload Speed, 0.97x ↑0.96x Draw/Charge Time Multiplier, and +12 ↑+13 Charge Time.\nWilling Vessel x2 = Up to +14 ↑+17 Stability, Handling, Reload Speed, 0.93x ↑0.91x Draw/Charge Time Multiplier, and +28 ↑+31Charge Time.\nWilling Vessel x3 = Up to +22 ↑+26 Stability, Handling, Reload Speed, 0.89x ↑0.85x Draw/Charge Time Multiplier, and +44 ↑+48 Charge Time.\nWilling Vessel x4 = Up to +30 ↑+35 Stability, Handling, Reload Speed, 0.85x ↑0.8x Draw/Charge Time Multiplier, and +60 ↑+65 Charge Time."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:18:21.933Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing damage or scoring kills increments continuously scales up stat bonuses. Stacks displayed on-screen are only visual aides, the buff ramps up continuously.\n\nMaximum effect is displayed as x5 Willing Vessel. Stat bonuses constantly decrease by 2.2?% of the maximum bonus per second?.\n\nStat bonuses when the visual stack display reaches 1|2|3|4|5 stacks:\n• ?|?|?|?|20? Stability\n• ?|?|?|?|30? Handling\n• 2?|5|10|25|30 Reload Speed\n• ?|?|?|?|15% decreased Draw/Charge Time\n• 20|40|50|70|80 Charge Rate (Swords)",
+  "mismatchNote": "Owner: tiers now use the cell's \"up to\" values (x5 = 30|35), far from the old ones; adds the point counter.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

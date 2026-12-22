@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 856936828,
+  "english": "Increases Super Energy Gains from Grenade Kills based on <link Enemy Rank [#CombatantClassifications] /> with 1|2|3 Mods equipped:\n• Tier 1 (T1) Minors: 1%|1.4%|1.6%\n• T2 Minors, T1 Elites: 1%|1.4%|1.6%\n• T3 Minors, T2 Elites: 3%|4.2%|4.8%\n• T4 Minors, T3-T4 Elites, and higher: 5%|7%|8%\n• Players: 1.5%|2.1%|2.4%\n\nBonus Super Energy gains from Grapple Melee Kills are reduced by 50%. Kill can only trigger either Ashes to Assets or Hands On but not both.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Armor Mods",
+    "gid": "1934379638",
+    "range": "D4",
+    "text": "On Grenade Kill:\nGrants additional Super Energy. \nBaseline: T1 = 0.2% | T2 = 0.2% | T3 = 0.6% | T4 = 1%\n\nTier 1: 1% | 1.4% | 1.6%\nTier 2: 1% | 1.4% | 1.6%\nTier 3: 3% | 4.2% | 4.8%\nTier 4: 5% | 7% | 8%\nGuardians: 1.5% | 2.1% | 2.4%\n\nCannot simultaneously benefit with Hands-On.\nGrapple Melee Kills reduce the Super Energy by 50%."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:13.615Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Increases Super Energy Gains from Grenade Kills based on <link Enemy Rank [#CombatantClassifications] /> with 1|2|3 Mods equipped:\n• Tier 1 (T1) Minors: 1%|?|?\n• T2 Minors, T1 Elites: ?|?|?\n• T3 Minors, T2 Elites: ?|?|?\n• T4 Minors, T3-T4 Elites, and higher: 5%|?|?\n• Players: ?|?|?\n\nBonus Super Energy gains from Grapple Melee Kills are reduced by 50%. Kill can only trigger either Ashes to Assets or Hands On but not both.",
+  "mismatchNote": "Owner: filled the ? rows with Compendium Tier 1-4 and Guardian values in your row order; its baseline 0.2|0.2|0.6|1% is not added. Check the mapping.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

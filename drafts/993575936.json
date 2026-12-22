@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 993575936,
+  "english": "Reaching critical health or having an ally die within ? meters of you grants one stack of 'Loss'. Maximum of 10 stacks.\n\nLoss grants the following benefits, scaling with stacks up to:\n• {{30}{<enhanced/>35}} Stability\n• {{40}{<enhanced/>45}} Handling\n• {{40}{<enhanced/>45}} Aim Assist\n\nStacks remain active until you die. Stacks can be earned while stowed.\n\nenhanced (\n<enhanced/> Stability, Handling, and Aim Assist bonuses are increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C403:F403",
+    "text": "Upon reaching Critical Health or on Ally Death:\nGrants a stack of Loss, up to a maximum of 10 stacks.\nLoss grants up to +30 ↑+35 Stability, +40 ↑+45 Handling, and +40 ↑+45 Aim Assist.\nStacks persist until death. Can trigger while stowed.\n\nLoss:\n+8 | +14 | +20 | +24 | +27 | +29 | +31 | +33 | +34 | +35 Stability.\n+10 | +18 | +25 | +31 | +35 | +38 | +40 | +42 | +44 | +45 Handling and Aim Assist."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:16:43.412Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Reaching critical health or having an ally die within ? meters of you grants one stack of 'Loss'. Maximum of 10 stacks.\n\nLoss grants the following benefits for each stack:\n• ? Stability\n• ? Handling\n• ? Aim Assistance\n\nStacks remain active until you die.",
+  "mismatchNote": "Filled in the maximum bonuses and earning while stowed. The per-stack list in the sheet peaks at the enhanced values.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

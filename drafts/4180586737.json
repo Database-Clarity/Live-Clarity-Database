@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4180586737,
+  "english": "<solar Firesprite /> pickups grant <solar Restoration /> x1 for 2 seconds (3 with <solar Ember of Solace />). Extends <solar Restoration />'s duration by the same amount if it's already active.\n\nCollecting a <solar Firesprite /> while a <solar/>Solar effect's timer is above 15 seconds will lower it back down to 15 seconds.\n\nReviving allies grants you and allies within 9 meters <solar Restoration /> x1 for 5 seconds (7.5 with <solar Ember of Solace />).",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Solar",
+    "gid": "1186062409",
+    "range": "D23:M23, N23",
+    "text": "On Firesprite Pickup:\nRestoration x1 for 2+1 seconds.\nIf Restoration is active, then it will extend its duration by 2+1 seconds.\nPicking up a Firesprite while a Solar Effect's timer is >15 seconds will lower it to 15 seconds. Eg: Stronghold + Solace + Doppler Efect = 26 seconds -> 15 seconds\n\nOn Ally Revival:\nRestoration x1 for 5+2.5 seconds to the user and allies within 9 meters.\n+10 Health"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:54:10.672Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "<solar Firesprite /> pickups grant <solar Restoration /> x1 for 2 seconds (3 with <solar Ember of Solace />). Extends <solar Restoration />'s duration by the same amount if it's already active.\n\nCollecting a <solar Firesprite /> while <solar Restoration />'s timer is above 15 seconds will lower it back down to 15 seconds.\n\nReviving allies grants you and allies within ? meters <solar Restoration /> x1 for 5 seconds (7.5 with <solar Ember of Solace />).",
+  "mismatchNote": "Revive radius is 9 meters. The 15 second cap applies to any Solar effect timer, not only Restoration.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

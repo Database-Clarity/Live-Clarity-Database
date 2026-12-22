@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1298135794,
+  "english": "Perk behavior changes depending on the <link enemy rank [#CombatantClassifications] /> of the target you're shooting.\n\nAgainst Minor and Elite Combatants: \nShots explode on hit, dealing up to 6.5 (32.5 on Shotgun) additional damage in a 2 meter radius. Explosions inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nTrace Rifle-specific: only every 4th Hit explodes.\n\nAgainst Champions, Minibosses, and Bosses:\nExhausts for 5 seconds on hit, reducing their damage output by 25%.\n\nAgainst Players:\nGrants 10 Stability, 10 Reload Speed, and 25% Flinch Resistance for {{3}{<enhanced/>4}} seconds.\n\nenhanced (\n<enhanced/> Explosion damage is 25% higher, and the buff against Players lasts 1 second longer.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C426:F426",
+    "text": "Perk behavior changes depending on the enemy rank when dealing damage:\n\nAgainst Rank-and-File and Elite Combatants: \nShots explode on hit, dealing 6.5 (32.5 ↑? on Shotgun) additional damage as an Explosive Payload, damaging enemies within 2 meters.\nTrace Rifle: Once every 4 hits, after 4 hits.\nDamage against Combatants scales with Combatant Rank Modifiers and counts as Weapon Damage.\n↑Explosion Damage is 25% higher.\n\nAgainst Champions, Minibosses, and Bosses:\nInflicts Exhaust for 5 seconds on hit, reducing Combatant Damage Output by 25%.\n\nGuardians:\n+10 Stability, +10 Reload Speed, and 25% Flinch Resist for 3 ↑4 seconds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:17.410Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Perk behavior changes depending on the <link enemy rank [#CombatantClassifications] /> of the target you're shooting.\n\nAgainst Minor and Elite Combatants: \nShots explode on hit, dealing up to 6.5 (32.5 on Shotgun) additional damage in a 3? meter radius. Explosions inherit the weapon's <link Combatant Damage Scaling [#CombatantScaling] />.\n\nTrace Rifle-specific: only every 4th Hit explodes.\n\nAgainst Minibosses and Bosses:\nExhausts for 5 seconds on hit.\n\nAgainst Players:\nGrants ?% Flinch Resistance for ? seconds.",
+  "mismatchNote": "Radius is 2m, Champions count too, and added the Guardian buff and enhanced explosion bonus.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

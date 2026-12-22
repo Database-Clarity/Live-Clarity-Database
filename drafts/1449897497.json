@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1449897497,
+  "english": "<solar/>Solar Melee Ability Kills grant 5% <solar Blade Barrage /> Super Energy, up to once every 3 seconds.\n\n\n\nPassively increases <solar Blade Barrage /> impact and explosive damage by 25%.\n\nLanding 5 <solar Blade Barrage /> knives triggers a <solar/>Solar Detonation, up to a maximum of 2 Solar Detonations per cast.\n\nEach <solar/>Solar Detonation deals significant damage across a 10 meter radius with no falloff and releases 4 <solar/>Scorching Shrapnel, which apply <solar/>20 Scorch each (unaffected? by <solar Ember of Ashes />). Detonation and shrapnel deal ~35% reduced damage to Boss-Tier combatants and are not buffed by the Super Stat.\n\n<solar Blade Barrage /> refunds Super Energy based on the number of direct knife Hits, up to a maximum of 50% at 9 Hits. The refund is unaffected by the Super stat.\n\nOverall increase to <solar Blade Barrage /> damage (against Boss Combatants) is roughly ~140%.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C112:C114",
+    "text": "Solar Melee Ability Kills grant 5% Blade Barrage Super Energy, up to once every 3 seconds.\n\nBlade Barrage refunds up to 50% Super Energy. Refund is unaffected by Super Stat.\nRefund Amount is dependent on the amount of Blade Barrage Knife Direct Hits, capping at 9 hits.\n2% | 6% | 12% | 19% | 28% | 37% | 43% | 47% | 50%\n\nBlade Barrage Impact and Explosion Damage is increased by 25%.\n\nTriggers a delayed Solar Explosion for each 5 knives landed, up to 2 per Blade Barrage usage.\nEach Explosion deals damage without falloff over 10 meters and releases 4 Shrapnel.\n1st Explosion = 5852 (3804 Boss) Damage | 2nd Explosion = 6437 (4184 Boss) Damage.\nShrapnel deals up to 290 (190 Boss) Damage over ? meters and inflicts x20+0? Scorch.\nSuper Damage Increases ONLY affect the initial knife impact, explosion, and ignition damage.\nResults in ~140% increased damage on Bosses with zero investment.\nKnock 'Em Down increases Blade Barrage damage vs Boss from ~21K to ~26K (~+25%)"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:04.134Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Throwing Knife Kills grant 2.5-5% Super Energy depending on <link Enemy Rank [#CombatantClassifications] />.\n\n\n\nPassively increases <solar Blade Barrage /> impact and explosive damage by 25%.\n\nLanding 5 <solar Blade Barrage /> knives triggers a <solar/>Solar Detonation, up to a maximum of 2 Solar Detonations per cast.\n\nEach <solar/>Solar Detonation deals significant damage across a 10 meter radius with no falloff and releases 4 <solar/>Scorching Shrapnel, which apply <solar/>20 Scorch each (unaffected? by <solar Ember of Ashes />). Detonation and shrapnel deal ~35% reduced damage to Boss-Tier combatants and are not buffed by the Super Stat.\n\n<solar Blade Barrage /> Hits and Kills refund Super Energy depending on Enemy Rank, up to a maximum of 50%.\n\nOverall increase to <solar Blade Barrage /> damage (against Boss Combatants) is roughly ~140%.",
+  "mismatchNote": "Owner: Compendium gives 5% from any Solar Melee kill every 3s (not Knife kills, 2.5-5%) and a refund by knife hits, not rank.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

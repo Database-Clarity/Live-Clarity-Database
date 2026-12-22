@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2355041704,
+  "english": "<solar/>Solar Kills grant 15% Class Ability Energy. 1? second cooldown between activations.\n\n#ChunkEnergyScalars\n\nUpon casting a Barricade Class Ability with a <solar/>Solar Super equipped:\nUnleashes 3 <solar/>Solar Waves from the front of the barricade that travel 18.5 meters and have tracking capabilities.\n\nThe Waves deal <pve 480 /> <pvp [100] /> damage and apply <pve 60 /> <pvp [30] /> <solar Scorch /> Stacks (<pve 90 /> <pvp [45] /> with <solar Ember of Ashes />). Wave damage cannot overlap.\n\nEnemies <pve Hit /> <pvp [Killed] /> by the Waves leave behind a <solar/>Sunspot at their location.\n\n<solar/>Solar Wave does not trigger nor is affected by <solar Roaring Flames />.\n\n<solar/>Solar effects triggered by the Waves lose their 3x PvE bonus, so their Ignitions deal 66.7% decreased damage.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F70:F72",
+    "text": "Solar Kills grant 15% Class Ability Energy.\nIncurs a 1? second cooldown between Solar Kills granting Class Ability Energy.\n\nOn Barricade Placement, while a Solar Super Ability is equipped:\nUnleashes 3 Tracking Solar Wave up to 18.5 metres away.\n\nSolar Waves:\nEach deals 480 [100] damage and inflicts x60+30 [x30+15] Scorch. Damage cannot overlap.\nSolar Waves spawn a Sunspot under the enemies on hit [kill].\nSolar Wave do not benefit from, nor trigger Roaring Flames.\n\nSolar Effects triggered by Khepri's Solar Waves lose their 3x PVE bonus.\nThis means Ignitions deal 66.7% decreased damage.\nAlso, due to some wonkiness regarding Sunspot scorch, it takes ~5.3 seconds to ignite without Ashes, and ~1 second with Ashes."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:15:52.098Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "<solar/>Solar Kills grant 15% Class Ability Energy. 1? second cooldown between activations.\n\n#ChunkEnergyScalars\n\nUpon casting a Barricade Class Ability with a <solar/>Solar Super equipped:\nUnleashes 3 <solar/>Solar Waves from the front of the barricade that travel 18.5 meters and have tracking capabilities.\n\nThe Waves deal <pve 480 /> <pvp [100] /> damage and apply <pve 60 /> <pvp [30] /> <solar Scorch /> Stacks (<pve 90 /> <pvp [45] /> with <solar Ember of Ashes />).\n\nEnemies <pve Hit /> <pvp [Killed] /> by the Waves leave behind a <solar/>Sunspot at their location.\n\n<solar/>Solar Wave does not trigger nor is affected by <solar Roaring Flames />.",
+  "mismatchNote": "Adds no damage overlap and the lost 3x PvE bonus on triggered Solar effects.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

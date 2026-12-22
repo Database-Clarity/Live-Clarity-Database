@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2724068510,
+  "english": "Spawns an Orb of Power upon scoring 2 Kills within 3 seconds of each with #element.\n\nKills within 2 seconds of an activation do not count.\n\nSpawned Orbs of Power grant 2.5%|3.75%|4.4% Super Energy with 1|2|3 Mods equipped.\n\nvar element = an <arc/>Arc Weapon",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Armor Mods",
+    "gid": "1934379638",
+    "range": "D11",
+    "text": "Upon scoring 2 Mod-Element Matching Weapon Kills within 3 seconds of each:\n\nSpawns an Orb of Power.\nIncurs a 2 second cooldown upon spawning an Orbs of Power before additional kills count.\n\nOrb of Power:\n2.5% | 3.75% | 4.4% Super Energy."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:13:07.155Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Spawns an Orb of Power upon scoring 2 Kills within ? seconds of each with #element.\n\nKills within 1 second of an activation do not count.\n\nSpawned Orbs of Power grant 2.5%|3.25%|4.4% Super Energy with 1|2|3 Mods equipped.\n\nvar element = an <arc/>Arc Weapon",
+  "mismatchNote": "Kill window is 3 seconds, cooldown is 2 seconds (not 1), and two-mod Super Energy is 3.75% (not 3.25%).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

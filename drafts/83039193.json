@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 83039193,
+  "english": "Enhances your <solar/>Healing, Firebolt, Solar, and <solar Fusion Grenade /> Abilities:\n\n• <solar Healing Grenades /> grant <solar Cure /> x2 and <solar Restoration /> x2 for 4 seconds (6 with <solar Ember of Solace />)\n• <solar Firebolt Grenades /> gain 50% increased search radius (8<arrow/>12 Meters) and targets 5 enemies (up from 4).\n• <solar Solar Grenades /> last 2 seconds longer and release 'Molten Lava Orbs' that deal <pve 125 /> <pvp [50] /> damage each, without damage falloff.\n• <solar Fusion Grenades /> detonate a second time after 0.5 seconds, dealing up to <pve 851 /> <pvp [50] /> damage in an 8 meter radius. Both explosions together deal up to <pve 1589 /> <pvp [180] /> damage and apply 40 stacks of <solar Scorch /> (60 with <solar Ember of Ashes />).",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Solar",
+    "gid": "1186062409",
+    "range": "D35:M35, N34:N35, D38:M38, N37:N38, D41:M41, N40:N41, D46:M46, N45:N46, D150:M150",
+    "text": "Scans up to ↑5 enemies in Line of Sight within ↑12 metres upon impact.\nBase Cooldown: 83.8 seconds\n\nChunk Scalar:  1x\nExplodes again after 0.5 seconds, dealing up to 851 [50] damage in a 8 metre radius.\nDeals up to 1,589 [180] damage and inflicts x40+20 Scorch with both explosions.\nBase Cooldown: 95.8 seconds\n\nChunk Scalar:  1x\nApplies Cure ↑x2 to user and allies. Restoration Orb applies ↑x2 Restoration for 4+2 seconds.\nBase Cooldown: 119.7 seconds\n\nChunk Scalar: 0.875x\nSolar Grenade lasts for ↑6 seconds.\nSolar Flare releases Magma Orbs around it every ? seconds, each dealing 125 [50] damage without falloff.\nBase Cooldown: 199.5 seconds\n\nChunk Scalar: 0.5x\nEnhances certain Grenade types:\n\nHealing Grenades grant Cure x2 and Restoration x2 for 4+2 seconds.\nFirebolt Grenades seek radius is increased by 50% to 12 meters and target up to 5 enemies.\nSolar Grenades linger for 2 seconds longer and release Magma Orbs that deal 125 [50] damage each. Magma Orbs do not have damage falloff.\nFusion Grenades explode again after 0.5 seconds, dealing up to 851 [50] damage in a 8 metre radius."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:39.290Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Enhances your <solar/>Healing, Firebolt, Solar, and <solar Fusion Grenade /> Abilities:\n\n• <solar Healing Grenades /> grant <solar Cure /> x2 and <solar Restoration /> x2 for 4 seconds (6 with <solar Ember of Solace />)\n• <solar Firebolt Grenades /> gain 50% increased search radius (8<arrow/>12 Meters) and targets 5 enemies (up from 4).\n• <solar Solar Grenades /> last 2 seconds longer and release 'Molten Lava Orbs' that deal additional damage.\n• <solar Fusion Grenades /> detonate a second time after 0.5 seconds, dealing additional damage in an 8 meter radius.",
+  "mismatchNote": "Added Lava Orb damage (no falloff), second Fusion blast damage, and the two-blast damage and Scorch totals.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

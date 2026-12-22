@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1380061575,
+  "english": "Once per reload, ally kills on targets previously hit by the Weapon or Kills on targets damaged by allies grant the following benefits:\n• Loads {{60%}{<enhanced/>70%}} of the Magazine Capacity (rounded up) into the weapon from reserves (this can overfill up to 66% increased Magazine Capacity)\n• 35% decreased Reload Animation Duration for 5 seconds\n\nBows receive {{20%}{<enhanced/>30%}} decreased Draw Time for 5 seconds instead of the above benefits.\n\nCan be activated while stowed if the weapon dealt damage.\n\nenhanced (\n<enhanced/> The Magazine refill and Draw Time bonus are increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C380:F380",
+    "text": "Upon scoring an assist, or scoring a kill on an enemy damaged by an ally, up to once per reload:\nRefills 60% ↑70% of Magazine, and is able to overflow up to 66% Increased Magazine Capacity.\n0.65x Reload Duration Multiplier and 0.8x ↑0.7x Draw Time Multiplier for 5 seconds. \n\nBuff can be triggered while stowed if the weapon dealt damage. "
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:04.765Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Once per reload, ally kills on targets previously hit by the Weapon or Kills on targets damaged by allies grant the following benefits:\n• Loads 66% of the Magazine Capacity (rounded up) into the weapon from reserves (this can overfill the Magazine)\n• Grants ? Reload Speed\n\nBows receive ?% decreased Draw Time instead of the above benefits.",
+  "mismatchNote": "Owner: refill is 60% (70% enhanced), was 66%. Added overflow limit, reload, draw, and stowed use.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

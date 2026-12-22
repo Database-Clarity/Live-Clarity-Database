@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 553093017,
+  "english": "Grants an extra <void/>Smoke Bomb Melee Ability Charge.\n\n<void Invisibility /> now grants <pve 50% /> <pvp [10%] /> Damage Resistance (Resist x4).\n\n<void/>Cloaking allies starts their health regeneration, grants them the same Damage Resist benefits, and refunds Melee Ability Energy per ally made invisible (60% with <void Snare Bomb />, 30% with <void On The Prowl />).\n\nDamage Resistance does not apply while in Super.\n\n#ChunkEnergyUnaffected\n\n// Apparently only gives Allies Resist x1?? Was discovered in the shooting range but it was just a 5 second discovery. Bugged I guess?",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C88:C90",
+    "text": "Grants an extra Smoke Bomb Melee Ability Charge.\n\nVoid Invisibility grants 50% [10%] Damage Resist (Resist x4).\n\nUpon bestowing an ally with Void Invisibility:\nGrants +60% Melee Ability Energy per ally made invisible with Snare Bomb.\nGrants +30% Melee Ability Energy per ally made invisible with On The Prowl.\nAllies begin Health Regeneration.\nAllies share the Damage Resist Effect if made invisible by the Omnioculus Wielder.\nDamage Resistance does not apply in Super."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:55.567Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants an extra <void/>Smoke Bomb Melee Ability Charge.\n\n<void Invisibility /> now grants <pve 50% /> <pvp [10%] /> Damage Resistance (Resist x4).\n\n<void/>Cloaking allies starts their health regeneration, grants them the same Damage Resist benefits, and refunds 50% Melee Ability Energy per ally made invisible.\n\nDamage Resistance does not apply while in Super.\n\n#ChunkEnergyUnaffected\n\n// Apparently only gives Allies Resist x1?? Was discovered in the shooting range but it was just a 5 second discovery. Bugged I guess?",
+  "mismatchNote": "Melee energy per ally is 60% with Snare Bomb and 30% with On The Prowl, not a flat 50%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

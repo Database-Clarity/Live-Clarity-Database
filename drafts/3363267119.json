@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3363267119,
+  "english": "Finishing a Reload restores health based on the number of hits scored with the weapon before reloading.\n\nScoring 100% of the Magazine as hits restores {{50}{<enhanced/>55}} HP, up to {{75}{<enhanced/>82.5}} HP per activation.\n\nGlaive Melee Hits don't count. Grenade Launcher hits each count as 50% of the Magazine.\n\nenhanced (\n<enhanced/> Restored HP is 10% higher.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C423:F423",
+    "text": "Upon finishing a reload:\nRestores Health based on the amount of hits scored, relative to the Magazine Size, up to 75 ↑82.5 HP per activation.\n Scoring 100% of Magazine as Hits restores 50 ↑55 HP.\n Each Grenade Launcher damage instance counts as 50% of Magazine. Glaive Melee Attacks do not count.\nHit counter persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:17:17.379Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a Reload restores health based on the number of hits scored with the weapon before reloading.\n\nScoring 100% of the Magazine as hits restores 50 HP. No known upper limit to the total amount.\n\nGlaive Melee Hits don't count. Grenade Launcher hits each count as 50% of the Magazine.",
+  "mismatchNote": "There is a cap of 75 (82.5) HP per activation; added the enhanced 55 HP.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

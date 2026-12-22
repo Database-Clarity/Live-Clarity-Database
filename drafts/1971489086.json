@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1971489086,
+  "english": "Kills with Weapons matching your Grenade Element grant a Stack of Death Throes. Maximum of 5 Stacks.\n\nStacks decay one at a time over 8|7|6|5|4 seconds for the 1st|...|5th Stacks. Stack timers begin decaying 2 seconds after gaining a stack.\n\nDeath Throes benefits at 1|2|3|4|5 Stacks:\n• 0.5%|1%|1.5%|2%|2.5% Grenade Energy per second\n• <pve PVE: 40%|55%|70%|85%|100% increased Grenade damage />\n• <pvp PVP: 20%|40%|60%|80%|100% increased Grenade damage />\n\n<strand Grapple /> Grenade is uniquely tuned and receives an additive buff instead (170% at maximum stacks).\n\nOn Grenade Ability usage with active Death Throes Stacks, for 10 seconds: \nAllies receive 'Feel The Flames' while within 20 meters of you.\n\n'Feel the Flames' grants 10x Grenade Recharge Rate. \n\n(Grenade Regeneration Rate Multiplier is applied after all additive Grenade Recharge Rate modifiers.)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "I127:I129",
+    "text": "Upon scoring a Grenade-Element Matching Weapon Kill: \nGrants a stack of Death Throes, up to 5 stacks, increasing Grenade Ability Damage and granting Bonus Grenade Ability Energy per second per stack.\nLoses 1 Death Throes stack upon expiring, rather than all of them.\nDeath Throes stack timer begins decaying after 2 seconds of gaining a stack.\n\nDeath Throes:\nx1 | 40% [20%] increased Grenade Damage, 34% Increased Grapple Melee Damage, and +0.5% Bonus Grenade Energy/s for 8 seconds.\nx2 | 55% [40%] increased Grenade Damage, 68% Increased Grapple Melee Damage, and +1% Bonus Grenade Energy/s for 7 seconds.\nx3 | 70% [60%] increased Grenade Damage, 102% Increased Grapple Melee Damage, and +1.5% Bonus Grenade Energy/s for 6 seconds.\nx4 | 85% [80%] increased Grenade Damage, 136% Increased Grapple Melee Damage, and +2% Bonus Grenade Energy/s for 5 seconds.\nx5 | 100% increased Grenade Damage, 170% Increased Grapple Melee Damage, and +2.5% Bonus Grenade Energy/s for 4 seconds.\n\nOn Grenade Ability Usage while Death Throes is active: \n Allies within 20 meters are bestowed 10x Grenade Regeneration Speed for the next 10 seconds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:13:08.639Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Kills with Weapons matching your Grenade Element grant a Stack of Death Throes. Maximum of 5 Stacks.\n\nStacks decay one at a time over 8|7|6|5|4 seconds for the 1st|...|5th Stacks.\n\nDeath Throes benefits at 1|2|3|4|5 Stacks:\n• 0.5%|1%|1.5%|2%|2.5% Grenade Energy per second\n• <pve PVE: 40%|55%|70%|85%|100% increased Grenade damage />\n• <pvp PVP: 20%|40%|60%|80%|100% increased Grenade damage />\n\n<strand Grapple /> Grenade is uniquely tuned and receives an additive buff instead (170% at maximum stacks).\n\nOn Grenade Ability usage with active Death Throes Stacks, for 5 seconds: \nAllies receive 'Feel The Flames' while within 20 meters of you.\n\n'Feel the Flames' grants 10x Grenade Recharge Rate. \n\n(Grenade Regeneration Rate Multiplier is applied after all additive Grenade Recharge Rate modifiers.)",
+  "mismatchNote": "Owner: Compendium gives allies the buff for 10 seconds, not 5. Keep 5 if newer. Added the 2 second delay before stacks decay.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

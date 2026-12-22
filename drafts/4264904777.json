@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4264904777,
+  "english": "Scoring multiple Kills with the weapon spawns a Dawning Gift for you and allies. Dawning Gifts remain on the ground for 10 seconds. Activation progress is reset on stow.\n\nPicking up Dawning Gifts grants 9% Grenade, Melee, and Class Ability Energy, restores 22 HP, and starts Health Regeneration.\n\nActivation progress on Kills by <link Enemy Rank [#CombatantClassifications] />:\n• Minors and Guardians: {{16.7%}{<enhanced/>20%}}\n• Elites, Minibosses, and Bosses: 50%\n\nenhanced (\n<enhanced/> Activation progress from Minor and Guardian Kills is increased.\n)\n\n#ChunkEnergyScalars",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C376:F376",
+    "text": "Upon reaching 100% Counter Progress by scoring Weapon Kills:\nRank-And-File = 16.7% ↑20% | Elites, Minibosses, and Bosses = 50% | Guardians = 16.7% ↑20%\nCounter is reset on stow.\n\nSpawns a 📦Box-Shaped Dawning Gift for the user and their allies, which remains on the ground for up to 10 seconds.\n\nDawning Gift:\nOn Pickup | 9% Grenade, Melee, and Class Ability Energy, restores 22 HP and begins Health Regeneration."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:16:43.382Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring multiple Kills with the weapon spawns a Dawning Gift for you and allies. Dawning Gifts remain on the ground for 10 seconds.\n\nPicking up Dawning Gifts grants 10% Grenade, Melee, and Class Ability Energy, restores 22 HP, and starts Health Regeneration.\n\nActivation progress on Kills by <link Enemy Rank [#CombatantClassifications] />:\n• Minors and Guardians: 16.66%\n• Elites, Minibosses, and Bosses: 50%\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Owner: sheet says 9% energy, not 10%. Added the enhanced 20% progress and the reset on stow.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

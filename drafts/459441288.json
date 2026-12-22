@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 459441288,
+  "english": "Holding down the trigger cycles between the three power levels: Low, Medium, and High.\n\nCycle resets after not firing for 0.1 seconds, and follows the order:\nMedium for 0.5 seconds <arrow/> Low 1s <arrow/> High 1s <arrow/> Medium 1.5s <arrow/> Low 1.5s <arrow/> Medium 2s <arrow/> High 1.25s <arrow/> Low 1.25s <arrow/> Repeats\n\nCycle determines damage output, with Low|Med|High granting the following damage increases:\n• <pve PvE: Base|32.2%|68.7% />\n• <pvp PvP: Base|3%|6.25% />\n\nPicking up an Orb of Power fully refills the magazine and grants 'Supercharged Battery' for 10 seconds, which sets the Power Level to High. While it is active, scoring 12 hits on a single target without releasing the trigger <void Suppresses /> them for 7 seconds.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D117:I117",
+    "text": "Void Adaptive Trace Rifle\n\nWhile holding down the trigger:\nCycles between Low, Medium, and High Power Levels. Cycle resets after not firing for 0.1 seconds.\nLow-Power deals base damage. Medium-Power deals 32.2% [3%] increased damage. High-Power deals 68.7% [6.25%] increased damage.\n\nWavesplitter Power Level Cycle:\nMed 0.5s -> Low 1s -> High 1s -> Med 1.5s -> Low 1.5s -> Med 2s -> High 1.25s -> Low 1.25s -> Repeat\n\nOn Orb of Power Pickup:\nGrants Supercharged Battery for 10 seconds and fully refills the magazine. \nPicking up additional Orbs of Power extends the duration of Supercharged Battery by +10 seconds, up to 20 seconds.\nSupercharged Battery can be activated while stowed, and persists through stow.\n\nSupercharged Battery:\nPower Level to High.\nScoring 12 hits on a single target without releasing the trigger inflicts Suppression for 7 seconds.\n\n↑Catalyst: +10 Range, +30 Ammo Generation, the Attrition Orbs trait, and the Detonator Beam trait."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:45:38.510Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Holding down the trigger cycles between the three power levels: Low, Medium, and High.\n\nCycle resets upon trigger release, and follows the order:\nMedium for 0.5 seconds <arrow/> Low 1s <arrow/> High 1s <arrow/> Medium 1.5s <arrow/> Low 1.5s <arrow/> Medium 2s <arrow/> High 1.25s <arrow/> Low 1.25s <arrow/> Repeats\n\nCycle determines damage output, with Low|Med|High granting the following damage increases:\n• <pve PvE: Base|32.2%|68.7% />\n• <pvp PvP: Base|3%|6.25% />",
+  "mismatchNote": "Cycle resets after 0.1s without firing. Added Supercharged Battery (Orb pickup, refill, High power) and its Suppression.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

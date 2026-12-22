@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1667892711,
+  "english": "Passively grants 30 Airborne Effectiveness to Auto Rifles and Machine Guns.\n\n<title Refills [G_refill] /> 10% of readied Auto Rifles' and Machine Guns' magazines (rounded up) every 1.3 seconds.\n\nScoring Auto Rifle or Machine Gun kills grants stacks of Auto-Loading Link. Destroying \"destroyable entities\" and Constructs also grants stacks. Maximum of 10 stacks. Stacks expire one at a time.\n\nAuto-Loading Link grants 1.5% increased damage, 5 Stability, and 5 Ammo Generation per stack.\n\nThe 1st stack lasts 7 seconds, with each subsequent stack having a 0.5 second shorter duration. The 10th stack lasts 2.5 seconds.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F10:F12",
+    "text": "Passively grants +30 Airborne Effectiveness to Auto Rifles and Machine Guns.\nReadied Auto Rifles and Machine Guns refill 10% of their Magazine every 1.3 seconds.\n\nOn Auto Rifle or Machine Gun Kill:\nGrants a stack of Auto-Loading Link for a varying duration, up to a maximum of 10 stacks.\nLoses 1 Auto-Loading Link stack upon expiring, rather than all of them.\nStacks can also be gained by destroying \"destroyable entities\" as well as Constructs.\n\nAuto-Loading Link:\nGrants +1.5% increased damage, +5 Stability, and +5 Ammo Generation per stack.\nUp to 15% increased damage, +50 Stability, and +50 Ammo Generation at 10 stacks.\n7s | 6.5s | 6s | 5.5s | 5s | 4.5s | 4s | 3.5s | 3s | 2.5s Stack Duration"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:55.325Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 30 Airborne Effectiveness to Auto Rifles and Machine Guns.\n\n<title Refills [G_refill] /> 10% of readied Auto Rifles' and Machine Guns' magazines (rounded up) every 1.5 seconds.\n\nScoring Auto Rifle or Machine Gun kills grants stacks of Auto-Loading Link. Maximum of 10 stacks. Stacks expire one at a time.\n\nAuto-Loading Link grants 1.5% increased damage, ? Stability, and 5 Ammo Generation per stack.\n\nThe 1st stack lasts 7 seconds, with each subsequent stack having a 0.5 second shorter duration. The 10th stack lasts 2.5 seconds.",
+  "mismatchNote": "Refill interval is 1.3 s, not 1.5 s; filled in 5 Stability; destroying entities and Constructs also gives stacks.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

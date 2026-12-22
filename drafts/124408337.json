@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 124408337,
+  "english": "Precision Kills create a Large <stasis Stasis Crystal /> at the target's location.\n\n#Exception\n\nCreating 5 <stasis Crystals /> within ? seconds prevents the perk from activating for 4.5 seconds.\n\nvar Exception = <link Tier 1 and Tier 2 [#CombatantClassifications] /> Combatants only spawn a Medium <stasis Stasis Crystal />.\nenhanced (\nvar Exception = empty\n<enhanced/> Low-tier enemy kills also spawn a Large <stasis Stasis Crystal /> instead of a Medium one.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C115:F115",
+    "text": "On Precision Kill:\nCreates a Stasis Crystal on Enemy Death Location. \n\nTier 1 and Tier 2 Combatants = Medium ↑Large Crystal\n Tier 3 and Tier 4 Combatants = Large Crystal \nGuardians = Large Crystal\n\nIncurs a 4.5 second cooldown if 5 Stasis Crystals are created within ? seconds of the first."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:10:15.968Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Precision Kills create a Large <stasis Stasis Crystal /> at the target's location.\n\n#Exception\n\nCreating 5 <stasis Crystals /> within ? seconds prevents the perk from activating for 5 seconds.\n\nvar Exception = <link Tier 1-2 Minor and Tier 1 Elite [#CombatantClassifications] /> Combatants only spawn a Medium <stasis Stasis Crystal />.\nenhanced (\nvar Exception = empty\n<enhanced/> Low-tier enemy kills also spawn a Large <stasis Stasis Crystal /> instead of a Medium one.\n)",
+  "mismatchNote": "Owner: Compendium has a 4.5s cooldown (was 5) and Medium Crystals for all Tier 1–2 Combatants. Yours may be newer.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

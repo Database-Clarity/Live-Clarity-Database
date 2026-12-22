@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1818108773,
+  "english": "Deals 30% more damage than other High Impact Machine Guns.\n\nScoring hits with the gun grants 10% Healing Charge. (Unlike Support-Frame Auto Rifles, this is the only way to gain charge.)\n\nHip-fire to shoot Healing Rounds at 600 RPM that seek allies within the reticle. Healing Rounds restore 30 HP per hit and do not consume ammo, instead costing 2% Healing Charge each. Firing a healing round <title refills [G_refill] /> 2 rounds into the magazine from reserves.\n\nLanding 6 healing rounds within 1 second of each spawns a <strand Threadling /> at the ally's location, and grants both you and them 'Support Frame Boost'. Support Frame Boost increases weapon damage by 10% for 6 seconds and stacks with everything.\n\nHealing a <exotic Teeming Nest /> also grants you the Support Frame Boost.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D139:I139",
+    "text": "Strand Support High-Impact Machine Gun\nShares MOST Healing Mechanics with Support Frame Auto Rifles. Threadlings from Rapid Healing and Nests both count as Weapon Damage.\n\nScoring a hit grants 10% Healing Charge. Does NOT get charge from damage from other sources, nor is it scaled by damage.\nHipfired Healing Shots do not consume ammo, expend 2% Healing Charge to restore 30 HP, and refill 2 Ammo at an increased 600 RPM.\n\nUpon scoring 5 healing hits within 1 second of each on allies or Teeming Nests:\nThe next healing hits within 1 seconds of each on allies spawns 1 Threadling on them, and applies Support Frame Boost to the user and the targeted ally.\nRapid Healing a Teeming Nest ADDITIONALLY fully restores its health and also triggers Support Frame Boost.\n\nKills create a Teeming Nest.\nScoring a kill within 30 meters of a Teeming Nest instead spawn a Threadling on Enemy Death Location.\n\nTeeming Nest: 300 Construct HP. Lasts for 17.5 seconds, constantly draining 6.7% (-20) HP per second 1.5 seconds after reaching Full Health.\nGives birth to a Threadling every 5 seconds.\nCan be targeted by Service of Luzaku, restoring 11.5% (+1.5s) HP per shot.\n\n↑Disorganized Attachment:\nNests become harvestable after giving birth to a total of 6 Threadlings.\nHarvesting a Nest destroys it to grant a Throwable Tangle."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:56:00.000Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Deals 30% more damage than other High Impact Machine Guns.\n\nScoring hits with the gun grants 10% Healing Charge. (Unlike Support-Frame Auto Rifles, this is the only way to gain charge.)\n\nHip-fire to shoot Healing Rounds at 600 RPM that seek allies within the reticle. Healing Rounds restore 30 HP per hit and do not consume ammo, instead costing 2% Healing Charge each. Firing a healing round <title refills [G_refills] /> 2 rounds into the magazine from reserves.\n\nLanding 6 healing rounds within 1 second of each spawns a <strand Threadling /> at the ally's location, and grants both you and them 'Support Frame Boost'. Support Frame Boost increases weapon damage by 10% for 6 seconds and stacks with everything.\n\nHealing a <exotic Teeming Nest /> also grants you the Support Frame Boost.",
+  "mismatchNote": "The explanation behind the title \"refills\" did not show, because its name was misspelled (G_refills instead of G_refill).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

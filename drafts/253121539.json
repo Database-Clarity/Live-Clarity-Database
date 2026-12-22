@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 253121539,
+  "english": "Scoring multiple Weapon Kills within 8 seconds of each causes your last-killed target to explode and create a Radiolaria Pool at their location. Stowing the weapon resets the Kill Counter.\n\nExplosion deals up to <pve 67.5 /> <pvp [?] /> damage in a 2 meter radius.\n\nRadiolaria Pool information:\n• Deals <pve 15 /> <pvp [?] /> <arc/>Arc damage every 0.65 seconds\n• Lasts for {{5}{<enhanced/> 6}} seconds (3? damage ticks)\n• Inherits the weapon's <link Combatant Damage Scaling [#CombatantScaling] /> and any weapon damage buffs\n\nActivation Progress based on <link Enemy Rank [#CombatantClassifications] />:\nMinors: 34% | Elites and higher: 100% | Players: ?%",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C415:F415",
+    "text": "Upon reaching 100% Counter Progress by scoring Weapon Kills within 8 seconds of each:\nRank-And-File = 34% | Elite+ = 100% | Guardians = ?%\nStowing the weapon resets the Counter.\n\nTarget explodes, dealing up to 67.5 [?] damage over 2 meters, and creating a Radiolaria Pool under them.\nRadiolaria Pools deal 15 [?] Arc Damage every 0.65 seconds over ? meters for 5 ↑6 seconds, up to 3? times.\nDamage against Combatants scales with Combatant Rank Modifiers. Counts as Weapon Damage, and is affected by Damage Buffs."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:14:13.432Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring multiple Weapon Kills within 8 seconds of each causes your last-killed target to explode and create a Radiolaria Pool at their location. Stowing the weapon resets the Kill Counter.\n\nExplosion deals up to <pve 67.5 /> <pvp [?] /> damage in a 3? meter radius.\n\nRadiolaria Pool information:\n• Deals <pve 15 /> <pvp [?] /> <arc/>Arc damage every 0.65 seconds\n• Lasts for ? seconds (3? damage ticks)\n• Inherits the weapon's <link Combatant Damage Scaling [#CombatantScaling] /> and any weapon damage buffs\n\nActivation Progress based on <link Enemy Rank [#CombatantClassifications] />:\nMinors: 34% | Elites and higher: 100% | Players: ?%",
+  "mismatchNote": "Owner: explosion radius is 2m, pool lasts 5s (6s). Check \"3? damage ticks\" against 0.65s ticks.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

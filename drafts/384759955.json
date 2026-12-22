@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 384759955,
+  "english": "Finisher and (Glaive) Melee Kills grant a Stack of Burning Fists. Maximum of 5 Stacks.\n\nAfter not having scored further Finisher or (Glaive) Melee Kills for 2 seconds, your Stacks start decaying one at a time over 9.5|10|4|4|3 seconds for the 1st|...|5th Stacks.\n\nDamage Buff at 1|2|3|4|5 Stacks:\n• Additional Base Melee Damage: <pve 80%|160%|240%|320%|400% /> <pvp [20%|40%|60%|80%|100%] />\n• Additional Base Glaive Melee Damage: 40%|80%|120%|160%|200%\n• <pve Weapon, PVE />: 0%|20%|25%|30%|35%\n• <pvp Weapon, PVP />: 0%|0%|20%|25%|25%\n\nWeapon damage increases are <link Empowering Buffs [#DamageBuffs] />.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F136:F138",
+    "text": "On Melee, Glaive Melee, or Finisher Kill:\nGrants a stack of Burning Fists, up to 5 stacks, increasing Melee and Weapon Damage per stack.\nLoses 1 Burning Fists stack upon expiring, rather than all of them.\nBurning Fist stack timer begins decaying after 2 seconds of gaining a stack.\n \nBurning Fists:\nx1 = 80% [20%] increased Melee Damage for 9.5 seconds.\nx2 = 160% [40%] Melee Damage, and 20% Increased Weapon Damage for 10 seconds.\nx3 = 240% [60%] Melee Damage, and 25% [20%] Weapon Damage for 4 seconds.\nx4 = 320% [80%] Melee Damage, and 30% [25%] Weapon Damage for 4 seconds.\nx5 = 400% [100%] Melee Damage, and 35% [25%] Weapon Damage for 3 seconds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:29:55.606Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finisher and (Glaive) Melee Kills grant a Stack of Burning Fists. Maximum of 5 Stacks.\n\nAfter not having scored further Finisher or (Glaive) Melee Kills for 2 seconds, your Stacks start decaying one at a time over 9.5|10|4|4|3 seconds for the 1st|...|5th Stacks.\n\nDamage Buff at 1|2|3|4|5 Stacks:\n• Additional Base Melee Damage: 80%|160%|240%|320%|400%\n• Additional Base Glaive Melee Damage: 40%|80%|120%|160%|200%\n• <pve Weapon, PVE />: 0%|20%|25%|30%|35%\n• <pvp Weapon, PVP />: 0%|0%|20%|25%|25%\n\nWeapon damage increases are <link Empowering Buffs [#DamageBuffs] />.",
+  "mismatchNote": "Owner: added PvP Melee values. Kept the Glaive line (not in the sheet) and 0% PvP weapon bonus at 2 Stacks (sheet gives 20% with no PvP value).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

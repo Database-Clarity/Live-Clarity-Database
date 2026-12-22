@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2697390518,
+  "english": "For single-shot weapons:\nScoring 3 hits with at least 1.2 seconds or at most 4 seconds between each other grants {{50}{<enhanced/> 60}} Reload Speed and Charge Rate, 5% decreased Reload Animation Duration, and {{<pve 5% />}{<enhanced/><pve 6% />}} <pvp [?] /> increased damage for 8 seconds.\n\nAdditional hits while the buff duration is below 4 seconds refresh the timer to 4 seconds.\n\nFor multi-shot weapons:\nScoring 3 hits with at least 0.8 seconds or at most 1.2 seconds between each other <title refills [G_refill] /> {{10%}{<enhanced/> 12%}} of the magazine (or dissipates 10% Heat) and grants {{<pve 5% />}{<enhanced/><pve 6% />}} <pvp [?] /> increased damage for 4 seconds.\n\nDealing damage while 2 or fewer seconds remain on the buff extends it to 2 seconds.\n\nenhanced (\n<enhanced/> Damage bonus is increased by 20% (5%<arrow/>6%).\n<enhanced/> Single-shot Reload Speed is increased by 10 (50<arrow/>60).\n<enhanced/> Multi-shot refill amount is increased by 20% (10%<arrow/>12%).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C360:F360",
+    "text": "Upon scoring a total of 3 damage instances, with a maximum of 1.2 seconds between each hit:\nRefills 10% ↑12% of Magazine/Dissipates 10% Heat.\n5% ↑6% increased damage for 4 seconds.\nOnly counts a hit up to once every 0.8s, meaning the perk takes AT LEAST 1.6 seconds to trigger.\n\nFor Single-Shot Weapons and Swords | Upon scoring a total of 3 hits, with a maximum of 4 seconds between each hit:\n 5% ↑6% increased damage, +50 ↑+60 Reload Speed/Charge Rate and 0.95x Reload Duration Multiplier for 8 seconds.\nDealing Additional Damage extends the buff duration by +4 seconds, up to 4 seconds. Cannot extend beyond 4s timer left.\nOnly counts a hit up to once every 1.2s, meaning the perk takes AT LEAST ? seconds to trigger.\n\nDealing damage extends the buff duration to 2 seconds if the Accelerated Assault buff timer is ≤2 seconds.\n\nHas no effect on Swords."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:00:48.692Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "For single-shot weapons:\nScoring 3 hits with at least 1.2 seconds or at most 4 seconds between each other grants {{50}{<enhanced/> 60}} Reload Speed and {{<pve 5% />}{<enhanced/><pve 6% />}} <pvp [?] /> increased damage for 8 seconds.\n\nAdditional hits while the buff duration is below 4 seconds refresh the timer to 4 seconds.\n\nFor multi-shot weapons:\nScoring 3 hits with at least 0.8 seconds or at most 1.2 seconds between each other <title refills [G_refill] /> {{10%}{<enhanced/> 12%}} of the magazine and grants {{<pve 5% />}{<enhanced/><pve 6% />}} <pvp [?] /> increased damage for 4 seconds.\n\nenhanced (\n<enhanced/> Damage bonus is increased by 20% (5%<arrow/>6%).\n<enhanced/> Single-shot Reload Speed is increased by 10 (50<arrow/>60).\n<enhanced/> Multi-shot refill amount is increased by 20% (10%<arrow/>12%).\n)",
+  "mismatchNote": "Owner: check which weapon type the 2s extension covers. Added Heat, Charge Rate, and reload duration.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2597494435,
+  "english": "Weapon Kills grant a stack of 'Frame of Reference' for 8 seconds. Maximum of 5 stacks. Additional Weapon Kills refresh the duration.\n\n'Frame of Reference' timer is paused while stowed. Remaining duration is rounded up to a whole number of seconds.\n\n'Frame of Reference' benefits at 1|2|3|4|5 stacks:\n• 1.4%|2.8%|4.2%|5.6%|7% increased weapon damage\n• {{5|10|15|20|25}{<enhanced/>6|12|18|24|30}} Range\n• {{3|6|9|12|15}{<enhanced/>4|8|12|16|20}} Reload Speed\n• {{1%|2%|3%|4%|5%}{<enhanced/>2%|4%|6%|8%|10%}} decreased Reload Animation Duration",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C391:F391",
+    "text": "On Weapon Kill:\nGrants a stack of Frame of Reference for 8 seconds, up to a maximum of 5 stacks.\nAdditional Weapon Kills refresh the buff duration.\nFrame of Reference timer is paused while stowed. Remaining duration is rounded up to the nearest second.\n\nFrame of Reference x1 | 1.4% Increased Weapon Damage, +5 ↑+6 Range, +3 ↑+4 Reload Speed, and 0.99x ↑0.98x Reload Duration Multiplier.\nFrame of Reference x2 | 2.8% Increased Weapon Damage, +10 ↑+12 Range, +6 ↑+8 Reload Speed, and 0.98x ↑0.96x Reload Duration Multiplier.\nFrame of Reference x3 | 4.2% Increased Weapon Damage, +15 ↑+18 Range, +9 ↑+12 Reload Speed, and 0.97x ↑0.94x Reload Duration Multiplier.\nFrame of Reference x4 | 5.6% Increased Weapon Damage, +20 ↑+24 Range, +12 ↑+16 Reload Speed, and 0.96x ↑0.92x Reload Duration Multiplier.\nFrame of Reference x5 | 7% Increased Weapon Damage, +25 ↑+30 Range, +15 ↑+20 Reload Speed, and 0.95x ↑0.9x Reload Duration Multiplier."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:07:35.429Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant a stack of 'Frame of Reference' for 8 seconds. Maximum of 5 stacks.\n\n'Frame of Reference' timer is paused while stowed. Remaining duration is rounded up to a whole number of seconds.\n\n'Frame of Reference' benefits at 1|2|3|4|5 stacks:\n• 1.45%|2.8%|4.2%|5.6%|7% increased weapon damage\n• ?|?|?|?|? Range\n• ?|?|?|?|? Reload Speed",
+  "mismatchNote": "Added refresh, Range, Reload Speed, and Reload Animation Duration; 1.4% at x1 (was 1.45%).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

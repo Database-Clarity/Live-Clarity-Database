@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2538516770,
+  "english": "Your explosive <bold [projectile | shape | language] /> inherents subclass debuffs based on its element.\n\nDeals an additional instance of <pve 188 /> <pvp [10] /> damage in a 10 meter radius and applies a debuff matching its element:\n•<solar/>70 Scorch Stacks (80 with <solar Ember of Ashes />) and 5% increased <solar/>Solar effect damage\n•<void Weaken /> for <pve 6 /> <pvp [2.5] /> seconds\n•<arc Blind /> for 9 seconds \n•<stasis/>80 Slow Stacks for <pve 6 /> <pvp [0.5] /> seconds (<pve 7 /> with <stasis Whisper of Durance />)\n•<strand Sever /> for 5 seconds (7.5 with <strand Thread of Continuity />)\n\nEffects are applied after the explosion.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D108:I108",
+    "text": " Grenade-Matching Adaptive [Weapon|Instrument|Topology] Fusion Rifle\n[Reload] transforms the next shot into a Grenade-Matching explosive [Projectile|Shape|Language] at the cost of a Grenade Ability Charge. \nTakes 2.3 seconds to transform and refills the magazine.\nCan utilize Transcendence Grenades at the cost of a Grenade Ability Charge. Can utilize Song of Flame Wisp Grenades at no cost.\nAlways uses the element of the current Grenade Ability, regardless of overrides.\n\nKills grant 20% Grenade Energy and an additional 2.5% Light Transcendent Energy and 2.5% Dark Transcendent Energy.\n\nExplosive [Projectile|Shape|Language]:\nBehaves like a rocket, detonating on impact. Deals 250 [57] impact damage, up to 3,552 [166] explosive damage, down to 25% damage at 6 meters.\nKills detonate enemies, triggering a Grenade-Matching Chain Reaction explosion.\nDeals 19% increased damage while Transcendence is active.\nExplosive shot can be stowed.\n\n↑Property: Unavoidable:\nExplosive [Projectile|Shape|Language] impact triggers a delayed detonation after 0.2? seconds.\nEnemies within 10 meters of the impact are dealt up to 188 [10] damage and are [afflicts|burdens|cursed| with Elemental Debuffs based on the Grenade Ability Element.\n\nArc = Blind | Solar = x70+10 Scorch with 5% increased Solar Effect damage | Void = Weaken for 6 [2.5] seconds.\nStasis = x80 Slow for 6+1 [0.5] seconds. | Strand = Sever for 5+2.5"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:15:52.110Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Your explosive <bold [projectile | shape | language] /> inherents subclass debuffs based on its element.\n\nDeals an additional instance of <pve 165 /> <pvp [10] /> damage in a 10 meter radius and applies a debuff matching its element:\n•<solar/>70 Scorch Stacks (80 with <solar Ember of Ashes />)\n•<void Weaken /> for <pve 6 /> <pvp [2.5] /> seconds\n•<arc Blind /> for 9 seconds \n•<stasis/>80 Slow Stacks\n•<strand Sever /> for 5 seconds (7.5 with <strand Thread of Continuity />)\n\nEffects are applied after the explosion.",
+  "mismatchNote": "Owner: Compendium says 188 damage (yours 165). It writes the Slow time as 6+1 [0.5]; I read +1 as Whisper of Durance, please confirm.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

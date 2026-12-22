@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 334466122,
+  "english": "Hits against <strand Suspended /> enemies inflicts 20 <solar Scorch /> (30 with <solar Ember of Ashes />).\nKilling a <strand Suspended /> enemy triggers an <solar Ignition />.\n\nKills of enemies that are not <strand Suspended /> with regular fire spawn a <solar Firesprite />.\n\nAfter picking up a <solar Firesprite />, hold [Reload] to enable a Charged Laser. Charged Laser takes 0.5 seconds to charge, at which point it fires for 0.95 seconds at 900 RPM and hits up to 16 times. Each hit deals <pve 104 /> <pvp [22] /> damage with a 1.6x Precision Multiplier. Laser Kills trigger an <solar Ignition />, and firing the laser refills the magazine.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D69:I69",
+    "text": "Solar Adaptive Sidearm\n\nNon-Suspended Regular Mode Enemy Kills spawn a Firesprite.\nPicking up a Firesprite grants Pyrogenesis Available.\n\nHits against Suspended Enemies inflict x20+10 Scorch.\nKilling a Suspended Enemy triggers an ignition.\n\nHold [Reload] while Pyrogenesis Available is active to perform a special reload that grants Pyrogenesis Ready.\nPyrogenesis Available and Ready persists through stow.\n\nPyrogenesis:\nContinuous beam that charges over 0.5 seconds.\nDeals 104 [22] Damage with a 1.6x Precision Multiplier, as well as inflicting x20+10 Scorch per hit up to 16 times over 0.95 seconds at 900RPM.\nLaser Kills trigger an ignition.\nMagazine is refilled upon firing Pyrogenesis.\n\n↑Catalyst: Grants the Collective Action trait."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:45:38.407Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Hits against <strand Suspended /> enemies inflicts 20 <solar Scorch /> (30 with <solar Ember of Ashes />).\n\nKills spawn a <solar Firesprite />.\n\nAfter picking up a <solar Firesprite />, hold [Reload] to enable a Charged Laser. Charged Laser takes 0.5 seconds to charge, at which point it fires for 0.93 seconds at 1000 RPM and hits 15 times.",
+  "mismatchNote": "Owner: laser is 16 hits, 0.95s, 900 RPM (yours 15, 0.93s, 1000). Added ignitions, hit damage, refill, and the Suspended kill rule.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 262821317,
+  "english": "Dealing damage to enemies gradually generates 'Perched' <strand Threadlings /> at a maxium rate of one <strand Threadling /> every 2 seconds. Each one takes <pve 700? /> <pvp [?] /> damage, based on the displayed damage numbers and penalized by Power Level Delta.\n\nScoring kills also generate progress towards creating a Perched <strand Threadling /> based on <link Combatant Rank [#CombatantClassifications] />:\n• Minors, Elites, and Minibosses: 34%\n• Players: 67%\n• Bosses: 100%\n\nCasting your Class Ability creates three <strand Threadlings /> and simultaneously deploys all Perched <strand Threadlings />.\n\nThreadlings grant 10% Class Ability Energy per hit.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D107:M107",
+    "text": "Threadling damage instances grant 10% Class Ability Energy.\n\nDealing an accumulated total of 700 [?] damage grants a Perched Threadling.\nIncurs a 2 second cooldown before additional threadlings can be generated. Cannot generate more than 1 Threadling at a time.\nDamage requirement is based on the displayed damage numbers, and is penalized by Power Level Delta.\n\nOn Class Ability Usage:\nCreates 3 Threadlings, and deploys all Perched Threadlings.\n\nKills progress a counter that grants a Perched Threadling upon reaching 100%.\n Miniboss and below = 34% | Boss = 100% | Guardians = 67%"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T20:31:39.687Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing damage to enemies gradually generates 'Perched' <strand Threadlings /> at a maxium rate of one <strand Threadling /> every 2 seconds.\n\nScoring kills also generate progress towards creating a Perched <strand Threadling /> based on <link Combatant Rank [#CombatantClassifications] />:\n• Minors, Elites, and Minibosses: 33%\n• Players: 67%\n• Bosses: 100%\n\nCasting your Class Ability creates three <strand Threadlings /> and simultaneously deploys all Perched <strand Threadlings />.\n\nThreadlings grant 10% Class Ability Energy per hit.",
+  "mismatchNote": "Kills of Minibosses and below give 34%, not 33%. Added the 700? damage needed per Threadling and the Power Level penalty.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}
