@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3708227201,
+  "english": "Being within 15 meters of 3 Enemies grants <enhanced/>${140*#d-100}% increased damage. Buff lingers for 1.5 seconds once the condition is no longer met.\n\nExceptions:\n• Swords only receive a <enhanced/>${135*#d-100}% damage increase.\n• Grenade and Rocket Launchers receive a <enhanced/>${135*#d-100}% Explosive Damage increase and a <enhanced/>${140*#d-100}% Impact Damage increase.\n• Wolfpack Rounds receive a <enhanced/>${135*#d-100}% Explosive Damage increase.\n\nvar d = 1\nenhanced (\nvar d = 1.05\n<enhanced/> Damage is increased by a further 5%. (40%<arrow/>47%, 35%<arrow/>41.75%)\n<enhanced/> Wolfpack Round Impact Damage is increased by 5%.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C217:F217",
+    "text": "While within 15 meters of 3 enemies:\n40% ↑47% Increased Damage. Swords are granted 35% ↑41.8% Increased Damage.\nRocket Launchers and Grenade Launchers are granted 35% ↑41.8% Increased Explosive Damage and 40% ↑47% Increased Impact Damage.\nWolfpack Rounds are granted 35% ↑41.8% Increased Explosive Damage. ↑Wolfpack Round Impact Damage is increased by 5%.\n Buff lingers for 1.5 seconds once criteria isn't met."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:52.560Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Being within 15 meters of 3 Enemies grants <enhanced/>${140*#d-100}% increased damage. Buff lingers for 1.5 seconds once the condition is no longer met.\n\nExceptions:\n• Swords only receive a <enhanced/>${135*#d-100}% damage increase.\n• Grenade and Rocket Launchers receive a <enhanced/>${135*#d-100}% Explosive Damage increase and a <enhanced/>${140*#d-100}% Impact Damage increase.\n• Wolfpack Rounds receive a <enhanced/>${135*#d-100}% Explosive Damage increase.\n\nvar d = 1\nenhanced (\nvar d = 1.05\n<enhanced/> Damage is increased by a further 5%. (40%<arrow/>47%, 35%<arrow/>41.75%)\n)",
+  "mismatchNote": "Added enhanced Wolfpack Impact Damage +5%. 41.75% kept: the sheet rounds it to 41.8%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

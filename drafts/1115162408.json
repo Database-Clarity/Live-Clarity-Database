@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1115162408,
+  "english": "Receiving <arc Bolt Charge /> refills {{5%}{<enhanced/> 10%}} of the magazine. Does not currently dissipate Heat for Heat Weapons.\n\nDischarging <arc Bolt Charge /> refills {{?%}{<enhanced/> 20%}} of the magazine. Dissipates 100% Heat on Heat Weapons. \n\nWorks while stowed.\n\nenhanced (\n<enhanced/> Increases the magazine refill amount. \n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C236:F236",
+    "text": "Upon receiving a Bolt Charge stack:\nRefills 5% ↑10% of Magazine.\nDoes NOT dissipate heat.\n\nUpon discharging Bolt Charge:\nRefills ?% ↑20% of Magazine / Dissipates ↑100% Heat.\nTrickle Charge will refill/dissipate stowed weapons."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:32.676Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Receiving <arc Bolt Charge /> refills 10% of the magazine. Does not currently dissipate Heat for Heat Weapons.\n\nDischarging <arc Bolt Charge /> refills 20% of the magazine. Dissipates 100% Heat on Heat Weapons. \n\nWorks while stowed.\n\nenhanced (\n<enhanced/> Increases the magazine refill amount. \n)",
+  "mismatchNote": "Owner: base refill on receive is 5% (10% enhanced); 20% on discharge is enhanced only, base unknown.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

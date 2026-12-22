@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1015611457,
+  "english": "Finishing a reload within 3.5 seconds (5.5 on Machine Guns) of a kill grants 25% increased damage for <enhanced/>${5+#d} seconds.\n\nStowing the weapon removes the buff.\n\n#ExplosiveBuffExclusion\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C134:F134",
+    "text": "Upon finishing a reload within 3.5 (5.5 on MGs) seconds of a Weapon Kill:\n25% Increased damage for 5 ↑5.5 seconds. \nBuff can be refreshed through additional activations.\nBuff is removed on stow. Does not increase the damage of Explosive Damage Perks."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:54:27.098Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload within 3.6 seconds of a kill grants 25% increased damage for <enhanced/>${5+#d} seconds.\n\nStowing the weapon removes the buff.\n\n#ExplosiveBuffExclusion\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "mismatchNote": "Window is 3.5s, 5.5s on Machine Guns (was 3.6s).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

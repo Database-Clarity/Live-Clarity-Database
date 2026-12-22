@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2289534249,
+  "english": "Finishing a reload within 5 seconds of a kill grants 'Bewildering Burst' for 7 seconds.\n\nWhile Bewildering Burst is active, your next Direct Hit spawns a <kinetic/>Kinetic explosive above the target that detonates after a 0.85 second delay. The detonation deals <pve 10 /> <pvp [4] /> damage and Disorients enemies within a 9 meter radius for <pve 3.5 /> <enhanced/><pvp [${1+#f}] /> seconds. \n\nenhanced (\nvar f = 0.25\n<enhanced/> Disorient lasts longer.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C28:F28",
+    "text": "Upon finishing a reload within 5 seconds of a Kill:\nGrants Bewildering Burst for 7 seconds.\n\nThe next direct hit while Bewildering Burst is active launches a Flashbang above the enemy that explodes after 0.85 seconds.\nFlashbang deals 10 [4] Kinetic Damage and inflicts disorient to enemies within 9 meters for 3.5 ↑? [1 ↑1.25] seconds.\nBuff persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:31:06.195Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload within ? seconds of a kill grants 'Bewildering Burst' for <enhanced/>${6+#d} seconds.\n\nWhile Bewildering Burst is active, your next Direct Hit spawns a <kinetic/>Kinetic explosive above the target that detonates after a 0.85 second delay. The detonation deals <pve 10 /> <pvp [4] /> damage and Disorients enemies within a 10 meter radius for <pve 3.5 /> <enhanced/><pvp [${1+#f}] /> seconds. \n\nenhanced (\nvar d = 1\nvar f = 0.25\n<enhanced/> Buff lasts for one additional second. Disorient lasts longer.\n)",
+  "mismatchNote": "Owner: sheet gives 7s for both versions (yours 6, enhanced 7) and no extra second; reload window 5s, radius 9m.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

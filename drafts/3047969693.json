@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3047969693,
+  "english": "Finishing a reload within 5 seconds of a Precision Kill or 3 kills within 5 seconds of each reduces Firing Delay by 30% for <enhanced/>${6+#d} seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C66:F66",
+    "text": "Upon finishing a reload within 5 seconds of scoring either a Precision Kill or 3 Kills within 5 seconds of each:\n0.7x Refire Delay for 6 ↑6.5 seconds.\nBuff can be refreshed by reactivating the perk. Buff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.775Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload 5.2 seconds after a Precision Kill or 3 kills within ? seconds of each reduces Firing Delay by 30% for <enhanced/>${6+#d} seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
+  "mismatchNote": "Reload window is 5s (not 5.2s), kills 5s apart; duration 6s, 6.5s enhanced (not 7s).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

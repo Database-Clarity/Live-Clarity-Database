@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3966416502,
+  "english": "Scoring multiple Direct Hits with the weapon within 3 seconds of each causes the next Direct Hit to apply <arc Jolt />.\n\nBeing <arc Amplified /> decreases the number of Hits required.\n\nHits needed to activate normally | while <arc Amplified />:\n• Submachine Guns, Trace Rifles: <enhanced/>${18-#d} | <arc/>13\n• Machine Guns: <enhanced/>${16-#c} | <arc/>11\n• Auto Rifles: <enhanced/>${15-#d} | <arc/>11\n• Pulse Rifles: <enhanced/>${14-#b} | <arc/>9\n• Sidearms: <enhanced/>${10-#d} | <arc/>7\n• Rocket Pulse Rifle: <enhanced/>${8-#d} | <arc/>5\n• Scout Rifles, Hand Cannons: <enhanced/>${7-#b} | <arc/>2\n• Swords: <enhanced/>${7-#b} | <arc/>3\n• Glaives: <enhanced/>${4-#d} | <arc/>3\n• Linear Fusion Rifles: <enhanced/>${4-#d} | <arc/>2\n• Rocket Sidearm: <enhanced/>${4-#d} | <arc/>2\n• Bows: <enhanced/>${3-#d} | <arc/>1\n• Grenade Launchers: <enhanced/>${3-#d} | <arc/>2\n• Shotguns, Sniper Rifles, Aggressive Frame Fusion Rifle: <enhanced/>${3-#d}|1<<arc/>\n\nenhanced (\nvar b = 3\nvar c = 2\nvar d = 1\n<enhanced/> Number of Hits required while not <arc Amplified /> is decreased by 1 to 3, based on Weapon Type.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C131:F131",
+    "text": "Upon scoring multiple direct hits within 3 seconds of each:\nThe next direct hit inflicts Jolt. \nBeing Amplified reduces the amount of hits needed to trigger Jolting Feedback.\nHit counter persists through stow. Hits do not have to be on the same target.\n\nDirect Hits needed to grant Jolting Shot | Amplified:\nSMGs, Traces: 18 ↑17 | 13\nMachine Gun: 16 ↑14 | 11\nAuto Rifle: 15 ↑14 | 11\nPulse Rifles: ↑11 | 9\nSidearm: ↑9 | 7\nHCs (+Uncivil): 7 ↑4 | 2\nScout Rifles: ↑4 | 2\nBow: ? ↑2 | 1\nRocket Pulse: ↑7 | 5\nSword: 7 ↑4 | 3\nRocket Sidearm: ? ↑3 | 2\nGlaive: 4 ↑3 | 3\nLinear Fusion Rifle: 4? ↑3 | 2\nHeavy Grenade Launcher: 3 ↑2 | 2\nShotguns, Snipers: ↑2 | 1"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:52.443Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring multiple Direct Hits with the weapon within 3 seconds of each causes the next Direct Hit to apply <arc Jolt />.\n\nBeing <arc Amplified /> decreases the number of Hits required.\n\nHits needed to activate normally | while <arc Amplified />:\n• Submachine Guns, Trace Rifles: <enhanced/>${18-#d} | <arc/>13\n• Machine Guns: <enhanced/>${16-#c} | <arc/>11\n• Auto Rifles: <enhanced/>${15-#d} | <arc/>11\n• Pulse Rifles: <enhanced/>${14-#d} | <arc/>9\n• Sidearms: <enhanced/>${10-#d} | <arc/>7\n• Rocket Pulse Rifle: <enhanced/>${8-#d} | <arc/>5\n• Scout Rifles, Hand Cannons: <enhanced/>${7-#c} | <arc/><enhanced/>${6-#b}\n• Swords: <enhanced/>${6-#c} | <arc/><enhanced/>${4-#d}\n• Glaives, Linear Fusion Rifles: <enhanced/>${4-#d} | <arc/>3 \n• Rocket Sidearm, Sniper Rifle?: <enhanced/>${4-#d} | <arc/>2\n• Bows, Grenade Launchers: <enhanced/>${3-#d} | <arc/>2\n• Shotguns, Aggressive Frame Fusion Rifle: <enhanced/>${3-#d}|1<<arc/>\n\nenhanced (\nvar b = 3\nvar c = 2\nvar d = 1\n<enhanced/> Number of Hits required while not <arc Amplified /> is decreased by 1.\n)",
+  "mismatchNote": "Owner: hit counts now follow the sheet for enhanced Pulse, Scout/Hand Cannon, Sword, Linear Fusion, Bow, and Sniper.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

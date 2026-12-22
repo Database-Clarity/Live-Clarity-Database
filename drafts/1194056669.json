@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1194056669,
+  "english": "Grants linearly scaling benefits as the Magazine drops from 50% capacity to empty:\n• ${10*#d} to ${20*#d} Range\n• {{25}{<enhanced/>28}} to {{50}{<enhanced/>55}} Handling\n• 10-20% decreased Handling Animation Duration\n• ${5*#d}% to ${10*#d}% decreased Accuracy Cone Size and Hip-fire Accuracy Cone Size\n\n<special/>Special weapons only receive 50% of the benefits. Stats are rounded up.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Range, Handling, and Accuracy Cone Size bonuses are increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C47:F47",
+    "text": "As Magazine decreases below 50%, down to 0%:\n Grants +10 ↑+11 Range, +25 ↑+28 Handling, 0.9x Handling Duration Multiplier, -5% ↑-5.5% Accuracy Cone Size, and -5% ↑-5.5% Hipfire Accuracy Cone Size at 50% Magazine.\nDynamically scales up to +20 ↑+22 Range, +50 ↑+55 Handling, 0.8x Handling Duration Multiplier, and -10% ↑-11% Accuracy Cone Size, and -10% ↑-11% Hipfire Accuracy Cone Size at 0% Magazine.\n\nPerk strength increases in steps of 10% for every 10% of Magazine below 50% lost, doubling its base effects at 0% Magazine.\n\nSpecial Weapons receive halved benefits."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.715Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants linearly scaling benefits as the Magazine drops from 50% capacity to empty:\n• 10 to 20 Range\n• 30? to 50? Handling\n• 10-20% decreased Handling Animation Duration\n• ${5*#d}?% to ${10*#d}?% decreased Accuracy Cone Size\n\n<special/>Special weapons only receive 50% of the benefits. Stats are rounded up.\n\nenhanced (\nvar d = 1 // add #e once we have more numbers\n<enhanced/> Stronger effect.\n)",
+  "mismatchNote": "Handling is 25 to 50; cone size bonus also covers hip-fire; filled in the enhanced Range, Handling and cone values.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

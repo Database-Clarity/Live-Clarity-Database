@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3820243349,
+  "english": "Scoring <pve 12 /> <pvp [6] /> Weapon Kills spawns an Elemental Pickup matching the weapon's element. Kill counter persists through stow. Simultaneous kills that exceed the counter do not carry over.\n\nCounter progress per kill, by <link Enemy Rank [#CombatantClassifications] />:\n• Rank-and-File: {{8.34%}{<enhanced/> 13.34%}}\n• Elites and Players: {{16.7%}{<enhanced/> 20%}}\n• Minibosses and higher: 34%\n\nKinetic Weapons spawn an Orb of Power that grants 7.15% Super Energy instead.\n\nSynergy ignores the global spawning cooldowns of the Elemental Pickups but each spawn will still start the global cooldown. A Kill can trigger Synergy's Pickup spawn and that of a different Pickup Spawner simultaneously.\n\nSynergy has its own Pickup spawning cooldowns separately from the global ones:\n• <arc/>Ionic Traces: 0 seconds\n• <solar/>Firesprites, <void/>Void Breaches, <stasis/>Stasis Shards: 5 seconds\n• <strand/>Tangles: 12 seconds\n\nKills during Synergy's Pickup spawning cooldown do not contribute any activation progress.\n\nenhanced (\n<enhanced/> Counter progress is increased against Rank-and-File, Elites, and Players.\n<enhanced/> Synergy neither starts nor is affected by global pickup cooldowns, and the cooldown rules above do not apply.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C307:F307",
+    "text": "Upon reaching 100% Counter Progress by scoring Weapon Kills:\nRank-And-File = 8.34% ↑13.34% | Elite = 16.7% ↑20% | Miniboss+ = 34% | Guardians = 16.7% ↑20%\nSpawns a Weapon-Matching Elemental Pickup. Kinetic Weapons spawn an Orb of Power that grants 7.15% Super Energy.\nKill counter persists through stow. Simultaneous Kills that exceed the counter dont progress into the next counter.\n ↑Enhanced Synergy does not trigger nor is it affected by the global cooldown of pickups.\n\nAll of the following applies only to BASE Synergy.\nSynergy ignores the global cooldown for Pickups, but will trigger the global cooldown upon spawning one. Synergy has its own cooldown depending on the spawned Pickup:\nIonic Traces = 0 seconds | Firesprites, Void Breaches, and Stasis Shards = 5 seconds | Tangles = 12 seconds\nKills during Synergy's cooldown do not contribute to the activation."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:52:13.024Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring <pve 12 /> <pvp [6] /> Weapon Kills spawns an Elemental Pickup matching the weapon's element. Kill counter persists through stow.\n\nKinetic Weapons spawn an Orb of Power that grants ?% Super Energy instead.\n\nSynergy ignores the global spawning cooldowns of the Elemental Pickups but each spawn will still start the global cooldown. A Kill can trigger Synergy's Pickup spawn and that of a different Pickup Spawner simultaneously.\n\nSynergy has its own Pickup spawning cooldowns separately from the global ones:\n• <arc/>Ionic Traces: 0 seconds\n• <solar/>Firesprites, <void/>Void Breaches, <stasis/>Stasis Shards: 5 seconds\n• <strand/>Tangles: 12 seconds\n\nKills during Synergy's Pickup spawning cooldown do not contribute any activation progress.",
+  "mismatchNote": "Owner: adds per-rank counter progress, 7.15% Super, and that enhanced ignores pickup cooldowns entirely.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

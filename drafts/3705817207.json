@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3705817207,
+  "english": "Sword Kills grant <enhanced/>${60+#d} Guard Efficiency, Guard Resistance, and (Guard) Charge Rate, and 60 Guard Endurance.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 5\n<enhanced/> Grants 5 points of each Stat except Guard Endurance.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C77:F77",
+    "text": "On Sword Kill:\n+60 ↑+65 Guard Efficiency, +60 ↑+65 Guard Resistance, +60 ↑+60 Guard Endurance, and +60 ↑+65 Charge Rate.\nBuff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.896Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Sword Kills grant <enhanced/>${60+#d} Guard Resistance, Guard Endurance, and (Guard) Charge Rate.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 5\n<enhanced/> Grants 5 points of each Stat.\n)",
+  "mismatchNote": "Added Guard Efficiency; Guard Endurance stays 60 even when enhanced.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

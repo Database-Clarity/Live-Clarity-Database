@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1890422124,
+  "english": "Firing grants 'Tap The Trigger' for <enhanced/>${0.6+#d} seconds, providing the following benefits:\n• 40 Stability\n• 50% decreased Recoil\n• 10% decreased Accuracy Cone Size\n\nFusion Rifles only receive <title 25% of the benefits [fusions] />.\n\nBuff cannot be refreshed until Automatic Weapons stop firing, or until the next burst. Semi-Automatic and Burst Weapons can retrigger it on the next shot once it expires.\n\nThe first shot does not benefit.\n\n<green [Controller-Only] /> Weapon fires the instant trigger pressure is applied.\n\nenhanced (\nvar d = 0.15\n<enhanced/> Stronger Effect. Duration is increased by 0.15 seconds.\n)\n\ntitle fusions (\n10 Stability, -12.5% Recoil, and -2.5% Accuracy Cone Size\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C222:F222",
+    "text": "Firing grants Tap The Trigger for 0.6 ↑0.75 seconds.\nBuff cannot be refreshed while it is active, and Automatic Weapon must stop firing to retrigger the buff.\nSemi-Automatic and Burst Weapons are able to retrigger the perk on the next shot once it expires.\n\nTap The Trigger:\n+40 Stability, -50% Recoil, and -10% Accuracy Cone Size.\n[Fusion Rifles Only] +10 Stability, -12.5% Recoil, and -2.5% Accuracy Cone Size.\nThe initial shot does not benefit."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:18:29.969Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Firing grants 'Tap The Trigger' for <enhanced/>${0.6+#d} seconds, providing the following benefits:\n• 40 Stability\n• 50% decreased Recoil\n• 10% decreased Accuracy Cone Size\n\nFusion Rifles only receive <title 25% of the benefits [fusions] />.\n\nBuff cannot be refreshed until Automatic Weapons stop firing, or until the next burst.\n\n<green [Controller-Only] /> Weapon fires the instant trigger pressure is applied.\n\nenhanced (\nvar d = 0.16\n<enhanced/> Stronger Effect. Duration is increased by 0.16 seconds.\n)\n\ntitle fusions (\n10 Stability, -12.5% Recoil, and -2.5% Accuracy Cone Size\n)",
+  "mismatchNote": "Owner: enhanced duration 0.75s per sheet, saved 0.76s; confirm. Added first shot gets no benefit and Semi-Auto retrigger.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3824105627,
+  "english": "On Precision Kills:\n• Target explodes, dealing up to <pve 104 /> <pvp [80] /> <solar/>Solar damage in a 6.5 meter radius\n• Grants <enhanced/>${50+#d} Reload Speed for {{5}{<enhanced/>6}} seconds\n\nenhanced (\nvar d = 5\n<enhanced/> Reload Speed bonus is increased by 5 and its duration by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C96:F96",
+    "text": "On Precision Kill:\nTarget explodes, dealing up to 104 [80] Solar Damage in a 6.5 metre radius, and grants +50 ↑+55 Reload Speed for 5 ↑6 seconds. \nReload Buff persists through stow. Damage against Combatants scales differently by Weapon Type and Combatant Rank :)"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:56:00.760Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "On Precision Kills:\n• Target explodes, dealing <pve 104 /> <pvp [80] /> <solar/>Solar damage in a 4 meter radius\n• Grants <enhanced/>${50+#d} Reload Speed for 6 seconds\n\nenhanced (\nvar d = 5\n<enhanced/> Reload Speed bonus is increased by 5.\n)",
+  "mismatchNote": "Radius is 6.5m, not 4m. Reload Speed lasts 5s (6 enhanced), not 6s for both.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

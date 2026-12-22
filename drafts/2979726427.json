@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2979726427,
+  "english": "Kills with a Weapon matching the element of your Super Ability grant <solar Restoration /> x1 to you and allies within 15 meters for 3 seconds  (4.5 with <solar Ember of Solace />). 4 second cooldown between activations.\n\nReviving allies or being revived projects a 15-meter field around the wearer for 10 seconds that grants the wearer and allies inside it the Shielded buff. Allies that leave the field temporarily lose it.\n\nShielded grants a 100 HP Overshield that regenerates in 1 second as long as it remains active after not receiving damage for 2 seconds.\n\nShielded is removed if the Overshield is destroyed and you cannot regain it by leaving and reentering the field. If the wearer's Overshield is destroyed, the field granting it to allies is removed as well.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F112:F114",
+    "text": "Upon reviving an ally, or being revived: \nProjects a 15 meter field for 10 seconds that grants Wearer and Allies Shielded.\nAllies that leave the radius temporarily lose Shielded.\n\nShielded:\nOvershield with 100 HP. \nRegenerates over 1 second after 2 seconds of not receiving damage if Shielded is active.\nShielded is removed and cannot be regained if Overshield gets destroyed.\nShielded is removed from Allies if wearer's Overshield is destroyed.\n\nUpon scoring a Super-Matching Weapon Kill:\nGrants x1 Restoration for 3+1.5 seconds to the wearer and allies within 15 metres.\nIncurs a 4 second cooldown between activations, displayed with the \"Healing\" buff."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:08:39.346Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Kills with a Weapon matching the element of your Super Ability grant <solar Restoration /> x1 to you and allies within 15 meters for 3 seconds  (4.5 with <solar Ember of Solace />). 3 second cooldown between activations.\n\nReviving allies or being revived projects a 15-meter field around the wearer for 10 seconds that grants the wearer and allies inside it the Shielded buff.\n\nShielded grants a 100 HP Overshield that regenerates in 1 second as long as it remains active after not receiving damage for 2 seconds.\n\nShielded is removed if the Overshield is destroyed and you cannot regain it by leaving and reentering the field. If the wearer's Overshield is destroyed, the field granting it to allies is removed as well.",
+  "mismatchNote": "Cooldown is 4s, not 3s. Allies lose Shielded while outside the field.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

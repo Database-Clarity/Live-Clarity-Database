@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2859149211,
+  "english": "Kills with the weapon grant a Stack of Beacon Rounds for <enhanced/>${6+#d} seconds. Maximum of 4 Stacks.\n\nScoring futher Hits with the weapon can extend the buff duration up to the maximum of 4 seconds. Buff can be activated while stowed.\n\nEach Stack grants increased projectile tracking. Projectile Tracking is only in effect while the Targeted Reticle is active.\n\nGrants the following while you have active Stacks:\n• 15 Reload Speed\n• 10% decreased Reload Animation Duration\n• 45% increased Projectile Tracking Cone size\n• 70% increased Aim Assist Distance\n• 50% increased Aim Assist Cone Size\n• 10% decreased Ready and ADS Animation Duration\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C27:F27",
+    "text": "On Weapon Kill:\nGrants a stack of Beacon Rounds for 6 ↑6.5 seconds, up to a maximum of 4 stacks.\nDealing additional damage extends the buff duration to 4 seconds if the duration is <4 seconds.\nBuff can be activated while stowed, and persists through stow.\n\nBeacon Rounds:\n70% Increased Aim Assist Distance, 50% Increased Aim Assist Cone Size, and stronger Projectile Tracking.\n0.9x Ready/ADS Duration Multiplier, +15 Reload Speed, and 0.9x Reload Duration Multiplier.\nAdditional stacks only increase the strength of the projectile tracking. \nProjectile Tracking is only in effect when the Targeted Reticle from Aim Assist is active."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:27.544Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Kills with the weapon grant a Stack of Beacon Rounds for <enhanced/>${6+#d} seconds. Maximum of 4 Stacks.\n\nScoring futher Hits with the weapon can extend the buff duration up to the maximum of 4 seconds. Buff can be activated while stowed.\n\nEach Stack grants increased projectile tracking. Projectile Tracking is only in effect while the Targeted Reticle is active.\n\nGrants the following while you have active Stacks:\n• 15 Reload Speed\n• 10% decreased Reload Animation Duration\n• 45% increased Projectile Tracking Cone size\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1? second.\n)",
+  "mismatchNote": "Owner: enhanced lasts 6.5s (was 7); adds Aim Assist and Ready/ADS bonuses. Check the 45% tracking line.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

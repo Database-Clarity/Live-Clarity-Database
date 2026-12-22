@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 460017080,
+  "english": "Dealing non-Precision Direct damage grants the following benefits for 0.55 seconds:\n• 20% increased Precision Bonus (complicated, see specific damage increases below)\n• 2.5% increased Auto Aim Cone Size\n\nPrecision damage increases by weapon type/frame:\n• Pulse Rifles: Adaptive: 7.1%, Aggressive Burst: 10%, Heavy Burst: 9.5%, High-Impact: 8.74%, Lightweight: 6.3%, Rapid-Fire: 10.3%\n• Sidearms: Adaptive Burst: 8.46%, Heavy Burst: 7.36%\n• Scout Rifles: Precision: 8.66%\n\n[Bug] Heavy Burst Hand Cannons: 7% increased Weakspot damage.\n\nThe distinction between Weakspots and Critspots is complicated and we might write an explainer blog post about it eventually. For the purposes of PvP, the two are equivalent.\n\nenhanced (\n<enhanced/> Passively grants 5 Stability.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C114:F114",
+    "text": "Upon dealing direct non-Precision Weapon Damage:\nGrants 20% increased Precision Bonus and +2.5% Auto Aim Cone Size for 0.55 seconds. \nDealing additional Non-Precision Damage refreshes the buff duration.\nThe perk actually multiplies the Precision Bonus by 1.2x, but the actual Precision Damage Increase results are easier to explain.\n\nPrecision Damage Increase per Intrinsic Frame:\nAdaptive Pulse = 7.1% | Aggressive Pulse = 10% | Heavy Burst Pulse = 9.5%\nHigh-Impact Pulse = 8.74% | Lightweight Pulse = 6.3% | Rapid-Fire Pulse = 10.3%\nAdaptive Burst Sidearm = 8.46% | Heavy Burst Sidearm = 7.36%\nPrecision Scout Rifle = 8.66%\nHeavy Burst Hand Cannon = 7% increased Weakspot Damage.\n\n↑Passively grants +5 Stability.\n\nWhat even is a Weakspot? How is it different from a Precision Hit?\nWeakspot Hits that do not register as a Precision Hit can still benefit or trigger Weakspot effects, such as Headseeker, or Heavy Burst Hand Cannon's intrinsic 9.5% Weakspot Damage Buff.\nSimilarly, Precision Hits are not always scored on Weakspots, and may not trigger Weakspot effects.\nOne such example are Shielded Combatants. Weakspot Damage Increases will work when other Precision Hit Increases wouldn't."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.872Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing non-Precision Direct damage grants the following benefits for 0.55 seconds:\n• 20% increased Precision Bonus (complicated, see specific damage increases below)\n• 3% increased Aim Assist Cone size\n\nPrecision damage increases by weapon type/frame:\n• Pulse Rifles: Adaptive: 7.1%, Aggressive Burst: 10%, Heavy Burst: 9.5%, High-Impact: 8.74%, Lightweight: 6.3%, Rapid-Fire: 10.3%\n• Sidearms: Adaptive Burst: 8.46%, Heavy Burst: 7.36%\n• Scout Rifles: Precision: 8.66%\n\n[Bug] Heavy Burst Hand Cannons: 7% increased Weakspot damage.\n\nThe distinction between Weakspots and Critspots is complicated and we might write an explainer blog post about it eventually. For the purposes of PvP, the two are equivalent.\n\nenhanced (\n<enhanced/> Passively grants 5 Stability.\n)",
+  "mismatchNote": "Compendium: 2.5% Auto Aim Cone Size, not 3% Aim Assist. Generic refresh line not added.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

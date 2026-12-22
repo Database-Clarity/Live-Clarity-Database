@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4208512219,
+  "english": "Dealing damage with <strand/>Tangles grants Melee Energy per damage instance based on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1 (T1) Minors: 10% \n• T2 Minors, T1 Elites: 18%\n• T3 Minors, T2 Elites: 20%\n• Players: 25%\n• T4 Minors, T3 Elites, and higher: 30%\n\n1 second cooldown between activations.\n\n#ChunkEnergyScalars",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Strand",
+    "gid": "1870531554",
+    "range": "D21:M21, N21",
+    "text": "Upon dealing damage with Tangles:\nGrants a varying amount of Melee Energy per damage instance.\nTier 1 Combatant = 10% | T2 = 18% | T3 = 20% | T4 = 30% | Guardians = 25%\nIncurs a 1 second cooldown between triggers.\n-10 Melee"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:52:12.930Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing damage with <strand/>Tangles grants Melee Energy per damage instance based on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1 (T1) Minors: 10% \n• T2 Minors, T1 Elites: 18%\n• T3 Minors, T2 Elites: 20%\n• Players: 25%\n• T4 Minors, T3 Elites, and higher: 30%\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Adds the 1 second cooldown between triggers.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

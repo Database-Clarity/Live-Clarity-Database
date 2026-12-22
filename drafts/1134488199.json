@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1134488199,
+  "english": "Aiming Down Sights (ADS) for <enhanced/>${1.5-#d} seconds without firing, with rounds in the magazine, and staying ADS causes your next shot to apply <void Weaken /> on a Direct Hit. That shot also benefits from the 7.5% increased damage against Players.\n\nTimer starts as soon as ADS input is pressed, and resets upon scoring a hit.\n\nenhanced (\nvar d = 0.1\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C250:F250",
+    "text": "After 1.5 ↑1.4 seconds of ADS without firing while Magazine is >0:\nThe next direct damage shot fired while ADS inflicts weaken.\nTimer starts as soon as the Aim Down Sights input is pressed, and is reset upon scoring a hit.\nThe weakening shot benefits from the 7.5% damage increase against Guardians."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:32.872Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Aiming Down Sights (ADS) for <enhanced/>${1.5-#d} seconds without firing and staying ADS causes your next shot to apply <void Weaken /> on a Direct Hit.\n\nTimer starts as soon as ADS input is pressed.\n\nenhanced (\nvar d = 0.1\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
+  "mismatchNote": "Needs a loaded magazine, timer resets on a hit, and the shot gets the 7.5% PvP bonus.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

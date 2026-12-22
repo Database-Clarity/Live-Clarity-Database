@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 776531651,
+  "english": "Kills against <void/><title Void Debuffed [debuffs] /> enemies grant a 45 HP <void Void Overshield /> for <enhanced/>${8+#d} seconds (<enhanced/>${12+#f} with <void Echo of Persistence />).\n\nKills with a Hit that would have applied <void Volatile /> through <void Volatile Rounds /> also trigger this. This does not work the same way with Withering Gaze.\n\ntitle debuffs (\nVoid Debuffs are <void Weaken />, <void Suppression />, and <void Volatile />.\n)\n\nenhanced (\nvar d = 1\nvar f = 1.5\n<enhanced/> Overshield Duration is increased by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C185:F185",
+    "text": "On Weapon Kill against a Void-Debuffed Enemy:\nGrants Void Overshield for 8+4 ↑9+4.5 seconds.\nScoring a Weapon Kill with a hit that would've inflicted Volatile with Volatile Rounds will also trigger the perk. Does not work the same way with Withering Gaze."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:58:17.049Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Kills against <void/><title Void Debuffed [debuffs] /> enemies grant a 45 HP <void Void Overshield /> for <enhanced/>${8+#d} seconds (<enhanced/>${12+#f} with <void Echo of Persistence />).\n\ntitle debuffs (\nVoid Debuffs are <void Weaken />, <void Suppression />, and <void Volatile />.\n)\n\nenhanced (\nvar d = 2\nvar f = 3\n<enhanced/> Overshield Duration is increased by 2 seconds.\n)",
+  "mismatchNote": "Enhanced duration is 9s (13.5 with Echo), not 10 (15). Added the Volatile Rounds trigger.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

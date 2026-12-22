@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3161816588,
+  "english": "Sliding <title refills [G_refill] /> 15% of the Magazine (rounded up) and grants <enhanced/>${20+#d} Range and <enhanced/>${30+#d} Stability for your next shot (of the burst) within 2 seconds.\n\n0.33 second cooldown after activation but can activate multiple times during a slide. Buff is removed on stow.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C202:F202",
+    "text": "Upon Sliding:\nRefills 15% of Magazine.\nGrants +20 ↑+25 Range and +30 +35 Stability for 2 seconds. \nOnly buffs the first shot. Can be activated multiple times in one slide.\nIncurs a 0.33 seconds cooldown after activation. Buff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:58:17.256Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Sliding <title refills [G_refill] /> 15% of the Magazine (rounded up) and grants <enhanced/>${20+#d} Range and Stability for your next shot (of the burst) within 2.5 seconds.\n\n0.3 second cooldown after activation but can activate multiple times during a slide. Buff is removed on stow.\n\nenhanced (\nvar d = 2\n<enhanced/> Stat bonuses are increased by 2?.\n)",
+  "mismatchNote": "Stability is 30 (35), not 20; enhanced adds 5, not 2. Lasts 2s, not 2.5s. Cooldown 0.33s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

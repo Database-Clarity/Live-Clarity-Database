@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1517798362,
+  "english": "Grants the following benefits against low (under <enhanced/>${30+#d}%) Health targets. Ignores Shield HP:\n\n• Increased Stagger Force against Combatants, based on Activity Difficulty\n• 7% increased damage below <enhanced/>${30+#d}% Health, 10% below 23%, and 15% below 18%\n• ? Aim Assist for 2 seconds\n\nenhanced (\nvar d = 3\n<enhanced/> Benefits activate at a higher remaining health percentage.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C211:F211",
+    "text": "Increased Stagger Force against Combatants.\nStagger inflicted is based on the Activity Difficulty.\n\nUpon damaging an Enemy at <30?% ↑<33% Health:\n+? Aim Assist for 2 seconds.\nGrants increased damage based on 3 different Health thresholds.\n7% increased damage at <30% <↑33% Health | 10% at <23% Health | 15% increased damage at <18% Health.\nShields are ignored, meaning Guardians only receive extra damage if they're under 33 HP. \nShielded Enemies are susceptible to the damage buff if their Health is under the aforementioned thresholds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:58:17.350Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants the following benefits against low (under <enhanced/>${30+#d}%) Health targets. Ignores Shield HP:\n\n• Increased Stagger Force\n• 7% to 15% increased damage, scaling with remaining Health\n• ? Increased Target Acquisition\n\nenhanced (\nvar d = 3\n<enhanced/> Benefits activate at a higher remaining health percentage.\n)",
+  "mismatchNote": "Gave the three damage thresholds instead of a 7 to 15% range, plus Aim Assist for 2s and the stagger scaling.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

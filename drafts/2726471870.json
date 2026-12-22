@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2726471870,
+  "english": "Weapon Kills grant an additional <enhanced/>${1 * #d}% Super Energy.\n\nKills with Sniper Rifles, Shotguns, Glaives, and Fusion Rifles grant an additional {{1.5}{<enhanced/>2.2}}% instead.\n\nenhanced (\nvar d = 1.33333\n<enhanced/> Bonus Super Gains are increased. (e.g. 1.5%⁠<arrow/>⁠2.2%)\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C228:F228",
+    "text": "On Weapon Kill:\nGrants an additional 1% ↑1.3% Super Ability Energy.\n Fusion Rifles, Glaives, Shotguns, and Sniper Rifles grant an additional 1.5% ↑2.2% Super Ability Energy."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:55.064Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant an additional <enhanced/>${1 * #d}% Super Energy.\n\nKills with Sniper Rifles, Shotguns, Glaives, and Fusion Rifles grant an additional <enhanced/>${1.5 * #d}% instead.\n\nenhanced (\nvar d = 1.33333\n<enhanced/> Bonus Super Gains are increased by 33.3%. (e.g. 1.5%⁠<arrow/>⁠2%)\n)",
+  "mismatchNote": "Owner: enhanced gain for special-weapon kills is 2.2%, not 2%; confirm. 1.33% kept (sheet rounds to 1.3).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

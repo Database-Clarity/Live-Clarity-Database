@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3201496230,
+  "english": "Hits against <link Minor Combatants [#CombatantClassifications] /> grant 2 Stacks of Redirection. Maximum of 30 Stacks.\n\nStacks remain active while stowed.\n\nHits against <link Elite or higher-ranked Combatants [#CombatantClassifications] /> consume up to <enhanced/>${3-#d} Stacks to grant <enhanced/>${33+#f}% increased damage per Stack consumed. Stacks are consumed even on immune hits.\n\nenhanced (\nvar d = 1\nvar f = 17\n<enhanced/> Maximum number of Stacks consumed per shot is decreased by 1. Damage increase granted by each Stack is increased to 50% (from 33%).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C182:F182",
+    "text": "Upon scoring a hit against Rank-And-File Combatants:\nGrants 2 stacks of Redirection, up to a maximum of 30 stacks.\nStacks persist through stow.\n\nUpon scoring a hit against an Elite, Miniboss, Boss, or Vehicle:\nConsumes up to 3 ↑2 stacks, granting 33% ↑50% increased damage per stack, up to 100% at 3 ↑2 stacks.\nStacks are consumed even on Immune Hits."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:54:27.160Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Hits against <link Minor Combatants [#CombatantClassifications] /> grant 2 Stacks of Redirection. Maximum of 30 Stacks.\n\nStacks remain active while stowed.\n\nHits against <link Elite or higher-ranked Combatants [#CombatantClassifications] /> consume up to <enhanced/>${3-#d} Stacks to grant <enhanced/>${33+#f}% increased damage per Stack consumed.\n\nenhanced (\nvar d = 1\nvar f = 17\n<enhanced/> Maximum number of Stacks consumed per shot is decreased by 1. Damage increase granted by each Stack is increased to 50% (from 33%).\n)",
+  "mismatchNote": "Adds that Stacks are consumed on immune hits.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3350417888,
+  "english": "Passively grants 20 Reload Speed.\n\nFinishing a reload within <enhanced/>${3.5+#d} seconds of a Weapon Kill (<enhanced/>${5.5+#d} for Machine Guns) <title refills [G_refill] /> stowed weapons from reserves.\n\nenhanced (\nvar d = 1\n<enhanced/> Allowed time before reloading is increased by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C221:F221",
+    "text": "Passively grants +20 Reload Speed.\n\nUpon finishing a reload within 3.5 ↑4.5 (5.5 ↑6.5 MGs) seconds of a Weapon Kill:\nRefills stowed weapons."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:52.618Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 20 Reload Speed.\n\nFinishing a reload within ${3.6+#d} seconds of a Weapon Kill <title refills [G_refill] /> stowed weapons from reserves. //add #e once known\n\nenhanced (\nvar d = 0\n<enhanced/> Allowed time before reloading is increased.\n)",
+  "mismatchNote": "Reload window is 3.5s (4.5 enhanced), 5.5s (6.5) on Machine Guns; was 3.6s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

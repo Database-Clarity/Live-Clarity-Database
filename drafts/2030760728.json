@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2030760728,
+  "english": "Every point of damage taken while Guarding grants Class Ability Energy:\n• <enhanced/>${1.5+#d}% when Melee Damage is Blocked\n• <enhanced/>${1+#f}% when non-Melee Damage is Blocked\n• <enhanced/>${0.5+#g}% when damage isn't Blocked (getting hit from behind)\n\n#ChunkEnergyScalars\n\nenhanced (\nvar d = 0.05\nvar f = 0.25\nvar g = 0.125\n<enhanced/> Increases Class Ability Energy gains by an additive 0.05%, 0.25%, and 0.125% in that order.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C85:F85",
+    "text": "While Guarding with a Sword:\nEvery point of damage taken grants 0.5% ↑0.625% Class Ability Energy.\n\n1.5% ↑1.55% Class Ability Energy when Melee Damage is blocked.\n1% ↑1.25% Class Ability Energy when Non-Melee Damage is blocked.\n0.5% ↑0.625% Class Ability Energy when receiving Non-Blocked damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:04:02.017Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Every point of damage taken while Guarding grants Class Ability Energy:\n• <enhanced/>${1.5+#d}% when Melee Damage is Blocked\n• <enhanced/>${1+#f}% when non-Melee Damage is Blocked\n• <enhanced/>${0.5+#g}% when damage isn't Blocked (getting hit from behind)\n\n#ChunkEnergyScalars\n\nenhanced (\nvar d = 0.055\nvar f = 0.5\nvar g = 0.125\n<enhanced/> Increases Class Ability Energy gains by an additive 0.055%, 0.5%, and 0.125% in that order.\n)",
+  "mismatchNote": "Enhanced blocked gains are 1.55% melee and 1.25% non-melee, not 1.56% and 1.5%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

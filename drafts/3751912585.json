@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3751912585,
+  "english": "After scoring a kill or multiple Precision Hits within 5 seconds of each with a different weapon:\n\nReadying this weapon within 5 seconds reduces its Firing Delay for <enhanced/>${2.5+#d} seconds.\n\nFiring Delay is reduced by 30% on SMGs and Machine Guns and by 40% on other archetypes.\n\nPrecision Hits requried per weapon archetype:\n• Bows, Linear Fusion/Sniper Rifles, Shotguns, Glaive Projectiles: 2 hits\n• Hand Cannons, Scout Rifles, Sidearms: 4 hits\n• Auto/Trace/Pulse Rifles, SMGs, Machine Guns: 6 hits\n\nenhanced (\nvar d = 0.25\n<enhanced/> Buff duration is increased by 0.25 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C40:F40",
+    "text": "Upon scoring multiple Precision Hits within 5 seconds of each with a different weapon or upon scoring a kill with a different weapon:\nGrants Cascade Point Ready for 5 seconds.\n\nUpon readying the weapon while Cascade Point Ready is active:\nGrants 1.4x Fire Rate / 0.6x Refire Delay for 2.5 ↑2.75 seconds.\n\nPrecision Hits work on a Counter System, granting Cascade Point Ready upon reaching 100%.\n2 Precision Hits: Bows, Linear Fusion Rifles, Shotguns, and Sniper Rifles.\n4 Precision Hits: Hand Cannons, Scout Rifles, and Sidearms.\n6 Precision Hits: Auto Rifles, Machine Guns, Pulse Rifles, Submachine Guns, and Trace Rifles. "
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:27.595Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "After scoring a kill or multiple Precision Hits within 5 seconds of each with a different weapon:\n\nReadying this weapon reduces its Firing Delay for <enhanced/>${2.5+#d} seconds.\n\nFiring Delay is reduced by 30% on SMGs and Machine Guns and by 40% on other archetypes.\n\nPrecision Hits requried per weapon archetype:\n• Bows, Linear Fusion/Sniper Rifles, Shotguns, Glaive Projectiles: 2 hits\n• Hand Cannons, Scout Rifles: 4 hits\n• Auto/Trace/Pulse Rifles, SMGs, Machine Guns, Sidearms: 6 hits\n\nenhanced (\nvar d = 0.25\n<enhanced/> Buff duration is increased by 0.25 seconds.\n)",
+  "mismatchNote": "Owner: Sidearms need 4 hits, 5s ready window added. Cell gives 40% for all; the 30% SMG/MG line is kept.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

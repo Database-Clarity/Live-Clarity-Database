@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 1888623310,
-  "english": "Submachine Guns behave like Lightweight Frame SMGs and grant their intrinsic benefits.\n\nShotguns behave like Precision Frame Shotguns and grant no intrinsic benefits.\n\nEquipping <exotic MIDA Multi-Tool /> grants 4.5% increased Movement Speed. This stacks alongside Lightweight bonuses for Submachine Guns.",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Submachine Guns behave like Lightweight Frame SMGs and grant their intrinsic benefits of 20 Mobility and 6.25% increased Forward Movement Speed.\n\nShotguns behave like Precision Frame Shotguns and grant no intrinsic benefits.\n\nEquipping <exotic MIDA Multi-Tool /> alongside them grants 4.25% increased Forward/Backward Movement Speed. This stacks multiplicatively with the Lightweight bonuses for Submachine Guns.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Weapon Perks",
     "gid": "1662574278",
     "range": "C333:F333",
-    "text": "SMG: Behaves like a Lightweight SMG | Shotgun: Behaves like a Precision Shotgun\nGrants 4.5% Increased Movement Speed while MIDA Multi-Tool is equipped.\nStacks alongside Lightweight Bonuses for the SMG."
+    "text": "SMG: Behaves like a Lightweight SMG | Shotgun: Behaves like a Precision Shotgun\n+4.25% Forward/Backward Movement Speed while MIDA Multi-Tool is equipped.\nStacks multiplicatively (as usual) alongside Lightweight Bonuses for the SMG."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:18:40.055Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Submachine Guns behave like Lightweight Frame SMGs and grant their intrinsic benefits of 20 Mobility and 6.25% increased Forward Movement Speed.\n\nShotguns behave like Precision Frame Shotguns and grant no intrinsic benefits.\n\nEquipping <exotic MIDA Multi-Tool /> alongside them grants 4.5% increased Movement Speed. This stacks with the Lightweight bonuses for Submachine Guns.",
+  "mismatchNote": "MIDA bonus is 4.25% (was 4.5%), forward and backward, and stacks multiplicatively.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

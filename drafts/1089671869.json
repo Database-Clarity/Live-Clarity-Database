@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1089671869,
+  "english": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${21+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. Kinetic Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• Kinetic: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 2\n<enhanced/> Buff duration is increased by 2 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C82:F82",
+    "text": "Dealing Elemental Damage grants a stack of Elemental Honing for 21 ↑23 seconds for each unique Element used, up to a maximum of 5 stacks by using 5 unique elements.\nBuff duration is refreshed upon gaining a stack, and cannot be refreshed once 5 stacks have been reached.\nBuff can be activated and persists through stow. Kinetic Damage does not trigger the buff.\n\nElemental Honing x1 | 2.5% [1%] Increased Elemental Weapon Damage and 10% Increased Kinetic Weapon Damage.\nElemental Honing x2 | 10% [5%] Increased Elemental Weapon Damage and 20% Increased Kinetic Weapon Damage.\nElemental Honing x3 | 20% Increased Elemental Weapon Damage and 30% Increased Kinetic Weapon Damage.\nElemental Honing x4 | 30% Increased Elemental Weapon Damage and 35% Increased Kinetic Weapon Damage.\nElemental Honing x5 | 35% Increased Elemental Weapon Damage and 40% Increased Kinetic Weapon Damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.043Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${20+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. Kinetic Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• Kinetic: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1.25%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 3\n<enhanced/> Buff duration is increased by 3 seconds.\n)",
+  "mismatchNote": "Duration is 21s (23 enhanced), not 20s (23). PvP 1 stack is 1%, not 1.25%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

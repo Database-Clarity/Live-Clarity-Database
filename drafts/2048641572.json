@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2048641572,
+  "english": "Weapon Kills apply <void Volatile /> to enemies in a 7 meter radius around the target and grant <void Volatile /> Rounds for <enhanced/>${3+#d} seconds.\n\n0.33 second cooldown between activations.\n\n//Applying <void/>Volatile to enemies with the perk grants <void/>Volatile Rounds for #e${4.5+#d} seconds.\n\nenhanced (\nvar d = 1.5\n<enhanced/> <void Volatile /> Rounds duration is increased by 1.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C68:F68",
+    "text": "On Weapon Kill:\nTarget triggers a Void Burst, inflicting Volatile to enemies within 7 metres.\nGrants Volatile Rounds for 3 ↑4.5 seconds.\nIncurs a 0.33 seconds cooldown upon activating."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:31:06.221Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills apply <void Volatile /> to enemies in a 7 meter radius around the target and grant <void Volatile /> Rounds for <enhanced/>${3+#d} seconds.\n\n1.5 second cooldown between activations.\n\n//Applying <void/>Volatile to enemies with the perk grants <void/>Volatile Rounds for #e${4.5+#d} seconds.\n\nenhanced (\nvar d = 1.5\n<enhanced/> <void Volatile /> Rounds duration is increased by 1.5 seconds.\n)",
+  "mismatchNote": "Cooldown is 0.33s, not 1.5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

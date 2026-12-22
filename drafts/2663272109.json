@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2663272109,
+  "english": "Dealing ability damage to unhighlighted <link Elite, Miniboss, Champion, Boss, or Player [#CombatantClassifications] /> targets highlights them for <pve 16 /> <pvp [11] /> seconds and grants 4 Stacks of Weapon Surge matching the element of the used ability for <pve 16 /> <pvp [11] /> seconds.\n\nNeither the highlight nor the buff can be refreshed.\n\nKilling highlighted targets with weapons matching the element of the highlighting ability spawns an Elemental Pickup corresponding to the element in question.\n\n#ElementalPickup",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C31:C33",
+    "text": "Upon dealing Ability Damage to an Elite, Miniboss, Champion, Boss, or Guardian: \nGrants x4 Ability Element-Matching Weapon Surge and highlights the enemy for 16 [11] seconds.\nBuff is not refreshable.\n\nKilling highlighted enemies spawns a Subclass-Matching Elemental Pickup."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:04:01.704Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing ability damage to unhighlighted <link Elite, Miniboss, Boss, or Player [#CombatantClassifications] /> targets highlights them for 10 seconds and grants 4 Stacks of Weapon Surge matching the element of the used ability for <pve 16 /> <pvp [11] /> seconds.\n\nHighlight duration is not refreshable.\n\nKilling highlighted targets with weapons matching the element of the highlighting ability spawns an Elemental Pickup corresponding to the element in question.\n\n#ElementalPickup",
+  "mismatchNote": "Highlight lasts 16s (11 PvP), not 10s; added Champions and that the buff cannot be refreshed either.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

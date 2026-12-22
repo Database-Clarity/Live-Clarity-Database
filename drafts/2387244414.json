@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2387244414,
+  "english": "Weapon Hits grant 1 Stack of the perk for 1 second up to the maximum of 5 Stacks. Reloading removes all stacks.\n\nBenefits granted per Stack:\n• Grants 3% Flinch Resistance\n• Reduces Visual Weapon Shake by 34%\n• Reduces Reticle Bounce by 34%\n\nAt 5 Stacks, you have 15% Flinch Resistance and 100% decreased Visual Weapon Shake and Reticle Bounce.\n\nStacks gained per Weapon Hit by weapon type:\n• Hand Cannons, Scout Rifles: 2?\n• Pulse Rifles, Sidearms: 1.5\n• Other Weapons: 1\n\nenhanced (\n<enhanced/> Passively grants 5 Stability.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C251:F251",
+    "text": "On Direct Hit:\n Grants 3% Flinch Resist and -34% Visual/Reticle Weapon Shake per stack for 1 second, up to 5 stacks.\nUp to 15% Flinch Resist, and -100% Visual Weapon/Reticle Shake at 5 stacks.\nHas no effect on actual recoil/camera movement, despite the in-game perk description. Buff is removed on reload.\n\nPulse Rifles and Sidearms reach the maximum effect over 4 hits, while Hand Cannons and Scout Rifles reach it over 3 hits.\n\n↑Passively grants +5 Stability."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:32.885Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Hits grant 1 Stack of the perk for 1 second up to the maximum of 5? Stacks.\n\nBenefits granted per Stack:\n• Grants ?% Flinch Resistance\n• Reduces Visual Weapon Shake by 15%\n• Reduces Reticle Bounce by 15%\n\nStacks gained per Weapon Hit by weapon type:\n• Hand Cannons, Scout Rifles: 2?\n• Pulse Rifles, Sidearms: 1.5\n• Other Weapons: 1\n\nenhanced (\n<enhanced/> Passively grants 5 Stability.\n)",
+  "mismatchNote": "Owner: cell says 34% shake per stack but 100% at 5 stacks, which do not add up. Also 3% flinch, reload.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

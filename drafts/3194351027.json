@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3194351027,
+  "english": "Orb of Power pickups (even while the weapon is stowed) grant 1 Stack of Explosive Light. Maximum of <enhanced/>${6+#d} Stacks. Stacks are lost on death.\n\nFiring the weapon comsumes 1 Stack per Shot, granting increased damage and 300 Blast Radius, which also negates the -200 of Disorienting Grenades.\n\nGrenade Launchers: 60% increased Explosive damage.\n\nRocket Launchers: 25% increased Impact and Explosive damage. (Does not affect <exotic Wolfpack Rounds />)\n\nenhanced (\nvar d = 1\n<enhanced/> Maximum number of Stacks is increased by 1.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C91:F91",
+    "text": "On Orb of Power Pickup: \nGrants a stack of Explosive Light, up to a maximum of 6 ↑7 stacks.\nStacks can be obtained while stowed, and are lost on death.\n\nFiring consumes a stack of Explosive Light, granting increased damage and +300 Blast Radius. Negates Disorienting Grenades' -200.\nGrenade Launchers receive 60% increased explosive damage.\nRocket Launchers receive 25% increased impact and explosive damage. Does not increase Wolfpack Rounds Damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:31:06.239Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Orb of Power pickups (even while the weapon is stowed) grant 1 Stack of Explosive Light. Maximum of <enhanced/>${6+#d} Stacks.\n\nFiring the weapon comsumes 1 Stack per Shot, granting increased damage and 100 Blast Radius.\n\nGrenade Launchers: 60% increased Explosive damage.\n\nRocket Launchers: 25% increased Impact and Explosive damage. (Does not affect <exotic Wolfpack Rounds />)\n\nenhanced (\nvar d = 1\n<enhanced/> Maximum number of Stacks is increased by 1.\n)",
+  "mismatchNote": "Blast Radius is 300 (not 100); added loss on death and that it cancels the Disorienting -200.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

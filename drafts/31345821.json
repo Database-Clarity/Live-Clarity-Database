@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 31345821,
+  "english": "Weapon Kills grant Stacks of Sword Logic.\n\nThe number of Stacks and the buff duration are tied to the highest <link Enemy Rank [#CombatantClassifications] /> killed since activation:\n• Minors: 1 Stack for <enhanced/>${5.5+#d} seconds\n• Elites, Players: 2 Stacks for <enhanced/>${7.5+#d} seconds\n• Champions and Minibosses: 3 Stacks for <enhanced/>${10.5+#d} seconds\n• Players in their Super and Bosses: 4 Stacks for <enhanced/>${15.5+#d} seconds\n\nDamage increase at 1|2|3|4 Stacks:\n15% | <pve 25% /> <pvp [15%] /> | 35% | 50%\n\nAdditional Kills refresh the buff duration to the duration tied to the highest Enemy Rank killed.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C220:F220",
+    "text": "On Weapon Kill:\nGrants stacks of Sword Logic. The number of stacks gained is tied to the highest Enemy Rank killed in the current activation of Sword Logic.\nRank-and-File Combatants = x1 | Elite = x2 | Champions, Minibosses = x3 | Boss = x4 | Guardians = x2 | Guardians in Super = x4 \n\nSword Logic x1 | 15% Increased Damage for 5.5 ↑6.5 seconds.\nSword Logic x2 | 25% [15%] Increased Damage for 7.5 ↑8.5 seconds.\nSword Logic x3 | 35% Increased Damage for 10.5 ↑11.5 seconds.\nSword Logic x4 | 50% Increased Damage for 15.5 ↑16.5 seconds.\n\nAdditional Weapon Kills refresh the buff duration to the duration tied to the highest Enemy Rank killed.\nBuff persists through stow. Does not increase the damage of Explosive Damage Perks."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:52.601Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant Stacks of Sword Logic.\n\nThe number of Stacks and the buff duration are tied to the highest <link Enemy Rank [#CombatantClassifications] /> killed since activation:\n• Minors: 1 Stack for <enhanced/>${5.5+#d} seconds\n• Elites, Players: 2 Stacks for <enhanced/>${7.5+#d} seconds\n• Players in their Super and Minibosses: 3 Stacks for <enhanced/>${10.5+#d} seconds\n• Bosses: 4 Stacks for <enhanced/>${15.5+#d} seconds\n\nDamage increase at 1|2|3|4 Stacks:\n15% | <pve 25% /> <pvp [15%] /> | 35% | 50%\n\nAdditional Kills refresh the buff duration to the duration tied to the highest Enemy Rank killed.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "mismatchNote": "Players in Super give 4 stacks (like Bosses), not 3; Champions also give 3.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

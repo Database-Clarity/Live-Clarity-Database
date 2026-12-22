@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 684456054,
+  "english": "Grants the following after sprinting for 1.5 seconds with the weapon readied, for 3.5 seconds:\n• {{20}{<enhanced/>22}} Reload Speed\n• 5% decreased Reload Animation Duration\n• {{20}{<enhanced/>22}} Handling\n• 5% decreased Handling Animation Duration\n\nSprinting refreshes the buff duration.\n\nBeing <arc Amplified /> removes the sprinting requirement and increases the Handling and Reload Speed stat bonuses to {{60}{<enhanced/>66}}.\n\nenhanced (\n<enhanced/> Buff duration is increased. Even stronger effect while <arc Amplified />.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C80:F80",
+    "text": "After sprinting for 1.5 seconds while the weapon is readied:\n+20 ↑+22 Handling, 0.95x Handling Animation Multiplier, +20 ↑+22 Reload Speed, and 0.95x Reload Duration Multiplier for 3.5 seconds.\nStarting to sprint refreshes the buff duration.\n\nEffects are constantly active while Amplified.\nWhile Amplified: Handling and Reload Speed Stat Buffs are increased to +60 ↑+66."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:50.847Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants the following after sprinting for 1.5 seconds with the weapon readied:\n• 20 Reload Speed\n• 5% decreased Reload Animation Duration\n• ? Handling\n• 5% decreased Handling Animation Duration\n\nSprinting refreshes the buff duration.\n\nBeing <arc Amplified /> removes the sprinting requirement and increases the Reload Speed stat bonus to 60.\n\nenhanced (\n<enhanced/> Buff duration is increased. Even stronger effect while <arc Amplified />.\n)",
+  "mismatchNote": "Owner: adds 3.5s, 20 Handling, and 60 Handling while Amplified, with enhanced values. Your enhanced line says longer duration; the Compendium shows none.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

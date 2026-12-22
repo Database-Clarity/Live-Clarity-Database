@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3172115769,
+  "english": "Scoring 8 hits on an ally within 2 seconds of each triggers the following actions:\n• Grants you 5 ammo and 10 seconds of <strand Woven Mail />\n• Grants the ally 60HP, 40 Class Stat for 3 seconds, and 10 seconds of <strand Woven Mail />\n• Triggers regeneration for their health, or shields if health is full. Does not heal shields if health is missing\n\nThe same ally cannot be healed again for 2 seconds.\n\nWhile <strand Woven Mail /> is active, deal <pve 25% /> <pvp [5%] /> increased damage and gain 40 Ammo Generation.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D49:I49",
+    "text": "Strand Adaptive Trace Rifle\n\nUpon scoring 8 hits within 2 second of each on an ally:\nAlly restores 60HP, begins Health Regeneration, is granted +40 Class Stat for 3 seconds, and is granted Woven Mail for 10 seconds.\n Wielder is granted Woven Mail and generates 5 Ammo.\nIf Shields are healed, then Shields will recharge, otherwise only up to Critical Health. \nPrevents healing the same ally again for 2 seconds upon triggering.\n\nUpon scoring 20 hits within 2 second of each:\nInflicts sever, and grants the wielder Woven Mail.\n\nWhile Woven Mail is active:\n25% [5%] increased damage and +40 Ammo Generation.\n\n↑Gordian Knot. Hold [Reload] to swap into Grapple Tangle Firing Mode. \nGrapple Tangle Mode shoots a Grapple Tangle up to 23.5 meters away at the cost of 1 Ammo.\nShows a preview of the Grapple Tangle impact spot while Alternate Fire Mode is active. Stowing swaps back to Trace Rifle Mode.\nIncurs a 30 second cooldown before Alt Fire can be activated upon creating a Grapple Tangle. Must land on the ground for the timer to begin."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:17:21.715Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring 8 hits on an ally within 1 second of each triggers the following actions:\n• Grants you 5 ammo and 10 seconds of <strand Woven Mail />\n• Grants the ally 60HP and 10 seconds of <strand Woven Mail />\n• Triggers regeneration for their health, or shields if health is full. Does not heal shields if health is missing\n\nWhile <strand Woven Mail /> is active, deal <pve 25% /> <pvp [5%] /> increased damage and gain 40 Ammo Generation.",
+  "mismatchNote": "Owner: sheet says hits within 2s of each (yours 1s). Added 40 Class Stat for 3s and a 2s per-ally lockout.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

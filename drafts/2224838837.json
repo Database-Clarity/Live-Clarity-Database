@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2224838837,
+  "english": "Blocking damage with the Glaive Shield grants 20% increased projectile damage for <enhanced/>${4+#d} seconds.\n\nBuff is removed if you stop blocking.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C243:F243",
+    "text": "Upon blocking damage with Glaive Shield:\n20% increased projectile damage for 4 ↑4.5 seconds, or until no longer blocking.\nBlocking additional damage refreshes the buff duration."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:18:29.912Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Blocking damage with the Glaive Shield grants 20% increased projectile damage for <enhanced/>${4+#d} seconds.\n\nBuff is removed if you stop blocking.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "mismatchNote": "Enhanced lasts 4.5s, not 5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

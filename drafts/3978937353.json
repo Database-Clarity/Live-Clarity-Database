@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3978937353,
+  "english": "Triggering Sacred Flame explosions grants one stack of 'Causality Quiver' for 5.5 seconds. Inflicting or detonating Sacred Flame, or damaging an enemy without Sacred Flame, refreshes the buff. Maximum of 6 stacks.\n\nCausality Quiver increases the impact damage of your arrows (not the explosion) at 1|2|3|4|5|6 stacks:\n• PvE: 16%|31%|49%|67.5%|87%|87%\n• PvP: 3.6%|11%|12%|16%|23%|23%\n\n//DDC's stack numbers are wrong? Tested at 0 PL Shooting Range Carl\n//Base|Causality x1|...| gives me 209|242|274|311|350|391|391\n//-30 PL Training Dummy gives same %, 140|163|184|209|235|262\n//DDC reports 17%|37%|57%|79%|105%|105%\n//Just gonna use their PvP numbers though lmao, but something to look at",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D112:I112",
+    "text": "Solar Tracking Lightweight Bow\n\nDrawing from the hip tracks up to 3 enemies, splitting 3 arrows amongst all marked targets on release.\nEach arrow deals up to 29 [?] Damage and inflicts Sacred Flame on hit for 10 [5] seconds. \nEnemies afflicted by Sacred Flame explode upon being hit by aimed shots or upon death, dealing up to 295 [137] damage, down to 50% damage over 5.5 meters.\n\n Perfectly Drawn Precision Hits that trigger Sacred Flame explosions deal 100% increased explosion damage.\n\n↑Causality Quiver:\nSacred Flame detonations grant a stack of Causality Quiver for 5.5 seconds, up to a maximum of 6 stacks.\nCausality Quiver grants increased impact damage. Does not increase Sacred Flame detonation damage.\nInflicting Sacred Flame, detonating Sacred Flame, or damaging an enemy unaffected by Sacred Flame refreshes the Causality Quiver duration.\n\nCausality Quiver Damage Increases:\n16% | 31% | 49% | 67.5% | 87% | 87% \n3.6% | 11% | 12% | 16% | 23% | 23%"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:23:06.823Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Triggering Sacred Flame explosions grants one stack of 'Causality Quiver' for 5.5 seconds. Marking enemies with Sacred Flame refreshes the buff. Maximum of 6 stacks.\n\nCausality Quiver increases the impact damage of your arrows (not the explosion) at 1|2|3|4|5|6 stacks:\n• PvE: 16%|31%|49%|67.5%|87%|87%\n• PvP: 4%|8%|12%|16%|20%|20%\n\n//DDC's stack numbers are wrong? Tested at 0 PL Shooting Range Carl\n//Base|Causality x1|...| gives me 209|242|274|311|350|391|391\n//-30 PL Training Dummy gives same %, 140|163|184|209|235|262\n//DDC reports 17%|37%|57%|79%|105%|105%\n//Just gonna use their PvP numbers though lmao, but something to look at",
+  "mismatchNote": "Owner: sheet PvP row is now 3.6|11|12|16|23|23 (yours 4..20); check it looks right. Also more refresh triggers.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

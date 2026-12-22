@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1570042021,
+  "english": "Weapon Kills grant a Stack of Heating Up for <enhanced/>${5.5+#d} seconds. Maximum of 2 Stacks.\n\nBenefits at 1|2 Stacks of Heating Up:\n• 15|30 Stability\n• 30|60 Recoil Direction\n• 15%|27.75% decreased Accuracy Cone Size\n• 15%|27.75% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nBuff remains active while stowed.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C117:F117",
+    "text": "On Weapon Kill:\nGrants a stack of Heating Up for 5.5 ↑6 seconds, up to a maximum of 2 stacks. \nBuff persists through stow.\n\nHeating Up x1 | +15 Stability, +30 Recoil Direction, -15% Accuracy Cone Size, -15% Accuracy Cone Growth.\nHeating Up x2 | +30 Stability, +60 Recoil Direction, -27.75% Accuracy Cone Size, and -27.75% Accuracy Cone Growth."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.893Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant a Stack of Heating Up for <enhanced/>${5.5+#d} seconds. Maximum of 2 Stacks.\n\nBenefits at 1|2 Stacks of Heating Up:\n• 15|30 Stability\n• 20|40 Recoil Direction\n• 15%|25% decreased Accuracy Cone Size\n• 15%|25% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nBuff remains active while stowed.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "mismatchNote": "Recoil Direction is 30|60, cone bonuses reach 27.75% (not 25%), and enhanced duration is 6s, not 6.5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

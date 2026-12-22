@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1195158366,
+  "english": "On Weapon Kill, for <enhanced/>${7+#d} seconds:\nGrants 1 Stack on Bodyshot Kills and 2 Stacks on Precision Kills. Maximum of 4 Stacks.\n\nEach stack grants 5 Range, 8 Stability, -1.25% Accuracy Cone Size, -1.25% Accuracy Cone Growth, and -1.25% Reticle Bounce.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C84:F84",
+    "text": "On Weapon Kill:\n+5 Range, +8 Stability, -1.25% Accuracy Cone Size, -1.25% Accuracy Cone Growth and -1.25% Reticle Bounce per stack for 7 ↑7.5 seconds, up to a maximum of 4 stacks.\nPrecision Kills grant 2 stacks. Additional Weapon Kills refresh the buff duration.\nBuff persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.077Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "On Weapon Kill, for <enhanced/>${7+#d} seconds:\nGrants 1 Stack on Bodyshot Kills and 2 Stacks on Precision Kills. Maximum of 4 Stacks.\n\nEach stack grants 5 Range, 8 Stability, and -1.25% Accuracy Cone Size.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "mismatchNote": "Added the Accuracy Cone Growth and Reticle Bounce per stack. Generic refresh line not added.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

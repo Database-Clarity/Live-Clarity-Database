@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2209918983,
+  "english": "Breaking a Combatant's Elemental Shield or the Shield of a Player in their Super grants a 50 HP overshield for <enhanced/>${10.5+#d} seconds. Damage to it does not stop Health Regeneration.\n\nThe granted overshield can stack with other overshield sources. Active overshields are consumed in the same order you received them.\n\nenhanced (\nvar d = 1\n<enhanced/> Increases the Overshield duration by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C239:F239",
+    "text": "Upon breaking a Combatant's Elemental Shield or a Guardian's Shield while in Super:\nGrants a 50 HP Overshield for 10.5 ↑11.5 seconds.\nDamage dealt to Overshields does not stop Health Regeneration.\n\nOvershield can stack with other overshields, such as Void Overshield and Class Stat Overshield. Overshield layers are determined by \"First In, First Out\"."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:18:29.873Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Breaking a Combatant's Elemental Shield or the Shield of a Player in their Super grants a 50 HP overshield for <enhanced/>${10+#d} seconds.\n\nThe granted overshield can stack with other overshield sources. Active overshields are consumed in the same order you received them.\n\nenhanced (\nvar d = 1.5\n<enhanced/> Increases the Overshield duration by 1.5 seconds.\n)",
+  "mismatchNote": "Overshield lasts 10.5s (11.5 enhanced), not 10 (11.5); added that damage to it does not stop regeneration.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

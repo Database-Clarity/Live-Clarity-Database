@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2656694271,
+  "english": "While in Hover Mode, damage increases by <pve 10% /> <pvp [2%] /> every 0.6 seconds, up to <pve 100% /> <pvp [20%] /> after 6 seconds.\n\nBuff is reset upon leaving Hover Mode.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D110:I110",
+    "text": "Void Lightweight Submachine Gun\n Grants Lightweight Frame bonuses.\n\nHits while grounded charge 1.5% of Antigrav Repulsors. Kills while grounded charge 10% of Antigrav Repulsors.\n\nUpon dealing damage while being Airborne for at least 0.5 seconds while Antigrav =>2%:\nActivates Hover Mode for 3 seconds, fully negating airborne penalties and allowing aerial horizontal movement at a fixed speed of 5.5 metres per second.\nHolding [Reload] will perform a Special Reload that quickly deactivates Hover Mode. Stowing Manticore will also deactivate Hover Mode.\n\nWhile in Hover Mode: +20 Range, 30 Stability, +30 Airborne Effectiveness\n Hits drain 1% of Antigrav Repulsors, adding +0.3 seconds to the duration, up to a maximum of 3 seconds. Combatants are less accurate at targeting the wearer.\n10% [2%] increased damage every 0.6 seconds, up to 100% [20%] increased damage after 6 seconds.\n Damage Increase is reset upon leaving Hover Mode.\n\n↑Flying Monster:\nScoring an Airborne Kill refills 12 Manticore Ammo and grants a 15HP Void Overshield for 6 seconds. \nScoring 5 damage instances against Non-Rank-and-File Enemies while Airborne refills 12 Manticore Ammo and grants a 15HP Void Overshield for 6 seconds.\nIncurs a 1 second cooldown before hits count again. Touching the ground resets the damage instance counter. Works while stowed :)"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:04:01.860Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "While airborne, hits increase damage by <pve 10% /> <pvp [2%] /> per hit, up to a maximum of <pve 100% /> <pvp [20%] />. Cooldown of 0.6 seconds between damage increases.\n\nBuff is reset upon touching the ground.",
+  "mismatchNote": "Damage builds every 0.6s in Hover Mode (not per hit airborne) and resets on leaving it.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

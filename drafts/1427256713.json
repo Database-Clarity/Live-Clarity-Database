@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1427256713,
+  "english": "Passively grants 30 Magazine Size stat. (Identical to a Backup Mag mod)\n\nWhile Magazine is at or above maximum capacity:\nGrants <enhanced/>${30*#d}% increased damage and causes enemies to explode on death from Direct Damage Kills, dealing 162.5 damage in a 6 meter radius.\n\nThe damage buff lingers for 0.35 seconds so the final burst receives it.\n\nExplosions inherit the weapon's element and <link Combatant Damage Scaling [#CombatantScaling] />. Explosions triggered with Linear Fusion Rifle kills deal an additional 30% increased damage.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Damage buff is increased by 10% (30%<arrow/>33%).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C186:F186",
+    "text": "Passively grants +30 Magazine Size.\n\nWhile at or above 100% Magazine Capacity:\nGrants 30% ↑33% Increased damage. Buff lingers for 0.35 seconds to allow the final burst to receive its benefits.\nDirect Damage Kills cause enemies to explode on death, dealing varying [162] Elemental Damage in a 6 metre radius.\nDamage against Combatants scales with Combatant Rank Modifiers. Linear Fusion Rifles have an additional 1.3x multiplier against Combatants.\n\nReservoir Burst Explosion Damage:\nHigh-Impact Fusion: 623? (OLD Loaded Question)\nPrecision Fusion: 623\nRapid Fusion: 637\nAggressive Fusion: 758\nPrecision LFR: 308\nAdaptive Burst LFR: 410"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:58:17.073Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 30 Magazine Size stat. (Identical to a Backup Mag mod)\n\nWhile Magazine is at or above maximum capacity:\nGrants <enhanced/>${30*#d}% increased damage and causes enemies to explode on death, dealing 162.5 damage in a ? meter radius.\n\nExplosions inherit the weapon's element and <link Combatant Damage Scaling [#CombatantScaling] />. Explosions triggered with Linear Fusion Rifle kills deal an additional 30% increased damage.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Damage buff is increased by 10% (30%<arrow/>33%).\n)",
+  "mismatchNote": "Owner: added direct kills only, 6m radius, and 0.35s linger. Kept 162.5; the Compendium says PvE varies and lists 162 for PvP.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3526486541,
+  "english": "Blocking damage with this weapon increases movement speed while Blocking by 25?% for <enhanced/>${4+#d} seconds.\n\nBuff is removed when you stop blocking or if Glaive/Sword Energy runs out.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C229:F229",
+    "text": "Upon blocking damage with the Glaive Shield:\nMovement Speed is increased by +2m/s while Blocking for 4 ↑4.5 seconds.\nBuff lasts until no longer blocking, or when Weapon Energy depletes."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:32.638Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Blocking damage with this weapon increases movement speed while Blocking by 25?% for <enhanced/>${4+#d} seconds.\n\nBuff is removed when you stop blocking or if Glaive/Sword Energy runs out.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1? second.\n)",
+  "mismatchNote": "Enhanced lasts 4.5s (was 5); the increase is 0.5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

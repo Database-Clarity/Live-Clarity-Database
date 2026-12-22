@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1431678320,
+  "english": "Linearly grants a Reload Duration Multiplier as your magazine drops from 50% capacity to empty.\n\nReload Animation Duration decreases linearly from {{10%}{<enhanced/>12.5%}} at 50% capacity to {{20%}{<enhanced/>25%}} with an empty magazine.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C15:F15",
+    "text": "Upon starting a reload, while at or below 50% Magazine Capacity:\nLinearly grants up to 0.8x ↑0.75x Reload Duration Multiplier.\nPerk dynamically scales from 0.9x ↑0.875x Reload Duration Multiplier at 50% Magazine, up to 0.8x ↑0.75x Reload Duration Multiplier at 0% Magazine."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:52:10.019Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Linearly grants a Reload Duration Multiplier as your magazine drops from 50% capacity to empty.\n\nReload Animation Duration decreases linearly from 10% at 50% capacity to 20% with an empty magazine.",
+  "mismatchNote": "Added enhanced values: 12.5% at 50% magazine up to 25% when empty (0.875x and 0.75x durations).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

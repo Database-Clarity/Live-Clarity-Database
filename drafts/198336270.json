@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 198336270,
+  "english": "Aiming Down Sights for <enhanced/>${1.5-#d} seconds without firing, with rounds in the magazine, causes your next direct damage kill to trigger an explosion matching the weapon's element within a 6.5 meter radius, scaling down to 30% damage at its edge.\n\nTimer starts as soon as ADS input is pressed. Unscoping immediately removes the buff.\n\nOn Rocket Launchers, explosive damage kills count, but must be scored while still Aiming Down Sights.\n\nenhanced (\nvar d = 0.1\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C39:F39",
+    "text": "After 1.5 ↑1.4 seconds of ADS without firing while Magazine is >0:\nThe next Direct Damage Kill cause targets to explode on death, dealing varying [?] Weapon-Matching Damage over 6.5 meters, down to 30% damage.\nOn Rocket Launcher (Crux Celeritas IV): Explosive Damage Kills count, but the kill must be scored while still ADS.\nTimer starts as soon as the Aim Down Sights input is pressed. Buff is removed after no longer ADS, or upon scoring a kill.\nPerk can retrigger after 1.4 seconds of ADS without firing as long as the weapon is loaded.\n\nButterfly Maximum Damage:\nScout Rifle: ?\nBow: 453\nTrace Rifle: 473 \nShotgun: 590\nSniper Rifle: ?\nGlaive: ?\nCrossbow: 836\nLinear Fusion Rifle: 689\nRocket Launcher: 836"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:18:29.930Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Aiming Down Sights for <enhanced/>${1.5-#d} seconds without firing causes your next kill to trigger an explosion matching the weapon's element within an 8 meter radius, experiencing a maximum of 30% damage falloff.\n\nTimer starts as soon as ADS input is pressed. Unscoping immediately removes the buff.\n\nenhanced (\nvar d = 0.1\n<enhanced/> Activation time is decreased by 0.1 seconds.\n)",
+  "mismatchNote": "Radius 6.5m (was 8), falls to 30% (not by 30%), needs a loaded weapon; Rocket Launchers count explosive kills.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

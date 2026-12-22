@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2244851822,
+  "english": "Passively grants 100 Guard Resistance while Guarding.\n\nTaking damage while Guarding emits a blast in a wide, 8? meter long wide cone in front of you.\n\nThe blast disorients enemies hit by it for <enhanced/>${5+#d} seconds and deals weapon-matching elemental damage.\n\nThe damage scales up from <pve 75 /> <pvp [14] /> damage at point-blank range to the maximum of <pve 110 /> <pvp [45] /> damage after ? meters. Damage against Combatants scales with <link Combatant Rank [#CombatantClassifications] /> and counts as Weapon Damage.\n\nThe strength of the disorientation against Players similarly also scales up with distance.\n\n2.5 second cooldown between activations.\n\nenhanced (\nvar d = 1\n<enhanced/> Disorient duration is increased by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C99:F99",
+    "text": "Grants +100 Guard Resistance while guarding.\n\nUpon receiving damage while guarding:\nTriggers a Frontal Blast, dealing up to 110 [?] Weapon-Matching Damage and disorienting Combatants in a large cone up to ~8? meters away for 5 ↑6 seconds.\nDamage scales from 75 [14] at point-blank, up to 110 [45] at ? meters. Concussion strength against Guardians scale similarly with distance.\nDamage against Combatants scales with Combatant Rank Modifiers and counts as Weapon Damage.\nIncurs a 2.5 second cooldown between activations."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:31:06.263Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Taking damage while Guarding emits a blast in a wide, 8? meter long wide cone in front of you.\n\nThe blast disorients enemies hit by it for <enhanced/>${5+#d} seconds and deals weapon-matching elemental damage.\n\nThe damage scales up from <pve 75 /> <pvp [14] /> damage at point-blank range to the maximum of <pve 110 /> <pvp [45] /> damage after ? meters.\n\nThe strength of the disorientation against Players similarly also scales up with distance.\n\n2.5 second cooldown between activations.\n\nenhanced (\nvar d = 1\n<enhanced/> Disorient duration is increased by 1 second.\n)",
+  "mismatchNote": "Added 100 Guard Resistance while Guarding and that the damage is rank-scaled Weapon Damage.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

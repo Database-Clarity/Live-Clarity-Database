@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2652708987,
+  "english": "Weapon Kills decrease Charge/Draw Time by 35% for <enhanced/>${6+#d} seconds.\n\nKills while the perk is active add <enhanced/>${4+#d} seconds to the duration up to a maximum of 20 seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration and the time added by additional kills are increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C214:F214",
+    "text": "On Weapon Kill:\n0.65x Charge/Draw Time Multiplier for 6 ↑6.5 seconds. \nAdditional Weapon Kills extends the buff duration by +4 ↑+4.5 seconds, up to 20 seconds.\nBuff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:52.470Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills decrease Charge/Draw Time by 37.5% for 6 seconds.\n\nKills while the perk is active add <enhanced/>${4+#d} seconds to the duration up to a maximum of 20 seconds.\n\nBuff is removed on stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Additional kills add 1 more second to the duration.\n)",
+  "mismatchNote": "Draw/Charge Time is 35% (0.65x), not 37.5%; durations are 6s and +4s, enhanced 6.5s and +4.5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

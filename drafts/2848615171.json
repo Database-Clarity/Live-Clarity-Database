@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2848615171,
+  "english": "Precision Kills cause targets to explode, dealing weapon-matching elemental damage in an 8 meter radius, scaling down to 0% at its edge. Damage is based on ammo type:\n• <primary/>Primary: <pve {{332}{<enhanced/>365}} /> <pvp [95.3] />\n• <special/>Special: <pve {{433}{<enhanced/>477}} /> <pvp [95.3] />\n• <heavy/>Heavy: <pve {{397}{<enhanced/>438}} /> <pvp [95.3] />\n\nenhanced (\n<enhanced/> Increases detonation damage by 10%.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C74:F74",
+    "text": "On Precision Kill:\nTarget explodes, dealing Ammo-Type Based [95.3] Weapon-Matching Damage over a 8 meter radius, down to a minimum of 0% Damage at the farthest point.\nPrimary Ammo = 332 ↑365\nSpecial Ammo = 433 ↑477\nHeavy Ammo = 397 ↑438"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.884Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Precision Kills cause targets to explode, dealing up to <pve 123.89 /> <pvp [95.3] /> weapon-matching elemental damage in a 4.5-meter radius.\n\nenhanced (\n<enhanced/> Increases detonation damage by 10%.\n)",
+  "mismatchNote": "Owner: PvE damage now depends on ammo (332/433/397, not 123.89) and radius is 8m, not 4.5m. Polaris Lance Catalyst imports it.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

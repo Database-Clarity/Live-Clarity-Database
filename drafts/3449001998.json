@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3449001998,
+  "english": "Powered Melee Kills and Finishers trigger a Kinetic Explosion at the target's location, knocking nearby enemies into the air and Disorienting them. 1 second cooldown between activations.\n\nExplosion Damage and radius based on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 439 Damage, 13m Radius \n• Elites: 598 Damage, 16.7m Radius\n• Minibosses and higher: 717 Damage, 20m Radius\n• Players: ?\n\nExplosions have up to 20% decreased damage at the edge of the radius. Finishers upgrade the explosion to the one triggered by a Powered Melee on a one rank higher target.\n\nExplosions triggered can chain on Kills and will trigger weaker explosions that deal up to <pve 242 /> <pvp [?] /> damage in a 8? meter radius. Chain Explosions don't have a cooldown, but cannot trigger several at the same time.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F121:F123",
+    "text": "On Powered Melee Kill or Finisher:\nEnemy triggers a Kinetic Explosion, dealing variable damage in a wide radius with falloff, knocking enemies upwards, and disorienting them.\nFalloff decreases damage by up to 20%.\nExplosion Damage and Radius scale on Enemy Rank. Finishers upgrade the effect to the next tier. \nIncurs a 1 second cooldown between non-chaining explosions. \n\nSeverance Explosion Damage | Radius\nRank-and-File: 439 Kinetic Damage over 13 meters.\nElite: 598 Kinetic Damage over 16.7 meters\nMiniboss+: 717 Kinetic Damage over 20 meters.\n\nSeverance Explosions triggered by Powered Melee Kills can chain, triggering a weaker explosion that only deals up to 242 [?] damage in a 8 meter radius. \nChaining Explosions do not have a cooldown but cannot simultaneously trigger multiple of them."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:23:06.726Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Powered Melee Kills and Finishers trigger a Kinetic Explosion at the target's location, knocking nearby enemies into the air and Disorienting them. 1 second cooldown between activations.\n\nExplosion Damage and radius based on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 439 Damage, 15m Radius \n• Elites: 598 Damage, 15m Radius\n• Minibosses and higher: 717 Damage, 20m Radius\n• Players: ?\n\nExplosions have up to 20% decreased damage at the edge of the radius. Finishers upgrade the explosion to the one triggered by a Powered Melee on a one rank higher target.\n\nExplosions triggered can chain on Kills and will trigger weaker explosions that deal up to <pve 242 /> <pvp [?] /> damage in a 8? meter radius. Chain Explosions don't have a cooldown.",
+  "mismatchNote": "Radius is 13m for Minors and 16.7m for Elites (were 15); chains cannot trigger several at once.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4139916815,
+  "english": "Hits with the weapon grant ability energy to the most charged ability. Does not require Direct Hits. Damage from explosive perks and Micro-Missiles does not count.\n\nDoes not grant any energy to abilities that you already have a full charge of. Abilities with multiple charges gain nothing while they hold at least 1 charge.\n\nThe energy gained decreases as Magazine Size increases.\n\nAbility energy gains by weapon:\n• VS Pyroelectric Propellant: {{0.22%}{<enhanced/>0.29%}} at 48 | {{0.18%}{<enhanced/>0.23%}} at 60 //Adaptive Auto Rifle\n• VS Velocity Baton: {{0.32%}{<enhanced/>0.39%}} //Area-Denial Grenade Launcher\n• VS Gravitic Arrest: {{0.4%}{<enhanced/>0.48%}} at 6 | {{0.3%}{<enhanced/>0.38%}} at 8 //Adaptive Fusion Rifle\n• VS Chill Inhibitor: {{5%}{<enhanced/>6.5%}} at 6 | {{3.9%}{<enhanced/>4.8%}} at 8 //Rapid-Fire Grenade Launcher\n• Ahab Char: {{0.2%}{<enhanced/>0.25%}} at 51 | {{0.15%}{<enhanced/>0.19%}} at 72\n• Jurisprudent: {{0.85%}{<enhanced/>1.05%}} at 13 | {{0.68%}{<enhanced/>0.84%}} at 16\n• Faustus Decline: {{0.77%}{<enhanced/>0.96%}} at 14 | {{0.64%}{<enhanced/>0.8%}} at 17\n• Shortline Dissident: {{2.72%}{<enhanced/>3.42%}} at 6 | {{2.35%}{<enhanced/>2.91%}} at 7\n• Eighty-Six: {{10.34%}{<enhanced/>13.05%}}\n• Haliaetus: {{10.37%}{<enhanced/>13%}} (unaffected by Bipod)\n\n#ChunkEnergyScalars\n\nenhanced (\n<enhanced/> Ability energy gains are increased by 25%.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C367:F367",
+    "text": "Grants Ability Energy to the most-charged Ability per damage instance. Excludes instances from Explosive Perks/Micro Missiles.\nDoes not grant any Ability Energy to abilities with multiple charges as long as it has 1 Charge. Amount gained decreases as Magazine Size increases.\n\n% Energy Gain at X Magazine Size:\nVesper's Host\nVS Pyroelectric Propellant: 0.22% ↑0.29% at 48 | 0.18% ↑0.23% at 60\nVS Gravitic Arrest: 0.4% ↑0.48% at 6 | 0.3% ↑0.38% at 8\nVS Velocity Baton: 0.32% ↑0.39%\nVS Chill Inhibitor: 5% ↑6.5% at 6 | 3.9% ↑4.8% at 8\n\nReclamation\nAhab Char: 0.2% ↑0.25% at 51 | 0.15% ↑0.19% at 72\nJurisprudent: 0.85% ↑1.05% at 13 | 0.68% ↑0.84% at 16\nFaustus Decline: 0.77% ↑0.96% at 14 | 0.64% ↑0.8% at 17\nShortline Dissident: 2.72% ↑3.42% at 6 | 2.35% ↑2.91% at 7\nEighty-Six: 10.34% ↑13.05%\nHaliaetus: 10.37% ↑13%. Unaffected by Bipod.\n\n↑1.25x Ability Energy Gains."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:06:16.964Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Hits with the weapon grant ability energy to the most charged ability. Does not require Direct Hits.\n\nDoes not grant any energy to abilities that you already have a full charge of.\n\nAbility energy gains by weapon:\n• VS Pyroelectric Propellant: 0.2% //Adaptive Auto Rifle\n• VS Velocity Baton: 0.365% //Area-Denial Grenade Launcher\n• VS Gravitic Arrest: 0.425% //Adaptive Fusion Rifle\n• VS Chill Inhibitor: 3.5% //Rapid-Fire Grenade Launcher\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Gains now follow Magazine Size per weapon (were single old values); added Reclamation weapons and exclusions.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

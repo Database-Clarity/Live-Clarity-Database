@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2173046394,
+  "english": "Finishing a reload within {{5}{<enhanced/>5.5}} seconds of a Weapon Kill grants Voltshot for <enhanced/>${7+#d} seconds.\n\nWhile Voltshot is active, your next Weapon Hit consumes the buff and applies <arc/>Jolt to the target.\n\nApplied <arc/>Jolt's damage (generally) does not count as Weapon Damage.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff can be held 0.5 seconds longer, and the reload window is 0.5 seconds longer.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C245:F245",
+    "text": "Upon finishing a reload within 5 ↑5.5 seconds of a Weapon Kill:\nThe next Weapon Hit within 7 ↑7.5 seconds inflicts jolt. \nReload timer and buff both persist through stow. Jolt is not counted as Weapon Damage."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:32.755Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload within 5.3 seconds of a Weapon Kill grants Voltshot for <enhanced/>${7+#d} seconds.\n\nWhile Voltshot is active, your next Weapon Hit consumes the buff and applies <arc/>Jolt to the target.\n\nApplied <arc/>Jolt's damage (generally) does not count as Weapon Damage.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff can be held 1 second longer.\n)",
+  "mismatchNote": "Owner: cell gives reload window 5|5.5s (was 5.3) and buff 7|7.5s (was 7|8).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

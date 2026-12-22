@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2305480722,
+  "english": "Finishing a reload within 10 seconds of a Weapon Kill grants 40% increased damage for a duration based on the number of kills achieved before reloading. This starts at up to 17 seconds (7 kills), with a maximum of 20 seconds.\n\nBase duration is {{2}{<enhanced/>3}} + 2 additional seconds for each kill scored before reloading (One kill is {{4}{<enhanced/>5}} seconds, two kills is {{6}{<enhanced/>7}} seconds...)\n\nAdditional kill-reloads will additively stack on top of the currently active timer, extending its duration up to the maximum. The kill counter resets when the buff is triggered or extended.\n\nPassively grants 10 Reload Speed.\n\nenhanced (\n<enhanced/> Buff duration is increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C147:F147",
+    "text": "Passively grants +10 Reload Speed.\n\nUpon finishing a reload within 10 seconds of a Weapon Kill:\n40% Increased damage for (2 x Kills) +2 ↑+3 seconds, up to a maximum of 17 seconds by scoring 7 Kills.\n\nFinishing a reload within 10 seconds of the last Weapon Kill extends the buff duration by (2 x Kills) + 2 ↑+3 seconds to the timer, up to 20 seconds.\nKill Counter is reset upon initially triggering Mega Kill Clip or extending its effect.\n\nKill-Reload condition persists through stow, with the kill counter being reset. \nDuration extension can be triggered multiple times for +2 ↑+3 second extensions as long as the reload finishes within 10 seconds of the last kill."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:18:29.763Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload within ? seconds of a Weapon Kill grants 40% increased damage for a duration based on the number of kills achieved before reloading. Maximum of 20 seconds.\n\nBase duration is 3 + 2 additional seconds for each kill scored before reloading (One kill is 5 seconds, two kills is 7 seconds...)\n\nAdditional kill-reloads will additively stack on top of the currently active timer, extending its duration up to the maximum.\n\nenhanced (\n<enhanced/> Buff duration is increased.\n)",
+  "mismatchNote": "Owner: sheet base is 2x kills +2 (enhanced +3); yours said +3 for both. Added 10s window, 17s cap, passive 10 Reload.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

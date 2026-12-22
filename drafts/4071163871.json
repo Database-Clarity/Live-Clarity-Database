@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4071163871,
+  "english": "Grants 1|2 Stacks while within 15 meters of 1|2+ enemies. \n\nBonuses at 1|2 Stacks:\n• {{15}{<enhanced/>16}}|{{50}{<enhanced/>55}} Stability\n• {{18}{<enhanced/>19}}|{{60}{<enhanced/>65}} Reload Speed\n• 29|100 Handling\n• 5.7%|20% decreased Handling Animation Duration\n\nenhanced (\n<enhanced/> Stability and Reload Speed bonuses are increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C226:F226",
+    "text": "Grants a stack of Threat Detector for each enemy within 15 meters, up to a maximum of 2 stacks.\n\nThreat Detector x1 | +15 ↑16 Stability, +29 Handling, 0.943x Handling Animation Duration Multiplier, and +18 ↑+19 Reload Speed.\nThreat Detector x2 | +50 ↑+55 Stability, +100 Handling, 0.8x Handling Animation Duration Multiplier, and +60 ↑+65 Reload Speed."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:53.870Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants 1|2 Stacks while within 15 meters of 1|2+ enemies. \n\nBonuses at 1|2 Stacks:\n• <enhanced/>${15+#d}|<enhanced/>${40+#d} Stability\n• <enhanced/>${18+#f}|<enhanced/>${60+#g} Reload Speed\n• <enhanced/>${25+#g}|100 Handling\n• 10%|19% decreased Handling Animation Duration\n\nenhanced (\nvar d = 4\nvar f = 1\nvar g = 3\n<enhanced/> Grants 4? more stability when active as well as 1|3 more Reload Speed at 1|2 Stacks.\n)",
+  "mismatchNote": "Stability is 15|50 (16|55), Reload 18|60 (19|65), Handling 29|100, Handling Animation 5.7%|20% faster.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

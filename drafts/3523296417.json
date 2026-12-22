@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3523296417,
+  "english": "Weapon Kills grant {{9}{<enhanced/>10}}% Grenade Ability Energy.\n\nKills with Sniper Rifles, Shotguns, Glaives, and Fusion Rifles grant {{18}{<enhanced/>20}}%.\n\nUsing your Grenade Ability <title refills [G_refill] /> the Magazine with a 3 second cooldown.\n\n#ChunkEnergyScalars\n\nenhanced (\n<enhanced/> Grenade Ability Energy gains are increased. (e.g. 9%⁠<arrow/>⁠10%)\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C64:F64",
+    "text": "On Weapon Kill:\nGrants 9% ↑10% Grenade Ability Energy. \n Fusion Rifles, Glaives, Shotguns, and Sniper Rifles grant 18% ↑20% Grenade Ability Energy.\n\n Grenade Ability Usage refills Magazine. \nIncurs a 3 second cooldown between Magazine Refills."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:04:01.986Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant <enhanced/>${10 * #d}% Grenade Ability Energy.\n\nKills with Sniper Rifles, Shotguns, Glaives, and Fusion Rifles grant <enhanced/>${20 * #d}%.\n\nUsing your Grenade Ability <title refills [G_refill] /> the Magazine with a 3 second cooldown.\n\n#ChunkEnergyScalars\n\nenhanced (\nvar d = 1.1\n<enhanced/> Grenade Ability Energy gains are increased by 10%. (e.g. 10%⁠<arrow/>⁠11%)\n)",
+  "mismatchNote": "Grenade Energy is 9% (10% enhanced), special weapons 18% (20%); saved values were too high.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

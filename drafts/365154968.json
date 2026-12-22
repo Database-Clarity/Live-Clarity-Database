@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 365154968,
+  "english": "Successive Hits within 0.2 seconds of each grant a ramping Damage Buff after scoring 12.5% of the Magazine Capacity as hits. Missing deactivates the buff.\n\nStacks displayed on-screen are only visual aides, the buff <link ramps up with each shot [https://url.d2clarity.com/PvETargetLock] /> once active. Reaches maximum strength at 5 Stacks.\n\n% of the Magazine Capacity as Hits required for each Visual Stack: 12.5%|35.5%|54.5%|74.5%|110.33%\n\nDamage Buff ramps up from <enhanced/><pve ${16.73*#d}% /> <pvp [${10.46*#f}%] /> to <enhanced/><pve ${40*#d}% /> <pvp [${25*#f}%] /> upon reaching maximum strength.\n\n\nAssuming no missed shots, it provides roughly a <pve {{25%}{<enhanced/>28.3%}} /> <pvp [${15.85*#f}%] /> <link Damage Buff on average [https://url.d2clarity.com/PvETargetLock] /> after firing 100% of the Magazine Capacity.\n\nenhanced (\nvar d = 1.125\nvar f = 1.2\n<enhanced/> Damage Buff is increased by <pve 12.5% /> <pvp [20%] />.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C223:F223",
+    "text": "Damage instances within 0.2 seconds of each without missing increments a Magazine-capacity based counter towards a damage increase.\n\nUpon scoring >12.5% of Magazine as hits. \nGrants a continuously increasing damage buff as further hits are scored, up to 110.33% of the Magazine capacity.\nVisual Buff Stacks to Magazine Thresholds:\nx2 = >35.5% | x3 = >54.5% | x4 = >74.5% | x5 = >110.33%\n\nInitially grants 16.7% ↑18.8% [10.46% ↑12.54%] increased damage that ramps up to 40% ↑45% [25% ↑30%] increased damage after scoring >110.33% of Magazine as hits\nGrants an average of 25% ↑28.3% [15.85% ↑19.02%] increased damage over an entire Magazine assuming no misses or ammo refill/generation.\n\n↑Damage Increase begins at 18.8% [12.54%] and ends at 45% [30%]. Results in a 28.3% [19.02%] Average Damage Increase over a full Magazine.\n\nTarget Lock Calculator, courtesy of Clarity."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:52.654Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Successive Hits within 0.2 seconds of each grant a ramping Damage Buff after scoring 12.5% of the Magazine Capacity as hits. Missing deactivates the buff.\n\nStacks displayed on-screen are only visual aides, the buff <link ramps up with each shot [https://url.d2clarity.com/PvETargetLock] /> once active. Reaches maximum strength at 5 Stacks.\n\n% of the Magazine Capacity as Hits required for each Visual Stack: 12.5%|35.5%|54.5%|74.5%|110.33%\n\nDamage Buff ramps up from <enhanced/><pve ${16.73*#d}% /> <pvp [${10.46*#f}%] /> to <enhanced/><pve ${40*#d}% /> <pvp [${25*#f}%] /> upon reaching maximum strength.\n\n\nAssuming no missed shots, it provides roughly a <enhanced/><pve ${25*#d}% /> <pvp [${15.85*#f}%] /> <link Damage Buff on average [https://url.d2clarity.com/PvETargetLock] /> after firing 100% of the Magazine Capacity.\n\nenhanced (\nvar d = 1.125\nvar f = 1.2\n<enhanced/> Damage Buff is increased by <pve 12.5% /> <pvp [20%] />.\n)",
+  "mismatchNote": "Enhanced average damage is 28.3%, not 28.13%. Start values 16.73% and 18.82% kept (sheet rounds them).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

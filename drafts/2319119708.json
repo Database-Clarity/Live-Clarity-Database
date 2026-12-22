@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2319119708,
+  "english": "Scoring a Kill grants <pve 1 /> <pvp [2] /> Stacks of 'High Ground' for 7 seconds. Maximum of 3 Stacks. Dealing damage from above again or scoring a kill refreshes the buff.\n\nWeapon damage increases at 1|2|3 Stacks:\n<pve 10% /> <pvp [5%] /> | <pve 17.5% /> <pvp [10%] /> | <pve 25% /> <pvp [15%] /> \n\nWhile you are not airborne:\nDamaging targets that are 2 meters <pvp [5 for Primary weapons] /> lower in elevation than the ground you stand on immediately grants all 3 Stacks <pvp [Primary weapons only grant 1 Stack] /> of the buff. The damage increase is applied to the shot triggering the perk as well.\n\nThe reference point of enemies' elevation is <bold generally /> their lowest point.\n\nenhanced (\n<enhanced/> Passively grants 5 Reload Speed.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C118:F118",
+    "text": "On Weapon Kill:\nGrants 1 [2] stacks of High Ground.\n\nUpon dealing damage while 2 [5 Primary | 2 Special/Power] meters above an enemy, while grounded:\nGrants 3 [1 Primary| 3 Special/Power] stacks of High Ground. \nThe shot that triggers High Ground does receive the damage increase.\n\nHigh Ground:\n10% [5%] | 17.5% [10%] | 25% [15%] Increased Damage for 7 seconds.\nDealing additional damage while above an enemy, or scoring a kill refreshes the buff duration.\nBuff persists through stow.\n\n↑Passively grants +5 Reload Speed."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:31:06.286Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring a Kill grants <pve 1 /> <pvp [2] /> Stacks of 'High Ground' for 7 seconds. Maximum of 3 Stacks.\n\nWeapon damage increases at 1|2|3 Stacks:\n<pve 10% /> <pvp [5%] /> | <pve 17.5% /> <pvp [10%] /> | <pve 25% /> <pvp [15%] /> \n\nWhile you are not airborne:\nDamaging targets that are 2 meters <pvp [5 for Primary weapons] /> lower in elevation than the ground you stand on immediately grants all 3 Stacks <pvp [Primary weapons only grant 1 Stack] /> of the buff. The damage increase is applied to the shot triggering the perk as well.\n\nThe reference point of enemies' elevation is <bold generally /> their lowest point.\n\nenhanced (\n<enhanced/> Passively grants 5 Reload Speed.\n)",
+  "mismatchNote": "Added that damaging from above or a kill refreshes the buff.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

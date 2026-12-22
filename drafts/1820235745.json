@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1820235745,
+  "english": "Weapon Kills <title refill [G_refill] /> <enhanced/>${10+#d}% of the magazine (rounded up) from reserves.\n\n#f\nvar f = Submachine Gun and Auto Rifle Kills refill 17.5% of the magazine.\n\nenhanced (\nvar f = Submachine Gun and Auto Rifle Kills refill 18.5% of the magazine.\nvar d = 10\n<enhanced/> Refill amount is increased by an additive 10%. (1% on Submachine Guns and Auto Rifles)\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C213:F213",
+    "text": "On Weapon Kill:\nRefills 10% ↑20% of Magazine.\nSubmachine Guns refill 17.5% ↑18.5% of Magazine."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:58:42.577Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills <title refill [G_refill] /> <enhanced/>${10+#d}% of the magazine (rounded up) from reserves.\n\n#f\nvar f = Submachine Gun and Auto Rifle Kills refill 17% of the magazine.\n\nenhanced (\n//removes note about SMGs and autos on the enhanced version\nvar f = empty\nvar d = 10\n<enhanced/> Refill amount is increased by an additive 10%. (3% on Submachine Guns and Auto Rifles)\n)",
+  "mismatchNote": "Owner: SMG refill is 17.5% (18.5% enhanced), not 17% and +3%. The cell lists only SMGs; Auto Rifles kept.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

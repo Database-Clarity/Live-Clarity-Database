@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 951095735,
+  "english": "Passively grants <enhanced/>${20+#d} Reload Speed, <enhanced/>${20+#d} Velocity, and 15% decreased Reload Animation Duration (20% for Rocket Launchers, or when the Reload starts with an empty magazine).\n\nPassively increases Projectile Velocity based on Weapon Archetype:\n• Rocket Launchers: 10%\n• Support-Frame Auto Rifles: 15%\n• Micro-Missile Frame Weapons: 25%\n\nenhanced (\nvar d = 5\n<enhanced/> Reload Speed and Velocity bonuses are increased by 5.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C125:F125",
+    "text": "Passively grants +20 ↑+25 Velocity, +20 ↑+25 Reload Speed, 0.85x Reload Duration Multiplier, and 1.15x Projectile Velocity.\nStarting a Reload while Magazine = 0 sets the Reload Duration Multiplier to 0.8x (always applies to Rockets)."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:52.168Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants <enhanced/>${20+#d} Reload Speed and 15% decreased Reload Animation Duration (20% for Rocket Launchers).\n\nPassively increases Projectile Velocity based on Weapon Archetype:\n• Rocket Launchers: 10%\n• Support-Frame Auto Rifles: 15%\n• Micro-Missile Frame Weapons: 25%\n\nenhanced (\nvar d = 5\n<enhanced/> Reload Speed Bonus is increased by 5.\n)",
+  "mismatchNote": "Owner: added 20 (25) Velocity and the 20% empty-magazine reload. Kept your per-type Projectile Velocity; the Compendium says 15% flat.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

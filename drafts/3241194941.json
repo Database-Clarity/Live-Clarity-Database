@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3241194941,
+  "english": "Passively grants 40 Airborne Effectiveness, 50 Handling, and 45% decreased Ready Animation Duration to Submachine Guns (SMGs).\n\nGrants the following while holding an SMG:\n• 30 Mobility\n• 6.25% increased Sprint Speed\n• Slide Distance increased from 6.5 to 8.5 meters\n• 34% decreased ADS Movement Speed Penalty (25%⁠<arrow/>⁠16.5%)\n\n<title Refills [G_refill] /> the Magazine of SMGs 1 second after they are stowed, even if the SMG is re-equipped within this window.\n\nScoring SMG Hits on PVE Combatants grants a Stack of 'Damage Buff' for 1 second. Maximum of 20 stacks. Damage Buff grants 5% increased SMG damage per stack, capping out at 100%.\n\nBoss-Tier Enemies take 33% decreased damage from Peacekeeper-buffed shots.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F97:F99",
+    "text": "Passively grants to Submachine Guns.\nStowed Submachine Guns are refilled after 1 seconds.\n\nWhile a Submachine Gun is readied:\n+50 Handling, 0.55x Ready Duration Multiplier, and +40 Airborne Effectiveness.\n+30 Mobility, -34% ADS Movement Speed Penalty.\nIncreases Sprint Speed from 8m/s to 8.5m/s.\nIncreases Slide Distance from 6.5 meters to 8.5 meters.\n\nUpon scoring a Submachine Gun Hit against a Combatant:\nGrants a stack of Damage Buff for 1 second, up to a maximum of 20 stacks.\nDamage Buff grants 5% increased Submachine Gun Impact Damage against Combatants per stack.\nAdditional Submachine Gun Hits refresh the Damage Buff duration.\nBosses take 33% decreased damage from Peacekeepers buffed shots."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:23:06.593Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively grants 40 Airborne Effectiveness, 50 Handling, and 20% decreased Ready/Stow Animation Duration to Submachine Guns (SMGs).\n\nGrants the following while holding an SMG:\n• 30 Mobility\n• 6.25% increased Sprint Speed\n• 33% increased Slide Distance\n• 33% decreased ADS Movement Speed Penalty (25%⁠<arrow/>⁠16.75%)\n\n<title Refills [G_refill] /> the Magazine of SMGs 1 second after they are stowed, even if the SMG is re-equipped within this window.\n\nScoring SMG Hits on PVE Combatants grants a Stack of 'Damage Buff' for 1 second. Maximum of 20 stacks. Damage Buff grants 5% increased SMG damage per stack, capping out at 100%.\n\nBoss-Tier Enemies take 33% decreased damage from Peacekeeper-buffed shots.",
+  "mismatchNote": "Ready is 45% faster (was 20%), ADS penalty 34%. Owner: slide 6.5 to 8.5m is about 31%, yours said 33%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

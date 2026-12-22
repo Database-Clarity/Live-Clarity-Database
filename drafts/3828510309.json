@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3828510309,
+  "english": "Weapon Hits grant Stacks of Enlightened Action for 2 seconds. Maximum of 12 Stacks.\n\nStat bonuses at 1|2|…|12 Stacks:\n2|7|12|15|20|25|30|35|38|40|45|50 Handling and Reload Speed\n\nEach Stack also grants 5% decreased Handling Animation Duration.\n\nStacks granted per hit by Weapon Type:\n• Hand Cannons, Bows, Glaives, Grenade Launchers, Linear Fusion Rifles, Rocket Launchers, Sniper Rifles, Shotguns: 3 Stacks\n• Pulse Rifles, Sidearms: 2 Stacks\n• Auto Rifles, Submachine Guns, Machine Guns, Trace Rifles, Fusion Rifles: 1 Stack\n\nenhanced (\n<enhanced/> Maximum Stat Bonus is increased by 5. (50<arrow/>55, breakdown by Stacks currently unknown)\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C86:F86",
+    "text": "Upon scoring a hit:\nGrants stacks of Enlightened Action for 2 seconds, up to a maximum of 12 stacks.\n\nEnlightened Action grants +4.2 Handling, 0.95x Handling Duration Multipliers, and +4.2 Reload Speed per stack.\nGrants up to +50 Handling and +50 Reload Speed at 12 stacks.\n\nStacking per Weapon Archetype:\n1 Stack x Hit = Auto Rifle, SMG, Machine Gun, Trace Rifle, Fusion Rifle.\n2 Stacks x Hit = Pulse Rifle, Sidearm\n3 Stacks x Hit = Bow, Glaive, Grenade Launcher, Hand Cannon, Linear Fusion Rifle, Rocket Launcher, Sniper Rifle, Shotgun "
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.102Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Hits grant Stacks of Enlightened Action for 2 seconds. Maximum of 12 Stacks.\n\nStat bonuses at 1|2|…|12 Stacks:\n2|7|12|15|20|25|30|35|38|40|45|50 Handling and Reload Speed\n\nStacks granted per hit by Weapon Type:\n• Hand Cannons: 3 Stacks\n• Bows: ? Stacks\n• Automatic Weapons: 1 Stack\n\nenhanced (\n<enhanced/> Maximum Stat Bonus is increased by 5. (50<arrow/>55, breakdown by Stacks currently unknown)\n)",
+  "mismatchNote": "Owner: added stacks per weapon type and 5% Handling Animation per stack. Kept your stat table; the Compendium says 4.2 per stack instead.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

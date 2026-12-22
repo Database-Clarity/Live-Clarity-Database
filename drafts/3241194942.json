@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3241194942,
+  "english": "Passively increases Sprint Speed by 6.25% and Slide Distance from 6.5 to 8.5 meters.\n\nSprinting for 1.5 seconds grants 'Linear Actuators' for 7 seconds. Melee or Glaive Hits with Linear Actuators active consume the buff and apply the 'Shocked' debuff to the target.\n\nShocked enemies chain <pve 220 /> <pvp [50] /> <arc/>Arc Damage to targets that are not Shocked within 12 meters and spread the 'Shocked' debuff. Each chain grants two stacks of <arc  Bolt Charge /> per instance.\n\nShocked lasts 2 seconds and its duration is refreshed when it chains to other targets, up to 6 times per Linear Actuators trigger. Shocked Players are immune to further chains for 2 seconds.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "F46:F48",
+    "text": "Increases Sprint Speed from 8m/s to 8.5m/s.\nIncreases Slide Distance from 6.5 meters to 8.5 meters.\n\nAfter sprinting for 1.5 seconds:\nGrants Linear Actuators for 7 seconds.\n\nOn Direct Melee Hit while Linear Actuations is active:\nConsumes Linear Actuations to inflict Shocked for 2 seconds.\nShocked Enemies release a Static Charge to non-Shocked Enemies within 12 meters.\nStatic Charge deals 220 [50] damage and inflicts Shocked.\nShocked refreshes when spreading to other enemies up to 6 times per Linear Actuations trigger.\nGrants x2 Bolt Charge per Shocked inflicted.\nGuardians are immune to additional chain damage for 2 seconds while Shocked."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:23:06.522Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Passively increases Sprint Speed by 6.25% and Slide Distance by 33%.\n\nSprinting for 1.5 seconds grants 'Linear Actuators' for 7 seconds. Melee or Glaive Hits with Linear Actuators active apply the 'Shocked' debuff to the target.\n\nShocked enemies chain <pve 220 /> <pvp [50] /> <arc/>Arc Damage to targets within 12 meters and spread the 'Shocked' debuff. Each chain grants two stacks of <arc  Bolt Charge /> per instance.\n\nShocked lasts 2 seconds and its duration is refreshed when it chains to other targets. Shocked Players are immune to further chains for 2 seconds.",
+  "mismatchNote": "Owner: 6.5 to 8.5m is about 31%, yours said 33%. Hit consumes the buff; spread only to unshocked, 6 refreshes.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

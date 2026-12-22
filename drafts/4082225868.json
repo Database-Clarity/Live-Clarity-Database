@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4082225868,
+  "english": "Weapon Kills grant a Stack of 'Swashbuckler' for <enhanced/>${4.5+#d} seconds. Maximum of 5 Stacks.\n\nMelee Kills grant all 5 Stacks instantly.\n\nDamage increase at 1|2|3|4|5 Stacks:\n6.7% | 13.3% | 20% | 26.6% | 33.3%\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds. Melee Kills also extend it to 6.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C219:F219",
+    "text": "On Weapon or Melee Kill:\n6.7% | 13.3% | 20% | 26.6% | 33.3% Increased Damage for 4.5 ↑5 seconds. Melee Kills grant 5 stacks ↑and extend the buff duration to 6.5 seconds.\nAdditional Weapon or Melee Kills refresh the buff duration.\nBuff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:55:52.583Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Weapon Kills grant a Stack of 'Swashbuckler' for <enhanced/>${4.5+#d} seconds. Maximum of 5 Stacks.\n\n(Glaive) Melee Kills grant all 5 Stacks instantly.\n\nDamage increase at 1|2|3|4|5 Stacks:\n6.7% | 13.3% | 20% | 26.6% | 33.3%\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 2\n<enhanced/> Buff Duration is increased by 2 seconds.\n)",
+  "mismatchNote": "Owner: enhanced duration is 5s, melee kills 6.5s (not 6.5s for all); dropped \"(Glaive)\", sheet says any melee.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

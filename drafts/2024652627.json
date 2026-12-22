@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2024652627,
+  "english": "Hold [Reload] to consume your grenade charge over a 2.3 second animation that <title refills [G_refill] /> the magazine and prepares an explosive <bold [projectile | shape | language] />. Can consume both Transcendence Grenades and <solar Song of Flame /> Wisps, the latter at no cost.\n\nThe explosive's damage type always matches your equipped grenade, and deals up to <pve 3,802 /> <pvp [223] /> damage on impact, with the explosion damage scaling down to 25% at the edge of the 6 meter radius. Kills trigger a second explosion for <pve 67.2? /> <pvp [44.8?] /> damage in a 2.4? meter radius.\n\nThe <bold [projectile | shape | language] />'s damage is increased by 19% if you are Transcendent.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D108:I108",
+    "text": " Grenade-Matching Adaptive [Weapon|Instrument|Topology] Fusion Rifle\n[Reload] transforms the next shot into a Grenade-Matching explosive [Projectile|Shape|Language] at the cost of a Grenade Ability Charge. \nTakes 2.3 seconds to transform and refills the magazine.\nCan utilize Transcendence Grenades at the cost of a Grenade Ability Charge. Can utilize Song of Flame Wisp Grenades at no cost.\nAlways uses the element of the current Grenade Ability, regardless of overrides.\n\nKills grant 20% Grenade Energy and an additional 2.5% Light Transcendent Energy and 2.5% Dark Transcendent Energy.\n\nExplosive [Projectile|Shape|Language]:\nBehaves like a rocket, detonating on impact. Deals 250 [57] impact damage, up to 3,552 [166] explosive damage, down to 25% damage at 6 meters.\nKills detonate enemies, triggering a Grenade-Matching Chain Reaction explosion.\nDeals 19% increased damage while Transcendence is active.\nExplosive shot can be stowed.\n\n↑Property: Unavoidable:\nExplosive [Projectile|Shape|Language] impact triggers a delayed detonation after 0.2? seconds.\nEnemies within 10 meters of the impact are dealt up to 188 [10] damage and are [afflicts|burdens|cursed| with Elemental Debuffs based on the Grenade Ability Element.\n\nArc = Blind | Solar = x70+10 Scorch with 5% increased Solar Effect damage | Void = Weaken for 6 [2.5] seconds.\nStasis = x80 Slow for 6+1 [0.5] seconds. | Strand = Sever for 5+2.5"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:52:12.868Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Hold [Reload] to consume your grenade charge over a 2.3 second animation that <title refills [G_refill] /> the magazine and prepares an explosive <bold [projectile | shape | language] />. Can consume both Transcendence Grenades and <solar Song of Flame /> Wisps.\n\nThe explosive's damage type always matches your equipped grenade, and deals <pve 3,311 /> <pvp [223] /> damage in a 6 meter radius on impact. Kills trigger a second explosion for <pve 67.2? /> <pvp [44.8?] /> damage in a 2.4? meter radius.\n\nThe <bold [projectile | shape | language] />'s damage is increased by 19% if you are Transcendent.",
+  "mismatchNote": "Owner: cell gives 250 impact + 3,552 explosive (3,802; was 3,311) with 25% falloff; Song of Flame Wisps are free.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

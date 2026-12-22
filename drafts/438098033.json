@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 438098033,
+  "english": "Upon readying the weapon within 3 seconds of getting a Kill with a different weapon:\nGrants 20% increased damage and 20 Handling for <enhanced/>${7+#d} seconds.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C112:F112",
+    "text": "Upon readying a weapon within 3 seconds of getting a kill with a different weapon:\n20% Increased damage and +20 Handling for 7 ↑7.5 seconds.\nBuff persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.385Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Upon readying the weapon within 3 seconds of getting a Kill with a different weapon:\nGrants 20% increased damage and 15 Handling for <enhanced/>${7+#d} seconds.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "mismatchNote": "Handling is 20, not 15. Enhanced duration is 7.5s, not 8s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3182497402,
+  "english": "Collecting a <void Void Breach /> grants 'Dimensional Breach' until your next Weapon Kill. This works even while stowed.\n\nScoring a Weapon Kill while Dimensional Breach is active grants a <enhanced/>${23 + #d} HP <void Void Overshield /> for 10 seconds (15 with <void Echo of Persistence />) and starts a 5 second timer. \n\nAdditional Weapon Kills with the timer active reset the timer and refresh the <void Void Overshield /> benefits.\n\nenhanced (\nvar d = 4\n<enhanced/> Grants 4 more <void Void Overshield /> HP.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C70:F70",
+    "text": "On Void Breach Pickup:\nGrants Dimensional Breach until the next Weapon Kill.\nCan be triggered and persists through stow.\n\nUpon scoring a Weapon Kill while Dimensional Breach is active:\nWeapon Kills grants 23 ↑27 Void Overshield for 10+5 seconds for the next 5 seconds.\nAdditional Weapon Kills extend the buff duration to 5 seconds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.815Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Collecting a <void Void Breach /> grants 'Dimensional Breach' until your next Weapon Kill.\n\nScoring a Weapon Kill while Dimensional Breach is active grants a <enhanced/>${23 + #d} HP <void Void Overshield /> for 8 seconds (12 with <void Echo of Persistence />) and starts a 5 second timer. \n\nAdditional Weapon Kills with the timer active reset the timer and refresh the <void Void Overshield /> benefits.\n\nenhanced (\nvar d = 4\n<enhanced/> Grants 4 more <void Void Overshield /> HP.\n)",
+  "mismatchNote": "Overshield lasts 10s (15 with Echo), not 8s (12); triggers even while stowed.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4091460919,
+  "english": "After not having exchanged damage or swung for 1 second:\nGrants 10 Handling, 20 Reload Speed, and 2.5% decreased Reload Animation Duration. Swords receive up to a 12.5% increase to Forward Standing Movement Speed instead.\n\nAfter not having exchanged damage or swung for 2 seconds:\nGrants 20 Handling, 40 Reload Speed, and a 5% decresed Reload Duration. Swords receive up to a 25% increase to Forward Standing Movement Speed instead.\n\nStowing the weapon removes the buff.\n\nExchanging damage refers to either dealing or receiving damage. Self-damage and environmental damage do not count.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C410:F410",
+    "text": "After having maintained a state of not dealing or receiving damage nor swinging for 1 seconds:\nOne Quiet Moment x1 | +10 Handling, +20 Reload Speed, and 0.975x Reload Duration Multiplier. \nSwords grant +12.5% Forward Standing Movement Speed.\n\nAfter having maintained a state of not dealing or receiving damage nor swinging for 2 seconds:\nOne Quiet Moment x2 | +20 Handling, +40 Reload Speed, and 0.95x Reload Duration Multiplier. \nSwords grant +25% Forward Standing Movement Speed.\n\nOne Quiet Moment stacks disappear upon stowing."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:52:12.980Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "After not having exchanged damage for 1 second:\nGrants 20 Handling, 40 Reload Speed, and 5% decreased Reload Animation Duration. Swords receive up to a 12.5% increase to Movement Speed instead.\n\nAfter not having exchanged damage for 2 seconds:\nGrants 20 Handling, 40 Reload Speed, and a 5% decresed Reload Duration. Swords receive up to a 25% increase to Movement Speed instead.\n\nCan activate while stowed.\n\nExchanging damage refers to either dealing or receiving damage. Self-damage and environmental damage do not count.",
+  "mismatchNote": "First tier is 10/20/2.5% (was 20/40/5%), swinging also counts, sword speed is forward standing, stowing removes it.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

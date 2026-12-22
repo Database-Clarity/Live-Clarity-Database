@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1645158859,
+  "english": "Grants linearly scaling benefits as the Magazine drops from 50% of its base capacity to empty:\n• <enhanced/>${12.5*#d}% to <enhanced/>${25*#d}% decreased Accuracy Cone Size\n• {{10}{<enhanced/>12.5}} to {{20}{<enhanced/>25}} Stability\n• 10% decreased Hip-fire Cone Size (does not scale with the Magazine)\n\nenhanced (\nvar d = 1.2\n<enhanced/> Accuracy benefit is increased by 20%. (25%⁠<arrow/>⁠30%)\n<enhanced/> Stability is increased by 2.5 to 5.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C240:F240",
+    "text": "As Magazine decreases below 50%, down to 0%:\n -12.5% Accuracy Cone Size, scaling up to -25%.\n10 ↑+12.5 Stability, scaling up to +20 ↑+25.\n0.9x Hipfire Cone Size. Does not scale with Magazine."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:59:41.108Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants linearly scaling benefits as the Magazine drops from 50% of its base capacity to empty:\n• <enhanced/>${12.5*#d}% to <enhanced/>${25*#d}% decreased Accuracy Cone Size\n• 0 to 30? Stability\n\nenhanced (\nvar d = 1.2\n<enhanced/> Accuracy benefit is increased by 20%. (25%⁠<arrow/>⁠30%)\n)",
+  "mismatchNote": "Owner: Stability 10-20 (12.5-25 enhanced), Hip-fire 10% tighter. Cell shows no enhanced accuracy gain.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

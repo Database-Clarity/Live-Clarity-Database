@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 4172222323,
-  "english": "Grants the following benefits while hip-firing:\n• 20 Stability\n• 70% decreased Accuracy Cone Size\n• 80% decreased <title Accuracy Cone Growth [G_conegrowth] />\n• 10% increased Aim Assist Falloff Distance\n• 20% increased Damage Falloff Distance",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Grants the following benefits while hip-firing:\n• 20 Stability\n• 70% decreased Accuracy Cone Size\n• 80% decreased <title Accuracy Cone Growth [G_conegrowth] />\n• 20% increased Aim Assist Falloff Distance\n• 20% increased Damage Falloff Distance\n• 15% increased Aim Assist Cone Size\n• 1.5° increased Hip-fire Precision Angle Threshold",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Weapon Perks",
     "gid": "1662574278",
     "range": "C329:F329",
-    "text": "While hipfiring:\n10% Increased Aim Assist Falloff Distance, 20% Increased Damage Falloff Distance.\n-80% Hipfire Accuracy Cone Growth, -70% Hipfire Accuracy Cone Size, and +20 Stability."
+    "text": "While hipfiring:\n+15% Auto Aim Cone Size, +20% Auto Aim and Magnetism Strength Falloff Distance, +20% Damage Falloff Distance.\n-80% Hipfire Accuracy Cone Growth, -70% Hipfire Accuracy Cone Size, +1.5° Hip-Fire Precision Angle Threshold, and +20 Stability."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T21:18:22.250Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants the following benefits while hip-firing:\n• 20 Stability\n• 70% decreased Accuracy Cone Size\n• 80% decreased <title Accuracy Cone Growth [G_conegrowth] />\n• 10% increased Aim Assist Falloff Distance\n• 20% increased Damage Falloff Distance",
+  "mismatchNote": "Aim Assist falloff is 20% (was 10%); adds 15% cone size and 1.5 degree precision threshold.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

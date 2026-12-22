@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1683379515,
+  "english": "On Elemental, Barrier or Guardian Shield Break:\nApplies Kinetic Damage Vulnerability to the enemy, increasing Kinetic damage taken by 50% for <pve ${5.5+#d} /> <pvp [5] /> seconds. //add #e once known\n\nDoes not affect <stasis/>Stasis or <strand/>Strand damage.\n\nStacks with all other Buffs and Debuffs (including itself). Each application has its own duration and they stack multiplicatively.\n\nenhanced (\nvar d = 0.0 //placeholder\n<enhanced/> Debuff duration is increased in PVE.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C73:F73",
+    "text": "On Elemental, Barrier or Guardian Shield Break:\nInflicts Kinetic Damage Vulnerability on the enemy, increasing Kinetic Damage Taken by 50% for 5 seconds. Does not affect Stasis or Strand Damage.\nStacks with all other Buffs and Debuffs (including itself).\n Can be applied multiple times on a single enemy, with each stack having its own duration and stacking multiplicatively."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.850Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "On Elemental, Barrier or Guardian Shield Break:\nApplies Kinetic Damage Vulnerability to the enemy, increasing Kinetic damage taken by 50% for <pve ${5.5+#d} /> <pvp [5] /> seconds. //add #e once known\n\nStacks with all other Buffs and Debuffs (including itself).\n\nenhanced (\nvar d = 0.0 //placeholder\n<enhanced/> Debuff duration is increased in PVE.\n)",
+  "mismatchNote": "Owner: Compendium gives 5s for all, saved 5.5s PvE; keep or set 5? Added no Stasis/Strand and separate multiplicative stacks.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

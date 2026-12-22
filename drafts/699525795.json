@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 699525795,
+  "english": "Grants a scaling buff to Handling and Accuracy as your Shield Health drops below 40 and reaches maximum strength at 0 Shield HP.\n\nBuff at maximum strength grants:\n• 30 Handling\n• {{41%}{<enhanced/>46.5%}} decreased Accuracy Cone Size\n• {{16.7%}{<enhanced/>24.2%}} decreased <title Accuracy Cone Growth [G_conegrowth] />\n• {{9%}{<enhanced/>17%}} decreased Ready/Stow Animation Duration\n\nThe buff linearly scales from 0% at 80 Shield HP to 100% at 0 Shield HP (Critical Health).\n\nIt initially triggers as you drop to 40 Shield HP — giving you 50% of the maximum buff. However, as you regenerate your Shield Health, the buff will still remain until you reach 80 Shield HP where the benefits scale down to zero.\n\nenhanced (\n<enhanced/> Accuracy and Ready/Stow benefits are increased.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C93:F93",
+    "text": "As Shield HP drops, initially triggering at 33.3% Shield HP, maxing out in effect at 0% Shield HP:\nGrants up to +30 Handling, 0.91x ↑0.83x Ready/Stow Duration Multiplier, -41% ↑-46.5% Accuracy Cone Size, and -16.7% ↑-24.2% Accuracy Cone Growth.\nBuff dynamically scales from 0% effect at 66.6% Shield HP, up to 100% effect at 0% Shield HP (also known as Critical Health)\n Buff lasts until Shields are restored to 66.6% Shield HP."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:51.316Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants a scaling buff to Handling and Accuracy as your Shield Health drops below 40 and reaches maximum strength at 0 Shield HP.\n\nBuff at maximum strength grants:\n• <enhanced/>${30*#d} Handling\n• <enhanced/>${40*#d}% decreased Accuracy Cone Size\n• <enhanced/>${17*#d}% decreased <title Accuracy Cone Growth [G_conegrowth] />\n\nThe buff linearly scales from 0% at 80 Shield HP to 100% at 0 Shield HP (Critical Health).\n\nIt initially triggers as you drop to 40 Shield HP — giving you 50% of the maximum buff. However, as you regenerate your Shield Health, the buff will still remain until you reach 80 Shield HP where the benefits scale down to zero.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Perk benefits are increased by 10%.\n)",
+  "mismatchNote": "Owner: Compendium gives 41% (46.5) cone, 16.7% (24.2) growth, 9% (17) Ready/Stow, and no enhanced Handling, so your +10% (33 Handling) is removed.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

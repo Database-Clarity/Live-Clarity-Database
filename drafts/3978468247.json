@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3978468247,
+  "english": "Grants the following for <enhanced/>${7+#d} seconds upon readying the weapon within 5 seconds of scoring a Kill with a different weapon:\n• 25% decreased ADS Animation Duration\n• 40% decreased Accuracy Cone Size\n• 15% decreased Accuracy Cone Growth\n• 5% decreased Ready Animation Duration\n• 30 Airborne Effectiveness\n\nWeapon Kills while Discord is active fully refill the Magazine of <primary/>Primary Weapons, and refund 1 Ammo for <special/>Special and <heavy/>Power Weapons. (Scoring multiple kills with a single shot/burst still only refunds 1 ammo.) 0.2 second cooldown between triggers.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C71:F71",
+    "text": "Upon readying a weapon within 5 seconds of scoring a kill with a different weapon:\n0.75x ADS Duration Multiplier, 0.95x Ready Duration Multiplier -40% Accuracy Cone Size, -15% Accuracy Cone Growth, and +30 Airborne Effectiveness for 7 ↑7.5 seconds.\nBuff persists through stow.\n\nOn Weapon Kill, while Discord is active:\nRefills Magazine on Primary Weapons | Refunds 1 Ammo per shot on Special and Power Weapons.\nIncurs a 0.2 seconds cooldown between triggers."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T22:53:24.831Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Grants the following for <enhanced/>${7+#d} seconds upon readying the weapon within 5? seconds of scoring a Kill with a different weapon:\n• 25% decreased ADS Animation Duration\n• 25% decreased Accuracy Cone Size\n• 30 Airborne Effectiveness\n\nWeapon Kills while Discord is active fully refill the Magazine of <primary/>Primary Weapons, and refund 1 Ammo for <special/>Special and <heavy/>Power Weapons. (Scoring multiple kills with a single shot/burst still only refunds 1 ammo.)\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1? second.\n)",
+  "mismatchNote": "Duration 7s (7.5s), cone size 40%, added cone growth, ready time and 0.2s cooldown; window is 5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}
