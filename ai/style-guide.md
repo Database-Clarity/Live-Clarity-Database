@@ -1,4 +1,4 @@
-# Owner tooltip style guide (Stardust / StardustD2), v4.14
+# Owner tooltip style guide (Stardust / StardustD2), v4.15
 
 # PART A. ACTIVE DRAFTER KIT
 ## First principle: explain this perk for the player
@@ -11,11 +11,11 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Keep existing markup forms on untouched values: never convert between `<enhanced/>${…}` math blocks, `{{base}{<enhanced/>enh}}` pairs, and plain numbers, and leave untouched `#d` unbraced (`<enhanced/>${10-#d}` stays as written).
 - Apply the drafting conventions below only to new or necessarily changed text. Keep existing extra details and comments unless they contradict the source or are replaced by the fix.
 
-## v4.14 HARD owner directions
+## v4.15 HARD owner directions
 - No one-item lists; write a sentence. Trivial stat pairs also use sentences.
 - Known additive damage increases read `X% additional Base <stat> Damage`; never imply a multiplicative bonus.
 - Combined improvements are unmistakable TOTALS (e.g. `70% total with Ember`), not another 70% on top. Keep natural source verbs such as Hurls.
-- Percentages over ratios: `0.33x normal damage` is `33% of normal damage`; `1.2x precision damage` is `120% of normal damage`. Allowed only as percentages OF normal damage/rate for that source ratio; duration/accuracy decreases keep their A3 conversions.
+- Percentages over ratios: `0.33x normal damage` is `33% of normal damage`. Exception: `Precision Multiplier` is an established stat name, written as a ratio (e.g. `1.2x Precision Multiplier`), never a percentage. Every other multiplier still becomes a percentage OF normal damage/rate for that source ratio; duration/accuracy decreases keep their A3 conversions.
 - For every number, preserve `?` and never change additive/multiplicative semantics.
 - Use `refresh` for duration resets. Do not add generic refresh narration: when the tooltip already says an action grants a benefit for a duration, do not also say repeating the action refreshes it. Keep refresh explanations only for complex trigger/refresh patterns (e.g. Golden Tricorn), source-specific exceptions, or owner-requested ones.
 - Never name a buff before introducing it; otherwise say `the buff`.
@@ -32,7 +32,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 
 ## A1. Non-negotiable output contract
 - Explain the individual perk clearly and naturally. Use any supplied owner-authored precedents for wording only, never facts or numbers; do not copy another author's voice.
-- Never write "throws your", "with Primary ammo", "multiplier", "fixed energy", "over X meters" for a damage radius, or uppercase "additional" mid-sentence. Fire "a burst", not "bursts of". If a bonus is limited to a Primary Ammo weapon variant, name that variant; do not imply equipping ammo activates a perk.
+- Never write "throws your", "with Primary ammo", "multiplier" (except the stat name "Precision Multiplier"), "fixed energy", "over X meters" for a damage radius, or uppercase "additional" mid-sentence. Fire "a burst", not "bursts of". If a bonus is limited to a Primary Ammo weapon variant, name that variant; do not imply equipping ammo activates a perk.
 - Use blank separator paragraphs (`\n\n`) between restrictions, the core mechanic, independent cooldown/lockout blocks, and global disclaimers. Related expiry/refresh facts may stay beside their effect; keep a list header with its bullets.
 - Binary effects use their verb: "immediately <stasis Freezing /> them", "<arc Blinds /> the target". Stackable effects may "apply N stacks of …". Never "apply Freeze".
 - Fragment improvements show the resulting value in parentheses, with the fragment name and NO + sign or unit inside: `for 2s (4 with <stasis Whisper of Durance />)`. Compute a displayed total only from an explicit, verified base+bonus pair, note guide-derived calculations in notes, and never guess the fragment behind an unexplained bonus.
@@ -74,14 +74,14 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Repeated time units may use `s` once clear. Keep meaningful durations; omit redundant arithmetic-derived restatements if the owner requested it.
 
 ## A4. Terminology and structure
-- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire", "Elemental Melee". Expand SMG/HC to Submachine Gun/Hand Cannon, and write "Aim Down Sights" out at its first mention; "ADS" is fine after that. Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
+- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire". Use "Elemental Melee" for any melee dealing elemental damage and "Powered Melee" only when a Melee Ability charge is consumed (on updates, change the term only if the mismatch is about it). Expand SMG/HC to Submachine Gun/Hand Cannon, and write "Aim Down Sights" out at its first mention; "ADS" is fine after that. Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
 - Drop positive + signs from stats; keep penalties. `-30% Accuracy Cone Size` becomes `30% decreased Accuracy Cone Size`. Use `<arrow/>`, not `→` or legacy arrow glyphs.
 - "Starting" for manual actions. "at the target's location". Match each statement's source-supported scope precisely.
 - Prefer direct damage to impact damage when they are the same hit component. Do not rename a distinct explosion or precision component. Describe falloff as "scaling down to N% … at the edge of the R meter splash radius", not "damage over R meters".
 - Requirements first, then trigger, effect, and limits/exceptions beside their effect. Use bullets for multiple mechanics, stat bonuses, or per-weapon/step values; do not mix unrelated mechanics in one bullet. Same-value stats may share a bullet: "• 30 Handling and Reload Speed". Never an "Upon X:" header; fold triggers into a sentence: "Dealing Melee damage while an enemy is within 15 meters grants the following benefits for 10 seconds:".
 - Caps, cooldowns, refreshes, and expiry are short sentences. State the buff and player in lockouts: "You cannot regain 'Radiolaria Breach' until you have healed back to full HP."
 - Quote a named stacking buff once at first mention. Use "3 or more enemies"; retain 35+ meters and below-30% HP type thresholds. Explain geometry in plain directions.
-- Costs first: "Each healing shot consumes 2% Weapon Energy and restores 13.3 HP on impact." Refill a weapon's magazine, not the weapon itself. Keep one buff name instead of swapping between a buff and an alternate bullet label.
+- Costs first: "Each healing shot consumes 2% Weapon Energy and restores 13.3 HP on impact." Name an ammo cost only when it is above 1; other costs (such as Weapon Energy per shot) stay. Refill a weapon's magazine, not the weapon itself. Keep one buff name instead of swapping between a buff and an alternate bullet label.
 - Tick totals flow naturally: "resulting in 22 damage ticks in total", not ", up to 22 times". Keep genuine uncertainty/maximums. Separate independent Health stat and spawned-object effects; put spawned-object details with that effect or outside the list.
 - Integrate useful trajectory, dimensions, and timing. Never narrate the obvious act of using an ability. Keep useful pickup/refund loops and restrictions. Owner-approved easter eggs are optional, not a license for new jokes.
 
