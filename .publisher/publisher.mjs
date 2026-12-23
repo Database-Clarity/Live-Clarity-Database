@@ -30154,6 +30154,27 @@ init_types();
 init_aliases();
 init_categoryKeys();
 
+// packages/core/src/compendium/copyTime.ts
+init_contentHash();
+var compendiumContent = (link) => link ? { ...link, snapshotAt: void 0 } : void 0;
+var sameLink = (a, b) => stableStringify(a ?? null) === stableStringify(b ?? null);
+function ignoreCopyTimes(base, head, next) {
+  if (sameLink(base.compendium, head.compendium)) return { base, next };
+  const [before, theirs, mine] = [base, head, next].map(
+    ({ compendium }) => compendiumContent(compendium)
+  );
+  const copyOf = (tooltip, { compendium }) => {
+    const copy = { ...tooltip };
+    if (compendium) copy.compendium = compendium;
+    else delete copy.compendium;
+    return copy;
+  };
+  return {
+    base: sameLink(before, theirs) ? copyOf(base, head) : base,
+    next: sameLink(mine, theirs) ? copyOf(next, head) : sameLink(mine, before) ? copyOf(next, base) : next
+  };
+}
+
 // packages/core/src/compendium/guidance.ts
 init_zod();
 init_types();
@@ -36029,13 +36050,12 @@ function validateBatchSave({
       }
       checkEdit(access, change.base, change.next);
       if (!sameTooltip(change.base, stored.proposed)) {
-        const currentLink = stored.proposed.compendium;
-        const incomingLink = change.next.compendium;
-        const next = currentLink && incomingLink && currentLink.snapshotAt !== incomingLink.snapshotAt && stableStringify(currentLink) === stableStringify({ ...incomingLink, snapshotAt: currentLink.snapshotAt }) ? { ...change.next, compendium: currentLink } : change.next;
-        const result = merge3(change.base, stored.proposed, next);
+        const sides = ignoreCopyTimes(change.base, stored.proposed, change.next);
+        const result = merge3(sides.base, stored.proposed, sides.next);
         if (!result.ok) {
           conflicts.push({
             ...change,
+            ...sides,
             head: stored.proposed,
             fields: result.conflicts.map(({ field }) => field)
           });
@@ -36105,7 +36125,8 @@ function validateBatchSave({
       const current2 = file2 ? tooltipSchema.parse(file2.value) : null;
       if (current2 && current2.hash !== change.hash)
         throw new HttpError(502, "Stored tooltip hash mismatch");
-      if (!sameTooltip(change.base, current2)) {
+      const { base, next } = change.base && current2 ? ignoreCopyTimes(change.base, current2, change.next) : change;
+      if (!sameTooltip(base, current2)) {
         conflicts.push({
           ...change,
           head: current2,
@@ -36113,10 +36134,10 @@ function validateBatchSave({
         });
         continue;
       }
-      checkEdit(access, current2, change.next);
-      const changed = changedFields(current2, change.next);
+      checkEdit(access, current2, next);
+      const changed = changedFields(current2, next);
       if (!changed.length) continue;
-      const proposed = overlay(current2, change.next, changed);
+      const proposed = overlay(current2, next, changed);
       if (proposed.text.en) {
         const english = { ...proposed.text.en };
         const numbers = current2?.text.en?.text === english.text ? current2.text.en.numbers : reconcileNumberMap(current2?.text.en, english, proposed);
@@ -36382,7 +36403,6 @@ var saveSchema = savedChanges.extend({
   globals: savedChanges.shape.globals.unwrap().max(limits.causes).optional()
 }).refine(notEmpty, "Nothing to save");
 var savedPartSchema = savedChanges.omit({ globals: true }).extend({ changes: savedChanges.shape.changes.min(1).max(100) });
-var compendiumContent = (link) => link ? { ...link, snapshotAt: void 0 } : void 0;
 function createdContent(tooltip) {
   const { text, bungieSnapshot, compendium, ...fields } = tooltip;
   return stableStringify({
@@ -36478,21 +36498,22 @@ async function planSaveChanges(input2, access, current2, saveAliases, exporterPi
       const head = file2 ? tooltipSchema.parse(file2.value) : null;
       if (head && head.hash !== change.hash)
         throw new HttpError(502, "Stored tooltip hash mismatch");
-      const next = structuredClone(change.next);
+      const sides = head && change.base && ignoreCopyTimes(change.base, head, change.next);
+      const next = structuredClone((sides || change).next);
       if (next.text.en) {
         delete next.text.en.numbers;
         if (change.base?.text.en?.numbers) next.text.en.numbers = change.base.text.en.numbers;
       }
       let merged = next;
       let rebased = false;
-      if (head && change.base) {
+      if (head && sides) {
         rebased = stableStringify(head) !== stableStringify(change.base);
-        if (rebased && next.compendium && head.compendium && head.compendium.snapshotAt !== change.base.compendium?.snapshotAt && stableStringify(compendiumContent(head.compendium)) === stableStringify(compendiumContent(next.compendium)))
-          next.compendium = head.compendium;
-        const result = rebased ? merge3(change.base, head, next) : { ok: true, merged: next };
+        const result = rebased ? merge3(sides.base, head, next) : { ok: true, merged: next };
         if (!result.ok) {
           conflicts.push({
             ...change,
+            base: sides.base,
+            next,
             head,
             fields: result.conflicts.map(({ field }) => field),
             ...revisionHistory && { headCommit: revisionHistory.headCommit }
