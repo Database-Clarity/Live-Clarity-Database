@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1464081238,
+  "english": "Precision Kills apply <void Weaken /> to enemies within 7 meters of the target for ? seconds.\n\n<enhanced/>${1-#d} second cooldown between activations.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Cooldown is decreased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C65:F65",
+    "text": "On Precision Kill: \nTarget triggers a Void Burst, inflicting Weaken to enemies within 7 meters.\nIncurs a 1 ↑0.5 second cooldown between activations."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-23T00:30:40.794Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Precision Kills apply <void Weaken /> to enemies within 7 meters of the target for ? seconds.\n\n<enhanced/>${1.5-#d}? second cooldown between activations.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Cooldown is decreased by 0.5? seconds.\n)",
+  "mismatchNote": "Cooldown is 1 second, enhanced 0.5, not 1.5? and 1?.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}
