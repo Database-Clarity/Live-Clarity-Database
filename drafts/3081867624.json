@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3081867624,
+  "english": "Scoring a Kill with any weapon grants Master of Arms x1, granting 15% increased damage for <enhanced/>${7+#d} seconds.\n\nScoring a Kill with any weapon with Master of Arms active grants Master of Arms x2, granting 25% increased damage for <enhanced/>${4+#f} seconds.\n\nMaster of Arms x2 expiring reverts the buff back to Master of Arms x1.\n\nenhanced (\nvar d = 1\nvar f = 0.5\n<enhanced/> Buff duration is increased by 1 second for x1 and 0.5 seconds for x2.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C146:F146",
+    "text": "Upon scoring a Weapon Kill with any weapon:\nMaster of Arms x1 | 15% Increased Damage for 7 ↑8 seconds. Timer starts on Weapon Kill.\nBuff persists through stow.\n\nUpon scoring a Weapon Kill with any weapon, while Master of Arms x1 is active:\nMaster of Arms x2 | 25% Increased Damage for 4 ↑4.5 seconds. Timer starts on Weapon Kill.\nAdditional Kills with any weapon refresh the Master of Arms duration. Buff drops down to x1 Master of Arms upon expiring.\nBuff persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:53:59.244Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring a Kill with any weapon grants Master of Arms x1, granting 15% increased damage for <enhanced/>${7+#d} seconds.\n\nScoring a Kill with any weapon with Master of Arms active grants Master of Arms x2, granting 25% increased damage for <enhanced/>${4+#d} seconds.\n\nMaster of Arms x2 expiring reverts the buff back to Master of Arms x1.\n\nenhanced (\nvar d = 1\n<enhanced/> Buff duration is increased by 1 second.\n)",
+  "mismatchNote": "Enhanced x2 lasts 4.5s, not 5s.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

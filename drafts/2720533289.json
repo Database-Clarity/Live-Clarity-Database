@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2720533289,
+  "english": "Scoring a Precision Kill grants 1 Stack of 'Precision Final Blows' up to the maximum of 10 Stacks. \n\nReloading converts 'Precision Final Blows' Stacks into 'Magnificent Howl' Stacks. Having active 'Magnificent Howl' Stacks prevents you from gaining 'Precision Final Blows' Stacks.\n\nEach shot consumes 1 Stack of Magnificent Howl, granting <enhanced/>${50*#d}% increased damage and 10% increased Damage Falloff Distance.\n\nPrecision Kills with buffed shots refund a Stack of Magnificent Howl.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Buff is increased by 10% (50%<arrow/>55%).\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C145:F145",
+    "text": "Scoring a Precision Kill grants a stack of Precision Final Blows, up to 10 stacks. \nStacks are consumed on reload, and persist through stow. Cannot gain stacks while Magnificent Howl is active.\n\nUpon finishing a reload while having Precision Final Blows stacks:\nConverts all Precision Final Blow stacks into Magnificent Howl stacks.\nFiring consumes a stack of Magnificent Howl per shot, granting 50% ↑55% increased damage and +10% Damage Falloff Distance.  \nScoring a Precision Kill while Magnificent Howl is active grants x1 Magnificent Howl stacks.\nMagnificent Howl stacks persist through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:53:59.233Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring a Precision Kill grants 1 Stack of 'Precision Final Blows' up to the maximum of 10 Stacks. \n\nReloading converts 'Precision Final Blows' Stacks into 'Magnificent Howl' Stacks. Having active 'Magnificent Howl' Stacks prevents you from gaining 'Precision Final Blows' Stacks.\n\nEach shot consumes 1 Stack of Magnificent Howl, granting <enhanced/>${50*#d}% increased damage and ?% increased Damage Falloff Distance.\n\nPrecision Kills with buffed shots refund a Stack of Magnificent Howl.\n\nenhanced (\nvar d = 1.1\n<enhanced/> Buff is increased by 10% (50%<arrow/>55%).\n)",
+  "mismatchNote": "Damage Falloff Distance bonus is 10%.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

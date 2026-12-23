@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4251375227,
+  "english": "Upon casting <arc Gathering Storm />:\n• Releases lightning at enemies within ? meters of you, dealing <pve 650 /> <pvp [?] /> damage and <arc Jolting /> them\n• You and allies within ? meters become <arc Amplified />\n\nKills during the <arc Gathering Storm /> cast animation refund up to 50% Super Energy based on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 8.33%\n• Elites: 16.7%\n• Players, Minibosses and higher: 33.3%\n\n<arc/>Arc-Debuffed enemy Kills (inconsistently) grant additional <arc Gathering Storm /> Super Energy:\n• Minors: 1%\n• Elites: 2.5%\n• Players, Minibosses and higher: 4%\n\nInconsistencies are only(?) observed with <arc Jolted /> enemies. Possibly due to killing enemies too fast after triggering <arc Jolt />'s damage.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C100:C102",
+    "text": "Upon casting Gathering Storm:\nEnemies within ? meters are struck by lightning, receiving 650 [?] damage and inflicting jolt.\nCaster and allies within ? meters are granted Amplified.\n\nRefunds Super Energy based on the amount of Kills scored during the Super Cast Animation.\nRank-and-File = 8.33%% | Elite = 16.7% | Miniboss+ = 33.3% | Guardian = 33.3%\nRefunds up to a maximum of 50% Super Energy.\n\nOn Arc-Debuffed Enemy Kill:\nGrants additional Gathering Storm Super Energy.\nRank-and-File = 1% | Elite = 2.5% | Miniboss+ = 4% | Guardian = 4%"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:49:51.730Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Upon casting <arc Gathering Storm />:\n• Releases lightning at enemies within ? meters of you, dealing <pve 650 /> <pvp [?] /> damage and <arc Jolting /> them\n• You and allies within ? meters become <arc Amplified />\n\nLightning strikes (inconsistently) refund up to 50% Super Energy on <arc/>Arc-Debuffed enemy Hits or Kills based on <link Enemy Rank [#CombatantClassifications] />:\n//• Enemy Players: %\n• Tier 1 (T1) Minors: ?% on Hits | ? on Kills\n• T2 Minors, T1 Elites: ?% | ?%\n• T3 Minors, T2 Elites: ?% | ?%\n• T4 Minors, T3 Elites, and higher: 25?% | ?%\n\n<arc/>Arc-Debuffed enemy Kills (inconsistently) grant additional <arc Gathering Storm /> Super Energy:\n• Minors: 1%\n• Elites: 2.5%\n• Players, Minibosses and higher: 4%\n\nInconsistencies are only(?) observed with <arc Jolted /> enemies. Possibly due to killing enemies too fast after triggering <arc Jolt />'s damage.",
+  "mismatchNote": "Owner: sheet refunds by rank on kills during the cast; tooltip had tiers on Arc-debuffed hits. Undo if still right.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

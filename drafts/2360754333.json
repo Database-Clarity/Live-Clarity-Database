@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2360754333,
+  "english": "Dealing Melee Damage grants the following for the next 3 shots within 5 seconds:\n• <enhanced/>${20+#d} Reload Speed, <enhanced/>${20+#d} Handling, and 10% decreased Handling Animation Duration\n• 50% increased damage\n• 10% decreased Damage Falloff Distance\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C235:F235",
+    "text": "Upon dealing Melee Damage:\n50% Increased damage, 10% Decreased Falloff Distance, +20 ↑+25 Handling, 0.9x Handling Duration Multiplier, +20 ↑+25 Reload Speed for the next 3 shots within 5 seconds.\nBuff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:55:18.021Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Dealing Melee Damage grants the following for the next 3 shots within 5 seconds:\n• <enhanced/>${30+#d} Reload Speed and <enhanced/>${30+#d} Handling\n• 50% increased damage\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5?.\n)",
+  "mismatchNote": "Stats are 20 (25), not 30 (35). Added 10% faster handling and the 10% falloff penalty.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

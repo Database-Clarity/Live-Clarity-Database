@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2610012052,
+  "english": "While the perk's buff isn't active, Weapon Kills grant 'Golden Tricorn x1' for 7 seconds, increasing weapon damage by 15%. Additional Kills #refresh\n\nWhile Golden Tricorn x1 or x2 is active:\nGrenade or Elemental Melee Kills matching the element of the Weapon grant Golden Tricorn x2 for 10.5 seconds, increasing weapon damage by 50%.\n\nStowing the weapon removes the buffs.\n\nvar refresh = refresh the buff duration.\nenhanced (\nvar refresh = refresh the buff duration to <enhanced/>8 seconds.\n<enhanced/> Golden Tricorn x1's duration is refreshed to 8 seconds.\n<enhanced/> Golden Tricorn x2's duration is refreshed to 11 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C109:F109",
+    "text": "On Weapon Kill:\nGolden Tricorn x1 | 15% Increased damage for 7 seconds. \nAdditional Weapon Kills refresh the buff duration to 7 ↑8 seconds.\nBuff is removed on stow.\n\nOn Grenade or Powered Melee Kill, while the buff is active, if the Weapon's Element matches the Grenade or Melee Element, respectively:\nGolden Tricorn x2 | 50% increased damage for 10.5 seconds.\n Additional Grenade or Powered Melee Kills refresh the buff duration to ↑11 seconds.\nBuff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:53:59.164Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "While the perk's buff isn't active, Weapon Kills grant 'Golden Tricorn x1' for 7 seconds, increasing weapon damage by 15%. Additional Kills #refresh\n\nWhile Golden Tricorn x1 or x2 is active:\nGrenade or Elemental Melee Kills matching the element of the Weapon grant Golden Tricorn x2 for 10 seconds, increasing weapon damage by 50%.\n\nvar refresh = refresh the buff duration.\nenhanced (\nvar refresh = refresh the buff duration to <enhanced/>8 seconds.\n<enhanced/> Golden Tricorn x1's duration is refreshed to 8 seconds.\n)",
+  "mismatchNote": "x2 lasts 10.5s (11 when refreshed, enhanced); both buffs are removed on stow.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

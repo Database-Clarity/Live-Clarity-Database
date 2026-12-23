@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2450788523,
+  "english": "On Weapon Kill, for 5.5 seconds:\n• 50 Mobility\n• 50 Handling and 15 Range\n• 10% increased Damage Falloff Distance\n• 20% decreased ADS Animation Duration\n• 30% decreased Aim Down Sights movement penalty\n\nAdditional Kills extend the duration by 5 seconds, up to <enhanced/>${7+#d} seconds. Buff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Maximum Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C136:F136",
+    "text": "On Weapon Kill:\n+50 Mobility, +15 Range, +50 Handling, 0.8x ADS Duration Multiplier, -30% ADS Movement Penalty, and +10% Falloff Distance for 5.5 seconds.\nScoring additional Weapon Kills extends the buff duration by +5 seconds, up to 7 ↑7.5 seconds.\nBuff is removed on stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:53:59.214Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "On Weapon Kill, for <enhanced/>${5+#d} seconds:\n• 50 Mobility\n• 40 Handling and 20 Range\n• 5% increased Damage Falloff Distance\n\nAdditional Kills extend the duration by 5 seconds, up to 8 seconds. Buff is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Initial Buff Duration is increased by 0.5 seconds.\n)",
+  "mismatchNote": "Owner: sheet gives 5.5s for both versions and the max 7s (7.5). Fixes Range, Handling, falloff, adds ADS bonuses.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

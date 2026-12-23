@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3018146897,
+  "english": "Consecutively missing multiple times within 2.5 seconds of each grants 20 Stability for 2.5 seconds.\n\nBuff is removed <enhanced/>${1+#d} seconds after scoring a Hit. Missing again refreshes the buff duration.\n\nMisses in a row required:\n• Auto Rifles, Submachine Guns: 10\n• Pulse Rifles: 9\n• Hand Cannons: 4\n• Linear Fusion Rifles: 2\n\nenhanced (\nvar d = 0.5\n<enhanced/> Deactivation time after scoring a hit is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C127:F127",
+    "text": "Upon consecutively missing multiple shots within 2.5 seconds of each:\n+20 Stability for 2.5 seconds.\nEach shot missed will refresh the buff duration.\nBuff is removed after 1 ↑1.5 seconds of failing to miss.\n\nConsecutive Misses to activate:\nAuto Rifles and Submachine Guns: 10 misses.\nPulse Rifle: 9 misses.\nHand Cannons: 4 misses.\nLinear Fusion Rifle: 2 misses."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:53:59.193Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Consecutively missing multiple times within 2.5 seconds of each grants 25? Stability for 2.5 seconds.\n\nBuff is removed 1? second after scoring a Hit. Missing again refreshes the buff duration.\n\nMisses in a row required:\n• Auto Rifles, Submachine Guns: 10\n• Pulse Rifles: 9\n• Hand Cannons: 4\n• Linear Fusion Rifles: 2\n\nenhanced (\n<enhanced/> Deactivation time after scoring a hit is increased.\n)",
+  "mismatchNote": "Stability is 20; the buff drops 1s after a hit (1.5 enhanced).",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

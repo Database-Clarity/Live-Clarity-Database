@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4094452600,
+  "english": "Kills charge up 'Winged Eclipse', with progress granted based on <link Enemy Rank [#CombatantClassifications] />. \n• Minor Enemies: 1\n• Elite Enemies: 2\n• Miniboss+ and Guardians: 3\n\nAt six charges, replaces your grenade abilty with two charges of Loyal Moths. Incurs a six second cooldown upon spending both charges before progress can be gained. \n\nMoth Grenades explode on impact, releasing 2 Loyal Moths that fly to their nearest target. Moths that spawn closer to allies turn into <void/>Void Moths, while Moths that spawn closer to enemies turn into <arc/>Arc Moths. This depends on the closest 2 targets within 20 meters; with no targets within 20 meters, they default to <void/>Void Moths.\n\nLoyal Moth variants:\n• <arc/>Arc Moths: slower-flying, offensive role. They seek out targets at 10m/s and detonate on contact, dealing up to <pve 473 /> <pvp [31 to Players, 201 to Objects] /> damage in a 4 meter radius and <arc/>Blinding targets. Counts as <arc/>Arc Grenade Damage.\n• <void/>Void Moths: faster-flying, support role. They seek out allies at 25m/s and grant them a 22.5 HP <void/>Void Overshield on contact.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C82:C84",
+    "text": "Kills grant charges of Winged Eclipse Ready, up to a maximum of 6.\nRank-and-File = 1 | Elite = 2 | Miniboss+ and Guardians = 3\nWhen fully charged, grants 2 Grenade Charges of Winged Eclipse.\nIncurs a 6 second cooldown upon throwing the last moth cage before Winged Eclipse can be charged.\n\nWinged Eclipse:\nReleases 2 Moths on impact. Moth Element changes depending on the closest 2 targets within 20 meters.\nIf there are no targets within 20 meters, they default to Void Moths.\n\nReleases an Arc Moth if the closest target is an enemy, pursuing at ~10m/s and detonating on contact.\nArc Moths deal up to 473 [31 Guardians | 201 Constructs] Arc Grenade Damage and blind over a 4 meter radius.\n\nReleases a Void Moth if the closest target is an allied Guardian.\nVoid Moths chase their allies at ~25m/s, bestowing 22.5 Void Overshield HP on contact."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:50:51.724Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Kills charge up 'Winged Eclipse', with progress granted based on <link Enemy Rank [#CombatantClassifications] />. \n• Minor Enemies: 1\n• Elite Enemies: 2\n• Miniboss+ and Guardians: 3\n\nAt six charges, replaces your grenade abilty with two charges of Loyal Moths. Incurs a six second cooldown upon spending both charges before progress can be gained. \n\nMoth Grenades explode on impact, releasing 2 Loyal Moths that fly to their nearest target. Moths that spawn closer to allies turn into <void/>Void Moths, while Moths that spawn closer to enemies turn into <arc/>Arc Moths.\n\nLoyal Moth variants:\n• <arc/>Arc Moths: slower-flying, offensive role. They seek out targets at 10m/s and detonate on contact, dealing up to <pve 526 /> <pvp [31 to Players, 201 to Objects] /> damage in a 4 meter radius and <arc/>Blinding targets. Counts as <arc/>Arc Grenade Damage.\n• <void/>Void Moths: faster-flying, support role. They seek out allies at 25m/s and grant them a 22.5 HP <void/>Void Overshield on contact.",
+  "mismatchNote": "Arc Moth PvE damage is 473, not 526. Added that the closest 2 targets within 20 meters pick the element, defaulting to Void.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2396489472,
-  "english": "Weapon Kills trigger an elemental explosion matching the weapon's element.\n\nDamage and radius of the explosions varies based on the weapon's ammo type:\n• <special/>Special Weapons: Up to <enhanced/><pve ${67.2*#d} /> <pvp [${44.8*#d}] /> damage in a 2.4 meter radius, falling off to 0% at 6 meters\n• <heavy/>Power Weapons: Up to <enhanced/><pve ${109.2*#d} /> <pvp [${72.8*#d}] /> damage in a 3 meter radius, falling off to 0% at 7 meters //Hard-Coded into Prospector, make sure to change there if changing this one too\n\nenhanced (\nvar d = 1.1\n<enhanced/> Explosion damage is increased by 10%. \nSwords receive 20 Guard Endurance.\n)",
+  "english": "Weapon Kills trigger an elemental explosion matching the weapon's element.\n\nDamage and radius of the explosions varies based on the weapon's ammo type:\n• <special/>Special Weapons: Up to <enhanced/><pvp [${44.8*#d}] /> damage against Players in a 2.4 meter radius, falling off to 0% at 6 meters\n• <heavy/>Power Weapons: Up to <enhanced/><pvp [${72.8*#d}] /> damage against Players in a 3 meter radius, falling off to 0% at 7 meters //Hard-Coded into Prospector, make sure to change there if changing this one too\n\nDamage against other enemies by weapon type:\n• Rocket Pulse Rifles: <pve {{158}{<enhanced/>174}} />\n• Breech Grenade Launchers: <pve {{189}{<enhanced/>208}} />\n• Shotguns and Area Denial Grenade Launchers: <pve {{236}{<enhanced/>260}} />\n• Glaives: <pve {{284}{<enhanced/>313}} />\n• Wave Grenade Launchers, Machine Guns, and Swords: <pve {{352}{<enhanced/>387}} />\n• Drum Grenade Launchers and Linear Fusion Rifles: <pve {{448}{<enhanced/>493}} />\n• Rocket Launchers: <pve {{543}{<enhanced/>598}} />\n\nenhanced (\nvar d = 1.1\n<enhanced/> Explosion damage is increased by 10%. \nSwords receive 20 Guard Endurance.\n)",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Weapon Perks",
@@ -10,9 +10,9 @@
     "text": "On Weapon Kill:\nTarget explodes, dealing varying [Special = 44.8? ↑49.3? | Power = 72.8 ↑80?] Weapon-Element Matching Damage, down to 0% damage.\nRocket Pulse: 158 ↑174 | Breech GL: 189 ↑208 | Shotgun, Area Denial GL: 236 ↑260 | Glaive: 284 ↑313 | 2.4m No Falloff, 6m Maximum Falloff on Special Weapons\nWave GL, MG, Sword: 352 ↑387 | Drum GL, LFR: 448 ↑493 | RL: 543 ↑598  | 3m No Falloff, 7m Maximum Falloff for Power Weapons.\n\n↑Passively grants +20 Guard Endurance to Swords."
   },
   "styleGuide": "v4.15",
-  "createdAt": "2026-12-22T22:53:27.611Z",
+  "createdAt": "2026-12-22T23:52:56.872Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Weapon Kills trigger an elemental explosion matching the weapon's element.\n\nDamage and radius of the explosions varies based on the weapon's ammo type:\n• <special/>Special Weapons: Up to <enhanced/><pve ${67.2*#d} /> <pvp [${44.8*#d}] /> damage in a 2.4 meter radius\n• <heavy/>Power Weapons: Up to <enhanced/><pve ${109.2*#d} /> <pvp [${72.8*#d}] /> damage in a 3 meter radius //Hard-Coded into Prospector, make sure to change there if changing this one too\n\nenhanced (\nvar d = 1.1\n<enhanced/> Explosion damage is increased by 10%. \nSwords receive 20 Guard Endurance.\n)",
-  "mismatchNote": "Owner: adds falloff to 0% at 6m (Special) and 7m (Power). Prospector may copy this text.",
+  "mismatchNote": "Owner: PvE damage is 158 to 543 by weapon type, not 67.2/109.2; added falloff to 0% at 6m and 7m. Check whether Prospector needs it.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

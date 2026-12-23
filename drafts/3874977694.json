@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3874977694,
+  "english": "While within 15 meters of an ally, grants the following benefits:\n• 50 Handling\n• 50 Reload Speed\n• 10% decreased Reload Animation Duration\n\nFiring within 15 meters of an ally grants them 'Pack Hunter' for 15 seconds.\n\nPack Hunter buffs all non-exotic Rocket Launchers and causes them to spawn Wolfpack Rounds on detonation. Wolfpack Rounds deal damage matching the element of the rocket that fired them, and in <bold most /> cases benefit from weapon perks and Empowering buffs. Their damage is unaffected by the launcher's Rocket Frame.\n\nOn average, Wolfpack Rounds are a 26% buff to base Rocket Launcher damage.\n\n//Exception: Explosive Light does not buff damage\n//Bipod: Does reduce Wolfpack damage\n//We could probably add this info into those perks though rather than on here.\n\n//Personally confirmed the 26% number with Aegis in D2Science. Honestly there's been so much math on Wolfpack damage, Wolfpack round exceptions and science, it's wild.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D130:I130",
+    "text": "Solar Homing Rocket Launcher\n\nRockets release 8 Homing Cluster Missiles on explosion.\nCluster Missiles deal the same damage type as the Rocket Launcher that fired it. Cluster Damage is unaffected by Rocket Frame.\n\nWhile within 15 metres of allies:\n+50 Handling, +50 Reload Speed, and 0.9x Reload Duration Multiplier.\n\nAfter shooting:\nAllies within 15 metres receive Pack Hunter for 15 seconds, granting them Wolfpack Rounds for Non-Exotic Rocket Launchers.\nPack Hunter persists through stow.\n\n↑More Wolves:\nPassively grants +1 Magazine Size (1 -> 2).\nWolfpack Rounds Kills release an additional faster, homing rocket that deals 126.5% increased damage. \nDamage dealt by the More Wolves rocket is displayed in Yellow Damage Numbers and follows Wolfpack Rounds damage scaling."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:51:24.013Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "While within 15 meters of an ally, grants the following benefits:\n• 50 Handling\n• 50 Reload Speed\n• 10% decreased Reload Animation Duration\n\nFiring within 15 meters of an ally grants them 'Pack Hunter' for 15 seconds.\n\nPack Hunter buffs all non-exotic Rocket Launchers and causes them to spawn Wolfpack Rounds on detonation. Wolfpack Rounds deal damage matching the element of the rocket that fired them, and in <bold most /> cases benefit from weapon perks and Empowering buffs.\n\nOn average, Wolfpack Rounds are a 26% buff to base Rocket Launcher damage.\n\n//Exception: Explosive Light does not buff damage\n//Bipod: Does reduce Wolfpack damage\n//We could probably add this info into those perks though rather than on here.\n\n//Personally confirmed the 26% number with Aegis in D2Science. Honestly there's been so much math on Wolfpack damage, Wolfpack round exceptions and science, it's wild.",
+  "mismatchNote": "Wolfpack damage does not depend on the Rocket Frame.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4234468055,
+  "english": "Casting <arc Ascension /> or <arc Tempest Strike /> releases 3 tracking <arc/>Arc Projectiles that each deal up to <pve 200 /> <pvp [40] /> <arc/>Arc damage and apply <arc Jolt /> on Hit. These projectiles count towards Sword on-hit effects while a Sword is readied.\n\nApplying <arc Jolt /> to enemies within 18 meters grants you a Damage Resist buff for 10 seconds that can stack 3 times.\n\nDamage Resist granted with 1|2|3 <arc Jolt /> applications (Resist x2|x3|x4):\n<pve 25% /> <pvp [5%] /> | <pve 40% /> <pvp [7.5%] /> | <pve 50% /> <pvp [10%] />\n\nApplying <arc Jolt /> to multiple targets with a single activation of a <arc Jolt /> source still only counts as a single application.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C46:C48",
+    "text": "Upon using Ascension or Tempest Strike:\nReleases 3 tracking Arc projectiles forward.\nArc Projectiles deal up to 200 [40] damage and inflict jolt.\nArc Projectiles count towards Sword on-hit effects while a Sword is readied.\n\nUpon inflicting Jolt to enemies within 18 meters:\nGrants a stack of Resist for 10 seconds, up to a maximum of 4 stacks.\nAdditional Jolt Applications to enemies within 18 meters refreshes the buff duration.\n\nDamage Resist Scaling:\n1 Jolt Applications = 25% [5%] Damage Resist (Resist x2)\n2 Jolt Applications = 40% [7.5%] Damage Resist (Resist x3)\n3 Jolt Applications = 50% [10%] Damage Resist (Resist x4)"
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:50:51.676Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Casting <arc Ascension /> or <arc Tempest Strike /> releases 3 tracking <arc/>Arc Projectiles that each deal up to <pve 200 /> <pvp [40] /> <arc/>Arc damage and apply <arc Jolt /> on Hit.\n\nApplying <arc Jolt /> to enemies within 15? meters grants you a Damage Resist buff for 10 seconds that can stack 3 times.\n\nDamage Resist granted with 1|2|3 <arc Jolt /> applications (Resist x2|x3|x4):\n<pve 25% /> <pvp [5%] /> | <pve 40% /> <pvp [7.5%] /> | <pve 50% /> <pvp [10%] />\n\nApplying <arc Jolt /> to multiple targets with a single activation of a <arc Jolt /> source still only counts as a single application.",
+  "mismatchNote": "Jolt range is 18 meters, not 15?. Added that the projectiles count towards Sword on-hit effects.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

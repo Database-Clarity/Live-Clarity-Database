@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2039302152,
-  "english": "Sliding <title refills [G_refill] /> 15% of the magazine (rounded up) from reserves and grants <enhanced/>${20+#d} Stability and <enhanced/>${20+#d} Handling for 2.67 seconds.\n\n0.33 second cooldown between activations. Buff is removed on stow.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5.\n)",
+  "english": "Sliding <title refills [G_refill] /> 15% of the magazine (rounded up) from reserves, or dissipates 15% Heat on Heat Weapons, and grants <enhanced/>${20+#d} Stability and <enhanced/>${20+#d} Handling for 2.67 seconds.\n\n0.33 second cooldown between activations. Buff is removed on stow.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5.\n)",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Weapon Perks",
@@ -10,9 +10,9 @@
     "text": "Upon Sliding:\nRefills 15% of Magazine/Dissipates 15% Heat.\nGrants +20 ↑+25 Stability and +20 ↑+25 Handling for 2.67 seconds. \nIncurs a 0.33 seconds cooldown after activation. Buff is removed on stow."
   },
   "styleGuide": "v4.15",
-  "createdAt": "2026-12-22T23:18:29.797Z",
+  "createdAt": "2026-12-22T23:54:09.018Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Sliding <title refills [G_refill] /> 15% of the magazine (rounded up) from reserves and grants <enhanced/>${15+#d}? Stability and <enhanced/>${30+#f} Handling for 3 seconds.\n\n0.5 second cooldown between activations. Buff is removed on stow.\n\nenhanced (\nvar d = 2\nvar f = 3\n<enhanced/> Stat bonuses are increased by 10?%.\n)",
-  "mismatchNote": "Owner: sheet gives 20 (25) Stability and Handling for 2.67s, 0.33s cooldown; yours 15?/30, 3s, 0.5s.",
+  "mismatchNote": "Owner: sheet gives 20 (25) Stability and Handling for 2.67s, 0.33s cooldown; yours 15?/30, 3s, 0.5s. Added the Heat dissipation.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

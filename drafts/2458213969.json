@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2458213969,
+  "english": "Finishing a reload within 3.5 seconds of scoring 1|2|3 Weapon Kills within 3.5 seconds of each grants 16.7%|33.3%|50% increased damage for <enhanced/>${5+#d} seconds.\n\nBuff is overwritten every time it is triggered and is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C152:F152",
+    "text": "Upon finishing a reload within 3.5 seconds of a Weapon Kill:\n16.7% | 33.3% | 50% increased damage for 5 ↑5.5 seconds if 1 | 2 | 3+ enemies were killed within 3.5 seconds of each.\nBuff is overwritten every time it is reactivated.\nBuff is removed on stow. Kill counter persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:53:41.009Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Finishing a reload within 3.6 seconds of scoring 1|2|3 Weapon Kills within 3.5 seconds of each grants 17%|33%|50% increased damage for <enhanced/>${5+#d} seconds.\n\nBuff is overwritten every time it is triggered and is removed on stow.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Buff Duration is increased by 0.5 seconds.\n)",
+  "mismatchNote": "Reload window is 3.5 seconds, not 3.6. Damage is 16.7% and 33.3%, previously rounded.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

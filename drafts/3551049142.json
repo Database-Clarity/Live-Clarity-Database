@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3551049142,
+  "english": "Sword Kills grants 1 stack of 'Gathering Light'. Maximum of 10 stacks.\n\nGathering Light benefits scale with stacks, up to the following at 10 stacks:\n\n• 100 Guard Resistance and Guard Endurance\n• 75% increased lunge distance\n\nStowing the sword consumes all stacks, granting 10% Grenade, Melee, and Class Ability energy per stack.\n\n#ChunkEnergyScalars",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D76:I76",
+    "text": "Gathering Light\nKills grant a stack of Gathering Light.\nGathering Light grants up to +75% Lunge Distance, +100 Guard Resistance, and +100 Guard Endurance.\nStowing the weapon consumes all stacks, granting 10% Grenade, Melee, and Class Ability Energy per stack.\n\nWolfpack Rounds\nPowered Grounded Heavy Attacks grant Pack Hunter for 10 seconds to Legendary Swords and other Ergo Sum wielders. \n Wolfpack Rounds are released loosely around their spawn location and track towards enemies, dealing 30 [11] impact and up to 64 [23] explosive damage.\nWolfpack Rounds counts as Sword-Matching Weapon Damage can be increased through Damage Perks and Buffs. Wolfpack Hits count as Sword Hits.\n\nGrounded and Airborne Powered Light attacks release 1 Wolfpack Round, while Grounded Powered Heavy Attacks release 3 Wolfpack Rounds.\nAirborne Heavy Attacks do not spawn any Wolfpack Rounds.\n\nCaster: Releases 3 Wolfpack Rounds around the projectile impact area.\nLightweight & Adaptives: No effect on the Heavy Attack that triggers Pack Hunter. Heavy Attacks while Pack Hunter is active release 3 Wolfpack Rounds forward.\nVortex: Releases 3 Wolfpack Rounds as the Heavy Attack animation finishes.\nWave: Releases 3 Wolfpack Rounds at the end of the shockwave. Homing Strike does not release any Wolfpack Rounds."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:50:51.789Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Sword Kills grants 1 stack of 'Gathering Light'. Maximum of 10 stacks.\n\nGathering Light benefits at 1|2|3|...|10 Stacks:\n\n• ? Guard Resistance\n• ? Guard Endurance\n• 10%|20%|30%|...|100% increased lunge distance\n\nStowing the sword consumes all stacks, granting 10% Grenade, Melee, and Class Ability energy per stack.\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Owner: sheet gives only maxima (75% lunge, not 100%, and 100 Guard Resistance/Endurance), so the per-stack list is gone.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2896038713,
+  "english": "Scoring 35% of the Base Magazine Capacity (rounded up) as Precision Hits grants 25% increased damage for <enhanced/>${10.5+#d} seconds.\n\nStowing or Reloading the weapon resets the Precision Hit counter. The buff remains active while stowed.\n\n#ExplosiveBuffExclusion\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C100:F100",
+    "text": "Upon scoring 35% of Magazine rounded up, as Precision Hits:\n25% increased damage for 10.5 ↑11.5 seconds. Precision counter is reset on stow or reload.\nBuff can be refreshed while active, and persists through stow. Does not increase the damage of Explosive Damage Perks."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:52:43.221Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Scoring 35% of the Base Magazine Capacity as Precision Hits grants 25% increased damage for <enhanced/>${11+#d} seconds.\n\nStowing or Reloading the weapon resets the Precision Hit counter. The buff remains active while stowed.\n\n#ExplosiveBuffExclusion\n\nenhanced (\nvar d = 1\n<enhanced/> Buff Duration is increased by 1 second.\n)",
+  "mismatchNote": "Duration is 10.5s (11.5 enhanced), not 11 and 12; the hit count rounds up.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

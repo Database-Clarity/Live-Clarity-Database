@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 4104185692,
+  "english": "After being in Combat for 12 seconds:\nGrants 15% increased damage, 100 Handling, and 100 Reload Speed for 7 seconds. \n\nWorks and can activate while stowed. Dealing and receiving damage refreshes the buff duration.\n\nFor Frenzy, being in Combat is defined as having either dealt or received damage within the last <enhanced/>${5+#d} seconds.\n\nSelf-damage and environmental damage do not count.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Allowed time between damage exchanges extended by 0.5 seconds.\n)",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C103:F103",
+    "text": "After having maintained a state of dealing or receiving damage every 5 ↑5.5 seconds for at least 12 seconds:\n15% Increased damage, +100 Handling, and +100 Reload Speed for 7 seconds. \nDealing or receiving damage refreshes the buff duration.\nBuff can be activated while stowed, and persists through stow."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:52:43.235Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "After being in Combat for 12 seconds:\nGrants 15% increased damage, 100 Handling, and 100 Reload Speed for 7.2 seconds. \n\nWorks and can activate while stowed. Dealing and receiving damage refreshes the buff duration.\n\nFor Frenzy, being in Combat is defined as having either dealt or received damage within the last <enhanced/>${5+#d} seconds.\n\nSelf-damage and environmental damage do not count.\n\nenhanced (\nvar d = 0.5\n<enhanced/> Allowed time between damage exchanges extended by 0.5 seconds.\n)",
+  "mismatchNote": "Owner: sheet says 7 seconds, tooltip had 7.2. Undo if 7.2 is measured.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}

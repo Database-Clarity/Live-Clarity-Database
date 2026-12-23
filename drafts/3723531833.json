@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3723531833,
+  "english": "Casting your Class Ability grants <solar Cure /> x2.\n\nUpon scoring multiple <solar/>Solar kills within 3 seconds of each to reach 100% progress, grants one stack of 'Burning Souls' for 10 seconds. Maximum of 3 stacks. All stacks expire at once.\n\nProgress is granted based on <link Enemy Rank [#CombatantClassifications] />: \nMinor Enemies: 34% \nElites, Players, and higher: 50%\n\nBurning Souls grants the following benefits while active:\n• 15% Increased <solar/>Solar Ability Damage\n• Class Ability Healing is enhanced and granted to allies within 6 meters of cast.\n\nHealing granted at 1|2|3 stacks of Burning Souls:\n• <solar Cure /> x3\n• <solar Cure /> x1 + <solar Restoration /> x1 for 3 seconds\n• <solar Cure /> x2 + <solar Restoration /> x1 for 5 seconds\n\nIf <solar Restoration /> is already active, this extends its duration.\n\n<solar Restoration /> duration is increased by 50% with <solar Ember of Solace />.",
+  "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "C133:C135",
+    "text": "On Class Ability Usage:\nGrants x2 Cure.\n\nUpon reaching 100% Counter Progress by scoring multiple Solar Kills within 3 seconds of each: \nRank-And-File = 34% | Elite+ and Guardians = 50%\nGrants a stack of Burning Souls for 10 seconds, up to a maximum of 3 stacks.\nAll stacks expire at once. Retriggering Burning Souls refreshes the buff duration.\n\nBurning Souls:\n15% increased Solar Grenade, Melee, Class, and Super Ability Damage. Works on Prismatic for Solar too!\nClass Ability Usage healing is enhanced and spreads to allies within 6 meters.\nx1 = x3 Cure.\nx2 = x1 Cure + Restoration x1 for 3+1.5 seconds.\n x3 = x2 Cure + Restoration x1 for 5+2.5 seconds.\nIf Restoration is active, then it will extend its duration by the corresponding duration."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-22T23:49:51.617Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Casting your Class Ability grants <solar Cure /> x2.\n\nUpon scoring multiple <solar/>Solar kills within 3 seconds of each, grants one stack of 'Burning Souls' for 10 seconds. Maximum of 3 stacks.\n\nProgress is granted based on <link Enemy Rank [#CombatantClassifications] />: \nMinor Enemies: 34% \nElites, Players, and higher: 50%\n\nBurning Souls grants the following benefits while active:\n• 15% Increased <solar/>Solar Ability Damage\n• Class Ability Healing is enhanced and granted to allies within 15 meters of cast.\n\nHealing granted at 1|2|3 stacks of Burning Souls:\n• <solar Cure /> x3\n• <solar Cure /> x1 + <solar Restoration /> x1 for 3 seconds\n• <solar Cure /> x2 + <solar Restoration /> x1 for 5 seconds\n\n<solar Restoration /> duration is increased by 50% with <solar Ember of Solace />.",
+  "mismatchNote": "Healing reaches allies within 6 meters, not 15. Adds 100% progress, shared expiry, and Restoration extension.",
+  "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
+}
