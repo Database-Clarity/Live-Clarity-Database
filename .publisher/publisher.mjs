@@ -27318,10 +27318,20 @@ function keptRows(groups, aliases, shown, live, entries, merged) {
     return hash2 !== void 0;
   };
 }
+function shownText(row, merged) {
+  const seen = /* @__PURE__ */ new Set();
+  let hash2 = row.aliasOf;
+  for (; ; ) {
+    const target = merged[String(hash2)];
+    if (!isRecord(target) || seen.has(hash2)) return void 0;
+    if (!("aliasOf" in target)) return Number(hash2);
+    seen.add(hash2);
+    hash2 = target.aliasOf;
+  }
+}
 function lostStub(key, row, merged, { aliases, catalog }) {
   if (!isRecord(row) || row.aliasOf === void 0) return false;
-  const target = merged[String(row.aliasOf)];
-  return isRecord(target) && !("aliasOf" in target) && (row.aliasKind !== "sandbox" && !catalog[key] || !catalog[String(row.aliasOf)] || !!aliases[key] && !catalog[aliases[key].to]);
+  return shownText(row, merged) !== void 0 && (row.aliasKind !== "sandbox" && !catalog[key] || !catalog[String(row.aliasOf)] || !!aliases[key] && !catalog[aliases[key].to]);
 }
 function mergeLivePerks(live, entries, picks, groups, removed, grouped) {
   const merged = { ...live, ...entries };
@@ -27353,21 +27363,22 @@ function mergeLivePerks(live, entries, picks, groups, removed, grouped) {
       }),
       ...Object.keys(groups.aliases).filter((key) => groups.aliases[key]?.kind === "name")
     ]);
+    const unmatched = [];
     for (const key of keys) {
       if (Object.hasOwn(entries, key) || keeps(key)) continue;
       const stub = aliasStub(key, groups.aliases, groups.catalog);
       const target = stub && merged[String(stub.aliasOf)];
       if (stub && isRecord(target) && !("aliasOf" in target)) merged[key] = stub;
-      else if (!lostStub(key, merged[key], merged, groups)) delete merged[key];
+      else unmatched.push(key);
     }
+    const lost = new Set(unmatched.filter((key) => lostStub(key, merged[key], merged, groups)));
     for (const [key, row] of Object.entries(merged)) {
-      if (!isRecord(row) || row.aliasOf === void 0 || groups.catalog[key]) continue;
-      const via = merged[String(row.aliasOf)];
-      if (!isRecord(via) || via.aliasOf === void 0 || via.aliasOf === Number(key)) continue;
-      const target = merged[String(via.aliasOf)];
-      if (isRecord(target) && !("aliasOf" in target))
-        merged[key] = { ...row, aliasOf: via.aliasOf };
+      if (!isRecord(row) || row.aliasOf === void 0) continue;
+      if (groups.catalog[key] && !lost.has(key)) continue;
+      const shown = shownText(row, merged);
+      if (shown !== void 0 && shown !== row.aliasOf) merged[key] = { ...row, aliasOf: shown };
     }
+    for (const key of unmatched) if (!lost.has(key)) delete merged[key];
   }
   return merged;
 }
@@ -36187,15 +36198,601 @@ function validateScheduleMembers(hashes, files, pushed, checkUnpublished = true)
   return { members: members3, composed, snapshots, first };
 }
 
-// scripts/schedule-prepare/intents.ts
+// scripts/publisher/currentSave.ts
+init_zod();
 import { createHash as createHash5, createPublicKey, verify } from "node:crypto";
+
+// apps/worker/src/save.ts
+init_zod();
+
+// packages/core/src/translationRevision.ts
+init_zod();
+init_languages();
+init_schemas3();
+var translationRevisionsSchema = external_exports.partialRecord(
+  langSchema.exclude(["en"]),
+  external_exports.object({
+    commit: external_exports.string().regex(/^[0-9a-f]{40}$/),
+    sourceUpdatedAt: timestampSchema,
+    restore: external_exports.literal(true).optional()
+  }).strict()
+);
+
+// apps/worker/src/catalog.ts
+init_zod();
+var itemSchema = external_exports.object({
+  hash: hashSchema,
+  name: external_exports.string(),
+  categoryId: external_exports.string(),
+  itemHash: hashSchema.optional(),
+  itemName: external_exports.string().optional(),
+  // Editor-only; accepted so the generator may emit it, never exported.
+  owners: external_exports.array(hashSchema).optional()
+});
+var itemsSchema = external_exports.record(external_exports.string(), itemSchema);
+var aliasItemSchema = itemSchema.extend({
+  inGameDescription: external_exports.string(),
+  isEnhanced: external_exports.boolean().optional(),
+  exotic: external_exports.boolean().optional(),
+  plugCategoryHash: hashSchema.optional(),
+  baseHash: hashSchema.optional(),
+  dimBaseHash: hashSchema.optional(),
+  sandboxPerkHashes: external_exports.array(hashSchema).optional()
+});
+var aliasItemsSchema = external_exports.record(external_exports.string(), aliasItemSchema);
+var categoriesSchema = external_exports.array(
+  external_exports.object({
+    id: external_exports.string(),
+    legacyType: external_exports.string().optional()
+  })
+);
+
+// apps/worker/src/github.ts
+init_zod();
+
+// apps/worker/src/crypto.ts
+var encoder3 = new TextEncoder();
+
+// apps/worker/src/github.ts
+var shaSchema = external_exports.object({ sha: external_exports.string().regex(/^[0-9a-f]{40}$/) });
+var fileSchema = shaSchema.extend({ content: external_exports.string(), encoding: external_exports.string() });
+var refSchema = external_exports.object({ object: shaSchema });
+var commitSchema2 = external_exports.object({ tree: shaSchema });
+var refPattern = /^[0-9a-f]{40}$/;
+var blobFields = external_exports.object({
+  oid: external_exports.string().regex(refPattern),
+  isTruncated: external_exports.boolean(),
+  text: external_exports.string().nullable()
+});
+var blobEntry = external_exports.union([external_exports.null(), external_exports.object({}).strict(), blobFields]);
+var snapshotBlob = external_exports.object({ object: blobFields }).nullable();
+var snapshotOid = external_exports.object({ object: external_exports.object({ oid: shaSchema.shape.sha }) }).nullable();
+var graphqlSchema = external_exports.object({
+  data: external_exports.object({ repository: external_exports.record(external_exports.string(), external_exports.unknown()).nullable() }).nullable(),
+  errors: external_exports.array(external_exports.unknown()).optional()
+});
+var notFoundError = external_exports.object({
+  type: external_exports.literal("NOT_FOUND"),
+  path: external_exports.tuple([external_exports.literal("repository"), external_exports.literal("ref"), external_exports.literal("target"), external_exports.string()])
+});
+var globalAggregatePath = /(?:^|\/)tooltips\/[123]\.json$/;
+var exportBlob = external_exports.object({ object: external_exports.union([blobFields, external_exports.object({}).strict()]) }).nullable();
+var exportsRepository = external_exports.object({
+  ref: external_exports.object({
+    target: external_exports.object({ oid: shaSchema.shape.sha, tree: external_exports.object({ oid: shaSchema.shape.sha }) }).passthrough()
+  }).nullable()
+});
+var exportsDir = external_exports.object({
+  object: external_exports.union([
+    external_exports.object({
+      entries: external_exports.array(external_exports.object({ name: external_exports.string(), object: external_exports.unknown().optional() }))
+    }),
+    external_exports.object({}).strict()
+  ])
+}).nullable();
+var exportsHistory = external_exports.object({
+  nodes: external_exports.array(external_exports.object({ committedDate: external_exports.iso.datetime({ offset: true }) }))
+});
+exportsRepository.safeParse({
+  ref: { target: { oid: "0".repeat(40), tree: { oid: "0".repeat(40) } } }
+});
+exportBlob.safeParse({ object: { oid: "0".repeat(40), isTruncated: false, text: "{}" } });
+exportsDir.safeParse({ object: { entries: [{ name: "warm.json", object: {} }] } });
+exportsHistory.safeParse({ nodes: [{ committedDate: "2026-01-01T00:00:00Z" }] });
+
+// apps/worker/src/sandboxPointers.ts
+init_zod();
+var candidatesSchema = external_exports.array(hashSchema);
+var aliasEntrySchema = external_exports.object({ to: hashSchema }).passthrough();
+var revisionSchema2 = external_exports.string().regex(/^[0-9a-f]{40}$/).nullable();
+var updateSchema = external_exports.object({
+  revision: revisionSchema2,
+  // Every staged decision, keyed by sandbox perk hash; an omitted hash is undone.
+  picks: external_exports.record(external_exports.string().regex(/^(0|[1-9]\d*)$/), sandboxPickSchema)
+}).strict();
+
+// apps/worker/src/inactiveMoves.ts
+init_zod();
+var updateSchema2 = external_exports.object({
+  revision: external_exports.string().regex(/^[0-9a-f]{40}$/).nullable(),
+  hash: hashSchema.refine((hash2) => hash2 < 1 || hash2 > 3, "Global definitions cannot be moved").refine((hash2) => hash2 !== showcaseTooltipHash, "The Feature showcase cannot be moved"),
+  inactive: external_exports.boolean(),
+  note: external_exports.string().trim().max(1e3).optional()
+}).strict();
+async function clearedStates(github, head, documents, moves) {
+  const states = /* @__PURE__ */ new Map();
+  const candidates = documents.filter(
+    (document) => withoutEnglish(document) && !isMovedInactive(document.hash, moves)
+  );
+  if (!candidates.length) return states;
+  const [markers, ...versions] = await github.files(
+    ["live/pushed.json", ...candidates.map(({ hash: hash2 }) => `live/tooltips/${hash2}.json`)],
+    head
+  );
+  const all = markers?.value ?? {};
+  const pushed = pushedSchema.parse(
+    Object.fromEntries(
+      candidates.flatMap(({ hash: hash2 }) => Object.hasOwn(all, hash2) ? [[hash2, all[hash2]]] : [])
+    )
+  );
+  for (const [index, document] of candidates.entries()) {
+    const published = tooltipSchema.safeParse(versions[index]?.value).data;
+    const state = clearedState(
+      document,
+      pushed[document.hash],
+      await inactiveRemovalHash(document.hash),
+      !!published && !withoutEnglish(published)
+    );
+    if (state)
+      states.set(document.hash, {
+        state,
+        reviewed: await clearedReviewHash(document, pushed[document.hash])
+      });
+  }
+  return states;
+}
+
+// apps/worker/src/save.ts
+var currentSaveRoles = ["maintainer", "editor", "trial", "translator"];
+var changeSchema = external_exports.object({
+  hash: hashSchema,
+  base: tooltipSchema.nullable(),
+  next: tooltipSchema,
+  translationRevisions: translationRevisionsSchema.optional()
+}).strict().refine(({ hash: hash2, base, next }) => next.hash === hash2 && (!base || base.hash === hash2), {
+  message: "Change hash, base hash and next hash must agree"
+});
+var savedChanges = external_exports.object({
+  changes: external_exports.array(changeSchema).refine(
+    (changes) => new Set(changes.map(({ hash: hash2 }) => hash2)).size === changes.length,
+    "Duplicate tooltip hash"
+  ),
+  message: external_exports.string().trim().min(1).max(500),
+  // "No translation impact" (TR3): English wording changes keep their English revision.
+  // Sent only when ticked; ignored for saves without such a change (checkEnglishRevision).
+  noTranslationImpact: external_exports.boolean().optional(),
+  /** Globals saved with these tooltips, in the same commit. */
+  globals: external_exports.array(globalChangeSchema).refine((all) => new Set(all.map(({ id }) => id)).size === all.length, "Duplicate global").optional()
+}).strict();
+var notEmpty = ({ changes, globals: globals2 }) => changes.length > 0 || !!globals2?.length;
+var savedChangesSchema = savedChanges.refine(notEmpty, "Nothing to save");
+var saveSchema = savedChanges.extend({
+  changes: savedChanges.shape.changes.max(100),
+  // More than this lands through the Action (limits.causes).
+  globals: savedChanges.shape.globals.unwrap().max(limits.causes).optional()
+}).refine(notEmpty, "Nothing to save");
+var savedPartSchema = savedChanges.omit({ globals: true }).extend({ changes: savedChanges.shape.changes.min(1).max(100) });
+var compendiumContent = (link) => link ? { ...link, snapshotAt: void 0 } : void 0;
+function createdContent(tooltip) {
+  const { text, bungieSnapshot, compendium, ...fields } = tooltip;
+  return stableStringify({
+    ...fields,
+    compendium: compendiumContent(compendium),
+    bungieName: bungieSnapshot?.name,
+    bungieDescription: bungieSnapshot?.description,
+    text: Object.fromEntries(Object.entries(text).map(([lang, entry]) => [lang, entry.text]))
+  });
+}
+function partRefusal(error62, hash2) {
+  return hash2 !== void 0 && error62 instanceof HttpError && [403, 422].includes(error62.status) ? new HttpError(error62.status, error62.message, { hash: hash2 }) : error62;
+}
+async function verifyTranslationRevisions(change, head, merged, access, now, history) {
+  const verified = [];
+  const marked2 = [];
+  const restored = [];
+  const revisions = change.translationRevisions;
+  if (!revisions) return { verified, marked: marked2, restored };
+  const invalid = (lang) => new HttpError(422, `Tooltip ${change.hash}: invalid ${lang} translation revision`);
+  const snapshots = /* @__PURE__ */ new Map();
+  for (const lang of languages2) {
+    if (lang === "en") continue;
+    const proof = revisions[lang];
+    if (!proof) continue;
+    if (!canEditLanguage(access, lang))
+      throw new HttpError(403, "You may confirm only languages you can edit");
+    const before = head?.text[lang];
+    const submitted = change.base?.text[lang];
+    const after = merged.text[lang];
+    if (!history || !before || !head?.text.en || !submitted || !after || !merged.text.en || after.updatedBy !== history.login || Date.parse(after.updatedAt) > now + 5 * 6e4 || after.sourceUpdatedAt !== proof.sourceUpdatedAt || Date.parse(proof.sourceUpdatedAt) > Date.parse(merged.text.en.updatedAt) || Date.parse(proof.sourceUpdatedAt) > Date.parse(head.text.en.updatedAt) || stableStringify({
+      ...after,
+      updatedAt: before.updatedAt,
+      updatedBy: before.updatedBy,
+      sourceUpdatedAt: before.sourceUpdatedAt
+    }) !== stableStringify(before) || submitted.text !== after.text)
+      throw invalid(lang);
+    if (!snapshots.has(proof.commit))
+      snapshots.set(proof.commit, await history.read(proof.commit, change.hash));
+    const reviewed = snapshots.get(proof.commit);
+    if (!reviewed || reviewed.hash !== change.hash || !reviewed.text.en || reviewed.text[lang]?.text !== after.text)
+      throw invalid(lang);
+    const reviewedEnglish = reviewed.text.en.updatedAt;
+    if (proof.restore) {
+      if ((reviewed.text[lang]?.sourceUpdatedAt ?? reviewedEnglish) !== proof.sourceUpdatedAt)
+        throw invalid(lang);
+      if (Date.parse(before.sourceUpdatedAt ?? head.text.en.updatedAt) === Date.parse(proof.sourceUpdatedAt)) {
+        merged.text[lang] = before;
+        continue;
+      }
+      restored.push(lang);
+    } else {
+      const state = translationStateOf(reviewed, lang);
+      if (!isTranslatable(reviewed) || reviewedEnglish !== proof.sourceUpdatedAt || state.state !== "outdated" || state.reason === "numbers")
+        throw invalid(lang);
+      if (!isTranslatable(merged) || translationStateOf(merged, lang).reason === "numbers") {
+        merged.text[lang] = before;
+        verified.push(lang);
+        continue;
+      }
+      if (Date.parse(before.sourceUpdatedAt ?? "") >= Date.parse(proof.sourceUpdatedAt)) {
+        merged.text[lang] = before;
+        continue;
+      }
+      marked2.push(lang);
+    }
+    verified.push(lang);
+  }
+  return { verified, marked: marked2, restored };
+}
+async function planSaveChanges(input2, access, current2, saveAliases, exporterPin, now = Date.now(), revisionHistory, partTrailers) {
+  const conflicts = [];
+  const tooltips = [];
+  const writes = {};
+  const changed = [];
+  const carried = [];
+  const kept = [];
+  const marked2 = [];
+  const restored = [];
+  let reviewingHash;
+  try {
+    for (const [index, change] of input2.changes.entries()) {
+      reviewingHash = change.hash;
+      const canonical = resolveAlias(change.hash, saveAliases);
+      if (canonical !== change.hash) {
+        throw new HttpError(
+          422,
+          `Tooltip ${change.hash} is an alias; edit canonical tooltip ${canonical}`
+        );
+      }
+      checkEdit(access, change.base, change.next, void 0, saveAliases);
+      const file2 = current2[index];
+      const head = file2 ? tooltipSchema.parse(file2.value) : null;
+      if (head && head.hash !== change.hash)
+        throw new HttpError(502, "Stored tooltip hash mismatch");
+      const next = structuredClone(change.next);
+      if (next.text.en) {
+        delete next.text.en.numbers;
+        if (change.base?.text.en?.numbers) next.text.en.numbers = change.base.text.en.numbers;
+      }
+      let merged = next;
+      let rebased = false;
+      if (head && change.base) {
+        rebased = stableStringify(head) !== stableStringify(change.base);
+        if (rebased && next.compendium && head.compendium && head.compendium.snapshotAt !== change.base.compendium?.snapshotAt && stableStringify(compendiumContent(head.compendium)) === stableStringify(compendiumContent(next.compendium)))
+          next.compendium = head.compendium;
+        const result = rebased ? merge3(change.base, head, next) : { ok: true, merged: next };
+        if (!result.ok) {
+          conflicts.push({
+            ...change,
+            head,
+            fields: result.conflicts.map(({ field }) => field),
+            ...revisionHistory && { headCommit: revisionHistory.headCommit }
+          });
+          continue;
+        }
+        merged = result.merged;
+      } else if (head && createdContent(head) === createdContent(next)) {
+        tooltips.push(head);
+        continue;
+      } else if (head || change.base) {
+        conflicts.push({
+          ...change,
+          head,
+          fields: ["$exists"],
+          ...head && revisionHistory && { headCommit: revisionHistory.headCommit }
+        });
+        continue;
+      }
+      if (rebased) checkEdit(access, head, merged, void 0, saveAliases);
+      if (checkEnglishRevision(access, head, merged, input2.noTranslationImpact === true, now) === "kept")
+        kept.push(merged.hash);
+      const english = merged.text.en;
+      if (english) {
+        const numbers = head?.text.en?.text === english.text ? structuredClone(head.text.en.numbers) : reconcileNumberMap(head?.text.en, english, merged);
+        delete english.numbers;
+        if (numbers) english.numbers = numbers;
+      }
+      for (const lang of languages2)
+        if (lang !== "en" && merged.text[lang]?.text !== head?.text[lang]?.text)
+          refreshNumberFallbacks(merged, lang);
+      const revisions = await verifyTranslationRevisions(
+        change,
+        head,
+        merged,
+        access,
+        now,
+        revisionHistory
+      );
+      checkTranslationStamps(head, merged, merged.text.en, revisions.verified);
+      if (change.translationRevisions && head && stableStringify(head) === stableStringify(merged)) {
+        tooltips.push(merged);
+        continue;
+      }
+      if (revisions.marked.length) marked2.push(`${merged.hash}=${revisions.marked.join(",")}`);
+      if (revisions.restored.length)
+        restored.push(`${merged.hash}=${revisions.restored.join(",")}`);
+      refuseUnlowerable(merged, await exporterPin(merged), "saved", head);
+      if (head && head.text.en?.text !== merged.text.en?.text && Object.keys(merged.text).some((lang) => lang !== "en")) {
+        const result = carryNumberTranslations(head, merged, revisions.verified);
+        merged = result.tooltip;
+        if (result.carried.length) carried.push(`${merged.hash}=${result.carried.join(",")}`);
+      }
+      tooltips.push(merged);
+      const fields = [
+        ...languages2.filter(
+          (language) => JSON.stringify(head?.text[language]) !== JSON.stringify(merged.text[language])
+        ),
+        ...["associated", "custom", "archive", "compendium"].filter(
+          (field) => JSON.stringify(head?.[field] ?? (field === "associated" ? [] : null)) !== JSON.stringify(merged[field] ?? (field === "associated" ? [] : null))
+        ).map((field) => field === "associated" ? "associations" : field)
+      ];
+      if ((rebased || change.translationRevisions) && !fields.length && head && stableStringify(head) === stableStringify(merged))
+        continue;
+      writes[`tooltips/${merged.hash}.json`] = merged;
+      changed.push(`${merged.hash}=${fields.join(",") || "none"}`);
+    }
+  } catch (error62) {
+    throw partRefusal(error62, reviewingHash);
+  }
+  if (conflicts.length) return { conflicts };
+  if (partTrailers) Object.assign(partTrailers, { kept, changed, carried, marked: marked2, restored });
+  return {
+    writes,
+    tooltips,
+    // Carried languages are attributed per tooltip, immediately after Clarity-Changed.
+    message: `${input2.message}
+
+${kept.length ? `Clarity-No-Translation-Impact: ${kept.join(",")}
+` : ""}Clarity-Changed: ${changed.join(";") || "none"}${carried.length ? `
+Clarity-Carried: ${carried.join(";")}` : ""}${marked2.length ? `
+Clarity-Still-Correct: ${marked2.join(";")}` : ""}${restored.length ? `
+Clarity-Restored-Translation-Revision: ${restored.join(";")}` : ""}`
+  };
+}
+
+// scripts/publisher/currentSave.ts
+var sha2564 = (bytes) => createHash5("sha256").update(bytes).digest("hex");
+var pinSchema = external_exports.object({
+  sourceSha: external_exports.string(),
+  sha256: external_exports.string(),
+  // Any value: pinVersion judges it, and reads an unknown one as no version at all.
+  publisherVersion: external_exports.unknown().optional(),
+  capabilities: external_exports.array(external_exports.string())
+});
+function readSubmission(pub, head, id, record3) {
+  const { payload, sig } = record3.envelope;
+  const key = createPublicKey(pub.options.publicKey);
+  if (sha2564(key.export({ type: "spki", format: "der" })) !== pub.options.keyFingerprint || !verify(null, Buffer.from(payload), key, Buffer.from(sig, "base64")))
+    throw new Error("Invalid staged Current save signature");
+  const intent = currentSaveIntent.parse(JSON.parse(payload));
+  if (stableStringify(intent) !== payload || intent.requestId !== id || intent.repo !== pub.options.repo || intent.branch !== pub.options.dataBranch || intent.parts !== record3.parts || stableStringify(intent.requester) !== stableStringify(record3.requester) || !pub.git.ancestor(intent.sourceCommit, head))
+    throw new Error("Staged Current save source identity changed");
+  const source2 = pub.git.tree(intent.sourceCommit);
+  const staged = currentSaveStageRecord.parse(pub.read(source2, currentSaveStagePaths.record(id)));
+  if (staged.status !== "uploading" || staged.parts !== intent.parts || stableStringify(staged.requester) !== stableStringify(intent.requester))
+    throw new Error("Staged Current save manifest does not match its source");
+  const chunks = [];
+  for (let part = 0; part < intent.parts; part++) {
+    const raw = pub.read(source2, currentSaveStagePaths.part(id, part));
+    if (typeof raw !== "string") throw new Error("Missing staged Current save part");
+    const bytes2 = Buffer.from(raw, "base64");
+    if (!bytes2.length || bytes2.length > currentSavePartBytes || bytes2.toString("base64") !== raw)
+      throw new Error("Invalid staged Current save part");
+    chunks.push(bytes2);
+  }
+  const bytes = Buffer.concat(chunks);
+  if (sha2564(bytes) !== intent.digest) throw new Error("Staged Current save content changed");
+  return savedChangesSchema.parse(
+    JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
+  );
+}
+function requestIds(tree) {
+  return Object.keys(tree).flatMap((path) => {
+    if (!path.startsWith(currentSavePath) || !path.endsWith("/request.json")) return [];
+    const id = publishOpIdSchema.safeParse(
+      path.slice(currentSavePath.length, -"/request.json".length)
+    );
+    return id.success ? [id.data] : [];
+  }).sort();
+}
+function discardStage(tree, id) {
+  for (const path of Object.keys(tree)) if (path.startsWith(currentSaveStagePaths.prefix(id))) delete tree[path];
+  delete tree[currentSaveStagePaths.kick(id)];
+}
+async function drainCurrentSaves(pub) {
+  const ref = `refs/heads/${pub.options.dataBranch}`;
+  const initial = pub.git.tree(pub.head(pub.options.dataBranch));
+  if (!activeGlobalsFence(pub, initial)) return;
+  for (const id of requestIds(initial)) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = pub.head(pub.options.dataBranch);
+      const tree = { ...pub.git.tree(head) };
+      if (!activeGlobalsFence(pub, tree)) return;
+      const record3 = currentSaveStageRecord.safeParse(pub.read(tree, currentSaveStagePaths.record(id)));
+      if (!record3.success) break;
+      const started = record3.data;
+      const now = pub.options.now();
+      if (started.status !== "queued" && now - Date.parse(started.updatedAt) < currentSaveStageLifetime)
+        break;
+      discardStage(tree, id);
+      if (started.status === "uploading") {
+        const path = currentSaveStagePaths.usage(started.requester.id);
+        const usage = currentSaveUploadUsage.safeParse(pub.read(tree, path));
+        if (usage.success && usage.data.active?.requestId === id)
+          tree[path] = pub.writeBlob(json2({ ...usage.data, active: null }));
+      }
+      const outcome2 = { requester: started.requester, updatedAt: new Date(now).toISOString() };
+      let parent = head;
+      if (started.status === "queued") {
+        let plan;
+        let globals2 = [];
+        let landed = tree;
+        try {
+          const input2 = readSubmission(pub, head, id, started);
+          const access = requireAccess(
+            permissionsSchema.parse(pub.read(tree, "config/permissions.json")),
+            started.requester,
+            currentSaveRoles
+          );
+          const pin = pinSchema.parse(pub.read(tree, ".publisher/PIN"));
+          if (pin.sourceSha !== pub.options.publisherSha || pin.sha256 !== pub.options.publisherDigest || !pin.capabilities.includes(currentSaveStagingCapability))
+            throw new Error(
+              "Installed publisher does not match the staged Current save capability"
+            );
+          const current2 = input2.changes.map(({ hash: hash2 }) => {
+            const value2 = pub.read(tree, `tooltips/${hash2}.json`);
+            return value2 === void 0 ? null : { value: value2 };
+          });
+          const validated = await planSaveChanges(
+            input2,
+            access,
+            current2,
+            pub.aliasesAt(tree),
+            () => ({ value: pin }),
+            now,
+            {
+              login: started.requester.login,
+              headCommit: head,
+              read(commit2, hash2) {
+                if (!pub.git.ancestor(commit2, head)) return null;
+                const value2 = pub.read(pub.git.tree(commit2), `tooltips/${hash2}.json`);
+                return value2 === void 0 ? null : tooltipSchema.parse(value2);
+              }
+            }
+          );
+          if (!("conflicts" in validated) && Object.keys(validated.writes).some((path) => globalAggregatePath.test(path)) && hasGlobals(tree))
+            throw new HttpError(409, "Shared text documents change only through their globals");
+          const store = new GlobalsPublisher(pub);
+          const merged = store.planSave(
+            tree,
+            input2.globals ?? [],
+            access,
+            started.requester.login,
+            pub.aliasesAt(tree)
+          );
+          if ("conflicts" in merged)
+            plan = {
+              conflicts: "conflicts" in validated ? validated.conflicts : [],
+              globalConflicts: merged.conflicts
+            };
+          else if (!("conflicts" in validated)) {
+            globals2 = merged.plans.filter(({ changed }) => changed);
+            landed = { ...tree };
+            for (const [path, tooltip] of Object.entries(validated.writes))
+              landed[path] = pub.writeBlob(json2(tooltip));
+            if (globals2.length)
+              store.applySave(landed, head, pub.head(pub.options.liveBranch), globals2);
+            const published = publishedGlobals(pub, landed);
+            for (const { hash: hash2 } of validated.tooltips) {
+              const tooltip = tooltipSchema.parse(pub.read(landed, `tooltips/${hash2}.json`));
+              try {
+                assertInPlaceDocuments([tooltip], published);
+              } catch (error62) {
+                throw new HttpError(422, error62 instanceof Error ? error62.message : String(error62), {
+                  hash: hash2
+                });
+              }
+            }
+          }
+          const clears = input2.changes.filter(({ base, next }) => clearsEnglish(base, next));
+          const cleared = pub.clearedStates(
+            tree,
+            clears.map(({ next }) => next),
+            {}
+          );
+          for (const { hash: hash2 } of clears)
+            if (cleared.get(hash2) !== "removal")
+              throw new HttpError(422, clearedSaveMessage(hash2), { hash: hash2 });
+          plan ??= validated;
+        } catch (error62) {
+          if (!(error62 instanceof Error)) throw error62;
+          plan = void 0;
+          const refused = currentSaveRefusal.safeParse(
+            error62 instanceof HttpError ? error62.details : void 0
+          );
+          tree[currentSaveStagePaths.record(id)] = pub.writeBlob(
+            json2({
+              ...outcome2,
+              status: "failed",
+              error: error62.message.slice(0, 2e3),
+              ...refused.success && { details: refused.data }
+            })
+          );
+        }
+        if (plan) {
+          if ("conflicts" in plan) {
+            tree[currentSaveStagePaths.conflicts(id)] = pub.writeBlob(json2(plan));
+            tree[currentSaveStagePaths.record(id)] = pub.writeBlob(json2({ ...outcome2, status: "conflicts" }));
+          } else {
+            if (Object.keys(plan.writes).length || globals2.length) {
+              Object.assign(tree, landed);
+              parent = pub.git.commit(
+                head,
+                tree,
+                `${plan.message}${globalsTrailer(globals2)}`,
+                requesterCredits(started.requester)
+              );
+            }
+            tree[currentSaveStagePaths.record(id)] = pub.writeBlob(
+              json2({ ...outcome2, status: "saved", commit: parent, savedAt: pub.options.now() })
+            );
+          }
+        }
+      }
+      try {
+        const receipt = pub.git.commit(
+          parent,
+          tree,
+          `Record staged Current save ${id}`,
+          appCredits
+        );
+        pub.git.cas(ref, head, receipt);
+        break;
+      } catch (error62) {
+        if (!(error62 instanceof RefRace)) throw error62;
+      }
+    }
+  }
+}
+
+// scripts/schedule-prepare/intents.ts
+import { createHash as createHash6, createPublicKey as createPublicKey2, verify as verify2 } from "node:crypto";
 init_schedule();
 var InvalidScheduleIntent = class extends Error {
 };
 function verifiedSource(pub, raw) {
   const envelope2 = scheduleEnvelopeSchema.parse(raw);
-  const key = createPublicKey(pub.options.publicKey);
-  if (createHash5("sha256").update(key.export({ type: "spki", format: "der" })).digest("hex") !== pub.options.keyFingerprint || !verify(null, Buffer.from(envelope2.payload), key, Buffer.from(envelope2.sig, "base64")))
+  const key = createPublicKey2(pub.options.publicKey);
+  if (createHash6("sha256").update(key.export({ type: "spki", format: "der" })).digest("hex") !== pub.options.keyFingerprint || !verify2(null, Buffer.from(envelope2.payload), key, Buffer.from(envelope2.sig, "base64")))
     throw new InvalidScheduleIntent("Invalid schedule signature or key pin");
   const intent = scheduleIntentSchema.parse(JSON.parse(envelope2.payload));
   if (stableStringify(intent) !== envelope2.payload || intent.repo !== pub.options.repo || intent.dataBranch !== pub.options.dataBranch || intent.liveBranch !== pub.options.liveBranch)
@@ -36230,7 +36827,7 @@ function verifiedRequest(pub, tree, path) {
   const bodyOid = tree[scheduleIntentPaths.body(intent.requestId)];
   if (!bodyOid) throw new InvalidScheduleIntent("Missing submitted schedule bytes");
   const body2 = pub.git.blob(bodyOid);
-  if (Buffer.byteLength(body2) > 300 * 1024 || createHash5("sha256").update(body2).digest("hex") !== intent.bodyDigest || request.bodyDigest !== intent.bodyDigest || request.requestId !== intent.requestId || path !== scheduleIntentPaths.request(intent.requestId) || request.batchId !== intent.batchId || request.requesterId !== intent.requester.id || request.admissionRevision <= intent.expectedRevision)
+  if (Buffer.byteLength(body2) > 300 * 1024 || createHash6("sha256").update(body2).digest("hex") !== intent.bodyDigest || request.bodyDigest !== intent.bodyDigest || request.requestId !== intent.requestId || path !== scheduleIntentPaths.request(intent.requestId) || request.batchId !== intent.batchId || request.requesterId !== intent.requester.id || request.admissionRevision <= intent.expectedRevision)
     throw new InvalidScheduleIntent("Schedule request or submitted bytes mismatch");
   const input2 = JSON.parse(body2);
   if (input2.requestId !== intent.requestId || input2.revision !== intent.expectedRevision)
@@ -36346,7 +36943,7 @@ var SchedulePreparer = class {
     return access;
   }
   pin(tree) {
-    const pin = external_exports.object({ sourceSha: external_exports.string(), sha256: external_exports.string(), capabilities: external_exports.array(external_exports.string()) }).parse(this.pub.read(tree, ".publisher/PIN"));
+    const pin = pinSchema.parse(this.pub.read(tree, ".publisher/PIN"));
     if (pin.sourceSha !== this.pub.options.publisherSha || pin.sha256 !== this.pub.options.publisherDigest || !pin.capabilities.includes("scheduledBatches") || !pin.capabilities.includes("schedulePreparationV1"))
       reject("Installed publisher lacks matching schedulePreparationV1 PIN");
     return pin;
@@ -36916,593 +37513,6 @@ var SchedulePreparer = class {
   }
 };
 
-// scripts/publisher/currentSave.ts
-init_zod();
-import { createHash as createHash6, createPublicKey as createPublicKey2, verify as verify2 } from "node:crypto";
-
-// apps/worker/src/save.ts
-init_zod();
-
-// packages/core/src/translationRevision.ts
-init_zod();
-init_languages();
-init_schemas3();
-var translationRevisionsSchema = external_exports.partialRecord(
-  langSchema.exclude(["en"]),
-  external_exports.object({
-    commit: external_exports.string().regex(/^[0-9a-f]{40}$/),
-    sourceUpdatedAt: timestampSchema,
-    restore: external_exports.literal(true).optional()
-  }).strict()
-);
-
-// apps/worker/src/catalog.ts
-init_zod();
-var itemSchema = external_exports.object({
-  hash: hashSchema,
-  name: external_exports.string(),
-  categoryId: external_exports.string(),
-  itemHash: hashSchema.optional(),
-  itemName: external_exports.string().optional(),
-  // Editor-only; accepted so the generator may emit it, never exported.
-  owners: external_exports.array(hashSchema).optional()
-});
-var itemsSchema = external_exports.record(external_exports.string(), itemSchema);
-var aliasItemSchema = itemSchema.extend({
-  inGameDescription: external_exports.string(),
-  isEnhanced: external_exports.boolean().optional(),
-  exotic: external_exports.boolean().optional(),
-  plugCategoryHash: hashSchema.optional(),
-  baseHash: hashSchema.optional(),
-  dimBaseHash: hashSchema.optional(),
-  sandboxPerkHashes: external_exports.array(hashSchema).optional()
-});
-var aliasItemsSchema = external_exports.record(external_exports.string(), aliasItemSchema);
-var categoriesSchema = external_exports.array(
-  external_exports.object({
-    id: external_exports.string(),
-    legacyType: external_exports.string().optional()
-  })
-);
-
-// apps/worker/src/github.ts
-init_zod();
-
-// apps/worker/src/crypto.ts
-var encoder3 = new TextEncoder();
-
-// apps/worker/src/github.ts
-var shaSchema = external_exports.object({ sha: external_exports.string().regex(/^[0-9a-f]{40}$/) });
-var fileSchema = shaSchema.extend({ content: external_exports.string(), encoding: external_exports.string() });
-var refSchema = external_exports.object({ object: shaSchema });
-var commitSchema2 = external_exports.object({ tree: shaSchema });
-var refPattern = /^[0-9a-f]{40}$/;
-var blobFields = external_exports.object({
-  oid: external_exports.string().regex(refPattern),
-  isTruncated: external_exports.boolean(),
-  text: external_exports.string().nullable()
-});
-var blobEntry = external_exports.union([external_exports.null(), external_exports.object({}).strict(), blobFields]);
-var snapshotBlob = external_exports.object({ object: blobFields }).nullable();
-var snapshotOid = external_exports.object({ object: external_exports.object({ oid: shaSchema.shape.sha }) }).nullable();
-var graphqlSchema = external_exports.object({
-  data: external_exports.object({ repository: external_exports.record(external_exports.string(), external_exports.unknown()).nullable() }).nullable(),
-  errors: external_exports.array(external_exports.unknown()).optional()
-});
-var notFoundError = external_exports.object({
-  type: external_exports.literal("NOT_FOUND"),
-  path: external_exports.tuple([external_exports.literal("repository"), external_exports.literal("ref"), external_exports.literal("target"), external_exports.string()])
-});
-var globalAggregatePath = /(?:^|\/)tooltips\/[123]\.json$/;
-var exportBlob = external_exports.object({ object: external_exports.union([blobFields, external_exports.object({}).strict()]) }).nullable();
-var exportsRepository = external_exports.object({
-  ref: external_exports.object({
-    target: external_exports.object({ oid: shaSchema.shape.sha, tree: external_exports.object({ oid: shaSchema.shape.sha }) }).passthrough()
-  }).nullable()
-});
-var exportsDir = external_exports.object({
-  object: external_exports.union([
-    external_exports.object({
-      entries: external_exports.array(external_exports.object({ name: external_exports.string(), object: external_exports.unknown().optional() }))
-    }),
-    external_exports.object({}).strict()
-  ])
-}).nullable();
-var exportsHistory = external_exports.object({
-  nodes: external_exports.array(external_exports.object({ committedDate: external_exports.iso.datetime({ offset: true }) }))
-});
-exportsRepository.safeParse({
-  ref: { target: { oid: "0".repeat(40), tree: { oid: "0".repeat(40) } } }
-});
-exportBlob.safeParse({ object: { oid: "0".repeat(40), isTruncated: false, text: "{}" } });
-exportsDir.safeParse({ object: { entries: [{ name: "warm.json", object: {} }] } });
-exportsHistory.safeParse({ nodes: [{ committedDate: "2026-01-01T00:00:00Z" }] });
-
-// apps/worker/src/sandboxPointers.ts
-init_zod();
-var candidatesSchema = external_exports.array(hashSchema);
-var aliasEntrySchema = external_exports.object({ to: hashSchema }).passthrough();
-var revisionSchema2 = external_exports.string().regex(/^[0-9a-f]{40}$/).nullable();
-var updateSchema = external_exports.object({
-  revision: revisionSchema2,
-  // Every staged decision, keyed by sandbox perk hash; an omitted hash is undone.
-  picks: external_exports.record(external_exports.string().regex(/^(0|[1-9]\d*)$/), sandboxPickSchema)
-}).strict();
-
-// apps/worker/src/inactiveMoves.ts
-init_zod();
-var updateSchema2 = external_exports.object({
-  revision: external_exports.string().regex(/^[0-9a-f]{40}$/).nullable(),
-  hash: hashSchema.refine((hash2) => hash2 < 1 || hash2 > 3, "Global definitions cannot be moved").refine((hash2) => hash2 !== showcaseTooltipHash, "The Feature showcase cannot be moved"),
-  inactive: external_exports.boolean(),
-  note: external_exports.string().trim().max(1e3).optional()
-}).strict();
-async function clearedStates(github, head, documents, moves) {
-  const states = /* @__PURE__ */ new Map();
-  const candidates = documents.filter(
-    (document) => withoutEnglish(document) && !isMovedInactive(document.hash, moves)
-  );
-  if (!candidates.length) return states;
-  const [markers, ...versions] = await github.files(
-    ["live/pushed.json", ...candidates.map(({ hash: hash2 }) => `live/tooltips/${hash2}.json`)],
-    head
-  );
-  const all = markers?.value ?? {};
-  const pushed = pushedSchema.parse(
-    Object.fromEntries(
-      candidates.flatMap(({ hash: hash2 }) => Object.hasOwn(all, hash2) ? [[hash2, all[hash2]]] : [])
-    )
-  );
-  for (const [index, document] of candidates.entries()) {
-    const published = tooltipSchema.safeParse(versions[index]?.value).data;
-    const state = clearedState(
-      document,
-      pushed[document.hash],
-      await inactiveRemovalHash(document.hash),
-      !!published && !withoutEnglish(published)
-    );
-    if (state)
-      states.set(document.hash, {
-        state,
-        reviewed: await clearedReviewHash(document, pushed[document.hash])
-      });
-  }
-  return states;
-}
-
-// apps/worker/src/save.ts
-var currentSaveRoles = ["maintainer", "editor", "trial", "translator"];
-var changeSchema = external_exports.object({
-  hash: hashSchema,
-  base: tooltipSchema.nullable(),
-  next: tooltipSchema,
-  translationRevisions: translationRevisionsSchema.optional()
-}).strict().refine(({ hash: hash2, base, next }) => next.hash === hash2 && (!base || base.hash === hash2), {
-  message: "Change hash, base hash and next hash must agree"
-});
-var savedChanges = external_exports.object({
-  changes: external_exports.array(changeSchema).refine(
-    (changes) => new Set(changes.map(({ hash: hash2 }) => hash2)).size === changes.length,
-    "Duplicate tooltip hash"
-  ),
-  message: external_exports.string().trim().min(1).max(500),
-  // "No translation impact" (TR3): English wording changes keep their English revision.
-  // Sent only when ticked; ignored for saves without such a change (checkEnglishRevision).
-  noTranslationImpact: external_exports.boolean().optional(),
-  /** Globals saved with these tooltips, in the same commit. */
-  globals: external_exports.array(globalChangeSchema).refine((all) => new Set(all.map(({ id }) => id)).size === all.length, "Duplicate global").optional()
-}).strict();
-var notEmpty = ({ changes, globals: globals2 }) => changes.length > 0 || !!globals2?.length;
-var savedChangesSchema = savedChanges.refine(notEmpty, "Nothing to save");
-var saveSchema = savedChanges.extend({
-  changes: savedChanges.shape.changes.max(100),
-  // More than this lands through the Action (limits.causes).
-  globals: savedChanges.shape.globals.unwrap().max(limits.causes).optional()
-}).refine(notEmpty, "Nothing to save");
-var savedPartSchema = savedChanges.omit({ globals: true }).extend({ changes: savedChanges.shape.changes.min(1).max(100) });
-var compendiumContent = (link) => link ? { ...link, snapshotAt: void 0 } : void 0;
-function createdContent(tooltip) {
-  const { text, bungieSnapshot, compendium, ...fields } = tooltip;
-  return stableStringify({
-    ...fields,
-    compendium: compendiumContent(compendium),
-    bungieName: bungieSnapshot?.name,
-    bungieDescription: bungieSnapshot?.description,
-    text: Object.fromEntries(Object.entries(text).map(([lang, entry]) => [lang, entry.text]))
-  });
-}
-function partRefusal(error62, hash2) {
-  return hash2 !== void 0 && error62 instanceof HttpError && [403, 422].includes(error62.status) ? new HttpError(error62.status, error62.message, { hash: hash2 }) : error62;
-}
-async function verifyTranslationRevisions(change, head, merged, access, now, history) {
-  const verified = [];
-  const marked2 = [];
-  const restored = [];
-  const revisions = change.translationRevisions;
-  if (!revisions) return { verified, marked: marked2, restored };
-  const invalid = (lang) => new HttpError(422, `Tooltip ${change.hash}: invalid ${lang} translation revision`);
-  const snapshots = /* @__PURE__ */ new Map();
-  for (const lang of languages2) {
-    if (lang === "en") continue;
-    const proof = revisions[lang];
-    if (!proof) continue;
-    if (!canEditLanguage(access, lang))
-      throw new HttpError(403, "You may confirm only languages you can edit");
-    const before = head?.text[lang];
-    const submitted = change.base?.text[lang];
-    const after = merged.text[lang];
-    if (!history || !before || !head?.text.en || !submitted || !after || !merged.text.en || after.updatedBy !== history.login || Date.parse(after.updatedAt) > now + 5 * 6e4 || after.sourceUpdatedAt !== proof.sourceUpdatedAt || Date.parse(proof.sourceUpdatedAt) > Date.parse(merged.text.en.updatedAt) || Date.parse(proof.sourceUpdatedAt) > Date.parse(head.text.en.updatedAt) || stableStringify({
-      ...after,
-      updatedAt: before.updatedAt,
-      updatedBy: before.updatedBy,
-      sourceUpdatedAt: before.sourceUpdatedAt
-    }) !== stableStringify(before) || submitted.text !== after.text)
-      throw invalid(lang);
-    if (!snapshots.has(proof.commit))
-      snapshots.set(proof.commit, await history.read(proof.commit, change.hash));
-    const reviewed = snapshots.get(proof.commit);
-    if (!reviewed || reviewed.hash !== change.hash || !reviewed.text.en || reviewed.text[lang]?.text !== after.text)
-      throw invalid(lang);
-    const reviewedEnglish = reviewed.text.en.updatedAt;
-    if (proof.restore) {
-      if ((reviewed.text[lang]?.sourceUpdatedAt ?? reviewedEnglish) !== proof.sourceUpdatedAt)
-        throw invalid(lang);
-      if (Date.parse(before.sourceUpdatedAt ?? head.text.en.updatedAt) === Date.parse(proof.sourceUpdatedAt)) {
-        merged.text[lang] = before;
-        continue;
-      }
-      restored.push(lang);
-    } else {
-      const state = translationStateOf(reviewed, lang);
-      if (!isTranslatable(reviewed) || reviewedEnglish !== proof.sourceUpdatedAt || state.state !== "outdated" || state.reason === "numbers")
-        throw invalid(lang);
-      if (!isTranslatable(merged) || translationStateOf(merged, lang).reason === "numbers") {
-        merged.text[lang] = before;
-        verified.push(lang);
-        continue;
-      }
-      if (Date.parse(before.sourceUpdatedAt ?? "") >= Date.parse(proof.sourceUpdatedAt)) {
-        merged.text[lang] = before;
-        continue;
-      }
-      marked2.push(lang);
-    }
-    verified.push(lang);
-  }
-  return { verified, marked: marked2, restored };
-}
-async function planSaveChanges(input2, access, current2, saveAliases, exporterPin, now = Date.now(), revisionHistory, partTrailers) {
-  const conflicts = [];
-  const tooltips = [];
-  const writes = {};
-  const changed = [];
-  const carried = [];
-  const kept = [];
-  const marked2 = [];
-  const restored = [];
-  let reviewingHash;
-  try {
-    for (const [index, change] of input2.changes.entries()) {
-      reviewingHash = change.hash;
-      const canonical = resolveAlias(change.hash, saveAliases);
-      if (canonical !== change.hash) {
-        throw new HttpError(
-          422,
-          `Tooltip ${change.hash} is an alias; edit canonical tooltip ${canonical}`
-        );
-      }
-      checkEdit(access, change.base, change.next, void 0, saveAliases);
-      const file2 = current2[index];
-      const head = file2 ? tooltipSchema.parse(file2.value) : null;
-      if (head && head.hash !== change.hash)
-        throw new HttpError(502, "Stored tooltip hash mismatch");
-      const next = structuredClone(change.next);
-      if (next.text.en) {
-        delete next.text.en.numbers;
-        if (change.base?.text.en?.numbers) next.text.en.numbers = change.base.text.en.numbers;
-      }
-      let merged = next;
-      let rebased = false;
-      if (head && change.base) {
-        rebased = stableStringify(head) !== stableStringify(change.base);
-        if (rebased && next.compendium && head.compendium && head.compendium.snapshotAt !== change.base.compendium?.snapshotAt && stableStringify(compendiumContent(head.compendium)) === stableStringify(compendiumContent(next.compendium)))
-          next.compendium = head.compendium;
-        const result = rebased ? merge3(change.base, head, next) : { ok: true, merged: next };
-        if (!result.ok) {
-          conflicts.push({
-            ...change,
-            head,
-            fields: result.conflicts.map(({ field }) => field),
-            ...revisionHistory && { headCommit: revisionHistory.headCommit }
-          });
-          continue;
-        }
-        merged = result.merged;
-      } else if (head && createdContent(head) === createdContent(next)) {
-        tooltips.push(head);
-        continue;
-      } else if (head || change.base) {
-        conflicts.push({
-          ...change,
-          head,
-          fields: ["$exists"],
-          ...head && revisionHistory && { headCommit: revisionHistory.headCommit }
-        });
-        continue;
-      }
-      if (rebased) checkEdit(access, head, merged, void 0, saveAliases);
-      if (checkEnglishRevision(access, head, merged, input2.noTranslationImpact === true, now) === "kept")
-        kept.push(merged.hash);
-      const english = merged.text.en;
-      if (english) {
-        const numbers = head?.text.en?.text === english.text ? structuredClone(head.text.en.numbers) : reconcileNumberMap(head?.text.en, english, merged);
-        delete english.numbers;
-        if (numbers) english.numbers = numbers;
-      }
-      for (const lang of languages2)
-        if (lang !== "en" && merged.text[lang]?.text !== head?.text[lang]?.text)
-          refreshNumberFallbacks(merged, lang);
-      const revisions = await verifyTranslationRevisions(
-        change,
-        head,
-        merged,
-        access,
-        now,
-        revisionHistory
-      );
-      checkTranslationStamps(head, merged, merged.text.en, revisions.verified);
-      if (change.translationRevisions && head && stableStringify(head) === stableStringify(merged)) {
-        tooltips.push(merged);
-        continue;
-      }
-      if (revisions.marked.length) marked2.push(`${merged.hash}=${revisions.marked.join(",")}`);
-      if (revisions.restored.length)
-        restored.push(`${merged.hash}=${revisions.restored.join(",")}`);
-      refuseUnlowerable(merged, await exporterPin(merged), "saved", head);
-      if (head && head.text.en?.text !== merged.text.en?.text && Object.keys(merged.text).some((lang) => lang !== "en")) {
-        const result = carryNumberTranslations(head, merged, revisions.verified);
-        merged = result.tooltip;
-        if (result.carried.length) carried.push(`${merged.hash}=${result.carried.join(",")}`);
-      }
-      tooltips.push(merged);
-      const fields = [
-        ...languages2.filter(
-          (language) => JSON.stringify(head?.text[language]) !== JSON.stringify(merged.text[language])
-        ),
-        ...["associated", "custom", "archive", "compendium"].filter(
-          (field) => JSON.stringify(head?.[field] ?? (field === "associated" ? [] : null)) !== JSON.stringify(merged[field] ?? (field === "associated" ? [] : null))
-        ).map((field) => field === "associated" ? "associations" : field)
-      ];
-      if ((rebased || change.translationRevisions) && !fields.length && head && stableStringify(head) === stableStringify(merged))
-        continue;
-      writes[`tooltips/${merged.hash}.json`] = merged;
-      changed.push(`${merged.hash}=${fields.join(",") || "none"}`);
-    }
-  } catch (error62) {
-    throw partRefusal(error62, reviewingHash);
-  }
-  if (conflicts.length) return { conflicts };
-  if (partTrailers) Object.assign(partTrailers, { kept, changed, carried, marked: marked2, restored });
-  return {
-    writes,
-    tooltips,
-    // Carried languages are attributed per tooltip, immediately after Clarity-Changed.
-    message: `${input2.message}
-
-${kept.length ? `Clarity-No-Translation-Impact: ${kept.join(",")}
-` : ""}Clarity-Changed: ${changed.join(";") || "none"}${carried.length ? `
-Clarity-Carried: ${carried.join(";")}` : ""}${marked2.length ? `
-Clarity-Still-Correct: ${marked2.join(";")}` : ""}${restored.length ? `
-Clarity-Restored-Translation-Revision: ${restored.join(";")}` : ""}`
-  };
-}
-
-// scripts/publisher/currentSave.ts
-var sha2564 = (bytes) => createHash6("sha256").update(bytes).digest("hex");
-var pinSchema = external_exports.object({
-  sourceSha: external_exports.string(),
-  sha256: external_exports.string(),
-  capabilities: external_exports.array(external_exports.string())
-});
-function readSubmission(pub, head, id, record3) {
-  const { payload, sig } = record3.envelope;
-  const key = createPublicKey2(pub.options.publicKey);
-  if (sha2564(key.export({ type: "spki", format: "der" })) !== pub.options.keyFingerprint || !verify2(null, Buffer.from(payload), key, Buffer.from(sig, "base64")))
-    throw new Error("Invalid staged Current save signature");
-  const intent = currentSaveIntent.parse(JSON.parse(payload));
-  if (stableStringify(intent) !== payload || intent.requestId !== id || intent.repo !== pub.options.repo || intent.branch !== pub.options.dataBranch || intent.parts !== record3.parts || stableStringify(intent.requester) !== stableStringify(record3.requester) || !pub.git.ancestor(intent.sourceCommit, head))
-    throw new Error("Staged Current save source identity changed");
-  const source2 = pub.git.tree(intent.sourceCommit);
-  const staged = currentSaveStageRecord.parse(pub.read(source2, currentSaveStagePaths.record(id)));
-  if (staged.status !== "uploading" || staged.parts !== intent.parts || stableStringify(staged.requester) !== stableStringify(intent.requester))
-    throw new Error("Staged Current save manifest does not match its source");
-  const chunks = [];
-  for (let part = 0; part < intent.parts; part++) {
-    const raw = pub.read(source2, currentSaveStagePaths.part(id, part));
-    if (typeof raw !== "string") throw new Error("Missing staged Current save part");
-    const bytes2 = Buffer.from(raw, "base64");
-    if (!bytes2.length || bytes2.length > currentSavePartBytes || bytes2.toString("base64") !== raw)
-      throw new Error("Invalid staged Current save part");
-    chunks.push(bytes2);
-  }
-  const bytes = Buffer.concat(chunks);
-  if (sha2564(bytes) !== intent.digest) throw new Error("Staged Current save content changed");
-  return savedChangesSchema.parse(
-    JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
-  );
-}
-function requestIds(tree) {
-  return Object.keys(tree).flatMap((path) => {
-    if (!path.startsWith(currentSavePath) || !path.endsWith("/request.json")) return [];
-    const id = publishOpIdSchema.safeParse(
-      path.slice(currentSavePath.length, -"/request.json".length)
-    );
-    return id.success ? [id.data] : [];
-  }).sort();
-}
-function discardStage(tree, id) {
-  for (const path of Object.keys(tree)) if (path.startsWith(currentSaveStagePaths.prefix(id))) delete tree[path];
-  delete tree[currentSaveStagePaths.kick(id)];
-}
-async function drainCurrentSaves(pub) {
-  const ref = `refs/heads/${pub.options.dataBranch}`;
-  const initial = pub.git.tree(pub.head(pub.options.dataBranch));
-  if (!activeGlobalsFence(pub, initial)) return;
-  for (const id of requestIds(initial)) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const head = pub.head(pub.options.dataBranch);
-      const tree = { ...pub.git.tree(head) };
-      if (!activeGlobalsFence(pub, tree)) return;
-      const record3 = currentSaveStageRecord.safeParse(pub.read(tree, currentSaveStagePaths.record(id)));
-      if (!record3.success) break;
-      const started = record3.data;
-      const now = pub.options.now();
-      if (started.status !== "queued" && now - Date.parse(started.updatedAt) < currentSaveStageLifetime)
-        break;
-      discardStage(tree, id);
-      if (started.status === "uploading") {
-        const path = currentSaveStagePaths.usage(started.requester.id);
-        const usage = currentSaveUploadUsage.safeParse(pub.read(tree, path));
-        if (usage.success && usage.data.active?.requestId === id)
-          tree[path] = pub.writeBlob(json2({ ...usage.data, active: null }));
-      }
-      const outcome2 = { requester: started.requester, updatedAt: new Date(now).toISOString() };
-      let parent = head;
-      if (started.status === "queued") {
-        let plan;
-        let globals2 = [];
-        let landed = tree;
-        try {
-          const input2 = readSubmission(pub, head, id, started);
-          const access = requireAccess(
-            permissionsSchema.parse(pub.read(tree, "config/permissions.json")),
-            started.requester,
-            currentSaveRoles
-          );
-          const pin = pinSchema.parse(pub.read(tree, ".publisher/PIN"));
-          if (pin.sourceSha !== pub.options.publisherSha || pin.sha256 !== pub.options.publisherDigest || !pin.capabilities.includes(currentSaveStagingCapability))
-            throw new Error(
-              "Installed publisher does not match the staged Current save capability"
-            );
-          const current2 = input2.changes.map(({ hash: hash2 }) => {
-            const value2 = pub.read(tree, `tooltips/${hash2}.json`);
-            return value2 === void 0 ? null : { value: value2 };
-          });
-          const validated = await planSaveChanges(
-            input2,
-            access,
-            current2,
-            pub.aliasesAt(tree),
-            () => ({ value: pin }),
-            now,
-            {
-              login: started.requester.login,
-              headCommit: head,
-              read(commit2, hash2) {
-                if (!pub.git.ancestor(commit2, head)) return null;
-                const value2 = pub.read(pub.git.tree(commit2), `tooltips/${hash2}.json`);
-                return value2 === void 0 ? null : tooltipSchema.parse(value2);
-              }
-            }
-          );
-          if (!("conflicts" in validated) && Object.keys(validated.writes).some((path) => globalAggregatePath.test(path)) && hasGlobals(tree))
-            throw new HttpError(
-              409,
-              "Shared text documents change only through their globals"
-            );
-          const store = new GlobalsPublisher(pub);
-          const merged = store.planSave(
-            tree,
-            input2.globals ?? [],
-            access,
-            started.requester.login,
-            pub.aliasesAt(tree)
-          );
-          if ("conflicts" in merged)
-            plan = {
-              conflicts: "conflicts" in validated ? validated.conflicts : [],
-              globalConflicts: merged.conflicts
-            };
-          else if (!("conflicts" in validated)) {
-            globals2 = merged.plans.filter(({ changed }) => changed);
-            landed = { ...tree };
-            for (const [path, tooltip] of Object.entries(validated.writes))
-              landed[path] = pub.writeBlob(json2(tooltip));
-            if (globals2.length)
-              store.applySave(landed, head, pub.head(pub.options.liveBranch), globals2);
-            const published = publishedGlobals(pub, landed);
-            for (const { hash: hash2 } of validated.tooltips) {
-              const tooltip = tooltipSchema.parse(pub.read(landed, `tooltips/${hash2}.json`));
-              try {
-                assertInPlaceDocuments([tooltip], published);
-              } catch (error62) {
-                throw new HttpError(422, error62 instanceof Error ? error62.message : String(error62), {
-                  hash: hash2
-                });
-              }
-            }
-          }
-          const clears = input2.changes.filter(({ base, next }) => clearsEnglish(base, next));
-          const cleared = pub.clearedStates(
-            tree,
-            clears.map(({ next }) => next),
-            {}
-          );
-          for (const { hash: hash2 } of clears)
-            if (cleared.get(hash2) !== "removal")
-              throw new HttpError(422, clearedSaveMessage(hash2), { hash: hash2 });
-          plan ??= validated;
-        } catch (error62) {
-          if (!(error62 instanceof Error)) throw error62;
-          plan = void 0;
-          const refused = currentSaveRefusal.safeParse(
-            error62 instanceof HttpError ? error62.details : void 0
-          );
-          tree[currentSaveStagePaths.record(id)] = pub.writeBlob(
-            json2({
-              ...outcome2,
-              status: "failed",
-              error: error62.message.slice(0, 2e3),
-              ...refused.success && { details: refused.data }
-            })
-          );
-        }
-        if (plan) {
-          if ("conflicts" in plan) {
-            tree[currentSaveStagePaths.conflicts(id)] = pub.writeBlob(json2(plan));
-            tree[currentSaveStagePaths.record(id)] = pub.writeBlob(json2({ ...outcome2, status: "conflicts" }));
-          } else {
-            if (Object.keys(plan.writes).length || globals2.length) {
-              Object.assign(tree, landed);
-              parent = pub.git.commit(
-                head,
-                tree,
-                `${plan.message}${globalsTrailer(globals2)}`,
-                requesterCredits(started.requester)
-              );
-            }
-            tree[currentSaveStagePaths.record(id)] = pub.writeBlob(
-              json2({ ...outcome2, status: "saved", commit: parent, savedAt: pub.options.now() })
-            );
-          }
-        }
-      }
-      try {
-        const receipt = pub.git.commit(
-          parent,
-          tree,
-          `Record staged Current save ${id}`,
-          appCredits
-        );
-        pub.git.cas(ref, head, receipt);
-        break;
-      } catch (error62) {
-        if (!(error62 instanceof RefRace)) throw error62;
-      }
-    }
-  }
-}
-
 // scripts/publisher/selection.ts
 init_schedule();
 
@@ -37828,13 +37838,19 @@ function departedMainMessage(main2, showing, facts, perks = {}) {
   const present = showing.filter(({ clearedBy }) => facts[clearedBy]);
   const lost = showing.filter(({ clearedBy }) => !facts[clearedBy]);
   const steps = [];
-  if (present.length) {
-    const [which, it] = present.length === 1 ? ["that perk", "it"] : ["those perks", "them"];
-    const perk = lost.length ? names(present) : which;
-    const own2 = present.every(({ hash: hash2, clearedBy }) => hash2 === clearedBy);
-    const first = [...new Set(present.map(({ clearedBy }) => clearedBy))].map(named).join(", ");
+  for (const textless of [false, true]) {
+    const perks2 = present.filter((perk2) => !!perk2.textless === textless);
+    if (!perks2.length) continue;
+    const [which, it] = perks2.length === 1 ? ["that perk", "it"] : ["those perks", "them"];
+    const perk = perks2.length < showing.length ? names(perks2) : which;
+    const own2 = perks2.every(({ hash: hash2, clearedBy }) => hash2 === clearedBy);
+    const first = [...new Set(perks2.map(({ clearedBy }) => clearedBy))].map(named);
+    const grouped = perks2.some(({ grouped: grouped2 }) => grouped2);
+    const entry = own2 ? grouped ? it : perk : first.join(", ");
+    const [them, removal] = first.length === 1 ? ["it", "its removal"] : ["them", "their removals"];
+    const step = textless ? `write a text for ${entry} and publish ${them}, or move ${them} to Inactive and publish ${removal}, ${before}.` : `publish ${entry} ${before}.`;
     steps.push(
-      present.some(({ grouped }) => grouped) ? `Take ${perk} out of the group, then publish ${own2 ? it : first} ${before}.` : `Publish ${own2 ? perk : first} ${before}.`
+      grouped ? `Take ${perk} out of the group, then ${step}` : step[0].toUpperCase() + step.slice(1)
     );
   }
   if (lost.length) {
@@ -39161,9 +39177,16 @@ var Publisher = class _Publisher {
       this.read(tree, sandboxPointersPath)
     );
     const config2 = raw === void 0 ? { version: 1, groups: {}, rejected: {} } : aliasGroupsSchema.parse(raw);
+    const textless = ({ hash: hash2, grouped, clearedBy }) => {
+      if (grouped && hash2 === clearedBy || isMovedInactive(clearedBy, moves)) return false;
+      const raw2 = this.read(tree, `tooltips/${clearedBy}.json`);
+      const saved = tooltipSchema.safeParse(raw2).data;
+      return !saved || isTextlessDescription(saved);
+    };
     const show = (main2, perk) => {
       const list = showing.get(main2) ?? [];
-      if (!list.some(({ hash: hash2 }) => hash2 === perk.hash)) showing.set(main2, [...list, perk]);
+      if (!list.some(({ hash: hash2 }) => hash2 === perk.hash))
+        showing.set(main2, [...list, { ...perk, textless: textless(perk) }]);
     };
     const home = new Map(
       Object.entries(config2.groups).flatMap(
@@ -40855,7 +40878,12 @@ var Publisher = class _Publisher {
           pushed[e.hash] = e.digest;
           tree[`live/tooltips/${e.hash}.json`] = e.tooltipBlob;
         }
-        tree["live/pushed.json"] = this.git.writeBlob(json6(pushed));
+        const perks = this.livePerks(atomicLive?.candidate);
+        const kept = this.ownMarkers(pushed, perks);
+        const joined = this.read(tree, aliasGroupsPath)?.joined ?? {};
+        for (const hash2 of Object.keys(joined))
+          if (perks && !perks[hash2] && !tree[`tooltips/${hash2}.json`]) delete kept[hash2];
+        tree["live/pushed.json"] = this.git.writeBlob(json6(kept));
       }
       let duplicatePath;
       if (tree[p.request] && tree[p.request] !== blob) {
@@ -42158,9 +42186,9 @@ var Publisher = class _Publisher {
     );
   }
   /** The published rows. Unreadable live data must not stop the bundle or the queue. */
-  livePerks() {
+  livePerks(commit2) {
     try {
-      return liveGlobalsInput(this, this.head(this.options.liveBranch)).perks;
+      return liveGlobalsInput(this, commit2 ?? this.head(this.options.liveBranch)).perks;
     } catch {
       return void 0;
     }
