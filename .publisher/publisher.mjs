@@ -26601,19 +26601,30 @@ function applyRetiredEdits(text, edits) {
 init_numbers();
 var emptyEnglishMessage = "English text must not be empty.";
 var clearedEnglishMessage = "Saving this clears the tooltip. Publishing it removes it from the published files.";
-function validateTextWithReads(text, lang, globals2, requireEnglish, selfHash, aliases) {
-  const imports = /* @__PURE__ */ new Map();
-  const variables = /* @__PURE__ */ new Set();
+function observeImports(globals2, aliases) {
+  const reads = /* @__PURE__ */ new Map();
   const catalog = new Proxy(globals2.imports ?? {}, {
     get(target, key, receiver) {
       const value2 = Reflect.get(target, key, receiver);
       if (typeof key === "string") {
         const hash2 = key === "global" ? 1 : Number(key);
-        if (Number.isInteger(hash2)) imports.set(key, resolveAlias(hash2, aliases));
+        if (Number.isInteger(hash2)) reads.set(key, resolveAlias(hash2, aliases));
       }
       return value2;
     }
   });
+  return { catalog, reads };
+}
+function markupImportReads(text, globals2, aliases) {
+  const { catalog, reads } = observeImports(globals2, aliases);
+  const observed = { ...globals2, imports: catalog };
+  parseMarkup(text, observed);
+  prepareMarkup(text, observed, []);
+  return reads;
+}
+function validateTextWithReads(text, lang, globals2, requireEnglish, selfHash, aliases) {
+  const variables = /* @__PURE__ */ new Set();
+  const { catalog, reads: imports } = observeImports(globals2, aliases);
   const issues = validateText(
     text,
     lang,
@@ -28391,19 +28402,12 @@ function applyInactiveLive(perks, moves, hashes, aliases, previous = perks) {
           }
         const text = imports[key];
         if (!text) continue;
-        const { reads } = validateTextWithReads(
+        const reads = markupImportReads(
           text,
-          language,
-          {
-            imports,
-            variables: imports[2] ?? "",
-            titles: imports[3] ?? ""
-          },
-          false,
-          Number(key),
+          { imports, variables: imports[2] ?? "", titles: imports[3] ?? "" },
           liveAliases
         );
-        for (const [source2, hash2] of reads.imports)
+        for (const [source2, hash2] of reads)
           if (removed.has(hash2) || removed.has(Number(source2)))
             throw new Error(
               `Tooltip ${key} imports ${removedKind(hash2, moves, liveAliases)} tooltip ${hash2} (${language}, ${field})`
@@ -32277,6 +32281,15 @@ function bundleGlobalUsages(data, entries) {
   return Object.fromEntries(
     entries.filter((entry) => !entry.tombstone).map(({ id }) => [id, index.of(id)])
   );
+}
+
+// scripts/publisher/usageCensus.ts
+var lastCensus;
+function usageCensus(data, entries, tooltips) {
+  const key = JSON.stringify([tooltips, data.aliases, data.bundle.aliasGroups ?? null, entries]);
+  if (lastCensus?.key !== key || lastCensus.items !== data.items)
+    lastCensus = { items: data.items, key, usages: bundleGlobalUsages(data, entries) };
+  return lastCensus.usages;
 }
 
 // apps/web/src/features/navigation/catalogItem.ts
@@ -40175,13 +40188,13 @@ var Publisher = class _Publisher {
       const before = candidate?.commit === parent && candidate.pin === pin ? candidate.after : void 0;
       const after = /* @__PURE__ */ new Map();
       for (const preset of presets) {
-        const emptyRows = (input2) => {
+        const emptyRows = (input2, identical) => {
           try {
-            const rows = JSON.parse(
-              new TextDecoder().decode(buildLegacy(input2, preset))
+            const rows2 = JSON.parse(
+              new TextDecoder().decode(buildLegacy(input2, preset, { identical }))
             );
             return new Set(
-              Object.entries(rows).flatMap(
+              Object.entries(rows2).flatMap(
                 ([hash2, row]) => row.aliasOf === void 0 && Object.keys(row.descriptions ?? {}).length === 0 ? [hash2] : []
               )
             );
@@ -40189,13 +40202,24 @@ var Publisher = class _Publisher {
             throw new ConsumerOutputRejected(`${preset} conversion failed: ${String(error62)}`);
           }
         };
-        const beforeEmpty = before?.get(preset) ?? emptyRows(live);
         let afterEmpty;
         try {
           afterEmpty = emptyRows(merged);
         } catch (error62) {
+          if (!before?.has(preset)) emptyRows(live);
           throw new ProposalOutputRejected(error62 instanceof Error ? error62.message : String(error62));
         }
+        const rows = live.perks;
+        const needed = new Set(
+          [...afterEmpty].flatMap((hash2) => [
+            hash2,
+            String(rows[hash2]?.aliasOf)
+          ])
+        );
+        const beforeEmpty = before?.get(preset) ?? emptyRows(
+          live,
+          Object.keys(rows).filter((hash2) => !needed.has(hash2))
+        );
         for (const hash2 of afterEmpty) {
           if (!beforeEmpty.has(hash2))
             throw new TextlessConsumerOutput(
@@ -42429,9 +42453,10 @@ var Publisher = class _Publisher {
               itemsHash: createHash8("sha256").update(items).digest("hex"),
               aliasesHash: createHash8("sha256").update(importAliases).digest("hex")
             },
-            usages: bundleGlobalUsages(
+            usages: usageCensus(
               { bundle, aliases, items: aliasFacts.items },
-              catalog.entries
+              catalog.entries,
+              Object.entries(t).filter(([path]) => path.startsWith("tooltips/"))
             )
           })
         );
@@ -42592,6 +42617,8 @@ var RemoteRepository = class extends LocalRepository {
   preserveModes = true;
   requireCredits = true;
   remote;
+  /** Where the remote's branches stood at `at`. */
+  seen;
   /** Public seam for subprocess fault injection, never exposes Git's stderr/credential-bearing errors. */
   remoteGit(args) {
     const auth = this.options.token ? {
@@ -42613,20 +42640,48 @@ var RemoteRepository = class extends LocalRepository {
     ))
       throw new Error("Remote ref outside publisher scope");
   }
-  head(ref) {
+  /** Ask again: before and after every write of our own, and after a wait. */
+  forget() {
+    this.seen = void 0;
+  }
+  /**
+   * One request names the branches a run keeps asking for, and its answer serves for two seconds.
+   * An answer that is already old can never write: each write asks again first, and its lease
+   * names the exact old commit.
+   */
+  advertised(ref) {
     this.validate(ref);
-    const advertised = this.remoteGit(["ls-remote", "--refs", this.remote, ref]).trim();
-    if (!advertised) {
+    if (!this.seen?.oids.has(ref) || performance.now() - this.seen.at > 2e3) {
+      const at = performance.now();
+      const live = `refs/heads/${this.options.liveBranch ?? "converter-v2-test"}`;
+      const oids = new Map(
+        ["refs/heads/editor-data", "refs/heads/editor-data-bundle", live, ref].map((name2) => [
+          name2,
+          void 0
+        ])
+      );
+      const answer = this.remoteGit(["ls-remote", "--refs", this.remote, ...oids.keys()]).trim();
+      for (const line of answer ? answer.split("\n") : []) {
+        const [oid5, name2] = line.split("	");
+        if (!/^[0-9a-f]{40}$/.test(oid5) || line !== `${oid5}	${name2}` || !oids.has(name2))
+          throw new TransportUnresolved("Invalid remote ref advertisement");
+        oids.set(name2, oid5);
+      }
+      this.seen = { at, oids };
+    }
+    return this.seen.oids.get(ref);
+  }
+  head(ref) {
+    const advertisedOid = this.advertised(ref);
+    if (!advertisedOid) {
       this.git(["update-ref", "-d", ref]);
       return void 0;
     }
-    const [advertisedOid] = advertised.split("	");
-    if (!/^[0-9a-f]{40}$/.test(advertisedOid) || advertised !== `${advertisedOid}	${ref}`)
-      throw new TransportUnresolved("Invalid remote ref advertisement");
     if (super.head(ref) === advertisedOid) return advertisedOid;
     this.remoteGit(["fetch", "--no-tags", this.remote, ref]);
     const oid5 = this.git(["rev-parse", "--verify", "FETCH_HEAD"]).trim();
     this.git(["update-ref", ref, oid5]);
+    if (oid5 !== advertisedOid) this.forget();
     return oid5;
   }
   cas(ref, old, next) {
@@ -42636,7 +42691,9 @@ var RemoteRepository = class extends LocalRepository {
     const candidate = ref.startsWith("refs/heads/publish-candidate/");
     if (!candidate && (!next || old && !this.ancestor(old, next)))
       throw new Error("Data/live/bundle refs must advance monotonically");
+    this.forget();
     if (this.head(ref) !== old) throw new RefRace("Remote ref raced");
+    this.forget();
     try {
       const status = this.remoteGit([
         "push",
@@ -42661,12 +42718,14 @@ var RemoteRepository = class extends LocalRepository {
       ({ ref }) => ref === `refs/heads/${this.options.liveBranch ?? "converter-v2-test"}`
     ))
       throw new Error("Atomic publication outside held scope");
+    this.forget();
     for (const { ref, old, next } of updates) {
       this.validate(ref);
       if (!/^[a-f0-9]{40}$/.test(old) || !/^[a-f0-9]{40}$/.test(next) || old === next || !this.ancestor(old, next))
         throw new Error("Atomic publication must advance both branches");
       if (this.head(ref) !== old) throw new RefRace("Atomic publication raced");
     }
+    this.forget();
     try {
       this.remoteGit([
         "push",
@@ -42676,10 +42735,10 @@ var RemoteRepository = class extends LocalRepository {
         this.remote,
         ...updates.map(({ ref, next }) => `${next}:${ref}`)
       ]);
-      const confirmed = updates.map(({ ref }) => this.head(ref));
-      if (!updates.every(({ next }, index) => confirmed[index] === next))
+      if (!updates.every(({ ref, next }) => this.advertised(ref) === next))
         throw new TransportUnresolved("Atomic publication requires reconciliation");
     } catch (error62) {
+      this.forget();
       const observed = updates.map(({ ref }) => this.head(ref));
       if (updates.every(({ next }, index) => observed[index] === next)) return;
       if (updates.some(({ old }, index) => observed[index] !== old))
@@ -42781,6 +42840,7 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
   const temp = mkdtempSync2(join2(tmpdir2(), "publisher-pipeline-"));
   let failure3;
   let active = false;
+  let first;
   const reports = [];
   const publications = [];
   let handoff2;
@@ -42792,7 +42852,7 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
       "--no-tags",
       ...shallow ? ["--unshallow"] : [],
       "origin",
-      "+refs/heads/*:refs/remotes/origin/*"
+      ...(enabled ? ["editor-data*", config2.liveBranch, "export-pins*", "publish-candidate/*"] : ["*"]).map((branch) => `+refs/heads/${branch}:refs/remotes/origin/${branch}`)
     ]);
     if (shallow && gitAt(cwd, ["rev-parse", "--is-shallow-repository"]).trim() !== "false")
       throw new Error("Publisher snapshot requires complete Git history");
@@ -42865,7 +42925,7 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
   }
   const options = { ...config2, publicKey: "", now: Date.now };
   try {
-    const initial = snapshot("initial");
+    const initial = first = snapshot("initial");
     if (config2.liveBranch === "converter") preflightProductionEngine(initial);
     const initialPublisher = new Publisher(initial, options);
     const initialTree = initial.tree(initialPublisher.head(options.dataBranch));
@@ -42885,6 +42945,7 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
       if (key.algorithm !== "Ed25519" || fingerprint !== config2.keyFingerprint || key.fingerprint !== fingerprint)
         throw new Error("Worker key fingerprint mismatch");
       options.publicKey = key.publicKey;
+      if (initial instanceof RemoteRepository) initial.forget();
       const publisher = new Publisher(initial, options, translationWork);
       active = active && Boolean(activeGlobalsFence(publisher, initial.tree(publisher.head(options.dataBranch))));
       if (active) {
@@ -42903,7 +42964,7 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
   } finally {
     try {
       if (active) {
-        const latest2 = snapshot("catch-up");
+        const latest2 = enabled && !failure3 ? first : snapshot("catch-up");
         if (config2.liveBranch === "converter") preflightProductionEngine(latest2);
         const publisher = new Publisher(latest2, options);
         if (activeGlobalsFence(publisher, latest2.tree(publisher.head(options.dataBranch)))) {
@@ -42912,8 +42973,15 @@ async function runPipeline(checkout, config2, output2, remoteMode = false, trans
             const identity = publicationIdentity(latest2, config2.liveBranch);
             if (identity) {
               publications.push(identity);
-              if (config2.liveBranch === "converter" && needsOutputs(latest2, identity))
-                handoff2 = identity;
+              if (config2.liveBranch === "converter") {
+                const [theirs, seen] = [
+                  "refs/heads/export-pins*",
+                  "refs/remotes/origin/export-pins*"
+                ];
+                gitAt(cwd, ["fetch", "--prune", "--no-tags", "origin", `+${theirs}:${seen}`]);
+                gitAt(latest2.path, ["fetch", "--prune", "--no-tags", cwd, `+${seen}:${theirs}`]);
+                if (needsOutputs(latest2, identity)) handoff2 = identity;
+              }
             }
           }
           try {
