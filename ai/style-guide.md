@@ -1,4 +1,4 @@
-# Owner tooltip style guide (Stardust / StardustD2), v4.16
+# Owner tooltip style guide (Stardust / StardustD2), v4.17
 
 # PART A. ACTIVE DRAFTER KIT
 ## First principle: explain this perk for the player
@@ -11,7 +11,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Keep existing markup forms on untouched values: never convert between `<enhanced/>${…}` math blocks, `{{base}{<enhanced/>enh}}` pairs, and plain numbers, and leave untouched `#d` unbraced (`<enhanced/>${10-#d}` stays as written).
 - Apply the drafting conventions below only to new or necessarily changed text. Keep existing extra details and comments unless they contradict the source or are replaced by the fix.
 
-## v4.16 HARD owner directions
+## v4.17 HARD owner directions
 - No one-item lists; write a sentence. Trivial stat pairs also use sentences.
 - Known additive damage increases read `X% additional Base <stat> Damage`; never imply a multiplicative bonus.
 - Combined improvements are unmistakable TOTALS (e.g. `70% total with Ember`), not another 70% on top. Keep natural source verbs such as Hurls.
@@ -75,7 +75,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Repeated time units may use `s` once clear. Keep meaningful durations; omit redundant arithmetic-derived restatements if the owner requested it.
 
 ## A4. Terminology and structure
-- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire". Use "Elemental Melee" for any melee dealing elemental damage and "Powered Melee" only when a Melee Ability charge is consumed (on updates, change the term only if the mismatch is about it). Expand SMG/HC to Submachine Gun/Hand Cannon, and write "Aim Down Sights" out at its first mention; "ADS" is fine after that. Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
+- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire". Use "Powered Melee" everywhere; if the Compendium notes unpowered melees also count (e.g., while Knockout is active), mention that beside it (e.g., "Unpowered Melees also count"). Expand SMG/HC to Submachine Gun/Hand Cannon, and write "Aim Down Sights" out at its first mention; "ADS" is fine after that. Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
 - Drop positive + signs from stats; keep penalties. `-30% Accuracy Cone Size` becomes `30% decreased Accuracy Cone Size`. Use `<arrow/>`, not `→` or legacy arrow glyphs.
 - "Starting" for manual actions. "at the target's location". Match each statement's source-supported scope precisely.
 - Prefer direct damage to impact damage when they are the same hit component. Do not rename a distinct explosion or precision component. Describe falloff as "scaling down to N% … at the edge of the R meter splash radius", not "damage over R meters".
