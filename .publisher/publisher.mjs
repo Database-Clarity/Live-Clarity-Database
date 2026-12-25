@@ -40326,6 +40326,31 @@ var Publisher = class _Publisher {
       }
       return peerWrites.has(path) && peerWrites.get(path) === (tree[path] ?? null);
     };
+    const withdrawnBatch = (path) => {
+      const id = /^publish\/requests\/([^/]+)\.json$/.exec(path)?.[1];
+      if (!id || id === opId || tree[path] || !publishOpIdSchema.safeParse(id).success)
+        return false;
+      const parsed = (text) => {
+        try {
+          return JSON.parse(text ?? "");
+        } catch {
+          return void 0;
+        }
+      };
+      const file2 = (from, name2) => parsed(from[name2] ? this.git.blob(from[name2]) : void 0);
+      const request = file2(reviewed, path);
+      const intent = batchPublishPayloadSchema.safeParse(parsed(request?.payload)).data;
+      if (intent?.opId !== id) return false;
+      const same2 = (value2) => value2 !== void 0 && stableStringify(value2) === stableStringify(request);
+      const { log } = paths2(id);
+      if (reviewed[log]) return false;
+      if (tree[log]) {
+        const record3 = file2(tree, log);
+        return record3?.result?.status === "cancelled" && !record3.candidateCommit && !record3.liveCommit && same2(record3.request);
+      }
+      const kept = batchSchema.safeParse(file2(tree, schedulePaths.batch(intent.batchId))).data;
+      return kept?.opId === id && ["preparing", "needs_attention"].includes(kept.status) && same2(file2(tree, scheduleIntentPaths.publication(intent.batchId)));
+    };
     let rebuild = false;
     const acceptChange = (path) => {
       if (Object.hasOwn(reviewed, path) && !regular(reviewedModes, path) || Object.hasOwn(tree, path) && !regular(currentModes, path))
@@ -40349,7 +40374,7 @@ var Publisher = class _Publisher {
         rebuild = true;
         return true;
       }
-      if (scopedRecord(path)) {
+      if (scopedRecord(path) || withdrawnBatch(path)) {
         rebuild = true;
         return true;
       }
@@ -40925,7 +40950,9 @@ var Publisher = class _Publisher {
             if (advance === "blocked" && signed.kind === "batch")
               throw new RefRace("Claimed batch source no longer matches its publication fence");
             if (advance === "blocked")
-              throw new ConsumerOutputRejected("Global receipt identity mismatch");
+              throw new ConsumerOutputRejected(
+                "Something else changed while this publish was being built. Nothing went live. Publish again."
+              );
             if (advance === "rebuild" || liveMoved)
               throw new SourceAdvanced(
                 atomicLive.candidate,
