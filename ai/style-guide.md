@@ -1,4 +1,4 @@
-# Owner tooltip style guide (Stardust / StardustD2), v4.15
+# Owner tooltip style guide (Stardust / StardustD2), v4.16
 
 # PART A. ACTIVE DRAFTER KIT
 ## First principle: explain this perk for the player
@@ -11,7 +11,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Keep existing markup forms on untouched values: never convert between `<enhanced/>${…}` math blocks, `{{base}{<enhanced/>enh}}` pairs, and plain numbers, and leave untouched `#d` unbraced (`<enhanced/>${10-#d}` stays as written).
 - Apply the drafting conventions below only to new or necessarily changed text. Keep existing extra details and comments unless they contradict the source or are replaced by the fix.
 
-## v4.15 HARD owner directions
+## v4.16 HARD owner directions
 - No one-item lists; write a sentence. Trivial stat pairs also use sentences.
 - Known additive damage increases read `X% additional Base <stat> Damage`; never imply a multiplicative bonus.
 - Combined improvements are unmistakable TOTALS (e.g. `70% total with Ember`), not another 70% on top. Keep natural source verbs such as Hurls.
@@ -45,6 +45,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 
 ## A2. Scope and facts
 - Applies to drafted and updated tooltips (Weapon Traits/Origin Traits/Frames/Parts/Mods, Armor Mods, Subclass/Keywords, Set Bonuses, Artifact Perks, Exotic Armor/Weapons/Class Items); base/enhanced syntax applies only to categories with catalog-linked enhanced items.
+- Weapon Parts/Mods: no tooltip if stat-only; with a separate, notable effect, list plain stats, then the effect (`Passively grants 30 Reload Speed with 10% decreased Reload Animation Duration.`).
 - Facts come from the cell, explicit item-specific owner corrections, or supplied verified supplemental cells. Unconfirmed owner hypotheses remain unconfirmed; never guess undocumented mechanics.
 - Preserve every applicable value, condition, limit, and exception unless the owner explicitly asked to omit it. Drop ability cooldown metadata, Chunk Scalar rows, and bare datasheet headlines. Grenade trajectory may be integrated concisely into a mechanical sentence, rather than dropped or listed as a datasheet label.
 - Output raw Clarity markup, never HTML entities. No item title. Unknown values stay `?`. Useful `//` notes may stay, and unresolved source mechanics go in notes.
@@ -68,7 +69,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 | `2x Vent Rate` | `doubles the Vent Rate` |
 | verified fragment `base+bonus` | base duration plus parenthesized RESULT, without units there, e.g. `7s (9 with <stasis Whisper of Durance />)` |
 | `x60+30 Scorch` | name the verified fragment and resulting value, e.g. `60 stacks … (90 with <solar Ember of Ashes />)`; unknown attribution goes to notes |
-| fragment stat lines / Base Cooldown / Chunk Scalar | drop |
+| Subclass fragment stat lines (not Parts/Mods) / Base Cooldown / Chunk Scalar | drop |
 - PvE/PvP values use `<pve X /> <pvp [Y] />`. Bare `normalValue [pvpValue]` is essentially never used.
 - Keep `?`, bounds, PvE/PvP distinctions, and actual cooldowns. Explicit guide arithmetic is allowed, but numbers from another item's precedent/base are never numerical evidence.
 - Repeated time units may use `s` once clear. Keep meaningful durations; omit redundant arithmetic-derived restatements if the owner requested it.
