@@ -39044,6 +39044,7 @@ var ImpactCheckpointFailure = class extends Error {
 };
 var impactPageCheckpointSize = 32;
 var impactComparisonChunkSize = 512;
+var impactFirstCheckpointMs = 1e4;
 var impactWorkPrefix = (opId) => `publish/impact-work/${publishMonth(opId)}/${opId}/`;
 var EnhancedPairRefusal = class extends ConsumerOutputRejected {
   constructor(pair2) {
@@ -39962,12 +39963,13 @@ var Publisher = class _Publisher {
       const scope = sha2565(
         stableStringify([r.requestBlob, this.impactScope(payload, r, bytes, [])])
       );
+      const unsaved = { started: this.options.now(), consumers: [] };
       for (const row of comparePublishImpact(
         engine.buildLegacy,
         before,
         after,
         new Set(r.entries.map(({ hash: hash2 }) => hash2)),
-        (preset, compare, previouslyCompared) => this.impactConsumer(r, checkpoints, scope, preset, compare, previouslyCompared)
+        (preset, compare, previouslyCompared) => this.impactConsumer(r, checkpoints, scope, unsaved, preset, compare, previouslyCompared)
       ))
         rows.push(row);
     }
@@ -39992,7 +39994,7 @@ var Publisher = class _Publisher {
     );
     return { pages, pageDigests };
   }
-  impactConsumer(r, checkpoints, scope, preset, compare, previouslyCompared) {
+  impactConsumer(r, checkpoints, scope, unsaved, preset, compare, previouslyCompared) {
     const prefix = impactWorkPrefix(r.opId) + preset;
     const manifest = prefix + ".json";
     const cached2 = this.read(
@@ -40012,18 +40014,26 @@ var Publisher = class _Publisher {
       return { rows, compared: cached2.compared };
     }
     const result = compare();
+    unsaved.consumers.push({ base: prefix, result });
+    const due = this.options.now() - unsaved.started >= impactFirstCheckpointMs;
+    if (!due && preset !== legacyPresets.at(-1)) return result;
     try {
       this.writeImpactCheckpoint(r.opId, r.requestBlob, (tree, path) => {
+        if (!due) return;
         const next = { ...tree };
-        const blobs = [];
-        for (let start = 0; start < result.rows.length; start += impactComparisonChunkSize) {
-          const blob = this.git.writeBlob(
-            json6(result.rows.slice(start, start + impactComparisonChunkSize))
+        for (const { base, result: consumer } of unsaved.consumers) {
+          const blobs = [];
+          for (let start = 0; start < consumer.rows.length; start += impactComparisonChunkSize) {
+            const blob = this.git.writeBlob(
+              json6(consumer.rows.slice(start, start + impactComparisonChunkSize))
+            );
+            next[base + "-" + blobs.length + ".json"] = blob;
+            blobs.push(blob);
+          }
+          next[base + ".json"] = this.git.writeBlob(
+            json6({ scope, compared: consumer.compared, blobs })
           );
-          next[prefix + "-" + blobs.length + ".json"] = blob;
-          blobs.push(blob);
         }
-        next[manifest] = this.git.writeBlob(json6({ scope, compared: result.compared, blobs }));
         next[path] = this.git.writeBlob(
           json6({
             scope,
@@ -40041,6 +40051,7 @@ var Publisher = class _Publisher {
         cause
       });
     }
+    unsaved.consumers = [];
     return result;
   }
   writeImpactCheckpoint(opId, requestBlob, update) {
