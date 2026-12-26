@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "hash": 2162040230,
-  "english": "Collecting an Ammo Brick, an Orb of Power, or an Elemental Pickup, or destroying a <strand Tangle /> grants a stack of 'Untold Greed'. Maximum of 100 stacks.\n\nUntold Greed grants Reload Speed and Damage Resistance, reaching 100 Reload Speed and 15% Damage Resistance at 25 stacks. Damage Resistance at 5|10|15|20|25 or more stacks is 6%|9%|11%|13%|15%.\n\nReaching Critical Health removes 10 stacks.\n\n// Reload Speed progression below 25 stacks is not specified. Damage Resistance below 5 stacks is not specified.",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Collecting an Ammo Brick, an Orb of Power, or an Elemental Pickup, or destroying a <strand Tangle /> grants a stack of 'Untold Greed'. Maximum of 100 stacks.\n\nUntold Greed grants Reload Speed and Damage Resistance, reaching 50 Reload Speed and 15% Damage Resistance at 25 stacks. At 5|10|15|20|25 or more stacks, it grants 19|31|37|44|50 Reload Speed and 6%|9%|11%|13%|15% Damage Resistance.\n\nReaching Critical Health removes 5 stacks.\n\n// Reload Speed and Damage Resistance below 5 stacks are not specified.",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Armor Perks",
     "gid": "1287885342",
     "range": "C113:F113",
-    "text": "2 Piece | Untold Greed\n\nUpon picking up an Ammo Brick, an Orb of Power, on Elemental Pickup, or destroying a Tangle:\nGrants a stack of Untold Greed, up to a maximum of 100 stacks.\n\nUpon reaching Critical Health:\nRemoves 10 stacks.\n\nUntold Greed:\nUp to +100 Reload Speed and 15% Damage Resist at x25 stacks.\nx5 = 6% DR | x10 = 9% DR | x15 = 11% DR | x20 = 13% DR | x25+ = 15% DR"
+    "text": "2 Piece | Untold Greed\n\nUpon picking up an Ammo Brick, an Orb of Power, on Elemental Pickup, or destroying a Tangle:\nGrants a stack of Untold Greed, up to a maximum of 100 stacks.\n\nUpon reaching Critical Health:\nRemoves 5 stacks. \n\nUntold Greed:\nUp to +50 Reload Speed and 15% Damage Resist at x25 stacks.\nx5 = +19 Reload, 6% DR | x10 = +31 Reload, 9% DR | x15 = +37 Reload, 11% DR | x20 = +44 Reload, 13% DR | x25+ = +50 Reload, 15% DR"
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash",
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6",
   "references": [
     {
       "hash": 1577394840,

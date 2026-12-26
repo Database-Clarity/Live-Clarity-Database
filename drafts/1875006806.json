@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "hash": 1875006806,
-  "english": "Taking 50 damage grants a stack of 'Built Bitter'. Maximum of 10 stacks after receiving 500 damage. Self-damage does not count.\n\nBuilt Bitter grants 6? Reload Speed and 1% decreased Reload Animation Duration per stack, up to 60 Reload Speed and 10% decreased Reload Animation Duration at 10 stacks.\n\nStowing the weapon removes the buff.",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Taking 50 damage from enemies grants a stack of 'Built Bitter'. Maximum of 10 stacks after receiving 500 damage. Self-damage does not count. Stacks are visual only, as the effect grows with every point of damage taken.\n\nBuilt Bitter grants 0.12 Reload Speed and 0.18% decreased Reload Animation Duration per point of damage, or 6 Reload Speed and 5% decreased Reload Animation Duration per stack, up to 60 Reload Speed and 10% decreased Reload Animation Duration at 10 stacks.\n\nStowing the weapon removes the buff.\n\n// The cell contradicts itself on Reload Animation Duration: neither 0.9982x per damage point nor 0.95x per stack adds up to 0.9x at 10 stacks.",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Armor Perks",
     "gid": "1287885342",
     "range": "C29:F29",
-    "text": "2 Piece | Built Bitter\n\nGrants a stack of Built Bitter for every 50 damage taken, up to 10 stacks after receiving 500 damage.\nSelf damage does not count. Stacks are lost when stowing.\n\nBuilt Bitter grants +6? Reload Speed and 0.99x Reload Duration Multiplier per stack until stowed.\nGrants up to +60 Reload Speed and 0.9x Reload Duration Multiplier."
+    "text": "2 Piece | Built Bitter\n\nGrants a (visual-only) stack of Built Bitter for every 50 damage taken from Enemies, up to 10 stacks after receiving 500 damage.\nSelf damage does not count. Stacks are lost when stowing.\n\nBuilt Bitter grants +0.12 Reload Speed and 0.9982x Reload Duration Multiplier for every Damage point received.\n+6 Reload Speed and 0.95x per stack, up to +60 Reload Speed and 0.9x Reload Duration Multiplier at 10 stacks."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6"
 }

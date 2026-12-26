@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "hash": 106947924,
-  "english": "Each stack of <stasis Frost Armor /> grants <pve 7% /> <pvp [2%] /> Damage Resistance, up to <pve 31.25% /> <pvp [10%] /> at 5 stacks. You lose 1 stack every 5 seconds.\n\nDamage Resistance per stack during your Super is decreased to <pve ?% /> <pvp [?%] />.\n\n<stasis Whisper of Rime /> increases the maximum to 7 stacks, granting up to <pve 50% /> <pvp [16%] /> Damage Resistance, and increases the stack duration to 6 seconds.\n\n// The source gives per-stack resistance and separate capped totals without a verified stacking formula.",
-  "sourceCommit": "00d915fee26f39accff407b348b57e63e1e6ef61",
+  "english": "Each stack of <stasis Frost Armor /> grants <pve 7.14% /> <pvp [2.29%] /> Damage Resistance by default (1/7th of the 7-stack maximum), up to <pve 35.7% /> <pvp [11.4%] /> at 5 stacks. Stacks last 5 seconds and decay one at a time.\n\n<stasis Whisper of Rime /> increases the maximum to 7 stacks, granting up to <pve 50% /> <pvp [16%] /> Damage Resistance, and increases the stack duration to 6 seconds.\n\nMaximum Damage Resistance at 7 stacks, with 0|1|2|3|4 stacks of Resist:\n• Normally: <pve 50%|42%|34%|26%|18% /> <pvp [16%|13.75%|11.5%|9.25%|7%] />\n• With <strand Woven Mail />: 30%|28%|26%|24%|22%. In PvP, Resist stacks do not lower it further.\n• During your Super: <pve 30%|27.5%|25%|22.5%|20% /> <pvp [8%|6.9%|5.7%|4.6%|3.5%] />",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Stasis",
     "gid": "1088259962",
     "range": "D8:N8",
-    "text": "Grants 7% [2%] Damage Resist per stack, up to 31.25% [10%] Damage Resist at x5 stacks\nFrost Armor decays 1 stack at a time every 5 seconds.\nDamage Resist per stack is decreased to ?% [?%] while in Super.\n\nWhisper of Rime:\nIncreases the maximum stack amount to x7, increasing the maximum Damage Resist to 50% [16%]\nIncreases the Frost Armor stack duration to 6 seconds."
+    "text": "Layered Stasis Matter that grants up to 50% [16%] Damage Resist at x7 stacks.\nFrost Armor stacks last for 5 seconds and decay 1 stack at a time.\n\nEach stack of Frost Armor grants 1/7th of the maximum Damage Resist.\n By default, stacks grant 7.14% [2.29%] Damage Resist, maxing out at 35.7% [11.4%] Damage Resist at x5 stacks\n\nFrost Armor's 7-stack Maximum Damage Resist is reduced by -8% [-2.25%] for each Generic \"Resist\" stack.\nFrost Armor's Maximum Damage Resist | x1 = 42% [13.75%] | x2 = 34% [11.5%] | x3 = 26% [9.25%] | x4 = 18% [7%]\n\nWhile Woven Mail is active:\n Frost Armor's 7-Stack Maximum Damage Resist is lowered to 30%, with an additional reduction of -2% [0%] per Resist stack.\nMaximum Damage Resist | x0 = 30% | x1 = 28% | x2 = 26% | x3 = 24% | x4 = 22%\n\nWhile Super Ability is active:\n Frost Armor's 7-Stack Maximum Damage Resist is lowered to 30% [8%], with an additional reduction of -2.5% [-1.13%] per Resist stack.\nMaximum Damage Resist | x0 = 30% [8%] | x1 = 27.5% [6.9%] | x2 = 25% [5.7%] | x3 = 22.5% [4.6%] | x4 = 20% [3.5%]\n\nWhisper of Rime:\nIncreases the maximum stack amount to x7, increasing the maximum Damage Resist to 50% [16%]\nIncreases the Frost Armor stack duration to 6 seconds."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-15T02:25:12.518Z",
-  "model": "gpt-6.1-sol",
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6",
   "references": [
     {
       "hash": 2483898430,

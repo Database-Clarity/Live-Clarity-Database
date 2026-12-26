@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "hash": 3599123169,
-  "english": "Melee, Glaive Melee, and Sword hits grant a stack of 'Initiative' for 8 seconds. Maximum of 5 stacks. Stacks decay one at a time.\n\nInitiative grants ?|?|?|?|30 Handling and Reload Speed at 1|2|3|4|5 stacks, with 20% decreased Handling Animation Duration at 5 stacks.\n\nHits against immune enemies also build stacks, as does damage over time from sources such as Sword Storm Combo, <void Smoke Bomb />, and <solar Scorch />.",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Melee, Glaive Melee, and Sword hits grant a stack of 'Initiative' for 8 seconds. Maximum of 5 stacks. Stacks decay one at a time.\n\nInitiative grants 6|12|18|24|30 Handling and Reload Speed with 3%|6%|9%|12%|15% decreased Handling and Reload Animation Duration at 1|2|3|4|5 stacks.\n\nHits against immune enemies also build stacks, as does damage over time from sources such as Sword Storm Combo, <void Smoke Bomb />, and <solar Scorch />.",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Armor Perks",
     "gid": "1287885342",
     "range": "C27:F27",
-    "text": "2 Piece | Taking Initiative\n\nUpon scoring a Melee, Glaive Melee, or Sword Damage Instance:\nGrants a stack of Initiative for 8 seconds, up to a maximum of 5 stacks. Stacks decay one at a time.\nInitiative grants up to +30 Handling, 0.8x Handling Duration Multiplier, and +30 Reload Speed at 5 stacks.\nCan stack on Immune Enemies and with DoT as well, such as Sword Storm Combo, Smoke Bomb, and Scorch Ticks.\n\nInitiative\n+? | +? | +? | +? | +30 Handling and Reload Speed"
+    "text": "2 Piece | Taking Initiative\n\nUpon scoring a Melee, Glaive Melee, or Sword Damage Instance:\nGrants a stack of Initiative for 8 seconds, up to a maximum of 5 stacks. Stacks decay one at a time.\nCan stack on Immune Enemies and with DoT as well, such as Sword Storm Combo, Smoke Bomb, and Scorch Ticks.\n\nInitiative grants up to +30 Handling, 0.85x Handling Duration Multiplier, +30 Reload Speed, and 0.85x Reload Duration Multiplier at 5 stacks.\n\nInitiative\n+6 | +12 | +18 | +24 | +30 Handling and Reload Speed\n0.97x | 0.94x | 0.91x | 0.88x | 0.85x Handling and Reload Duration Multipliers"
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash",
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6",
   "references": [
     {
       "hash": 1096356879,

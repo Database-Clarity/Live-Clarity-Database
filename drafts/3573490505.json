@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "hash": 3573490505,
-  "english": "Increases movement speed by 15% while guarding with <void Unbreakable />.\n\n<void Unbreakable /> refunds 15% to 60% Grenade Ability Energy after it ends, reaching 60% after maxing out <void Unbreakable />.\n\n#ChunkEnergyScalars\n\n// The source does not define what maxing out Unbreakable means or the intermediate refund scaling; no damage threshold or scaling formula is inferred.",
-  "sourceCommit": "00d915fee26f39accff407b348b57e63e1e6ef61",
+  "english": "Increases Forward Standing Movement Speed by 1 meter per second (roughly 15% increased Movement Speed) while guarding with <void Unbreakable />. Lingers for 2 seconds after you stop guarding.\n\n<void Unbreakable /> refunds 15% to 50% Grenade Ability Energy after it ends, reaching 50% after maxing out <void Unbreakable />.\n\n#ChunkEnergyScalars\n\n// The source does not define what maxing out Unbreakable means or the intermediate refund scaling; no damage threshold or scaling formula is inferred.",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Exotic Class",
     "gid": "20898389",
     "range": "C17",
-    "text": "While guarding with Unbreakable:\n15% Increased Movement Speed.\n\nUnbreakable grants up to 60% Grenade Ability Energy once it ends.\nScales from 15% Grenade Energy, up to 60% Grenade Energy after maxing out Unbreakable."
+    "text": "While guarding with Unbreakable:\n+1 m/s to Forward Standing Movement Speed.\nTranslates to roughly 15% Increased Movement Speed.\nLingers for 2 seconds upon no longer guarding.\n\nUnbreakable grants up to 50% Grenade Ability Energy once it ends.\nScales from 15% Grenade Energy, up to 50% Grenade Energy after maxing out Unbreakable."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-15T02:25:12.518Z",
-  "model": "gpt-6.1-sol",
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6",
   "references": [
     {
       "hash": 1602994571,

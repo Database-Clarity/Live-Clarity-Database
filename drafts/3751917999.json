@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "hash": 3751917999,
-  "english": "Passively grants 10 Stability and ?% decreased Ready Animation Duration.\n\nCasting your Class Ability grants 'Wraithmetal Mail' for 9 seconds, collects all Ammo Bricks within 15 meters of you, and reloads all your weapons.\n\nWraithmetal Mail grants 35 Stability and ? Handling.\n\n#Reload",
-  "sourceCommit": "00d915fee26f39accff407b348b57e63e1e6ef61",
+  "english": "Passively grants 10 Stability, 25 Handling, and 5% decreased Ready/Stow Animation Duration.\n\nCasting your Class Ability grants 'Wraithmetal Mail' for 15 seconds, collects all Ammo Bricks within 15 meters of you, and reloads your readied weapon, activating On-Reload Perks.\n\nWraithmetal Mail raises the passive bonus to 25 Stability, 35 Handling, and 10% decreased Ready/Stow Animation Duration.\n\n#Reload",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Exotic Class",
     "gid": "20898389",
     "range": "C11",
-    "text": "Passively grants +10 Stability and 0.?x Ready Duration Multiplier.\n\nOn Class Ability Usage:\nGrants Wraithmetal Mail for 9 seconds.\nReloads all weapons and picks up Ammo Bricks within 15 meters. Activates On-Reload Perks.\n\nWraithmetal Mail:\n+35 Stability and +? Handling."
+    "text": "Passively grants +10 Stability, +25 Handling, and 0.95x Ready/Stow Duration Multiplier.\n\nOn Class Ability Usage:\nGrants Wraithmetal Mail for 15 seconds.\nReloads the readied weapon. Activates On-Reload Perks.\nPicks up Ammo Bricks within 15 meters.\n\nWraithmetal Mail:\nStat Bonus becomes +25 Stability, +35 Handling, and 0.9x Ready/Stow Duration Multiplier."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-15T02:25:12.518Z",
-  "model": "gpt-6.1-sol"
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6"
 }

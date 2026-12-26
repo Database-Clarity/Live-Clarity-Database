@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "hash": 3157066724,
-  "english": "Grants up to 40 Stability and 40 Handling as your Shield HP drops, first activating at ? Shield HP and reaching maximum strength at ? Shield HP.\n\nWeapon Kills restore 30 HP while you are at Critical Health.\n\n5 second cooldown between healing activations.",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Grants up to 40 Stability and 40 Handling as your Shields and Health are lowered:\n• 50% Shields: 10 Stability and Handling\n• 0% Shields (Critical Health): 20 Stability and Handling\n• 50% Health: 30 Stability and Handling\n• 1 HP: 40 Stability and Handling\n\nWeapon Kills restore 30 HP while you are below 10% Shields.\n\n5 second cooldown between healing activations.",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Armor Perks",
     "gid": "1287885342",
     "range": "C49:F49",
-    "text": "2 Piece | Vigilant Watch\n\nAs Shield HP drops, initially triggering at ? Shield HP, maxing out in effect at ? Shield HP:\nGrants up to +40 Stability and +40 Handling.\n\nWhile at Critical Health:\nWeapon Kills restore 30HP.\nIncurs a 5 second cooldown between triggers."
+    "text": "2 Piece | Vigilant Watch\n\nGrants up to +40 Stability and +40 Handling as Shields and Health are lowered.\n50% Shields = +10 Stability and Handling | 0% Shields (Critical) = +20 | 50% Health = +30 | 1 HP = +40\n\nWhile at <10% Shields:\nWeapon Kills restore 30HP.\nIncurs a 5 second cooldown between triggers."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6"
 }

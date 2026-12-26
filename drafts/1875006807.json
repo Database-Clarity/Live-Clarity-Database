@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "hash": 1875006807,
-  "english": "Disabled in the Crucible.\n\nStowing your weapon while Built Bitter is active starts Critical Health Regeneration and restores HP based on the amount of damage taken.\n\nHealing can inconsistently be much higher.",
-  "sourceCommit": "e7a8f8a1ab79a8e1c9b393b32317a0bf84ca06dd",
+  "english": "Disabled in the Crucible.\n\nStowing your weapon while Built Bitter is active starts Critical Health Regeneration and heals you for 50% of the damage taken, from a minimum of 24 HP after taking 50 damage up to 240 HP at 500 damage.\n\n<stasis Frost Armor /> and <strand Woven Mail /> each add 50% to this ratio, for 100% of the damage taken with one and 150% with both.\n\n// 24 HP at 50 damage and 240 HP at 500 damage are 48%, not the stated 50%.",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
   "source": {
     "tab": "Armor Perks",
     "gid": "1287885342",
     "range": "C30:F30",
-    "text": "4 Piece | Bittersweet\n>>DISABLED IN CRUCIBLE<< \n\nOn Weapon Stow, while Built Bitter stacks are active.\nBegins Critical Health Regeneration.\nRestores Health based on the amount of damage taken.\nDo note there are some weird inconsistencies that can result in MUCH higher healing values."
+    "text": "4 Piece | Bittersweet\n>>DISABLED IN CRUCIBLE<< \n\nOn Weapon Stow, while Built Bitter stacks are active.\nBegins Critical Health Regeneration.\nRestores Health based on the amount of damage taken, with a minimum of 24 HP restored after taking 50 damage.\n\nHeals for 50% of damage taken, up to 240 HP at 500 damage taken.\nFrost Armor and Woven Mail each increase the damage-to-healing ratio by +50% each, up to 100% (150%!!! if combined) damage ratio."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-19T18:37:38.255Z",
-  "model": "opencode-go/deepseek-v4.1-flash"
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T12:58:45.539Z",
+  "model": "claude-sonnet-5-6"
 }
