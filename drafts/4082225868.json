@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T22:55:52.583Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Weapon Kills grant a Stack of 'Swashbuckler' for <enhanced/>${4.5+#d} seconds. Maximum of 5 Stacks.\n\n(Glaive) Melee Kills grant all 5 Stacks instantly.\n\nDamage increase at 1|2|3|4|5 Stacks:\n6.7% | 13.3% | 20% | 26.6% | 33.3%\n\nStowing the weapon removes the buff.\n\nenhanced (\nvar d = 2\n<enhanced/> Buff Duration is increased by 2 seconds.\n)",
-  "mismatchNote": "Owner: enhanced duration is 5s, melee kills 6.5s (not 6.5s for all); dropped \"(Glaive)\", sheet says any melee.",
+  "mismatchNote": "Enhanced adds 0.5 s (was 2) and Melee Kills extend to 6.5 s; any Melee grants 5 stacks, not only Glaive.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

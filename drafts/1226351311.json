@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 1226351311,
+  "english": "Picking up an ammo brick refills the magazine from reserves and grants 100 Reload Speed, 10% decreased Reload Animation Duration, and <pve 35% /> <pvp [15%] /> increased damage for <enhanced/>${6+#{d}} seconds. <heavy/>Heavy ammo bricks grant the buff for <enhanced/>${8+#{h}} seconds.\n\nAdditional ammo pickups extend the buff duration by their respective durations up to a maximum of 10 seconds.\n\nBuff timer is paused while the weapon is stowed.\n\nenhanced (\nvar d = 1\nvar h = 2\n<enhanced/> Default buff duration is increased by 1 second, and <heavy/>Heavy ammo brick duration by 2 seconds.\n)",
+  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
+  "source": {
+    "tab": "Weapon Perks",
+    "gid": "1662574278",
+    "range": "C14:F14",
+    "text": "Upon picking up an Ammo Brick:\nRefills Magazine.\n35% [15%] Increased Damage, +100 Reload Speed, and 0.9x Reload Duration Multiplier for 6 ↑7 seconds.\nAdditional Kinetic Synthesis Bricks or Special Ammo Bricks extend the buff duration by 7 seconds, up to 10 seconds.\nTimer only ticks down while the weapon with All-Star is readied.\n\nPicking up a Heavy Ammo Brick grants 8 ↑10 seconds of All-Star."
+  },
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-26T21:23:20.000Z",
+  "model": "claude-sonnet-5-6",
+  "basedOn": "Picking up an ammo brick refills the magazine from reserves and grants 100 Reload Speed, 10% decreased Reload Animation Duration, and <pve 35% /> <pvp [15%] /> increased damage for <enhanced/>${6+#{d}} seconds. <heavy/>Heavy ammo bricks grant the buff for <enhanced/>${8+#{e}} seconds.\n\nAdditional ammo pickups extend the buff duration by their respective durations up to a maximum of 10 seconds.\n\nBuff timer is paused while the weapon is stowed.\n\nenhanced (\nvar d = 1\nvar e = 2\n<enhanced/> Default buff duration is increased by 1 second, and <heavy/>Heavy ammo brick duration by 2 seconds.\n)",
+  "mismatchNote": "Same text; the variable e clashes with an old shared text and would show 10 instead of 8 seconds.",
+  "styleGuideSha": "df6c483274cbab544d68249d5901fb625ddb3193"
+}

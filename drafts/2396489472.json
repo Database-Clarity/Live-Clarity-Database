@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T23:52:56.872Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Weapon Kills trigger an elemental explosion matching the weapon's element.\n\nDamage and radius of the explosions varies based on the weapon's ammo type:\n• <special/>Special Weapons: Up to <enhanced/><pve ${67.2*#d} /> <pvp [${44.8*#d}] /> damage in a 2.4 meter radius\n• <heavy/>Power Weapons: Up to <enhanced/><pve ${109.2*#d} /> <pvp [${72.8*#d}] /> damage in a 3 meter radius //Hard-Coded into Prospector, make sure to change there if changing this one too\n\nenhanced (\nvar d = 1.1\n<enhanced/> Explosion damage is increased by 10%. \nSwords receive 20 Guard Endurance.\n)",
-  "mismatchNote": "Owner: PvE damage is 158 to 543 by weapon type, not 67.2/109.2; added falloff to 0% at 6m and 7m. Check whether Prospector needs it.",
+  "mismatchNote": "PvE damage is 158 to 543 by weapon type (was 67.2 and 109.2), with falloff. Prospector still has the old 109.2 and needs the same update.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }
