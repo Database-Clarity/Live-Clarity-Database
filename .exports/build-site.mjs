@@ -22058,6 +22058,9 @@ init_legacy();
 init_languages();
 init_schemas3();
 
+// packages/core/src/exportEngine.ts
+init_elementTags();
+
 // packages/core/src/index.ts
 init_aliases();
 
@@ -24412,6 +24415,306 @@ function markerChange(baseline, current2) {
   return added.length || removed.length ? { added, removed } : void 0;
 }
 
+// packages/export/src/site/reference/docs.ts
+var elementNote = "The file names the element. Showing its symbol before the words is our suggestion.";
+var languageNames = {
+  en: "English",
+  de: "Deutsch",
+  es: "Espa\xF1ol",
+  "es-mx": "Espa\xF1ol (Latinoam\xE9rica)",
+  fr: "Fran\xE7ais",
+  it: "Italiano",
+  ja: "\u65E5\u672C\u8A9E",
+  ko: "\uD55C\uAD6D\uC5B4",
+  pl: "Polski",
+  "pt-br": "Portugu\xEAs (Brasil)",
+  ru: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+  "zh-chs": "\u7B80\u4F53\u4E2D\u6587",
+  "zh-cht": "\u7E41\u9AD4\u4E2D\u6587"
+};
+var referenceLabels = {
+  en: { buildsOn: "Builds on:", references: "References:" },
+  de: { buildsOn: "Baut auf:", references: "Verweise:" },
+  es: { buildsOn: "Se basa en:", references: "Referencias:" },
+  "es-mx": { buildsOn: "Se basa en:", references: "Referencias:" },
+  fr: { buildsOn: "S\u2019appuie sur :", references: "R\xE9f\xE9rences :" },
+  it: { buildsOn: "Si basa su:", references: "Riferimenti:" },
+  ja: { buildsOn: "\u524D\u63D0\uFF1A", references: "\u53C2\u7167\uFF1A" },
+  ko: { buildsOn: "\uAE30\uBC18:", references: "\uCC38\uC870:" },
+  pl: { buildsOn: "Opiera si\u0119 na:", references: "Odniesienia:" },
+  "pt-br": { buildsOn: "Baseia-se em:", references: "Refer\xEAncias:" },
+  ru: { buildsOn: "\u041E\u0441\u043D\u043E\u0432\u0430\u043D\u043E \u043D\u0430:", references: "\u0421\u0441\u044B\u043B\u043A\u0438:" },
+  "zh-chs": { buildsOn: "\u57FA\u4E8E\uFF1A", references: "\u53C2\u8003\uFF1A" },
+  "zh-cht": { buildsOn: "\u57FA\u65BC\uFF1A", references: "\u53C3\u8003\uFF1A" }
+};
+var showcaseName2 = "Feature showcase";
+var partDocs = {
+  text: {
+    description: "Plain text. Bullets and other typed characters are part of the text. Show it as it is; it never contains HTML.",
+    lines: [[47981717, 1]]
+  },
+  "style-bold": {
+    description: "Words the tooltip stresses, such as an important exception.",
+    lines: [[745965939, 6]]
+  },
+  "style-exotic": {
+    description: "The name of an Exotic item mentioned in the text.",
+    lines: [[1167468626, 6]]
+  },
+  "style-pve": {
+    description: "A value that applies in PvE. When the PvP value differs, it follows in brackets; show both so players can tell them apart.",
+    lines: [[25156515, 4]]
+  },
+  "style-pvp": {
+    description: "A value that applies in PvP, written in brackets after the PvE value.",
+    lines: [[25156515, 4]]
+  },
+  "line-style": {
+    description: "A style on the line applies to every part in it, such as a whole line that only covers PvE.",
+    lines: [[557221067, 5]]
+  },
+  symbol: {
+    description: "One of the 16 game symbols (damage types, ammo types, champions, and classes), drawn in place of text. The part has no text: use the symbol id as its accessible name, or write it in brackets when you cannot draw it.",
+    lines: [[23371658, 2]]
+  },
+  "symbol-arrow": {
+    description: "Shows how a value changes. Read the old value on the left and the new value on the right."
+  },
+  "symbol-enhanced-arrow": {
+    description: "Marks what the Enhanced version of a perk adds or raises: a whole line only Enhanced perks have, or a single value that is higher on them. It never stands between two values.",
+    lines: [
+      [64866129, 10],
+      [23371658, 0]
+    ]
+  },
+  element: {
+    description: elementNote + " The reference renderer draws the symbol and tints the words. A symbol the author typed is its own part."
+  },
+  link: {
+    description: "A word that opens a web page. Open only http, https, and mailto addresses.",
+    lines: [[75282108, 2]]
+  },
+  note: {
+    description: "Extra text for a word, such as what a game term means. Show it on hover or tap, or as a footnote. A note inside a note is written inline.",
+    lines: [[136456835, 0]]
+  },
+  spacer: {
+    description: "An empty line that separates groups of lines.",
+    lines: [[1523832109, 1, 3]]
+  }
+};
+function compactJson(value2, depth = 0) {
+  const indent = "  ".repeat(depth);
+  const childIndent = indent + "  ";
+  if (Array.isArray(value2)) {
+    const inline2 = JSON.stringify(value2);
+    if (inline2.length <= 80 && !value2.some((item) => item?.parts)) return inline2;
+    return "[\n" + value2.map((item) => childIndent + compactJson(item, depth + 1)).join(",\n") + "\n" + indent + "]";
+  }
+  if (!value2 || typeof value2 !== "object") return JSON.stringify(value2);
+  const entries = Object.entries(value2);
+  if (!entries.length) return "{}";
+  return "{\n" + entries.map(([key, item]) => {
+    const printed = key === "parts" && Array.isArray(item) ? "[\n" + item.map((part) => childIndent + "  " + JSON.stringify(part)).join(",\n") + "\n" + childIndent + "]" : compactJson(item, depth + 1);
+    return childIndent + JSON.stringify(key) + ": " + printed;
+  }).join(",\n") + "\n" + indent + "}";
+}
+function fileSample(file2, decoded) {
+  const entries = Object.entries(file2.perks).slice(0, 2);
+  const descriptions = new Map(
+    entries.map(([hash2, perk]) => [perk.description, decoded[hash2].descriptions])
+  );
+  const indexes = [...descriptions.keys()];
+  return {
+    ...file2,
+    descriptions: [...descriptions.values()],
+    perks: Object.fromEntries(
+      entries.map(([hash2, perk]) => {
+        const { buildsOn, references, ...keys } = perk;
+        const context = buildsOn?.filter((target) => entries.some(([id]) => id === String(target)));
+        const further = references?.filter(
+          (target) => entries.some(([id]) => id === String(target))
+        );
+        return [
+          hash2,
+          {
+            ...keys,
+            ...context?.length ? { buildsOn: context } : {},
+            ...further?.length ? { references: further } : {},
+            description: indexes.indexOf(perk.description)
+          }
+        ];
+      })
+    )
+  };
+}
+var fileKeys = [
+  [
+    "format",
+    "Number",
+    "Required",
+    "The export format version. Reference files in this format carry the number 2."
+  ],
+  [
+    "shape",
+    "String",
+    "Required",
+    "How tooltip text is stored. The Reference file with shape \u201Clines\u201D stores separate lines and styled parts. The file with shape \u201Ctext\u201D stores one string per language."
+  ],
+  [
+    "languages",
+    "Array of ids",
+    "Required",
+    'The language codes this file can contain. The English Reference file lists ["en"].'
+  ],
+  [
+    "descriptions",
+    "Array of objects",
+    "Required",
+    "A list of tooltip descriptions. Each entry holds text by language. Perks with the same description share an entry. Weft Cutter\u2019s English lines are under en in its description entry."
+  ],
+  [
+    "perks",
+    "Object",
+    "Required",
+    'A lookup from perk hash to perk data. Look up perks["4620383"] to read Weft Cutter\u2019s fields.'
+  ],
+  [
+    "description",
+    "Number",
+    "Required",
+    "The position of this perk\u2019s text in the descriptions list, counting from zero. A value of 1 in Weft Cutter\u2019s perk entry points to descriptions[1]."
+  ],
+  ["name", "String", "Optional", "The perk\u2019s English display name, such as \u201CWeft Cutter\u201D."],
+  [
+    "parentHash",
+    "Number",
+    "Optional",
+    "The numeric game hash of the item that carries the perk. Weft Cutter\u2019s item hash is 1441805468 for The Navigator."
+  ],
+  [
+    "parentItem",
+    "String",
+    "Optional",
+    "The display name of the item that carries the perk. Weft Cutter\u2019s item name is \u201CThe Navigator\u201D."
+  ],
+  [
+    "category",
+    "String",
+    "Optional",
+    "Clarity\u2019s category ID for the perk. Weft Cutter uses \u201Cexotic-weapon-trait\u201D."
+  ],
+  [
+    "edited",
+    "Object",
+    "Optional",
+    "Last-edit details grouped by the language that was edited. Weft Cutter\u2019s English edit is under edited.en."
+  ],
+  [
+    "edited.<lang>.at",
+    "ISO timestamp",
+    "Optional",
+    "When the tooltip text in that language was last edited. Weft Cutter\u2019s English edit is recorded as 2026-01-18T20:26:33.529Z."
+  ],
+  [
+    "edited.<lang>.by",
+    "String",
+    "Optional",
+    "Who last edited the tooltip text in that language. Weft Cutter\u2019s English entry names \u201CHawkmoona\u201D."
+  ],
+  [
+    "buildsOn",
+    "Array of hashes",
+    "Optional",
+    "Perk hashes for context that helps explain this tooltip, in the order the author chose. Each hash points to a perk in the same file."
+  ],
+  [
+    "references",
+    "Array of hashes",
+    "Optional",
+    "Perk hashes for related reading, in the order the author chose. Each hash points to a perk in the same file."
+  ]
+];
+var rendererApi = [
+  [
+    "decode(file, options)",
+    "A parsed format v2 file. Current files need no options. Use published-reference for Reference URLs that can serve either vocabulary. Use published-legacy for historical files that use the icon key.",
+    "Perks keyed by hash, with normalized symbol parts."
+  ],
+  ["details(lines)", "A lines description.", "Numbered notes and links in reading order."],
+  [
+    "renderHeader(name, itemTypeDisplayName, options)",
+    "Pass the localized itemTypeDisplayName for the displayed hash. main: true for the main tooltip. iconPath: the same perk\u2019s manifest icon path. controls: optional DOM elements.",
+    "A name band with the manifest icon and type when available."
+  ],
+  [
+    "renderDom(lines, options)",
+    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. symbol(id) can provide custom artwork, also for the symbols drawn before element words.",
+    "Tooltip content as a DOM element."
+  ],
+  [
+    "renderDetails(lines, options)",
+    "interactive: false writes addresses as text.",
+    "An ordered list of notes and links."
+  ],
+  [
+    "renderText(lines, options)",
+    "notes: inline, footnotes, or drop. links: address, markdown, or drop. symbols: names or drop. bold: markdown or drop.",
+    "Plain text. Text-shape strings pass through unchanged."
+  ],
+  [
+    "references(perks, hash, language, options)",
+    "nameForHash(hash): optional app name lookup when the file omits name.",
+    "One level of { hash, name, lines, category? } in file order. Missing or nameless targets are omitted."
+  ],
+  [
+    "referenceGroups(perks, hash, language, options)",
+    "nameForHash(hash): optional app name lookup.",
+    "A pair of ordered lists, { buildsOn, references }. Both resolve one level within the file."
+  ],
+  [
+    "renderReferences(entries, options)",
+    "label: the app\u2019s heading for the group, such as its translation of \u201CBuilds on:\u201D or \u201CReferences:\u201D. interactive: true for buttons. manifestForHash(hash): optional icon lookup for each tag.",
+    "Name tags, ready for the host to attach its interactions."
+  ],
+  [
+    "renderReference(entry, options)",
+    "interactive: false disables links. symbol(id) can provide custom symbol artwork. manifestForHash(hash) can provide the item icon and localized itemTypeDisplayName.",
+    "A named tooltip with notes written inline."
+  ]
+];
+var textStyles = [
+  ["Structured", "lines", "All symbols and styles kept", "Kept as structured parts"],
+  [
+    "Markdown",
+    "text",
+    "Game symbols become bracketed names such as [Arc], arrow \u2192, enhanced arrow [enh], bold **text**, and element text in italics; PvE, PvP, and Exotic styles dropped",
+    "Notes dropped and links written as [label](<address>)"
+  ],
+  [
+    "Plain",
+    "text",
+    "All symbols and styles dropped except arrow \u2192",
+    "Labels kept, with note bodies and link addresses dropped"
+  ]
+];
+var partNames = {
+  text: "Text",
+  "style-bold": "Bold",
+  "style-exotic": "Exotic",
+  "style-pve": "PvE",
+  "style-pvp": "PvP",
+  "line-style": "Line style",
+  symbol: "Game symbols",
+  "symbol-arrow": "Arrow",
+  "symbol-enhanced-arrow": "Enhanced arrow",
+  element: "Element",
+  link: "Link",
+  note: "Note",
+  spacer: "Spacer"
+};
+var partSample = (id, value2) => id === "symbol" ? { symbol: iconSymbols[0] } : value2;
+
 // packages/export/src/site/reference/features.ts
 var symbolDescription = {
   kinetic: "Kinetic damage",
@@ -24495,12 +24798,7 @@ var features = [
   ),
   feature("symbol-arrow", "A value changes into another value.", { symbol: "arrow" }, "\u2192"),
   feature("symbol-enhanced-arrow", "An enhanced value.", { symbol: "enhancedArrow" }, "\u{1F845}"),
-  feature(
-    "element",
-    "Text carries an element tint. The matching symbol is a separate preceding part.",
-    { text: "Scorch", element: "solar" },
-    "Scorch"
-  ),
+  feature("element", elementNote, { text: "Scorch", element: "solar" }, "Scorch"),
   feature(
     "link",
     "A labelled web address. Reject unsafe URL schemes.",
@@ -24706,7 +25004,10 @@ function formatSchema() {
           text: string4,
           symbol: { enum: [...iconSymbols, "arrow", "enhancedArrow"] },
           style: ref("style"),
-          element: { enum: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"] },
+          element: {
+            description: elementNote,
+            enum: ["kinetic", "arc", "solar", "void", "stasis", "strand", "prismatic"]
+          },
           link: string4,
           note: ref("lines")
         }
@@ -25835,6 +26136,8 @@ const styles = new Set(['bold', 'exotic', 'pve', 'pvp']);
 const elements = new Set(['kinetic', 'arc', 'solar', 'void', 'stasis', 'strand', 'prismatic']);
 const hasIcon = id => Object.hasOwn(artwork, id);
 const symbolOf = part => part.symbol;
+// The file names the element. Drawing its symbol before the words is our suggestion.
+const withElementSymbol = part => !part.symbol && part.text && elements.has(part.element) ? [{ symbol: part.element }, part] : [part];
 const safeUrl = value => typeof value === 'string' && /^(https?:\/\/|mailto:)/i.test(value.trim()) ? value.trim() : null;
 const key = part => part.note ? 'note:' + JSON.stringify(part.note) : 'link:' + part.link;
 let serial = 0;
@@ -26097,7 +26400,7 @@ export function renderDom(lines, options = {}) {
     if (opts.nested && root.childNodes.length) root.append(document.createTextNode(' '));
     const row = node(opts.nested ? 'span' : 'div', null, line.spacer ? 'clarity-line clarity-spacer' : 'clarity-line');
     decorate(row, line);
-    const parts = (line.parts || []).flatMap(part => !part.symbol && !part.note && !part.link && part.text?.includes('🡅')
+    const parts = (line.parts || []).flatMap(withElementSymbol).flatMap(part => !part.symbol && !part.note && !part.link && part.text?.includes('🡅')
       ? enhancedArrowSlices(part.text).map(({ from, to, arrow }) => arrow
         ? { symbol: 'enhancedArrow' }
         : { ...part, text: part.text.slice(from, to) })
@@ -26410,305 +26713,6 @@ thead th{background:var(--chrome)}tbody th{font-weight:normal}.symbol-rules :is(
   .copy-code pre{padding-top:44px}
 }
 `;
-
-// packages/export/src/site/reference/docs.ts
-var languageNames = {
-  en: "English",
-  de: "Deutsch",
-  es: "Espa\xF1ol",
-  "es-mx": "Espa\xF1ol (Latinoam\xE9rica)",
-  fr: "Fran\xE7ais",
-  it: "Italiano",
-  ja: "\u65E5\u672C\u8A9E",
-  ko: "\uD55C\uAD6D\uC5B4",
-  pl: "Polski",
-  "pt-br": "Portugu\xEAs (Brasil)",
-  ru: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-  "zh-chs": "\u7B80\u4F53\u4E2D\u6587",
-  "zh-cht": "\u7E41\u9AD4\u4E2D\u6587"
-};
-var referenceLabels = {
-  en: { buildsOn: "Builds on:", references: "References:" },
-  de: { buildsOn: "Baut auf:", references: "Verweise:" },
-  es: { buildsOn: "Se basa en:", references: "Referencias:" },
-  "es-mx": { buildsOn: "Se basa en:", references: "Referencias:" },
-  fr: { buildsOn: "S\u2019appuie sur :", references: "R\xE9f\xE9rences :" },
-  it: { buildsOn: "Si basa su:", references: "Riferimenti:" },
-  ja: { buildsOn: "\u524D\u63D0\uFF1A", references: "\u53C2\u7167\uFF1A" },
-  ko: { buildsOn: "\uAE30\uBC18:", references: "\uCC38\uC870:" },
-  pl: { buildsOn: "Opiera si\u0119 na:", references: "Odniesienia:" },
-  "pt-br": { buildsOn: "Baseia-se em:", references: "Refer\xEAncias:" },
-  ru: { buildsOn: "\u041E\u0441\u043D\u043E\u0432\u0430\u043D\u043E \u043D\u0430:", references: "\u0421\u0441\u044B\u043B\u043A\u0438:" },
-  "zh-chs": { buildsOn: "\u57FA\u4E8E\uFF1A", references: "\u53C2\u8003\uFF1A" },
-  "zh-cht": { buildsOn: "\u57FA\u65BC\uFF1A", references: "\u53C3\u8003\uFF1A" }
-};
-var showcaseName2 = "Feature showcase";
-var partDocs = {
-  text: {
-    description: "Plain text. Bullets and other typed characters are part of the text. Show it as it is; it never contains HTML.",
-    lines: [[47981717, 1]]
-  },
-  "style-bold": {
-    description: "Words the tooltip stresses, such as an important exception.",
-    lines: [[745965939, 6]]
-  },
-  "style-exotic": {
-    description: "The name of an Exotic item mentioned in the text.",
-    lines: [[1167468626, 6]]
-  },
-  "style-pve": {
-    description: "A value that applies in PvE. When the PvP value differs, it follows in brackets; show both so players can tell them apart.",
-    lines: [[25156515, 4]]
-  },
-  "style-pvp": {
-    description: "A value that applies in PvP, written in brackets after the PvE value.",
-    lines: [[25156515, 4]]
-  },
-  "line-style": {
-    description: "A style on the line applies to every part in it, here a line that only covers PvE.",
-    lines: [[557221067, 5]]
-  },
-  symbol: {
-    description: "One of the 16 game symbols (damage types, ammo types, champions, and classes), drawn in place of text. The part has no text: use the symbol id as its accessible name, or write it in brackets when you cannot draw it.",
-    lines: [[23371658, 2]]
-  },
-  "symbol-arrow": {
-    description: "Shows how a value changes. Read the old value on the left and the new value on the right."
-  },
-  "symbol-enhanced-arrow": {
-    description: "Marks what the Enhanced version of a perk adds or raises: a whole line only Enhanced perks have, or a single value that is higher on them. It never stands between two values.",
-    lines: [
-      [64866129, 10],
-      [23371658, 0]
-    ]
-  },
-  element: {
-    description: "Tints a word in its element colour. The element symbol before it is a separate part, unless the file turns Tag symbols off."
-  },
-  link: {
-    description: "A word that opens a web page. Open only http, https, and mailto addresses.",
-    lines: [[75282108, 2]]
-  },
-  note: {
-    description: "Extra text for a word, such as what a game term means. Show it on hover or tap, or as a footnote. A note inside a note is written inline.",
-    lines: [[136456835, 0]]
-  },
-  spacer: {
-    description: "An empty line that separates groups of lines.",
-    lines: [[1523832109, 1, 3]]
-  }
-};
-function compactJson(value2, depth = 0) {
-  const indent = "  ".repeat(depth);
-  const childIndent = indent + "  ";
-  if (Array.isArray(value2)) {
-    const inline2 = JSON.stringify(value2);
-    if (inline2.length <= 80 && !value2.some((item) => item?.parts)) return inline2;
-    return "[\n" + value2.map((item) => childIndent + compactJson(item, depth + 1)).join(",\n") + "\n" + indent + "]";
-  }
-  if (!value2 || typeof value2 !== "object") return JSON.stringify(value2);
-  const entries = Object.entries(value2);
-  if (!entries.length) return "{}";
-  return "{\n" + entries.map(([key, item]) => {
-    const printed = key === "parts" && Array.isArray(item) ? "[\n" + item.map((part) => childIndent + "  " + JSON.stringify(part)).join(",\n") + "\n" + childIndent + "]" : compactJson(item, depth + 1);
-    return childIndent + JSON.stringify(key) + ": " + printed;
-  }).join(",\n") + "\n" + indent + "}";
-}
-function fileSample(file2, decoded) {
-  const entries = Object.entries(file2.perks).slice(0, 2);
-  const descriptions = new Map(
-    entries.map(([hash2, perk]) => [perk.description, decoded[hash2].descriptions])
-  );
-  const indexes = [...descriptions.keys()];
-  return {
-    ...file2,
-    descriptions: [...descriptions.values()],
-    perks: Object.fromEntries(
-      entries.map(([hash2, perk]) => {
-        const { buildsOn, references, ...keys } = perk;
-        const context = buildsOn?.filter((target) => entries.some(([id]) => id === String(target)));
-        const further = references?.filter(
-          (target) => entries.some(([id]) => id === String(target))
-        );
-        return [
-          hash2,
-          {
-            ...keys,
-            ...context?.length ? { buildsOn: context } : {},
-            ...further?.length ? { references: further } : {},
-            description: indexes.indexOf(perk.description)
-          }
-        ];
-      })
-    )
-  };
-}
-var fileKeys = [
-  [
-    "format",
-    "Number",
-    "Required",
-    "The export format version. Reference files in this format carry the number 2."
-  ],
-  [
-    "shape",
-    "String",
-    "Required",
-    "How tooltip text is stored. The Reference file with shape \u201Clines\u201D stores separate lines and styled parts. The file with shape \u201Ctext\u201D stores one string per language."
-  ],
-  [
-    "languages",
-    "Array of ids",
-    "Required",
-    'The language codes this file can contain. The English Reference file lists ["en"].'
-  ],
-  [
-    "descriptions",
-    "Array of objects",
-    "Required",
-    "A list of tooltip descriptions. Each entry holds text by language. Perks with the same description share an entry. Weft Cutter\u2019s English lines are under en in its description entry."
-  ],
-  [
-    "perks",
-    "Object",
-    "Required",
-    'A lookup from perk hash to perk data. Look up perks["4620383"] to read Weft Cutter\u2019s fields.'
-  ],
-  [
-    "description",
-    "Number",
-    "Required",
-    "The position of this perk\u2019s text in the descriptions list, counting from zero. A value of 1 in Weft Cutter\u2019s perk entry points to descriptions[1]."
-  ],
-  ["name", "String", "Optional", "The perk\u2019s English display name, such as \u201CWeft Cutter\u201D."],
-  [
-    "parentHash",
-    "Number",
-    "Optional",
-    "The numeric game hash of the item that carries the perk. Weft Cutter\u2019s item hash is 1441805468 for The Navigator."
-  ],
-  [
-    "parentItem",
-    "String",
-    "Optional",
-    "The display name of the item that carries the perk. Weft Cutter\u2019s item name is \u201CThe Navigator\u201D."
-  ],
-  [
-    "category",
-    "String",
-    "Optional",
-    "Clarity\u2019s category ID for the perk. Weft Cutter uses \u201Cexotic-weapon-trait\u201D."
-  ],
-  [
-    "edited",
-    "Object",
-    "Optional",
-    "Last-edit details grouped by the language that was edited. Weft Cutter\u2019s English edit is under edited.en."
-  ],
-  [
-    "edited.<lang>.at",
-    "ISO timestamp",
-    "Optional",
-    "When the tooltip text in that language was last edited. Weft Cutter\u2019s English edit is recorded as 2026-01-18T20:26:33.529Z."
-  ],
-  [
-    "edited.<lang>.by",
-    "String",
-    "Optional",
-    "Who last edited the tooltip text in that language. Weft Cutter\u2019s English entry names \u201CHawkmoona\u201D."
-  ],
-  [
-    "buildsOn",
-    "Array of hashes",
-    "Optional",
-    "Perk hashes for context that helps explain this tooltip, in the order the author chose. Each hash points to a perk in the same file."
-  ],
-  [
-    "references",
-    "Array of hashes",
-    "Optional",
-    "Perk hashes for related reading, in the order the author chose. Each hash points to a perk in the same file."
-  ]
-];
-var rendererApi = [
-  [
-    "decode(file, options)",
-    "A parsed format v2 file. Current files need no options. Use published-reference for Reference URLs that can serve either vocabulary. Use published-legacy for historical files that use the icon key.",
-    "Perks keyed by hash, with normalized symbol parts."
-  ],
-  ["details(lines)", "A lines description.", "Numbered notes and links in reading order."],
-  [
-    "renderHeader(name, itemTypeDisplayName, options)",
-    "Pass the localized itemTypeDisplayName for the displayed hash. main: true for the main tooltip. iconPath: the same perk\u2019s manifest icon path. controls: optional DOM elements.",
-    "A name band with the manifest icon and type when available."
-  ],
-  [
-    "renderDom(lines, options)",
-    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. symbol(id) can provide custom artwork.",
-    "Tooltip content as a DOM element."
-  ],
-  [
-    "renderDetails(lines, options)",
-    "interactive: false writes addresses as text.",
-    "An ordered list of notes and links."
-  ],
-  [
-    "renderText(lines, options)",
-    "notes: inline, footnotes, or drop. links: address, markdown, or drop. symbols: names or drop. bold: markdown or drop.",
-    "Plain text. Text-shape strings pass through unchanged."
-  ],
-  [
-    "references(perks, hash, language, options)",
-    "nameForHash(hash): optional app name lookup when the file omits name.",
-    "One level of { hash, name, lines, category? } in file order. Missing or nameless targets are omitted."
-  ],
-  [
-    "referenceGroups(perks, hash, language, options)",
-    "nameForHash(hash): optional app name lookup.",
-    "A pair of ordered lists, { buildsOn, references }. Both resolve one level within the file."
-  ],
-  [
-    "renderReferences(entries, options)",
-    "label: the app\u2019s heading for the group, such as its translation of \u201CBuilds on:\u201D or \u201CReferences:\u201D. interactive: true for buttons. manifestForHash(hash): optional icon lookup for each tag.",
-    "Name tags, ready for the host to attach its interactions."
-  ],
-  [
-    "renderReference(entry, options)",
-    "interactive: false disables links. symbol(id) can provide custom symbol artwork. manifestForHash(hash) can provide the item icon and localized itemTypeDisplayName.",
-    "A named tooltip with notes written inline."
-  ]
-];
-var textStyles = [
-  ["Structured", "lines", "All symbols and styles kept", "Kept as structured parts"],
-  [
-    "Markdown",
-    "text",
-    "Game symbols become bracketed names such as [Arc], arrow \u2192, enhanced arrow [enh], bold **text**, and element text in italics; PvE, PvP, and Exotic styles dropped",
-    "Notes dropped and links written as [label](<address>)"
-  ],
-  [
-    "Plain",
-    "text",
-    "All symbols and styles dropped except arrow \u2192",
-    "Labels kept, with note bodies and link addresses dropped"
-  ]
-];
-var partNames = {
-  text: "Text",
-  "style-bold": "Bold",
-  "style-exotic": "Exotic",
-  "style-pve": "PvE",
-  "style-pvp": "PvP",
-  "line-style": "Line style",
-  symbol: "Game symbols",
-  "symbol-arrow": "Arrow",
-  "symbol-enhanced-arrow": "Enhanced arrow",
-  element: "Element tint",
-  link: "Link",
-  note: "Note",
-  spacer: "Spacer"
-};
-var partSample = (id, value2) => id === "symbol" ? { symbol: iconSymbols[0] } : value2;
 
 // packages/export/src/site/reference/examples.ts
 var showcaseHash = "-1";
@@ -28448,7 +28452,8 @@ const showcaseName = ${JSON.stringify(showcaseName2)};`
       )
     ])
   );
-  const wrapDocs = `When a game symbol touches the next word, keep them on the same line. The regular arrow (\u2192) always stays with the text on its left, even across a space. Keep the next word with it too if the whole group is ${arrowGlueLimit} characters or fewer, counting spaces and symbols. Longer groups can wrap after the arrow.`;
+  const formOnly = "Form only, not a published link";
+  const wrapDocs = `When a game symbol touches the next word, keep them on the same line. This includes a symbol you draw before element words. The regular arrow (\u2192) always stays with the text on its left, even across a space. Keep the next word with it too if the whole group is ${arrowGlueLimit} characters or fewer, counting spaces and symbols. Longer groups can wrap after the arrow.`;
   const wrapExample = docExamples["symbol-arrow"];
   const wrapSection = `<h3 id="line-wrap">Line wrapping</h3><p>${wrapDocs}</p>${wrapExample ? `<div data-js><div class="tip wrap-example" data-feature="part-symbol-arrow"></div><small class="part-source">From ${html(wrapExample.from.join(" and "))} in a narrow tooltip</small></div>` : ""}`;
   const arrowTipCss = "position: relative; top: -0.08em;";
@@ -28542,7 +28547,7 @@ const lines = file.descriptions[perk.description].en;`;
         const sample = real?.lines ?? f.example;
         return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "symbol" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${real ? real.lines.map((line) => html(plainLine(line))).join("<br>") : html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
       }).join("")}${linkRows.map(
-        ({ key, label, description, hashes, from }) => `<tr id="perk-${key}"><th scope="row">${label} <small>${inline(key)}</small><p>${html(description)}</p></th><td>${code(JSON.stringify({ [key]: hashes }))}</td><td><div class="tip" data-link-row="${key}">${html(linkTags[key].map(({ name }) => name).join(", "))}</div><small class="part-source">${from ? `From ${html(from)}` : "Form only, not a published link"}</small></td></tr>`
+        ({ key, label, description, hashes, from }) => `<tr id="perk-${key}"><th scope="row">${label} <small>${inline(key)}</small><p>${html(description)}</p></th><td>${code(JSON.stringify({ [key]: hashes }))}</td><td><div class="tip" data-link-row="${key}">${html(linkTags[key].map(({ name }) => name).join(", "))}</div><small class="part-source">${from ? `From ${html(from)}` : formOnly}</small></td></tr>`
       ).join("")}</tbody></table>${wrapSection}${arrowTipSection}`
     ],
     [
@@ -28617,10 +28622,10 @@ const lines = file.descriptions[perk.description].en;`;
           "`" + JSON.stringify(docExamples[f.id]?.lines ?? partSample(f.id, f.example)) + "`",
           partDocs[f.id]?.description ?? partDescription(f.id, f.description)
         ]),
-        ...linkRows.map(({ key, label, description, hashes }) => [
+        ...linkRows.map(({ key, label, description, hashes, from }) => [
           label,
           "`" + JSON.stringify({ [key]: hashes }) + "`",
-          description
+          from ? description : `${description} ${formOnly}.`
         ])
       ]
     ) + "\n\nGame symbols: " + iconSymbols.map((id) => "`" + id + "`").join(", ") + `.
@@ -28685,6 +28690,7 @@ ${arrowTipCss}
       "The header contains format, shape, and languages. Each perk points to an entry in the shared descriptions table.",
       "The lines shape contains parts and spacers. The text shape contains one string per language.",
       "Game symbols use the symbol key in a part. That key also carries arrow and enhancedArrow.",
+      `Words with an element have the element key. ${elementNote} The reference renderer does this.`,
       "Ignore unknown keys and styles. For unknown symbols, keep their text.",
       "Use buildsOn for context and references for further reading. Resolve both one level deep in the same file, in authored order.",
       "The edited key is optional. Unknown .at and .by fields are left out. In per-language files, English stand-ins carry edited.en when edited or editedBy is selected. The marker can be {} if both fields are unknown. With neither selected, there is no edited key or stand-in marker.",

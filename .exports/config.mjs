@@ -22054,6 +22054,9 @@ init_legacy();
 init_languages();
 init_schemas3();
 
+// packages/core/src/exportEngine.ts
+init_elementTags();
+
 // packages/core/src/index.ts
 init_aliases();
 
@@ -24380,7 +24383,6 @@ var isValidId = (id2) => idPattern.test(id2) && !reservedIds.has(id2) && !/^v\d+
 var isLegacyFile = (file2) => legacyPresets.includes(file2.preset);
 var isPerLanguage = (file2) => !isLegacyFile(file2) && file2.data.languageFiles === "perLanguage";
 var filePath = (projectId, file2) => `${projectId}/v${file2.formatVersion}/${file2.id}${file2.data?.languageFiles === "perLanguage" ? "" : ".json"}`;
-var formatOptions = ["elementSymbols"];
 function fileUrls(projectId, file2) {
   const key = filePath(projectId, file2);
   if (isLegacyFile(file2)) return [{ path: key, languages: [...exportLanguages] }];
@@ -24477,8 +24479,6 @@ var formatSchema = external_exports.strictObject({
   titles: titlesRule,
   links: linksRule,
   elementTags: external_exports.boolean(),
-  /** With element tags on, tagged text keeps its element symbol before it. Absent means on. */
-  elementSymbols: external_exports.boolean().optional(),
   spacer: external_exports.enum(["keep", "drop"]),
   pvpBrackets: pvpBracketsSchema.optional()
 });
@@ -24736,7 +24736,6 @@ export {
   filePath,
   fileSchema,
   fileUrls,
-  formatOptions,
   formatSchema,
   glyphSymbols,
   iconSymbols,

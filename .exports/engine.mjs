@@ -23908,6 +23908,9 @@ init_legacy();
 init_languages();
 init_schemas3();
 
+// packages/core/src/exportEngine.ts
+init_elementTags();
+
 // packages/core/src/index.ts
 init_aliases();
 
@@ -26655,16 +26658,12 @@ var isValidId = (id) => idPattern.test(id) && !reservedIds.has(id) && !/^v\d+$/.
 var isLegacyFile = (file2) => legacyPresets.includes(file2.preset);
 var isPerLanguage = (file2) => !isLegacyFile(file2) && file2.data.languageFiles === "perLanguage";
 var filePath = (projectId, file2) => `${projectId}/v${file2.formatVersion}/${file2.id}${file2.data?.languageFiles === "perLanguage" ? "" : ".json"}`;
-var formatOptions = ["elementSymbols"];
 function fileUrls(projectId, file2) {
   const key = filePath(projectId, file2);
   if (isLegacyFile(file2)) return [{ path: key, languages: [...exportLanguages] }];
   const languages3 = exportLanguages.filter((language) => file2.data.languages.includes(language));
   return isPerLanguage(file2) ? languages3.map((language) => ({ path: `${key}/${language}.json`, languages: [language] })) : [{ path: key, languages: languages3 }];
 }
-
-// packages/export/src/v2/compile.ts
-init_braces();
 
 // packages/export/decoder/decode-v2.mjs
 function decodeV2(file2, options) {
@@ -26906,8 +26905,18 @@ function span(input2, context) {
   const { format, shape } = context;
   const text = input2.text ?? "";
   const names = unique(input2.classNames);
+  if (!format.elementTags && names.includes("elementText")) return [{ text }];
   const tint = names.includes("elementText") ? names.find((name) => elementTagNames.includes(name)) : void 0;
-  if (tint) names.splice(names.indexOf(tint), 1);
+  if (tint) {
+    const [, before, words, after] = /^(\s*)([^]*?)(\s*)$/.exec(text);
+    if (before || after)
+      return [
+        { text: before },
+        ...words ? span({ ...input2, text: words }, context) : [],
+        { text: after }
+      ];
+    names.splice(names.indexOf(tint), 1);
+  }
   for (const arrow of ["enhancedArrow", "arrow"])
     if (names.includes(arrow)) names.unshift(...names.splice(names.indexOf(arrow), 1));
   if (names.includes("link") && input2.link !== void 0) {
@@ -26994,9 +27003,7 @@ function lines(input2, context) {
       if (context.format.spacer === "keep") output2.push({ classNames: ["spacer"] });
       continue;
     }
-    let parts = line.linesContent ?? [];
-    if (context.format.elementTags && context.format.elementSymbols === false)
-      parts = withoutTagSymbols(parts);
+    let parts = withoutTagSymbols(line.linesContent ?? []);
     const brackets = context.format.pvpBrackets;
     if (brackets) {
       const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
@@ -27089,7 +27096,7 @@ var compileStages = [
 ];
 var encoder2 = new TextEncoder();
 function compile2(input2, file2, options) {
-  input2 = lowerInput(input2, void 0, !isLegacyFile(file2) && file2.format.elementTags);
+  input2 = lowerInput(input2, void 0, !isLegacyFile(file2));
   if (isLegacyFile(file2)) {
     const bytes = buildLegacy(input2, file2.preset, {
       identical: options.identical,
@@ -27251,10 +27258,10 @@ ${language}`;
   let showcase;
   const sample = showcaseSource(input2);
   if (data.includeShowcase) {
-    const { lines: lines2, diagnostics } = parseMarkup(
-      format.elementTags ? sample.text : lowerConsumerMarkup(sample.text),
-      { ...showcaseGlobals, styleRuns: true }
-    );
+    const { lines: lines2, diagnostics } = parseMarkup(sample.text, {
+      ...showcaseGlobals,
+      styleRuns: true
+    });
     if (diagnostics.length || !lines2.length) throw new Error("Invalid feature showcase markup");
     showcase = transform2(lines2, format, shape, notes);
   }
@@ -27549,7 +27556,7 @@ function outputTokens(file2) {
 // packages/export/src/provesInPlace.ts
 function readerInputs(input2) {
   const legacy = expandAliases(lowerInput(input2, "legacy").perks);
-  const v2 = expandAliases(lowerInput(input2, void 0, true).perks);
+  const v2 = expandAliases(lowerInput(input2).perks);
   const globals2 = new Map(exportLanguages.map((language) => [language, globalsOf(v2, language)]));
   return { legacy, v2, globals: globals2 };
 }
@@ -27708,7 +27715,6 @@ export {
   filePath,
   fileStatus,
   fileUrls,
-  formatOptions,
   glyphSymbols,
   iconSymbols,
   idPattern,
