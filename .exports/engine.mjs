@@ -20706,7 +20706,7 @@ var init_legacy = __esm({
 });
 
 // packages/core/src/compendium/types.ts
-var compendiumStyleSchema, compendiumRunSchema, compendiumCellSchema, compendiumTabSchema, compendiumPositionSchema, compendiumGridCellSchema, compendiumCellOffsetSchema, compendiumCellOffsetsSchema, compendiumRowSchema, compendiumSheetSchema, compendiumDataSchema, compendiumLinkSchema;
+var compendiumStyleSchema, compendiumRunSchema, compendiumCellSchema, compendiumTabSchema, compendiumPositionSchema, compendiumGridCellSchema, compendiumCellOffsetSchema, compendiumCellOffsetsSchema, compendiumRowSchema, compendiumSheetSchema, compendiumDataSchema, compendiumLinkSchema, compendiumLinkRefSchema, compendiumCopiesSchema;
 var init_types = __esm({
   "packages/core/src/compendium/types.ts"() {
     "use strict";
@@ -20780,6 +20780,11 @@ var init_types = __esm({
       parts: external_exports.array(external_exports.string()).optional(),
       setBonusPieces: external_exports.union([external_exports.literal(2), external_exports.literal(4)]).optional()
     }).strict();
+    compendiumLinkRefSchema = compendiumLinkSchema.omit({ snapshot: true }).extend({ copy: external_exports.string().regex(/^[0-9a-f]{32}$/) });
+    compendiumCopiesSchema = external_exports.object({
+      sourceCommit: external_exports.string().min(1),
+      copies: external_exports.record(external_exports.string(), compendiumCellSchema)
+    });
   }
 });
 
@@ -20816,7 +20821,7 @@ var init_associations = __esm({
 });
 
 // packages/core/src/schemas.ts
-var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, permissionsSchema, pushedSchema;
+var timestampSchema, numberId, numberMapSchema, langTextSchema, tooltipSchema, worklistRolesSchema, permissionsSchema, pushedSchema;
 var init_schemas3 = __esm({
   "packages/core/src/schemas.ts"() {
     "use strict";
@@ -20867,6 +20872,8 @@ var init_schemas3 = __esm({
       ),
       compendium: compendiumLinkSchema.optional(),
       bungieSnapshot: external_exports.object({
+        /** Absent in snapshots from before names were stored. */
+        name: external_exports.string().optional(),
         description: external_exports.string(),
         snapshotAt: timestampSchema
       }).strict().optional(),
@@ -20891,6 +20898,7 @@ var init_schemas3 = __esm({
             message: "Number maps belong only to tooltip English."
           });
     });
+    worklistRolesSchema = external_exports.array(external_exports.enum(["editor", "trial", "translator"])).refine((roles) => new Set(roles).size === roles.length, "Duplicate role");
     permissionsSchema = external_exports.object({
       users: external_exports.record(
         external_exports.string().regex(/^[1-9]\d*$/),
@@ -20920,7 +20928,20 @@ var init_schemas3 = __esm({
           login: external_exports.string().min(1).max(39),
           projects: external_exports.array(external_exports.string().regex(/^[a-z][a-z0-9-]{1,31}$/)).min(1).max(40).refine((list) => new Set(list).size === list.length, "Duplicate project")
         }).strict()
-      ).optional()
+      ).optional(),
+      /**
+       * Built-in worklist visibility (PRODUCT "Custom worklists", "Team page design"): the roles
+       * besides maintainers that see each shared built-in worklist. Maintainers always see every
+       * one, so they are never listed. Optional and additive: a file without it, or without a key,
+       * uses `defaultWorklistRoles`. "Trial editor changes" is fixed (maintainers and editors).
+       */
+      worklists: external_exports.object({
+        drafts: worklistRolesSchema.optional(),
+        parity: worklistRolesSchema.refine(
+          (roles) => !roles.includes("translator"),
+          "Translators cannot see Compendium parity"
+        ).optional()
+      }).strict().optional()
     }).strict();
     pushedSchema = external_exports.record(
       external_exports.string().regex(/^(0|[1-9]\d*)$/).refine((value2) => Number(value2) <= 4294967295),
@@ -21325,7 +21346,7 @@ function markersPair(parts) {
   }
   return !open2;
 }
-function spans(line, titles, groupInlinePvp = false) {
+function spans(line, titles, options = {}) {
   const parts = markupInlineParts(line, "preview").map((part) => part.text);
   const tinting = parts.length > 1 && markersPair(parts);
   let tint;
@@ -21355,7 +21376,7 @@ function spans(line, titles, groupInlinePvp = false) {
     }
     const text = part.replace(elementTextMarkers, "");
     if (!text) continue;
-    for (const span2 of lineSpans(text, titles, groupInlinePvp)) {
+    for (const span2 of lineSpans(text, titles, options)) {
       if (tint && span2.text !== void 0 && !span2.classNames) {
         const spaces = lead >= 0 ? out.splice(lead).map((s) => s.text).join("") : "";
         lead = -1;
@@ -21371,16 +21392,21 @@ function spans(line, titles, groupInlinePvp = false) {
   }
   return out;
 }
-function lineSpans(text, titles, groupInlinePvp) {
+function lineSpans(text, titles, { styleRuns: styleRuns2, legacyEnhancedGlyph }) {
   if (text === "\u{1F845}") return [{ text, classNames: ["enhancedArrow"] }];
   const wrapper2 = text.match(/<\w+/)?.[0].slice(1);
   if (wrapper2 === void 0) return [{ text }];
   if ([...parserColors, "background", "bold"].includes(wrapper2)) {
     const inner = text.replace(new RegExp(`^<${wrapper2} | />$`, "g"), "");
-    if (inner.includes("<arrow/>")) {
-      const pvpTag = groupInlinePvp && wrapper2 === "pvp" ? /* @__PURE__ */ Symbol() : void 0;
-      return inner.split(/(<arrow\/>)/).filter(Boolean).map(
-        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...pvpTag ? { pvpTag } : {} } : { text: part, classNames: [wrapper2], ...pvpTag ? { pvpTag } : {} }
+    const glyph = !legacyEnhancedGlyph && inner.includes("\u{1F845}");
+    if (inner.includes("<arrow/>") || glyph) {
+      const styleRun = styleRuns2 ? /* @__PURE__ */ Symbol() : void 0;
+      return inner.split(glyph ? /(<arrow\/>|🡅)/u : /(<arrow\/>)/).filter(Boolean).map(
+        (part) => part === "<arrow/>" ? { classNames: [wrapper2, "arrow"], ...styleRun ? { styleRun } : {} } : part === "\u{1F845}" ? {
+          text: part,
+          classNames: [wrapper2, "enhancedArrow"],
+          ...styleRun ? { styleRun } : {}
+        } : { text: part, classNames: [wrapper2], ...styleRun ? { styleRun } : {} }
       );
     }
     return [{ text: text.replace(new RegExp(`<${wrapper2} | />`, "g"), ""), classNames: [wrapper2] }];
@@ -21394,7 +21420,7 @@ function lineSpans(text, titles, groupInlinePvp) {
     return [{ text: label.replace("<title ", ""), title: titles[target], classNames: ["title"] }];
   return [];
 }
-function tableRow(line, titles) {
+function tableRow(line, titles, options) {
   const { classNames, cleanLine } = lineClasses(line, markupEmpty);
   return {
     classNames,
@@ -21412,18 +21438,18 @@ function tableRow(line, titles) {
         colSpan: colSpan ? Number(colSpan) : void 0,
         rowSpan: rowSpan ? -Number(rowSpan) : void 0,
         classNames: cell.match(/\|[bchr\d-]+/)?.[0].split("").filter((char) => classes[char]).map((char) => classes[char]),
-        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles).flatMap(
-          (part) => {
-            if (!part.text?.trim() && !part.classNames?.some((name) => typeof name === "string"))
-              return [];
-            return [{ text: part.text, classNames: part.classNames, title: part.title }];
-          }
-        )
+        cellContent: spans(trimMarked(cell.replace(/\|[bchr\d-]+|\|/, "")), titles, {
+          legacyEnhancedGlyph: options.legacyEnhancedGlyph
+        }).flatMap((part) => {
+          if (!part.text?.trim() && !part.classNames?.some((name) => typeof name === "string"))
+            return [];
+          return [{ text: part.text, classNames: part.classNames, title: part.title }];
+        })
       };
     })
   };
 }
-function parseLines(text, titles, groupInlinePvp = false) {
+function parseLines(text, titles, options = {}) {
   const blocks = weaponSectionHeadings(text).match(/(< table [^]+?\n<\$>\n?)|(.+\n?|\n)/g) ?? [];
   return blocks.flatMap((block) => {
     block = block.trimEnd();
@@ -21433,7 +21459,7 @@ function parseLines(text, titles, groupInlinePvp = false) {
       const names = rows[0].replace(/< table | >/g, "").match(/(\w+)/g)?.filter((name) => markupTableClasses.includes(name));
       return [
         {
-          table: rows.slice(1, -1).map((row) => tableRow(row, titles)),
+          table: rows.slice(1, -1).map((row) => tableRow(row, titles, options)),
           classNames: [...names ?? [], "table"],
           isFormula: names?.includes("formula")
         }
@@ -21447,7 +21473,7 @@ function parseLines(text, titles, groupInlinePvp = false) {
         linesContent: spans(
           trimMarked(cleanLine, !block.includes("<breakSpaces/>")),
           titles,
-          groupInlinePvp
+          options
         )
       }
     ];
@@ -21577,7 +21603,7 @@ function removeUnusedText(text, removeTitles = true) {
   }
   return normalizeMarkupWhitespace(text.replace(unusedMarkup.variables, ""));
 }
-function resolveImports(text, globals, diagnostics) {
+function resolveImports(text, globals2, diagnostics) {
   for (let pass = 0; pass < 5; pass++) {
     const imports = markupImports(text);
     if (!imports.length) return text;
@@ -21594,7 +21620,7 @@ function resolveImports(text, globals, diagnostics) {
       }
       const name = line.match(/(?<=import) .+ (?=from)/)?.[0].trim() ?? "";
       const from = line.match(/(?<=from) (\d+|global)/)?.[0].trim() ?? "";
-      const raw = globals.imports?.[from] ?? (from === "global" ? globals.imports?.["1"] : void 0);
+      const raw = globals2.imports?.[from] ?? (from === "global" ? globals2.imports?.["1"] : void 0);
       const source = raw === void 0 ? void 0 : lowerDelimitedMarkup(raw);
       let imported = source;
       if (name !== "main" && name !== "secondary") {
@@ -21719,48 +21745,48 @@ function replaceNativeVariable(pieces, variable, value2) {
   }
   return output2;
 }
-function prepareNativePieces(pieces, globals) {
+function prepareNativePieces(pieces, globals2) {
   const references = pieces.flatMap(
     (piece) => typeof piece === "string" ? markupVariableReferences(piece) : []
   );
   for (const variable of references) {
     const variables2 = {
       ...extractVariables(nativeSource(pieces)),
-      ...extractVariables(globals.variables)
+      ...extractVariables(globals2.variables)
     };
-    globals.onVariable?.(variable.slice(1));
+    globals2.onVariable?.(variable.slice(1));
     const value2 = Object.hasOwn(variables2, variable.slice(1)) ? variables2[variable.slice(1)] : void 0;
     if (value2 !== void 0) pieces = replaceNativeVariable(pieces, variable, value2);
   }
   const variables = {
     ...extractVariables(nativeSource(pieces)),
-    ...extractVariables(globals.variables)
+    ...extractVariables(globals2.variables)
   };
   return pieces.map((piece) => {
     if (typeof piece === "string") return evaluateMarkupMath(piece);
     if (piece.rendered !== void 0) return piece;
-    let arm = globals.type === enhancedMarkupType ? piece.enhanced : piece.base;
+    let arm = globals2.type === enhancedMarkupType ? piece.enhanced : piece.base;
     for (const variable of markupVariableReferences(arm)) {
-      globals.onVariable?.(variable.slice(1));
+      globals2.onVariable?.(variable.slice(1));
       const value2 = Object.hasOwn(variables, variable.slice(1)) ? variables[variable.slice(1)] : void 0;
       if (value2 !== void 0) arm = arm.replaceAll(variable, value2);
     }
     return { ...piece, rendered: evaluateMarkupMath(arm) };
   });
 }
-function prepareNativeTitle(pieces, globals) {
+function prepareNativeTitle(pieces, globals2) {
   return formatNumbers(
-    renderEnhancedArrow(renderNative(cleanNative(prepareNativePieces(pieces, globals)))),
-    globals.lang
+    renderEnhancedArrow(renderNative(cleanNative(prepareNativePieces(pieces, globals2)))),
+    globals2.lang
   );
 }
-function prepareNativeDocument(text, globals) {
-  const pieces = prepareNativePieces(nativePieces(text), globals);
+function prepareNativeDocument(text, globals2) {
+  const pieces = prepareNativePieces(nativePieces(text), globals2);
   const titlePieces = cleanNative(pieces, false);
   const source = nativeStructure(titlePieces);
   const titles = /* @__PURE__ */ Object.create(null);
   const nativeTitles = /* @__PURE__ */ Object.create(null);
-  const globalTitles = extractBlocks(globals.titles, "title");
+  const globalTitles = extractBlocks(globals2.titles, "title");
   for (const { from, to } of markupBlocks(source, titleBlockOpen)) {
     const firstLine = source.indexOf("\n", from);
     const name = source.slice(from, firstLine).replace(/title|\(.*/gi, "").trim();
@@ -21775,16 +21801,16 @@ function prepareNativeDocument(text, globals) {
     nativeTitles
   };
 }
-function prepareMarkup(text, globals, diagnostics, onCondition) {
+function prepareMarkup(text, globals2, diagnostics, onCondition) {
   text = lowerDelimitedMarkup(text);
-  if (globals.variables.includes("#{"))
-    globals = { ...globals, variables: lowerDelimitedMarkup(globals.variables) };
-  if (globals.titles.includes("#{"))
-    globals = { ...globals, titles: lowerDelimitedMarkup(globals.titles) };
-  text = resolveImports(text, globals, diagnostics);
-  const nativePairs = text.includes("{{") || globals.variables.includes("{{") || globals.titles.includes("{{");
+  if (globals2.variables.includes("#{"))
+    globals2 = { ...globals2, variables: lowerDelimitedMarkup(globals2.variables) };
+  if (globals2.titles.includes("#{"))
+    globals2 = { ...globals2, titles: lowerDelimitedMarkup(globals2.titles) };
+  text = resolveImports(text, globals2, diagnostics);
+  const nativePairs = text.includes("{{") || globals2.variables.includes("{{") || globals2.titles.includes("{{");
   if (nativePairs) {
-    for (const source of [text, globals.variables, globals.titles]) {
+    for (const source of [text, globals2.variables, globals2.titles]) {
       if (source.includes("{{") && scanBaseEnhanced(removeMarkupComments(source)).issues.length) {
         diagnostics.push({ severity: "error", message: baseEnhancedMessage });
       }
@@ -21793,7 +21819,7 @@ function prepareMarkup(text, globals, diagnostics, onCondition) {
   for (const [keyword, type] of markupConditions) {
     const matches = markupConditionMatches(text, keyword);
     for (const [block] of matches) onCondition?.(keyword, block);
-    if (matches.length && globals.type !== type) {
+    if (matches.length && globals2.type !== type) {
       let at = 0;
       let kept = "";
       for (const match of matches) {
@@ -21807,14 +21833,14 @@ function prepareMarkup(text, globals, diagnostics, onCondition) {
   }
   let native;
   if (nativePairs) {
-    native = prepareNativeDocument(text, globals);
+    native = prepareNativeDocument(text, globals2);
     text = native.text;
   } else {
     let variables;
     const unchanged = /* @__PURE__ */ new Set();
     for (const variable of markupVariableReferences(text)) {
-      variables ??= { ...extractVariables(text), ...extractVariables(globals.variables) };
-      globals.onVariable?.(variable.slice(1));
+      variables ??= { ...extractVariables(text), ...extractVariables(globals2.variables) };
+      globals2.onVariable?.(variable.slice(1));
       const value2 = variables[variable.slice(1)];
       if (value2 !== void 0 && !unchanged.has(variable)) {
         const updated = text.replaceAll(variable, value2);
@@ -21834,12 +21860,12 @@ function prepareMarkup(text, globals, diagnostics, onCondition) {
     diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
   }
   return {
-    text: formatNumbers(renderEnhancedArrow(cleanText), globals.lang),
+    text: formatNumbers(renderEnhancedArrow(cleanText), globals2.lang),
     nativeTitles: native?.nativeTitles,
     // Title bodies are prepared independently; shared titles still contain unevaluated maths.
     titles: native?.titles ?? {
       ...extractBlocks(removeUnusedText(text, false), "title"),
-      ...extractBlocks(globals.titles, "title")
+      ...extractBlocks(globals2.titles, "title")
     }
   };
 }
@@ -22547,7 +22573,7 @@ var init_publishRequest = __esm({
       tooltips: impactCount,
       globals: impactCount
     }).strict().refine(
-      ({ parts, tooltips, globals }) => Number.isSafeInteger(tooltips + globals) && parts === Math.ceil((tooltips + globals) / publishSelectionPartSize)
+      ({ parts, tooltips, globals: globals2 }) => Number.isSafeInteger(tooltips + globals2) && parts === Math.ceil((tooltips + globals2) / publishSelectionPartSize)
     );
     stagedPublishBodySchema = external_exports.object({
       opId: publishOpIdSchema,
@@ -22589,6 +22615,14 @@ var init_merge3 = __esm({
     init_languages();
     init_schemas3();
     init_carry();
+  }
+});
+
+// packages/core/src/compendium/copyTime.ts
+var init_copyTime = __esm({
+  "packages/core/src/compendium/copyTime.ts"() {
+    "use strict";
+    init_contentHash();
   }
 });
 
@@ -23065,19 +23099,19 @@ init_lines();
 init_prepare();
 var reservedMarker = /[\uE000\uE001]/;
 var reservedMarkerMessage = "Remove the private-use character U+E000 or U+E001: the preview reserves it for element-tagged text.";
-function parseMarkup(text, globals = { variables: "", titles: "" }, options) {
-  if (options) return parseNumberSlots(text, globals, options.slots);
-  return parseOrdinary(text, globals);
+function parseMarkup(text, globals2 = { variables: "", titles: "" }, options) {
+  if (options) return parseNumberSlots(text, globals2, options.slots);
+  return parseOrdinary(text, globals2);
 }
-function parseOrdinary(text, globals, indexed = false) {
-  const numbered = !!globals.numberInput && text.includes("#{=");
+function parseOrdinary(text, globals2, indexed = false) {
+  const numbered = !!globals2.numberInput && text.includes("#{=");
   const numberIssues = [];
   if (numbered) {
-    const input2 = globals.numberInput;
+    const input2 = globals2.numberInput;
     if (input2.issue) numberIssues.push({ severity: "error", message: input2.issue });
     const tokens = numberTokens(text);
     if (input2.fallback || tokens.some((token) => token.id !== void 0 && input2.values.get(token.id) === null))
-      return parseMarkup(input2.english, { ...globals, numberInput: void 0, lang: "en" });
+      return parseMarkup(input2.english, { ...globals2, numberInput: void 0, lang: "en" });
     for (const token of [...tokens].reverse())
       if (token.id === void 0 || !input2.values.has(token.id)) {
         numberIssues.push({
@@ -23106,10 +23140,10 @@ function parseOrdinary(text, globals, indexed = false) {
     if (marked2 !== source) tagged = true;
     return lowerDelimitedMarkup(marked2);
   };
-  const tinted = parseWith(text, globals, mark, numbered, indexed);
+  const tinted = parseWith(text, globals2, mark, numbered, indexed);
   const parsed = tagged ? parseWith(
     text,
-    globals,
+    globals2,
     (source) => lowerDelimitedMarkup(lowerElementTags(lowerExoticMarkup(clean(source)))),
     numbered,
     indexed
@@ -23120,9 +23154,9 @@ function parseOrdinary(text, globals, indexed = false) {
   if (reserved) diagnostics.push({ severity: "error", message: reservedMarkerMessage });
   return { lines: lines2, diagnostics };
 }
-function parseNumberSlots(text, globals, ids) {
+function parseNumberSlots(text, globals2, ids) {
   const open2 = "\uE100", close = "\uE101";
-  if (text.includes(open2) || text.includes(close)) return parseMarkup(text, globals);
+  if (text.includes(open2) || text.includes(close)) return parseMarkup(text, globals2);
   const variables = numberVariables(text);
   const slots = numberSlots(text);
   const markers = [];
@@ -23155,7 +23189,7 @@ function parseNumberSlots(text, globals, ids) {
     at = marker2.to;
   }
   source += text.slice(at);
-  const parsed = parseOrdinary(source, globals, true);
+  const parsed = parseOrdinary(source, globals2, true);
   const spans2 = (parts) => {
     let active;
     return parts.flatMap((part) => {
@@ -23242,30 +23276,30 @@ function untinted(lines2) {
     }
   }));
 }
-function parseWith(text, globals, lower2, numbered = false, indexed = false) {
+function parseWith(text, globals2, lower2, numbered = false, indexed = false) {
   const diagnostics = [];
   text = lower2(text);
-  globals = {
-    ...globals,
-    variables: lower2(globals.variables),
-    titles: lower2(globals.titles),
-    ...globals.imports && {
-      imports: new Proxy(globals.imports, {
+  globals2 = {
+    ...globals2,
+    variables: lower2(globals2.variables),
+    titles: lower2(globals2.titles),
+    ...globals2.imports && {
+      imports: new Proxy(globals2.imports, {
         get(target, key, receiver) {
           const value2 = Reflect.get(target, key, receiver);
-          if (typeof key === "string" && globals.numberInput?.hasImportedNumbers?.(key))
+          if (typeof key === "string" && globals2.numberInput?.hasImportedNumbers?.(key))
             numbered = true;
           return typeof value2 === "string" ? lower2(value2) : value2;
         }
       })
     }
   };
-  const prepared = prepareMarkup(text, globals, diagnostics);
+  const prepared = prepareMarkup(text, globals2, diagnostics);
   const tidy = (text2) => indexed ? normalizeMarkupWhitespace(text2.replace(/\uE100w[a-zA-Z0-9]+\uE101\uE100\uE101/g, "")) : text2;
-  const format = (text2) => numbered && globals.lang === void 0 ? formatNumbers(text2, globals.numberInput?.lang) : text2;
+  const format = (text2) => numbered && globals2.lang === void 0 ? formatNumbers(text2, globals2.numberInput?.lang) : text2;
   const titleBodies = prepared.nativeTitles ? Object.entries(prepared.titles).map(
-    ([name, content]) => prepared.nativeTitles[name] ? prepareNativeTitle(prepared.nativeTitles[name], globals) : prepareMarkup(content, globals, []).text
-  ) : Object.values(prepared.titles).map((content) => prepareMarkup(content, globals, []).text);
+    ([name, content]) => prepared.nativeTitles[name] ? prepareNativeTitle(prepared.nativeTitles[name], globals2) : prepareMarkup(content, globals2, []).text
+  ) : Object.values(prepared.titles).map((content) => prepareMarkup(content, globals2, []).text);
   for (const tag of new Set([prepared.text, ...titleBodies].flatMap(markupStrayTags))) {
     diagnostics.push({
       severity: "warning",
@@ -23275,16 +23309,16 @@ function parseWith(text, globals, lower2, numbered = false, indexed = false) {
   const titles = {};
   for (const [name, content] of Object.entries(prepared.titles)) {
     const native = prepared.nativeTitles?.[name];
-    const body = native ? prepareNativeTitle(native, globals) : prepareMarkup(content, globals, diagnostics).text;
+    const body = native ? prepareNativeTitle(native, globals2) : prepareMarkup(content, globals2, diagnostics).text;
     if (native) {
       for (const variable of new Set(markupVariableReferences(body))) {
         diagnostics.push({ severity: "warning", message: `Unknown variable ${variable}.` });
       }
     }
-    titles[name] = parseLines(format(tidy(body)), {}, globals.groupInlinePvp);
+    titles[name] = parseLines(format(tidy(body)), {}, globals2);
   }
   return {
-    lines: parseLines(format(tidy(prepared.text)), titles, globals.groupInlinePvp),
+    lines: parseLines(format(tidy(prepared.text)), titles, globals2),
     diagnostics
   };
 }
@@ -23300,6 +23334,144 @@ init_syntax();
 
 // packages/core/src/markup/snippets.ts
 init_syntax();
+var markupSnippetExamples = [
+  {
+    id: "editor-note",
+    label: "Editor note",
+    group: "Blocks",
+    template: "// {{1:note}}",
+    keywords: "editor note comment",
+    usage: /^\/\//m,
+    block: true,
+    about: "A note for editors, omitted from the rendered text.",
+    help: { example: "// note", note: "Not drawn." }
+  },
+  {
+    id: "base-enhanced-pair",
+    label: "Base and enhanced text",
+    group: "Enhanced",
+    template: "{{{{1:base}}}{{{2:enhanced}}}}",
+    keywords: "base enhanced pair inline variant alternate",
+    usage: /\{\{/,
+    fromSelection: true,
+    about: "Base, then enhanced. No nesting.",
+    help: { block: "base-enhanced-pair" }
+  },
+  {
+    id: "pair",
+    label: "PvE and PvP values",
+    group: "Values",
+    template: "<pve {{1:?}} /> <pvp [{{2:?}}] />",
+    keywords: "pve pvp pair both numbers values",
+    usage: /<pve [^<>]*\/>\s*<pvp /,
+    fromSelection: true,
+    about: "A value for PvE and the bracketed PvP value beside it.",
+    help: { example: "<pve 1 /> <pvp [2] />" }
+  },
+  {
+    id: "pve",
+    label: "<pve value />",
+    group: "Values",
+    template: "<pve {{1:value}} />",
+    keywords: "pve value number",
+    usage: /<pve /,
+    wraps: true,
+    about: "A PvE-only value.",
+    help: { example: "<pve PvE: 10%|20% />" }
+  },
+  {
+    id: "pvp",
+    label: "<pvp [value] />",
+    group: "Values",
+    template: "<pvp [{{1:value}}] />",
+    keywords: "pvp value number",
+    usage: /<pvp /,
+    wraps: true,
+    about: "A PvP-only value, shown in brackets.",
+    help: { example: "11 <pvp [7.5] /> seconds" }
+  },
+  {
+    id: "enhanced-block",
+    label: "Enhanced section",
+    group: "Enhanced",
+    template: "enhanced (\n<enhanced/> {{0}}\n)",
+    keywords: "enhanced block arrow section var",
+    usage: /^enhanced \(/m,
+    block: true,
+    about: "The enhanced-only section. Its first line already carries the enhanced arrow.",
+    help: { block: "enhanced" }
+  },
+  {
+    id: "enhanced-formula",
+    label: "Base with enhanced bonus",
+    group: "Enhanced",
+    template: "<enhanced/>${{{1:base}}+#{d}}",
+    keywords: "enhanced formula e d base add bonus arrow",
+    usage: /(?:#e|<enhanced\/>)\$\{/,
+    about: "The base value with the enhanced bonus #{d} added in the enhanced version.",
+    help: { block: "enhanced" }
+  },
+  {
+    id: "icon-word",
+    label: "Element symbol and word",
+    group: "Symbols",
+    template: "<{{1:solar}} {{2:Solar}} />",
+    keywords: "element icon word arc solar void stasis strand prismatic kinetic",
+    usage: /<(?:kinetic|arc|solar|void|stasis|strand|prismatic) /,
+    about: "An element symbol with text tagged in its element.",
+    help: { example: "Applies <arc Jolt />." }
+  },
+  {
+    id: "decl-var",
+    label: "var name = value",
+    group: "Blocks",
+    template: "var {{1:name}} = {{2:value}}",
+    keywords: "var variable declare define",
+    usage: /^var /m,
+    block: true,
+    about: "A variable, used elsewhere as #name.",
+    help: { example: "var Zoom = 1\nZoom +#Zoom" }
+  },
+  {
+    id: "decl-title",
+    label: "title Name ( \u2026 )",
+    group: "Blocks",
+    template: "title {{1:Name}} (\n{{2:text}}\n)",
+    keywords: "title block definition global",
+    usage: /^title [A-Za-z0-9 ]+ \(/m,
+    block: true,
+    about: "A title definition other text can point at.",
+    help: { block: "title" }
+  },
+  {
+    id: "decl-export",
+    label: "export Name ( \u2026 )",
+    group: "Blocks",
+    template: "export {{1:Name}} (\n{{2:text}}\n)",
+    keywords: "export share",
+    usage: /^export /m,
+    block: true,
+    about: "A named text other tooltips can import.",
+    help: { example: "export name ( \u2026 )", note: "Drawn here too." }
+  },
+  {
+    id: "decl-import",
+    label: "import name from \u2026",
+    group: "Blocks",
+    template: "import {{1:main}} from {{2:hash}}",
+    keywords: "import use",
+    usage: /^import /m,
+    block: true,
+    about: "Brings in text another tooltip or the globals export.",
+    help: { example: "import main from 554409585", note: "Draws its text." }
+  }
+];
+var teamSnippetMetadata = new Map(
+  markupSnippetExamples.map(({ id, group, usage, block, wraps, fromSelection, about, help }) => [
+    `team:${id}`,
+    { id, group, usage, block, wraps, fromSelection, about, help }
+  ])
+);
 var markupTags = [
   {
     id: "tag:pve",
@@ -23530,8 +23702,13 @@ init_braces();
 init_syntax();
 init_model();
 
+// packages/core/src/showcasePublication.ts
+init_prepare();
+init_aliases();
+
 // packages/core/src/globals/inPlace.ts
-function effectiveSharedNotes(source, globals, names) {
+init_numbers();
+function effectiveSharedNotes(source, globals2, names) {
   if (!names.size) return [];
   const reads = /* @__PURE__ */ new Set();
   const titles = new Proxy(/* @__PURE__ */ Object.create(null), {
@@ -23542,13 +23719,13 @@ function effectiveSharedNotes(source, globals, names) {
   });
   const variants = /* @__PURE__ */ new Set();
   const observe = (type) => {
-    const { text } = prepareMarkup(source, { ...globals, type }, [], (condition) => {
+    const { text } = prepareMarkup(source, { ...globals2, type }, [], (condition) => {
       variants.add(condition);
     });
     parseLines(text, titles);
   };
-  observe(globals.type);
-  if (globals.type === void 0) {
+  observe(globals2.type);
+  if (globals2.type === void 0) {
     for (const [keyword, type] of markupConditions) if (variants.has(keyword)) observe(type);
   }
   return [...reads];
@@ -23653,16 +23830,18 @@ var translationPublishPayloadSchema = translationPublishBodySchema.extend({
 // packages/core/src/currentSaveStage.ts
 init_zod();
 init_publishRequest();
+init_model();
 init_schemas3();
 var currentSavePartBytes = 32 * 1024;
 var currentSaveMaxParts = 512;
-var currentSaveStartsPerHour = 30;
+var currentSaveStartsPerHour = 120;
 var currentSaveStartWindow = 60 * 6e4;
 var currentSaveStageLifetime = 24 * 60 * 6e4;
 var currentSaveSha = external_exports.string().regex(/^[0-9a-f]{40}$/);
 var digest2 = external_exports.string().regex(/^[0-9a-f]{64}$/);
 var ordinal = external_exports.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 var partCount = ordinal.min(1).max(currentSaveMaxParts);
+var globals = external_exports.literal(true).optional();
 var requester2 = external_exports.object({
   id: external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER),
   login: external_exports.string().regex(/^[a-z0-9][a-z0-9-]{0,38}$/i)
@@ -23673,9 +23852,10 @@ var currentSaveStageInput = external_exports.union([
     part: ordinal,
     content: external_exports.string().min(4).max(Math.ceil(currentSavePartBytes / 3) * 4).regex(/^[A-Za-z0-9+/]+={0,2}$/).refine(
       (content) => content.length % 4 === 0 && content.length / 4 * 3 - (content.endsWith("==") ? 2 : Number(content.endsWith("="))) <= currentSavePartBytes
-    )
+    ),
+    globals
   }).strict(),
-  external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest2 }).strict()
+  external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest2, globals }).strict()
 ]);
 var currentSaveIntent = external_exports.object({
   version: external_exports.literal(1),
@@ -23692,6 +23872,11 @@ var envelope = external_exports.object({
   sig: external_exports.string().regex(/^[A-Za-z0-9+/]{86}==$/)
 }).strict();
 var record2 = external_exports.object({ requester: requester2, updatedAt: timestampSchema }).strict();
+var currentSaveRefusal = external_exports.union([
+  external_exports.object({ hash: external_exports.number().int().nonnegative() }).strict(),
+  external_exports.object({ global: globalIdSchema }).strict()
+]);
+var failure2 = { error: external_exports.string().max(2e3), details: currentSaveRefusal.optional() };
 var outcome = external_exports.discriminatedUnion("status", [
   external_exports.object({
     status: external_exports.literal("saved"),
@@ -23699,7 +23884,7 @@ var outcome = external_exports.discriminatedUnion("status", [
     savedAt: external_exports.number().int().positive()
   }),
   external_exports.object({ status: external_exports.literal("conflicts"), head: currentSaveSha }),
-  external_exports.object({ status: external_exports.literal("failed"), error: external_exports.string().max(2e3) }),
+  external_exports.object({ status: external_exports.literal("failed"), ...failure2 }),
   external_exports.object({ status: external_exports.literal("queued") })
 ]);
 var currentSaveStageRecord = external_exports.discriminatedUnion("status", [
@@ -23711,7 +23896,7 @@ var currentSaveStageRecord = external_exports.discriminatedUnion("status", [
     savedAt: external_exports.number().int().positive()
   }),
   record2.extend({ status: external_exports.literal("conflicts") }),
-  record2.extend({ status: external_exports.literal("failed"), error: external_exports.string().max(2e3) })
+  record2.extend({ status: external_exports.literal("failed"), ...failure2 })
 ]);
 var currentSaveUploadUsage = external_exports.object({
   active: external_exports.object({ requestId: publishOpIdSchema, parts: partCount }).strict().nullable(),
@@ -23722,6 +23907,9 @@ var currentSaveUploadUsage = external_exports.object({
 init_legacy();
 init_languages();
 init_schemas3();
+
+// packages/core/src/exportEngine.ts
+init_elementTags();
 
 // packages/core/src/index.ts
 init_aliases();
@@ -23812,12 +24000,31 @@ var globalImpactHeaderSchema = external_exports.object({
   mode: external_exports.enum(["authored", "live"])
 }).strict();
 
+// packages/core/src/globals/document.ts
+init_zod();
+
+// packages/core/src/globalsRelease/compose.ts
+init_languages();
+init_contentHash();
+init_model();
+
 // packages/core/src/globals/projection.ts
 init_contentHash();
 init_prepare();
 init_syntax();
 init_schemas3();
 init_model();
+
+// packages/core/src/globals/document.ts
+init_languages();
+init_braces();
+init_syntax();
+init_schemas3();
+init_model();
+var globalChangeSchema = external_exports.object({ id: globalIdSchema, base: tooltipSchema.nullable(), next: tooltipSchema }).strict().refine(
+  ({ base, next }) => [1, 2, 3].includes(next.hash) && !!next.custom?.name && (!base || base.hash === next.hash && !!base.custom?.name && !base.archive),
+  { message: "Invalid global change" }
+);
 
 // packages/core/src/globals/transition.ts
 init_contentHash();
@@ -23843,20 +24050,6 @@ init_inPlaceReview();
 // packages/core/src/globalsRelease/model.ts
 init_zod();
 init_model();
-var oid2 = external_exports.string().regex(/^[a-f0-9]{40}$/);
-var digest3 = external_exports.string().regex(/^[a-f0-9]{64}$/);
-var globalSourcesSchema = external_exports.object({
-  authored: oid2,
-  definitions: oid2,
-  projections: oid2,
-  config: oid2,
-  live: oid2,
-  upcoming: oid2,
-  aliases: oid2,
-  generator: oid2,
-  fallback: digest3,
-  resolver: digest3
-}).strict();
 var globalLayoutSchema = external_exports.object({ version: external_exports.literal(1), aggregates: globalStoreSchema.shape.aggregates }).strict().refine(
   (layout) => (layout.aggregates.length === 2 || layout.aggregates.length === 3) && new Set(layout.aggregates.map((aggregate) => aggregate.document.hash)).size === layout.aggregates.length && layout.aggregates.every((aggregate) => [1, 2, 3].includes(aggregate.document.hash)) && [2, 3].every(
     (hash2) => layout.aggregates.some((aggregate) => aggregate.document.hash === hash2)
@@ -23873,124 +24066,6 @@ var globalPublishedSchema = external_exports.object({
   ),
   "Both published compatibility libraries are required"
 );
-
-// packages/core/src/globalsRelease/compose.ts
-init_languages();
-init_contentHash();
-init_model();
-
-// packages/core/src/globalsRelease/configTree.ts
-init_zod();
-
-// packages/core/src/marks.ts
-init_zod();
-init_legacy();
-init_languages();
-var marksPath = "config/marks.json";
-var maxMarksBytes = 7e5;
-var maxMarkedEntries = 1500;
-var maxEntryMarks = 1500;
-var maxMarkNoteChars = 2e3;
-var markColours = ["neutral", "blue", "green", "amber", "red", "purple"];
-var markRoles = ["maintainer", "editor", "trial", "translator"];
-var markScope = external_exports.object({
-  roles: external_exports.array(external_exports.enum(markRoles)).max(markRoles.length).optional(),
-  languages: external_exports.array(langSchema).max(languages2.length).optional()
-}).strict().optional();
-var markIdSchema = external_exports.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
-var stamp = { by: external_exports.number().int().positive(), at: external_exports.string().datetime({ offset: true }) };
-var markTypeSchema = external_exports.object({
-  id: markIdSchema,
-  label: external_exports.string().trim().min(1).max(64),
-  colour: external_exports.enum(markColours),
-  scope: markScope,
-  ...stamp
-}).strict();
-var entryMarkSchema = external_exports.object({
-  type: markIdSchema,
-  note: external_exports.string().trim().max(maxMarkNoteChars).optional(),
-  ...stamp
-}).strict();
-var compendiumDecisionKindSchema = external_exports.enum(["no-match", "not-needed"]);
-var compendiumDecisionSchema = external_exports.object({ kind: compendiumDecisionKindSchema, ...stamp }).strict();
-var marksSchema = external_exports.object({
-  types: external_exports.array(markTypeSchema).max(32),
-  entries: external_exports.record(inactiveHashKey, external_exports.array(entryMarkSchema).min(1).max(32)).refine(
-    (entries) => Object.keys(entries).length <= maxMarkedEntries,
-    "Too many marked entries"
-  ),
-  compendium: external_exports.record(inactiveHashKey, compendiumDecisionSchema).optional()
-}).strict().superRefine((value2, ctx) => {
-  const ids = new Set(value2.types.map((type) => type.id));
-  if (ids.size !== value2.types.length)
-    ctx.addIssue({ code: "custom", message: "Duplicate mark type IDs" });
-  const labels = new Set(value2.types.map((type) => type.label.toLowerCase()));
-  if (labels.size !== value2.types.length)
-    ctx.addIssue({ code: "custom", message: "Duplicate mark type labels" });
-  let count = 0;
-  for (const marks of Object.values(value2.entries)) {
-    count += marks.length;
-    if (new Set(marks.map((mark) => mark.type)).size !== marks.length)
-      ctx.addIssue({ code: "custom", message: "Duplicate entry marks" });
-    if (marks.some((mark) => !ids.has(mark.type)))
-      ctx.addIssue({ code: "custom", message: "Unknown mark type" });
-  }
-  if (count > maxEntryMarks)
-    ctx.addIssue({ code: "custom", message: `Too many entry marks (maximum ${maxEntryMarks})` });
-});
-var marksFileSchema = marksSchema.superRefine((value2, ctx) => {
-  if (new TextEncoder().encode(JSON.stringify(value2, null, 2) + "\n").length > maxMarksBytes)
-    ctx.addIssue({ code: "custom", message: `Marks file exceeds ${maxMarksBytes} bytes` });
-});
-var decisionHashes = external_exports.array(hashSchema).min(1);
-var markActionSchema = external_exports.discriminatedUnion("action", [
-  external_exports.object({
-    action: external_exports.literal("mark"),
-    hash: hashSchema,
-    type: markIdSchema,
-    note: external_exports.string().trim().max(maxMarkNoteChars).optional()
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("unmark"), hash: hashSchema, type: markIdSchema }).strict(),
-  external_exports.object({
-    action: external_exports.literal("create-type"),
-    id: markIdSchema,
-    label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour,
-    scope: markScope
-  }).strict(),
-  external_exports.object({
-    action: external_exports.literal("edit-type"),
-    id: markIdSchema,
-    label: markTypeSchema.shape.label,
-    colour: markTypeSchema.shape.colour,
-    scope: markScope
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("remove-type"), id: markIdSchema, force: external_exports.boolean().optional() }).strict(),
-  external_exports.object({
-    action: external_exports.literal("compendium-set"),
-    kind: compendiumDecisionKindSchema,
-    hashes: decisionHashes
-  }).strict(),
-  external_exports.object({ action: external_exports.literal("compendium-clear"), hashes: decisionHashes }).strict()
-]);
-var marksRevisionSchema = external_exports.string().regex(/^[0-9a-f]{40}$/).nullable();
-var updateMarksSchema = external_exports.object({
-  revision: marksRevisionSchema,
-  change: markActionSchema
-}).strict();
-
-// packages/core/src/globalsRelease/configTree.ts
-var treeModes = /* @__PURE__ */ new Set([16384, 33188, 33261, 40960, 57344]);
-var treeEntry = external_exports.object({
-  nameRaw: external_exports.string(),
-  mode: external_exports.number().int().transform(
-    (mode) => treeModes.has(mode) || !/^[0-7]+$/.test(String(mode)) ? mode : parseInt(String(mode), 8)
-  ).refine((mode) => treeModes.has(mode)),
-  oid: external_exports.string().regex(/^[0-9a-f]{40}$/)
-}).strict();
-var entriesSchema = external_exports.array(treeEntry);
-var encoder = new TextEncoder();
-var marksName = marksPath.slice("config/".length);
 
 // packages/core/src/status/index.ts
 init_aliases();
@@ -25187,6 +25262,9 @@ init_types();
 init_aliases();
 init_categoryKeys();
 
+// packages/core/src/compendium/index.ts
+init_copyTime();
+
 // packages/core/src/compendium/guidance.ts
 init_zod();
 init_types();
@@ -25290,14 +25368,15 @@ init_categoryKeys();
 // packages/core/src/aliasGroupOperations.ts
 init_zod();
 init_legacy();
+init_schemas3();
 var commit = external_exports.string().regex(/^[0-9a-f]{40}$/);
-var digest4 = external_exports.string().regex(/^[0-9a-f]{64}$/);
+var digest3 = external_exports.string().regex(/^[0-9a-f]{64}$/);
 var members2 = external_exports.array(hashSchema).min(2).max(256).refine((v) => new Set(v).size === v.length);
 var selection = {
   canonical: hashSchema,
   members: members2,
   /** Compare with server-recomputed membership/facts digest, never trust client eligibility. */
-  factsDigest: digest4,
+  factsDigest: digest3,
   /** Single-group only. Server still refuses loss of a locale absent from canonical text. */
   acknowledgeConflicts: external_exports.literal(true).optional(),
   note: external_exports.string().max(500).optional()
@@ -25308,7 +25387,7 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
   external_exports.object({
     op: external_exports.literal("reject"),
     members: members2,
-    factsDigest: digest4,
+    factsDigest: digest3,
     reason: external_exports.string().max(500).optional()
   }).strict(),
   external_exports.object({ op: external_exports.literal("ungroup"), canonical: hashSchema }).strict(),
@@ -25319,7 +25398,17 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
     acknowledgeConflicts: external_exports.literal(true).optional()
   }).strict(),
   /** One non-canonical member leaves; it starts as a copy of the group's current tooltip. */
-  external_exports.object({ op: external_exports.literal("removeMember"), canonical: hashSchema, member: hashSchema }).strict()
+  external_exports.object({ op: external_exports.literal("removeMember"), canonical: hashSchema, member: hashSchema }).strict(),
+  /** A perk joins the entry that has its name today, whose text wins in every language. */
+  external_exports.object({
+    op: external_exports.literal("join"),
+    canonical: hashSchema,
+    member: hashSchema,
+    /** The enhanced versions the confirm named. The server refuses any other set. */
+    enhanced: external_exports.object({ canonical: hashSchema, members: external_exports.array(hashSchema).min(1).max(64) }).strict().optional(),
+    /** The confirm showed the text that gives way, and the languages the entry lacks. */
+    acknowledgeConflicts: external_exports.literal(true).optional()
+  }).strict()
 ]).superRefine((op, ctx) => {
   if ((op.op === "accept" || op.op === "split") && !op.members.includes(op.canonical))
     ctx.addIssue({ code: "custom", message: "Canonical must be a selected member" });
@@ -25327,10 +25416,28 @@ var aliasGroupOperationSchema = external_exports.discriminatedUnion("op", [
     ctx.addIssue({ code: "custom", message: "Canonical must change" });
   if (op.op === "removeMember" && op.canonical === op.member)
     ctx.addIssue({ code: "custom", message: "The main entry cannot leave its own group" });
+  if (op.op === "join" && op.canonical === op.member)
+    ctx.addIssue({ code: "custom", message: "A perk cannot join itself" });
 });
 var aliasGroupsRequestSchema = external_exports.object({
   expectedHead: commit,
   ops: external_exports.array(aliasGroupOperationSchema).min(1).max(100)
+}).strict();
+var aliasJoinPreviewSchema = external_exports.object({
+  head: commit,
+  /** The perk and the entry first, then each enhanced version with the one it joins. */
+  pairs: external_exports.array(
+    external_exports.object({
+      member: hashSchema,
+      canonical: hashSchema,
+      before: tooltipSchema.nullable(),
+      after: tooltipSchema.nullable()
+    }).strict()
+  ).min(1),
+  /** Languages with a saved text that the entry lacks. */
+  missing: external_exports.array(external_exports.string()),
+  /** Enhanced versions that stay as they are, and why. */
+  notes: external_exports.array(external_exports.string())
 }).strict();
 
 // packages/core/src/aliasGroups.ts
@@ -25371,7 +25478,10 @@ var aliasGroupsSchema = external_exports.object({
   archives: external_exports.array(aliasGroupArchiveSchema).optional(),
   /** Members a maintainer took out of a group. Adoption tools never regroup them silently;
    * a manual accept that includes one clears its entry. */
-  removed: external_exports.record(hashKey3, external_exports.object({ canonical: hashSchema, by: actor, at: timestampSchema }).strict()).optional()
+  removed: external_exports.record(hashKey3, external_exports.object({ canonical: hashSchema, by: actor, at: timestampSchema }).strict()).optional(),
+  /** Grouped perks a maintainer joined by hand (op `join`): only these may be taken out again
+   * while another item shares their sandbox perk (owner 2026-12-20). */
+  joined: external_exports.record(hashKey3, external_exports.object({ by: actor, at: timestampSchema }).strict()).optional()
 }).strict().superRefine((value2, ctx) => {
   const seen = /* @__PURE__ */ new Set();
   const paths = value2.archives?.map((archive) => archive.path) ?? [];
@@ -25435,8 +25545,38 @@ var isSetBonusType = (type) => type === setBonusCategoryId || type === setBonusL
 // packages/core/src/reports/schemas.ts
 init_zod();
 init_languages();
+
+// packages/core/src/reports/attachments.ts
+var maxReportFiles = 3;
+var maxReportFileBytes = 512 * 1024;
+var maxReportFilesBytes = maxReportFiles * maxReportFileBytes;
+var maxReportFileName = 120;
+var maxReportFileNote = 500;
+
+// packages/core/src/reports/schemas.ts
 var forbidden = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u;
 var reportText = (max) => external_exports.string().max(max).refine((s) => !forbidden.test(s), "Control and bidi characters are not allowed");
+var reportFileMetadataSchema = external_exports.object({
+  name: reportText(maxReportFileName).refine((s) => !/[\n\t]/.test(s), "Use a single line"),
+  note: reportText(maxReportFileNote)
+}).strict();
+var reportFileUploadSchema = reportFileMetadataSchema.extend({ key: external_exports.string().uuid() });
+var reportRejectReasons = {
+  "not-an-issue": "Not an issue",
+  "works-as-described": "Works as described",
+  "out-of-scope": "Out of scope",
+  unclear: "Unclear",
+  "false-claim": "Claim is false",
+  "insufficient-evidence": "Insufficient evidence"
+};
+var reportRejectReasonSchema = external_exports.enum(
+  Object.keys(reportRejectReasons)
+);
+var reportResponseSchema = external_exports.object({
+  text: external_exports.string(),
+  by: external_exports.string(),
+  at: external_exports.number()
+});
 var reportCategorySchema = external_exports.enum([
   "wrong-value",
   "outdated",
@@ -25465,20 +25605,33 @@ var reportAnchorSchema = external_exports.object({
   end: external_exports.number().int().min(1).max(4096),
   line: external_exports.number().int().min(0).max(4096)
 }).strict().refine((a) => a.end > a.start && a.end - a.start === a.exact.length, "Invalid selector bounds");
-var httpsUrl = reportText(2048).url().refine((s) => {
+var httpsUrl = reportText(2048).url({ abort: true }).refine((s) => {
   const u = new URL(s);
   return u.protocol === "https:" && !u.username && !u.password;
 }, "An https URL is required");
 var reportVideoHosts = [
   "youtube.com",
   "youtu.be",
+  "twitch.tv",
   "clips.twitch.tv",
   "streamable.com",
   "imgur.com",
   "i.imgur.com"
 ];
+var allowedReportVideoHosts = /* @__PURE__ */ new Set([
+  ...reportVideoHosts,
+  "www.youtube.com",
+  "m.youtube.com",
+  "music.youtube.com",
+  "www.twitch.tv",
+  "m.twitch.tv",
+  "www.streamable.com",
+  "m.streamable.com",
+  "www.imgur.com",
+  "m.imgur.com"
+]);
 var reportVideoSchema = httpsUrl.refine(
-  (s) => reportVideoHosts.includes(new URL(s).hostname),
+  (s) => allowedReportVideoHosts.has(new URL(s).hostname),
   "Use YouTube, Twitch clips, Streamable, or imgur; Discord links expire"
 );
 var reportSubmissionSchema = external_exports.object({
@@ -25501,12 +25654,15 @@ var reportSubmissionSchema = external_exports.object({
       text: reportText(500),
       anchor: reportAnchorSchema.nullable()
     }).strict()
-  ).min(1).max(5),
+  ).max(5),
   source_url: httpsUrl.optional(),
   src: reportText(64).optional(),
   links: external_exports.array(reportVideoSchema).max(2).default([]),
   turnstile: external_exports.string().max(2048).optional()
-}).strict().refine(
+}).strict().refine((r) => r.notes.length > 0 || r.note.trim().length > 0, {
+  path: ["note"],
+  message: "Mark text with a note or write an overall note"
+}).refine(
   (r) => r.notes.every(
     (n) => n.anchor ? n.text.trim().length > 0 : n.text.trim().length > 0 || r.note.trim().length > 0
   ),
@@ -25528,12 +25684,13 @@ var reportActionSchema = external_exports.object({
     "duplicate",
     "spam",
     "reanchor",
-    "closedNote"
+    "closedNote",
+    "respond"
   ]),
   commit: external_exports.string().regex(/^[a-f0-9]{40}$/).optional(),
   publishable: external_exports.string().regex(/^[a-f0-9]{16,64}$/).optional(),
   of: reportIdSchema.optional(),
-  reason: external_exports.enum(["not-an-issue", "works-as-described", "out-of-scope", "unclear"]).optional(),
+  reason: reportRejectReasonSchema.optional(),
   n: external_exports.number().int().min(1).max(5).optional(),
   anchor: reportAnchorSchema.optional(),
   text: reportText(1e3).optional()
@@ -26073,7 +26230,8 @@ var nativeDescription = (descriptionData, description) => {
     titles,
     imports,
     type: markupTypeFor(type, isEnhancedOrigin),
-    lang: numberLanguage(descriptionData)
+    lang: numberLanguage(descriptionData),
+    legacyEnhancedGlyph: true
   });
   if (!native) return void 0;
   const error62 = parsed.diagnostics.find((diagnostic) => diagnostic.severity === "error");
@@ -26240,7 +26398,7 @@ var descriptionFilter = (description, converterType) => {
 };
 
 // packages/export/src/converter/publisher.ts
-var databaseConverter = (converterType, database, identical) => {
+var databaseConverter = (converterType, database, identical, includeIdentical) => {
   const settings = getSettings(converterType);
   validateReferences(database);
   const lookup = expandAliases(database);
@@ -26254,7 +26412,7 @@ var databaseConverter = (converterType, database, identical) => {
     if (Number(hash2) < 50) continue;
     const editorDescription = perk.editor.en?.main.trim() || "";
     if (editorDescription === "") continue;
-    if (!settings.optional && identical.has(hash2)) continue;
+    if (!includeIdentical && identical.has(hash2)) continue;
     if (isAliasStub(rawPerk) && aliasOutput === "reference") {
       references[hash2] = { hash: rawPerk.hash, aliasOf: rawPerk.aliasOf };
     }
@@ -26357,8 +26515,9 @@ var deployedLegacyPresets = legacyPresets.filter(
   (preset) => preset !== "clarityV2"
 );
 var legacyFileName = (preset) => `${preset}.json`;
-var encoder2 = new TextEncoder();
+var encoder = new TextEncoder();
 var isLegacyPreset = (preset) => legacyPresets.includes(preset) && Object.hasOwn(converterSettings, preset);
+var retainedLegacyIncludesBungieIdentical = (preset) => converterSettings[preset]?.optional === true;
 function bungieIdentical(input2, inventoryItem, sandboxPerk) {
   const lookup = expandAliases(lowerInput(input2).perks);
   const hashes = [];
@@ -26383,10 +26542,11 @@ function buildLegacy(input2, preset, options = {}) {
         preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
       ).perks
     ),
-    identical
+    identical,
+    options.retained === true && retainedLegacyIncludesBungieIdentical(preset)
   );
   const text = customJsonStringify(output2, ["stat", "multiplier", "weaponTypes", "classNames"]);
-  return encoder2.encode(text);
+  return encoder.encode(text);
 }
 function nextVersions(previous) {
   if (typeof previous?.descriptions !== "number" || !Number.isFinite(previous.descriptions)) {
@@ -26396,7 +26556,7 @@ function nextVersions(previous) {
     ...previous,
     descriptions: Number((previous.descriptions * 1e4 + 1).toFixed(4)) / 1e4
   };
-  return { value: value2, bytes: encoder2.encode(JSON.stringify(value2, null, 1)) };
+  return { value: value2, bytes: encoder.encode(JSON.stringify(value2, null, 1)) };
 }
 function buildAllLegacy(input2, previousVersions, options = {}) {
   const versions = nextVersions(previousVersions);
@@ -26404,7 +26564,12 @@ function buildAllLegacy(input2, previousVersions, options = {}) {
   const files = (options.presets ?? deployedLegacyPresets).map((preset) => {
     const name = legacyFileName(preset);
     try {
-      return { preset, name, ok: true, bytes: buildLegacy(input2, preset, { identical }) };
+      return {
+        preset,
+        name,
+        ok: true,
+        bytes: buildLegacy(input2, preset, { identical, retained: options.retained })
+      };
     } catch (error62) {
       return {
         preset,
@@ -26442,8 +26607,8 @@ var exportLanguages = [
 ];
 var itemKeys = [
   "name",
-  "itemHash",
-  "itemName",
+  "parentHash",
+  "parentItem",
   "category",
   "edited",
   "editedBy",
@@ -26500,9 +26665,6 @@ function fileUrls(projectId, file2) {
   return isPerLanguage(file2) ? languages3.map((language) => ({ path: `${key}/${language}.json`, languages: [language] })) : [{ path: key, languages: languages3 }];
 }
 
-// packages/export/src/v2/compile.ts
-init_braces();
-
 // packages/export/decoder/decode-v2.mjs
 function decodeV2(file2, options) {
   const symbolKey = validateV2(file2, options);
@@ -26516,7 +26678,13 @@ function decodeV2(file2, options) {
   ) : file2.descriptions;
   const decoded = {};
   for (const [hash2, perk] of Object.entries(file2.perks)) {
-    const { description, ...keys } = perk;
+    const { description, ...stored } = perk;
+    const keys = options?.preserveParentKeys || !Object.hasOwn(stored, "itemHash") && !Object.hasOwn(stored, "itemName") ? stored : Object.fromEntries(
+      Object.entries(stored).map(([key, value2]) => [
+        key === "itemHash" ? "parentHash" : key === "itemName" ? "parentItem" : key,
+        value2
+      ])
+    );
     decoded[hash2] = { hash: Number(hash2), ...keys, descriptions: descriptionsByIndex[description] };
   }
   return decoded;
@@ -26540,12 +26708,29 @@ function validateV2(file2, { source = "current" } = {}) {
   if (file2?.format !== 2 || file2.shape !== "lines" && file2.shape !== "text" || !Array.isArray(file2.languages) || !Array.isArray(file2.descriptions) || !file2.perks || typeof file2.perks !== "object" || Array.isArray(file2.perks))
     throw new Error("Not a format v2 file");
   let symbolKey = source === "published-legacy" ? "icon" : source === "current" ? "symbol" : void 0;
+  let parentVocabulary = source === "current" ? "current" : void 0;
+  const parentFields = [
+    ["parentHash", "number"],
+    ["parentItem", "string"],
+    ["itemHash", "number"],
+    ["itemName", "string"]
+  ];
   let contextPerk;
   for (const [hash2, perk] of Object.entries(file2.perks)) {
     if (!Number.isInteger(perk?.description) || perk.description < 0 || perk.description >= file2.descriptions.length)
       throw new Error(`Perk ${hash2} points at missing description ${perk?.description}`);
     if (Object.hasOwn(perk, "related") || symbolKey === "icon" && Object.hasOwn(perk, "buildsOn"))
       throw new Error(`Perk ${hash2} has association keys from a different format v2 contract`);
+    for (const [key, type] of parentFields) {
+      if (!Object.hasOwn(perk, key)) continue;
+      const vocabulary = key.startsWith("parent") ? "current" : "historical";
+      if (parentVocabulary !== void 0 && parentVocabulary !== vocabulary)
+        throw new Error(`Perk ${hash2} has parent keys from a different format v2 contract`);
+      parentVocabulary = vocabulary;
+      const value2 = perk[key];
+      if (typeof value2 !== type || type === "number" && !Number.isSafeInteger(value2))
+        throw new Error(`Perk ${hash2} has an invalid ${key}`);
+    }
     const targets = /* @__PURE__ */ new Set();
     for (const key of ["buildsOn", "references"]) {
       if (!Object.hasOwn(perk, key)) continue;
@@ -26624,6 +26809,7 @@ function categoryAvailability(catalog, perks) {
 
 // packages/export/src/v2/transform.ts
 init_elementTags();
+init_braces();
 var emptyNotes = () => ({
   unchosen: /* @__PURE__ */ new Set(),
   retired: /* @__PURE__ */ new Set(),
@@ -26644,7 +26830,10 @@ var unique = (names) => [
     (names ?? []).filter((name) => typeof name === "string").map((name) => name === "yellow" ? "exotic" : name)
   )
 ];
-var replaceArrow = { mode: "replace", text: "\u2192" };
+var textArrows = {
+  arrow: { mode: "replace", text: "\u2192" },
+  enhancedArrow: { mode: "replace", text: enhancedArrowGlyph }
+};
 var glyphText = (rule) => rule.text ?? (rule.before ?? "") + (rule.after ?? "");
 function rebracket(parts, rule) {
   let first = 0;
@@ -26657,8 +26846,7 @@ function rebracket(parts, rule) {
   const start = parts[first]?.text;
   const end = parts[last]?.text;
   if (start === void 0 || end === void 0) return void 0;
-  const prefix = leadingArrow ? /^\s*/ : /^🡅\s*/;
-  const offset = prefix.exec(start)?.[0].length ?? 0;
+  const offset = leadingArrow ? start.length - start.trimStart().length : 0;
   if (start[offset] !== "[" || !end.endsWith("]")) return void 0;
   const open2 = (rule.before ?? "") + (rule.open ?? "[");
   const close = (rule.close ?? "]") + (rule.after ?? "");
@@ -26681,11 +26869,35 @@ function inlinePvpBrackets(parts, rule) {
       continue;
     }
     let last = first;
-    const tag = part.pvpTag;
-    while (tag && parts[last + 1]?.pvpTag === tag) last++;
+    const tag = part.styleRun;
+    while (tag && parts[last + 1]?.styleRun === tag) last++;
     const run = parts.slice(first, last + 1);
     result.push(...rebracket(run, rule) ?? run);
     first = last;
+  }
+  return result;
+}
+function styleRuns(parts, context) {
+  const result = [];
+  for (let first = 0; first < parts.length; first++) {
+    const run = parts[first].styleRun;
+    let last = first;
+    while (run && parts[last + 1]?.styleRun === run) last++;
+    const group = parts.slice(first, last + 1);
+    first = last;
+    const tag = group[0].classNames?.[0];
+    const [style] = unique([tag]);
+    const rule = group.length > 1 && style ? ruleFor(style, context.format, context.notes) : void 0;
+    if (rule?.mode !== "replace") result.push(...group);
+    else
+      result.push(
+        { text: rule.before ?? "" },
+        ...group.map((part) => ({
+          ...part,
+          classNames: part.classNames?.filter((name) => name !== tag)
+        })),
+        { text: rule.after ?? "" }
+      );
   }
   return result;
 }
@@ -26693,9 +26905,20 @@ function span(input2, context) {
   const { format, shape } = context;
   const text = input2.text ?? "";
   const names = unique(input2.classNames);
+  if (!format.elementTags && names.includes("elementText")) return [{ text }];
   const tint = names.includes("elementText") ? names.find((name) => elementTagNames.includes(name)) : void 0;
-  if (tint) names.splice(names.indexOf(tint), 1);
-  if (names.includes("arrow")) names.unshift(...names.splice(names.indexOf("arrow"), 1));
+  if (tint) {
+    const [, before, words, after] = /^(\s*)([^]*?)(\s*)$/.exec(text);
+    if (before || after)
+      return [
+        { text: before },
+        ...words ? span({ ...input2, text: words }, context) : [],
+        { text: after }
+      ];
+    names.splice(names.indexOf(tint), 1);
+  }
+  for (const arrow of ["enhancedArrow", "arrow"])
+    if (names.includes(arrow)) names.unshift(...names.splice(names.indexOf(arrow), 1));
   if (names.includes("link") && input2.link !== void 0) {
     const rule = format.links;
     if (rule.mode === "keep" && shape === "lines")
@@ -26724,9 +26947,11 @@ function span(input2, context) {
     }
     return [{ text }];
   }
-  let out = input2.text === void 0 ? {} : { text };
+  let out = input2.text === void 0 || names.includes("enhancedArrow") ? {} : { text };
   for (const name of names) {
-    const rule = name === "arrow" && shape === "text" && (!format.symbols.arrow || format.symbols.arrow.mode === "keep") ? replaceArrow : ruleFor(name, format, context.notes);
+    let rule = ruleFor(name, format, context.notes);
+    if (rule?.mode === "keep" && shape === "text" && Object.hasOwn(textArrows, name))
+      rule = textArrows[name];
     if (rule?.mode === "keep" && shape === "lines") {
       out = { ...out, classNames: [...out.classNames ?? [], name] };
     } else if (rule?.mode === "replace") {
@@ -26734,9 +26959,6 @@ function span(input2, context) {
         ...out,
         text: isGlyphSymbol(name) ? glyphText(rule) : (rule.before ?? "") + (out.text ?? "") + (rule.after ?? "")
       };
-    } else if (name === "enhancedArrow") {
-      out = { ...out };
-      delete out.text;
     }
   }
   if (tint && out.classNames?.includes("elementText")) out.classNames.push(tint);
@@ -26754,6 +26976,21 @@ function compact(spans2) {
   }
   return output2;
 }
+function withoutTagSymbols(parts) {
+  return parts.map((part, index) => {
+    if (part.text !== void 0 || part.classNames?.length !== 1) return part;
+    const element = part.classNames[0];
+    if (!elementTagNames.includes(element)) return part;
+    for (let at = index + 1; at < parts.length; at++) {
+      const next = parts[at];
+      if (next.classNames?.[0] === "enhancedArrow" || next.text?.trim() === "" && !next.classNames?.length)
+        continue;
+      if (next.classNames?.[0] === "elementText" && next.classNames[1] === element) return {};
+      break;
+    }
+    return part;
+  });
+}
 function lines(input2, context) {
   const output2 = [];
   for (const line of input2) {
@@ -26766,31 +27003,33 @@ function lines(input2, context) {
       if (context.format.spacer === "keep") output2.push({ classNames: ["spacer"] });
       continue;
     }
-    let parts = line.linesContent ?? [];
+    let parts = withoutTagSymbols(line.linesContent ?? []);
     const brackets = context.format.pvpBrackets;
     if (brackets) {
       const wholeLine = names.includes("pvp") ? rebracket(parts, brackets) : void 0;
       parts = wholeLine ?? inlinePvpBrackets(parts, brackets);
     }
-    const arrowRule = context.format.symbols.arrow ?? (context.shape === "text" ? replaceArrow : { mode: "keep" });
-    if (arrowRule.mode !== "keep" && parts.some((part) => part.classNames?.includes("arrow"))) {
+    for (const symbol2 of ["arrow", "enhancedArrow"]) {
+      if (!parts.some((part) => part.classNames?.includes(symbol2))) continue;
+      const arrowRule = symbol2 === "arrow" ? context.format.symbols.arrow ?? (context.shape === "text" ? textArrows.arrow : { mode: "keep" }) : ruleFor(symbol2, context.format, context.notes) ?? { mode: "drop" };
+      if (arrowRule.mode === "keep") continue;
       const joined = [];
       for (const input3 of parts) {
-        const arrow = input3.classNames?.includes("arrow");
+        const arrow = input3.classNames?.includes(symbol2);
         if (arrow && arrowRule.mode === "drop") continue;
         const part = arrow ? {
           ...input3,
           text: arrowRule.mode === "replace" ? glyphText(arrowRule) : "",
-          classNames: input3.classNames?.filter((name) => name !== "arrow")
+          classNames: input3.classNames?.filter((name) => name !== symbol2)
         } : input3;
         const last = joined.at(-1);
-        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
+        if (last && last.text !== void 0 && part.text !== void 0 && !last.link && !last.title && !part.link && !part.title && last.styleRun === part.styleRun && JSON.stringify(last.classNames ?? []) === JSON.stringify(part.classNames ?? []))
           joined[joined.length - 1] = { ...last, text: last.text + part.text };
         else joined.push(part);
       }
       parts = joined;
     }
-    let content = parts.flatMap((part) => span(part, context));
+    let content = styleRuns(parts, context).flatMap((part) => span(part, context));
     const classNames = [];
     for (const name of names) {
       const rule = ruleFor(name, context.format, context.notes);
@@ -26855,13 +27094,14 @@ var compileStages = [
   "encode",
   "serialise"
 ];
-var encoder3 = new TextEncoder();
+var encoder2 = new TextEncoder();
 function compile2(input2, file2, options) {
-  input2 = lowerInput(input2, void 0, !isLegacyFile(file2) && file2.format.elementTags);
+  input2 = lowerInput(input2, void 0, !isLegacyFile(file2));
   if (isLegacyFile(file2)) {
     const bytes = buildLegacy(input2, file2.preset, {
       identical: options.identical,
-      arrowFallback: file2.arrowFallback
+      arrowFallback: file2.arrowFallback,
+      retained: options.retained
     });
     return {
       stages: compileStages,
@@ -26882,19 +27122,21 @@ function globalsOf(lookup, language) {
     imports[hash2] = perk.editor[language]?.main ?? "";
   return { variables: imports[2] ?? "", titles: imports[3] ?? "", imports };
 }
-function globalsForCell(globals, language, englishFallback) {
+function globalsForCell(globals2, language, englishFallback) {
   const lang = englishFallback ? "en" : language;
-  return { ...globals.get(language), imports: globals.get(lang).imports, lang };
+  return { ...globals2.get(language), imports: globals2.get(lang).imports, lang };
 }
-function readFormatV2Lines(text, globals, hash2, language) {
-  const { lines: lines2, diagnostics } = parseMarkup(text, globals);
+function readFormatV2Lines(text, globals2, hash2, language) {
+  const { lines: lines2, diagnostics } = parseMarkup(text, globals2);
   const error62 = diagnostics.find((diagnostic) => diagnostic.severity === "error");
   if (error62) throw new Error(`Tooltip ${hash2} (${language}): ${error62.message}`);
   return lines2;
 }
+function showcaseSource(input2) {
+  return input2.showcase ?? { name: showcaseName, text: showcaseText };
+}
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
-  const groupInlinePvp = format.pvpBrackets !== void 0;
   const notices = [];
   const ran = [];
   validateReferences(input2.perks);
@@ -26902,7 +27144,7 @@ function compileStyle(input2, file2, options) {
   const languages3 = exportLanguages.filter((language) => data.languages.includes(language));
   const perLanguage = isPerLanguage(file2);
   const resolving = perLanguage ? exportLanguages.filter((language) => language === "en" || languages3.includes(language)) : languages3;
-  const globals = new Map(
+  const globals2 = new Map(
     [.../* @__PURE__ */ new Set(["en", ...resolving])].map((language) => [
       language,
       globalsOf(lookup, language)
@@ -26917,9 +27159,9 @@ function compileStyle(input2, file2, options) {
       const cell = perk.editor[language];
       if (cell === void 0) continue;
       const markupGlobals = {
-        ...globalsForCell(globals, language, cell.englishFallback),
+        ...globalsForCell(globals2, language, cell.englishFallback),
         type: markupTypeFor(perk.type, perk.isEnhancedOrigin),
-        groupInlinePvp
+        styleRuns: true
       };
       const lines2 = readFormatV2Lines(cell.main, markupGlobals, hash2, language);
       if (lines2.length) rows[language] = lines2;
@@ -26929,6 +27171,7 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("resolve");
   const identical = new Set([...options.identical ?? []].map(String));
+  const includeIdentical = options.retained === true && data.bungieIdentical;
   const knownCategories = new Set(
     options.catalog.categories.map(({ id }) => currentCategoryKey(id))
   );
@@ -26941,9 +27184,8 @@ function compileStyle(input2, file2, options) {
     const perk = lookup[hash2];
     if (perk === void 0 || Number(hash2) < 50) continue;
     if ((perk.editor.en?.main.trim() ?? "") === "") continue;
-    if (!data.bungieIdentical && identical.has(hash2)) continue;
+    if (!includeIdentical && identical.has(hash2)) continue;
     const alias = isAliasStub(raw) ? raw : void 0;
-    if (alias?.aliasKind === "frame" && !data.frameAliases) continue;
     const owner = alias?.aliasKind === "sandbox" ? String(alias.aliasOf) : hash2;
     const item = options.catalog.items[owner];
     const category = item && currentCategoryKey(item.categoryId);
@@ -26972,8 +27214,10 @@ function compileStyle(input2, file2, options) {
     const perk = lookup[hash2];
     const item = {};
     if (keys.has("name") && perk.name) item.name = perk.name;
-    if (keys.has("itemHash") && perk.itemHash !== void 0) item.itemHash = perk.itemHash;
-    if (keys.has("itemName") && perk.itemName) item.itemName = perk.itemName;
+    if ((keys.has("parentHash") || keys.has("itemHash")) && perk.itemHash !== void 0)
+      item.parentHash = perk.itemHash;
+    if ((keys.has("parentItem") || keys.has("itemName")) && perk.itemName)
+      item.parentItem = perk.itemName;
     if (keys.has("category")) item.category = categoryOf.get(hash2);
     picked.set(hash2, item);
   }
@@ -27012,12 +27256,13 @@ ${language}`;
     return transformed.get(key);
   };
   let showcase;
+  const sample = showcaseSource(input2);
   if (data.includeShowcase) {
-    const { lines: lines2, diagnostics } = parseMarkup(
-      format.elementTags ? showcaseText : lowerConsumerMarkup(showcaseText),
-      { ...showcaseGlobals, groupInlinePvp }
-    );
-    if (diagnostics.length) throw new Error("Invalid built-in showcase markup");
+    const { lines: lines2, diagnostics } = parseMarkup(sample.text, {
+      ...showcaseGlobals,
+      styleRuns: true
+    });
+    if (diagnostics.length || !lines2.length) throw new Error("Invalid feature showcase markup");
     showcase = transform2(lines2, format, shape, notes);
   }
   const expand = (outputLanguages) => {
@@ -27049,7 +27294,7 @@ ${language}`;
     if (showcase !== void 0)
       expanded[showcaseId] = {
         hash: Number(showcaseId),
-        ...keys.has("name") ? { name: showcaseName } : {},
+        ...keys.has("name") ? { name: sample.name } : {},
         descriptions: Object.fromEntries(outputLanguages.map((language) => [language, showcase]))
       };
     return expanded;
@@ -27070,7 +27315,7 @@ ${language}`;
   ran.push("encode");
   const outputs = encoded.map((output2) => {
     validateV2(output2.file);
-    return { ...output2, bytes: encoder3.encode(JSON.stringify(output2.file)) };
+    return { ...output2, bytes: encoder2.encode(JSON.stringify(output2.file)) };
   });
   ran.push("serialise");
   const [first] = outputs;
@@ -27173,7 +27418,6 @@ var styleFormats = {
 var defaultData = () => ({
   categories: [],
   sandboxPerks: [],
-  frameAliases: true,
   languages: ["en"],
   languageFiles: "combined",
   keys: ["name", "edited"],
@@ -27312,9 +27556,9 @@ function outputTokens(file2) {
 // packages/export/src/provesInPlace.ts
 function readerInputs(input2) {
   const legacy = expandAliases(lowerInput(input2, "legacy").perks);
-  const v2 = expandAliases(lowerInput(input2, void 0, true).perks);
-  const globals = new Map(exportLanguages.map((language) => [language, globalsOf(v2, language)]));
-  return { legacy, v2, globals };
+  const v2 = expandAliases(lowerInput(input2).perks);
+  const globals2 = new Map(exportLanguages.map((language) => [language, globalsOf(v2, language)]));
+  return { legacy, v2, globals: globals2 };
 }
 function legacyLines(input2, hash2, language, part) {
   const row = input2.legacy[hash2];
@@ -27349,7 +27593,7 @@ function refusal(input2, after, hash2, language, part) {
   const library = input2.v2[3]?.editor[language];
   const titles = [library?.main, library?.secondary].filter(Boolean).join("\n");
   const names = new Set(Object.keys(extractBlocks(titles, "title")));
-  const globals = input2.globals.get(language);
+  const globals2 = input2.globals.get(language);
   const imported = /* @__PURE__ */ new Map();
   const remember = (key) => {
     if (typeof key !== "string" || key === hash2 || Number(key) < 50) return;
@@ -27357,7 +27601,7 @@ function refusal(input2, after, hash2, language, part) {
     if (target && target.editor[language] !== void 0 && JSON.stringify(target.editor[language]) !== JSON.stringify(after.v2[key]?.editor[language]))
       imported.set(key, target.name || key);
   };
-  const imports = new Proxy(globals.imports, {
+  const imports = new Proxy(globals2.imports, {
     get(target, key, receiver) {
       remember(key);
       return Reflect.get(target, key, receiver);
@@ -27367,7 +27611,7 @@ function refusal(input2, after, hash2, language, part) {
     cell ? effectiveSharedNotes(
       cell[part],
       {
-        ...globals,
+        ...globals2,
         titles,
         imports,
         type: markupTypeFor(row.type, row.isEnhancedOrigin),
@@ -27393,7 +27637,7 @@ function refusal(input2, after, hash2, language, part) {
       for (const note of effectiveSharedNotes(
         source,
         {
-          ...globals,
+          ...globals2,
           titles,
           type: markupTypeFor(target.type, target.isEnhancedOrigin),
           lang: editor.englishFallback ? "en" : language
@@ -27489,7 +27733,9 @@ export {
   outputTokens,
   projectIndex,
   provesInPlace,
+  retainedLegacyIncludesBungieIdentical,
   shapes,
+  showcaseSource,
   showcaseText,
   standsIn,
   styleFormats,
