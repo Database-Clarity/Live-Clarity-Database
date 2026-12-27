@@ -21481,6 +21481,14 @@ var init_merge3 = __esm({
   }
 });
 
+// packages/core/src/compendium/copyTime.ts
+var init_copyTime = __esm({
+  "packages/core/src/compendium/copyTime.ts"() {
+    "use strict";
+    init_contentHash();
+  }
+});
+
 // packages/export/src/site/build-site.ts
 import { existsSync as existsSync3, mkdirSync as mkdirSync2, mkdtempSync, readdirSync, readFileSync as readFileSync5, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22200,8 +22208,8 @@ var globalPublishedSchema = external_exports.object({
   destination: external_exports.string().regex(/^[a-zA-Z0-9_-]{1,80}$/),
   store: globalStoreSchema
 }).strict().refine(
-  (published) => (published.store.aggregates.length === 2 || published.store.aggregates.length === 3) && [2, 3].every(
-    (hash2) => published.store.aggregates.some((aggregate) => aggregate.document.hash === hash2)
+  (published2) => (published2.store.aggregates.length === 2 || published2.store.aggregates.length === 3) && [2, 3].every(
+    (hash2) => published2.store.aggregates.some((aggregate) => aggregate.document.hash === hash2)
   ),
   "Both published compatibility libraries are required"
 );
@@ -23401,6 +23409,9 @@ init_types();
 init_aliases();
 init_categoryKeys();
 
+// packages/core/src/compendium/index.ts
+init_copyTime();
+
 // packages/core/src/compendium/guidance.ts
 init_zod();
 init_types();
@@ -24427,26 +24438,54 @@ var feature = (id, description, example2, fallback) => ({
   example: example2,
   fallback
 });
+var styleExamples = {
+  bold: 'STILL NOT CONSIDERED "TAKEN COMBATANTS".',
+  exotic: "Wolfpack Rounds",
+  pve: "40",
+  pvp: "[35]"
+};
+var elementExamples = {
+  kinetic: "Kinetic",
+  arc: "Jolt",
+  solar: "Scorch",
+  void: "Volatile",
+  stasis: "Slow",
+  strand: "Sever",
+  prismatic: "Transcendence"
+};
+var refills = {
+  text: "refills",
+  note: [
+    {
+      parts: [
+        {
+          text: "Loads bullets into your magazine but does not need a reload animation and doesn't trigger on-reload perks."
+        }
+      ]
+    }
+  ]
+};
+var bosses = { text: "Bosses", link: "https://url.d2clarity.com/combatants" };
 var features = [
   feature(
     "text",
     "Plain text, including bullets. No HTML is interpreted.",
-    { text: "\u2022 Bullets are text." },
-    "\u2022 Bullets are text."
+    { text: "\u2022 20 Aim Assist and 25 Range" },
+    "\u2022 20 Aim Assist and 25 Range"
   ),
   ...["bold", "exotic", "pve", "pvp"].map(
     (style) => feature(
       "style-" + style,
       `${style} on a part or a whole line.`,
-      { text: style === "pvp" ? "[15%]" : "30%", style: [style] },
-      style === "pvp" ? "[15%]" : "30%"
+      { text: styleExamples[style], style: [style] },
+      styleExamples[style]
     )
   ),
   feature(
     "line-style",
     "A style applies to the whole line.",
-    { style: ["bold"], parts: [{ text: "A bold line." }] },
-    "A bold line."
+    { style: ["pve"], parts: [{ text: "\u2022 PVE: 10% | 20% | 30%" }] },
+    "\u2022 PVE: 10% | 20% | 30%"
   ),
   feature(
     "symbol",
@@ -24465,14 +24504,14 @@ var features = [
   feature(
     "link",
     "A labelled web address. Reject unsafe URL schemes.",
-    { text: "Clarity", link: "https://d2clarity.com" },
-    "Clarity (https://d2clarity.com)"
+    bosses,
+    `${bosses.text} (${bosses.link})`
   ),
   feature(
     "note",
     "Extra lines for a word. Nested notes are written inline.",
-    { text: "refills", note: [{ parts: [{ text: "Refills the magazine from reserves." }] }] },
-    "refills (Refills the magazine from reserves.)"
+    refills,
+    `${refills.text} (${refills.note[0].parts[0].text})`
   ),
   feature("spacer", "A gap between lines.", { spacer: true }, "\n")
 ];
@@ -24497,8 +24536,8 @@ function featureTable(symbols2 = symbolIds) {
       id,
       anchor: documentedSymbols[id],
       description: symbolDescription[id] || id,
-      example: id === "elementText" ? { text: "Scorch", element: "solar" } : symbolDescription[id] || id === "arrow" || id === "enhancedArrow" ? { symbol: id } : { text: "30%", style: [id] },
-      fallback: id === "elementText" ? "Scorch" : id === "arrow" ? "\u2192" : id === "enhancedArrow" ? "\u{1F845}" : symbolDescription[id] ? "[" + id + "]" : "30%"
+      example: id === "elementText" ? { text: "Scorch", element: "solar" } : symbolDescription[id] || id === "arrow" || id === "enhancedArrow" ? { symbol: id } : { text: styleExamples[id], style: [id] },
+      fallback: id === "elementText" ? "Scorch" : id === "arrow" ? "\u2192" : id === "enhancedArrow" ? "\u{1F845}" : symbolDescription[id] ? "[" + id + "]" : styleExamples[id]
     })),
     keys: [
       ...[
@@ -24545,37 +24584,50 @@ function featureTable(symbols2 = symbolIds) {
         values.map((value2) => ({
           value: value2,
           anchor: group === "styles" ? "#part-style-" + value2 : group === "elements" ? "#part-element" : group === "languages" ? "#languages" : group === "status" ? "#updates" : "#file",
-          example: group === "styles" ? { text: "30%", style: [value2] } : group === "elements" ? { text: "Scorch", element: value2 } : value2,
-          fallback: group === "styles" ? "30%" : group === "elements" ? "Scorch" : value2
+          example: group === "styles" ? { text: styleExamples[value2], style: [value2] } : group === "elements" ? { text: elementExamples[value2], element: value2 } : value2,
+          fallback: group === "styles" ? styleExamples[value2] : group === "elements" ? elementExamples[value2] : value2
         }))
       ])
     )
   };
 }
+var weftCutterHash = 4620383;
+var weftCutter = {
+  name: "Weft Cutter",
+  parentHash: 1441805468,
+  parentItem: "The Navigator",
+  category: "exotic-weapon-trait",
+  edited: { en: { at: "2026-01-18T20:26:33.529Z", by: "Hawkmoona" } }
+};
+var weftCutterParts = [
+  { text: "20 Direct Hits on a target within 1 second of each other applies " },
+  { symbol: "strand" },
+  { text: "Sever for 10 seconds (15 seconds with " },
+  { symbol: "strand" },
+  { text: "Thread of Continuity) and grants you " },
+  { symbol: "strand" },
+  { text: "Woven Mail for 10 seconds." }
+];
 var keyExamples = {
   format: configurableFormatVersion,
   shape: "lines",
   languages: ["en"],
-  descriptions: [{ en: [{ parts: [{ text: "Research." }] }] }],
-  perks: { "1001": { name: "Example perk", description: 0 } },
+  descriptions: [{ en: [{ parts: weftCutterParts }] }],
+  perks: { [weftCutterHash]: { ...weftCutter, description: 0 } },
   description: 0,
-  name: "Example perk",
-  parentHash: 1001,
-  parentItem: "Example item",
-  category: "weapon-trait",
-  edited: { en: { at: "2026-11-18T00:00:00.000Z", by: "Clarity" } },
-  buildsOn: [1002],
-  references: [1003],
-  "edited.<lang>.at": "2026-11-18T00:00:00.000Z",
-  "edited.<lang>.by": "Clarity",
-  parts: [{ text: "Research." }],
+  ...weftCutter,
+  buildsOn: [weftCutterHash],
+  references: [weftCutterHash],
+  "edited.<lang>.at": weftCutter.edited.en.at,
+  "edited.<lang>.by": weftCutter.edited.en.by,
+  parts: weftCutterParts,
   spacer: true,
   style: ["bold"],
-  text: "Research.",
-  symbol: "solar",
+  text: weftCutterParts[0].text,
+  symbol: "strand",
   element: "solar",
-  link: "https://d2clarity.com",
-  note: [{ parts: [{ text: "A note." }] }],
+  link: bosses.link,
+  note: refills.note,
   project: "reference",
   id: "lines",
   path: "reference/v2/lines/en.json",
@@ -25723,92 +25775,35 @@ var assets_default = {
 
 // packages/export/src/site/reference/note-placement.ts
 var notePlacementSource = String.raw`
-function perkBounds(trigger) {
-  const button = trigger.getBoundingClientRect();
-  const label = trigger.parentElement.querySelector(':scope > .perk-label')?.getBoundingClientRect();
-  return label ? {
-    left: Math.min(button.left, label.left), right: Math.max(button.right, label.right),
-    top: Math.min(button.top, label.top), bottom: Math.max(button.bottom, label.bottom),
-  } : button;
-}
-
-function perkPopoverClearance(tip) {
-  if (!('perkAnchored' in tip.dataset)) return;
-  const trigger = tip.parentElement.querySelector(':scope > .perk-trigger');
-  if (!trigger) return;
-  const box = perkBounds(trigger);
-  // The two-pixel outline is offset by another two pixels.
-  return { left: box.left - 4, right: box.right + 4, top: box.top - 4, bottom: box.bottom + 4 };
-}
-
-// A note stays outside the tooltip: level with its own term beside the tooltip on the nearer free
-// side (past an open reference column if one is there), else above or below the tooltip, on the
-// side away from the perk, off the panels where possible. Only when there is no room outside does
-// it sit under or over the term's line, still clear of the reference tags. It never covers the
-// term's line or the marked perk; a tie points at the term.
-function placeNote(panel, term, tip) {
-  const inset = 8, gap = 8;
+// A note opens at its word, over whatever is around it, and never covers the word itself. The rule
+// and numbers are the editor preview's (apps/web/src/ui/anchorPlacement.ts, placeAtPointer, and
+// features/preview/titlePopover.ts): opened by the mouse, its left edge is at the pointer and its
+// top just below the drawn hand (20px); it flips left or above only at the window's edges. Opened
+// by keyboard or touch, it sits 4px under the word, left edges aligned, or above it. Taller than
+// the room on that side, it scrolls. The at value is the pointer's offset from the word when the note
+// opened, so the note stays with its word while the page scrolls. False: the word is out of view.
+function placeNote(panel, term, at) {
+  const edge = 8, gap = 4;
   const view = document.documentElement.clientWidth, height = window.innerHeight;
-  const anchor = term.getBoundingClientRect(), bounds = tip.getBoundingClientRect();
-  const clip = term.closest('.tip-content')?.getBoundingClientRect() ?? bounds;
-  if (!term.getClientRects().length || anchor.bottom <= Math.max(inset, clip.top) ||
-      anchor.top >= Math.min(height - inset, clip.bottom)) return false;
-  const columns = [...tip.querySelectorAll('.reference-overlay:not([hidden])')]
-    .filter(node => node !== panel && node.getClientRects().length)
-    .map(node => node.getBoundingClientRect());
-  const clearance = perkPopoverClearance(tip);
-  const blocked = [...columns, ...(clearance ? [clearance] : [])];
-  const width = Math.min(320, view - 2 * inset);
+  const word = term.getBoundingClientRect();
+  const clip = term.closest('.tip-content')?.getBoundingClientRect();
+  if (!term.getClientRects().length || word.bottom <= Math.max(edge, clip?.top ?? edge) ||
+      word.top >= Math.min(height - edge, clip?.bottom ?? height)) return false;
+  const width = Math.min(320, view - 2 * edge);
   panel.style.width = width + 'px';
   panel.style.maxHeight = 'none';
   const size = panel.offsetHeight;
-  const align = (value, min, max) => Math.max(min, Math.min(value, max));
-  const middle = anchor.top + anchor.height / 2;
-  const level = align(middle - 16, inset, height - inset - size);
-  const left = align(anchor.left, inset, view - inset - width);
-  const outer = side => side === 'right'
-    ? Math.max(bounds.right, ...columns.filter(rect => rect.left >= bounds.right - 1).map(rect => rect.right)) + gap
-    : Math.min(bounds.left, ...columns.filter(rect => rect.right <= bounds.left + 1).map(rect => rect.left)) - gap - width;
-  const center = anchor.left + anchor.width / 2;
-  const sides = center - bounds.left < bounds.right - center ? ['left', 'right'] : ['right', 'left'];
-  // Horizontal positions: under the term, then slid off each open column.
-  const across = [left, ...columns.flatMap(rect => [rect.left - gap - width, rect.right + gap])];
-  // Outside the tooltip: below first when the perk is above it (the panel side), else nearer the term.
-  const below = clearance ? clearance.bottom <= bounds.top + 1 : middle > bounds.top + bounds.height / 2;
-  const edges = [[bounds.bottom + gap, 'top'], [bounds.top - gap - size, 'bottom']];
-  if (!below) edges.reverse();
-  const footer = tip.querySelector('.reference-footer:not([hidden])')?.getBoundingClientRect();
-  const fits = (x, y, rects, tall = size) => x >= inset && x + width <= view - inset && y >= inset && y + tall <= height - inset &&
-    rects.every(rect => x + width <= rect.left || x >= rect.right || y + tall <= rect.top || y >= rect.bottom);
-  const perk = clearance ? [clearance] : [];
-  const outside = [
-    ...sides.map(side => [side === 'right' ? bounds.right + gap : bounds.left - gap - width, level, side, [...blocked, bounds]]),
-    ...sides.map(side => [outer(side), level, side, [...blocked, bounds]]),
-    ...edges.flatMap(([y, side]) => across.map(x => [x, y, side, [...blocked, bounds]])),
-    // Over an open panel rather than over the tooltip text.
-    ...edges.map(([y, side]) => [left, y, side, [...perk, bounds]]),
-  ];
-  // Still outside, shorter and scrolling, when the full note does not fit above or below.
-  const shorter = edges.map(([, side]) => {
-    const room = Math.floor(side === 'top' ? height - inset - bounds.bottom - gap : bounds.top - gap - inset);
-    return [left, side === 'top' ? bounds.bottom + gap : bounds.top - gap - room, side, [...perk, bounds], room];
-  }).filter(([, , , , room]) => room >= Math.min(size, 96) && room < size);
-  // No room outside: under or over the term's line, clear of the tags and Show all.
-  const inside = [
-    ...across.map(x => [x, anchor.bottom + gap, 'top', [...blocked, ...(footer ? [footer] : [])]]),
-    ...across.map(x => [x, anchor.top - gap - size, 'bottom', [...blocked, ...(footer ? [footer] : [])]]),
-  ];
-  const slot = outside.find(([x, y, , rects]) => fits(x, y, rects)) ??
-    shorter.find(([x, y, , rects, room]) => fits(x, y, rects, room)) ??
-    inside.find(([x, y, , rects]) => fits(x, y, rects));
-  if (!slot) return false;
-  const [x, y, side, , room] = slot;
-  if (room) panel.style.maxHeight = room + 'px';
-  panel.style.left = x + 'px';
-  panel.style.top = y + 'px';
-  panel.dataset.tie = side;
-  panel.style.setProperty('--tie', (side === 'left' || side === 'right'
-    ? align(middle - y, 10, size - 10) : align(anchor.left + Math.min(anchor.width, 24) / 2 - x, 10, width - 10)) + 'px');
+  const x = word.left + (at?.x ?? 0);
+  // Flipped left, it reaches 4px past the pointer, so moving straight down or up lands on it.
+  const flipped = x - width + 4;
+  const left = at && x + width > view - edge && flipped >= edge ? flipped : x;
+  const top = Math.max(edge, word.bottom + gap, at ? word.top + at.y + 20 : 0);
+  const bottom = Math.min(height - edge, word.top - gap, at ? word.top + at.y - 8 : height);
+  const below = Math.max(0, height - edge - top), above = Math.max(0, bottom - edge);
+  const under = size <= below || below >= above;
+  panel.style.maxHeight = (under ? below : above) + 'px';
+  panel.style.left = Math.max(edge, Math.min(left, view - edge - width)) + 'px';
+  panel.style.top = (under ? top : bottom - Math.min(size, above)) + 'px';
   return true;
 }
 `;
@@ -26027,6 +26022,8 @@ export function renderDom(lines, options = {}) {
           body.classList.add('clarity-popover'); body.setAttribute('role', 'tooltip');
           result.setAttribute('aria-describedby', body.id);
           let controller, frame, openTimer, closeTimer, pinned = false;
+          // Where the mouse rests on the word, and where it was when the note opened.
+          let pointer, at;
           const hide = () => {
             clearTimeout(openTimer); clearTimeout(closeTimer); pinned = false;
             if (body.hidden) return;
@@ -26037,14 +26034,15 @@ export function renderDom(lines, options = {}) {
             if (closeNote === hide) closeNote = undefined;
           };
           const place = () => {
-            const tip = root.closest('[data-perk-anchored],.tip') || root;
-            if (!root.isConnected || !placeNote(body, result, tip)) hide();
+            if (!root.isConnected || !placeNote(body, result, at)) hide();
           };
           const show = () => {
             clearTimeout(openTimer); clearTimeout(closeTimer);
             if (!body.hidden) return;
             if (closeNote !== hide) closeNote?.();
             closeNote = hide;
+            const word = result.getBoundingClientRect();
+            at = pointer && { x: pointer.x - word.left, y: pointer.y - word.top };
             body.hidden = false;
             result.classList.add('clarity-note-open');
             controller = new AbortController();
@@ -26065,12 +26063,15 @@ export function renderDom(lines, options = {}) {
             place();
           };
           // Pointer: open after a 150 ms rest, close 250 ms after leaving the term and its note. A click pins it.
+          const track = event => { if (body.hidden) pointer = { x: event.clientX, y: event.clientY }; };
+          wrapper.onpointermove = event => { if (event.pointerType !== 'touch') track(event); };
           wrapper.onpointerenter = event => {
             if (event.pointerType === 'touch') return;
+            track(event);
             clearTimeout(closeTimer);
             if (body.hidden) openTimer = setTimeout(show, 150);
           };
-          wrapper.onpointerleave = () => { clearTimeout(openTimer); if (!pinned) closeTimer = setTimeout(hide, 250); };
+          wrapper.onpointerleave = () => { pointer = undefined; clearTimeout(openTimer); if (!pinned) closeTimer = setTimeout(hide, 250); };
           result.onfocus = show; result.onblur = hide;
           result.onclick = () => {
             if (body.hidden) { show(); pinned = true; } else if (!pinned) pinned = true; else hide();
@@ -26234,14 +26235,8 @@ ${Object.keys(themeTokens.dark).filter((key) => key.startsWith("el-")).map((key)
 .clarity-note.clarity-note-open,.clarity-note[aria-expanded=true]{text-decoration-style:solid;background:color-mix(in srgb,var(--link) 16%,transparent)}
 .clarity-note-body>.clarity-tooltip{display:inline}.clarity-note-body{white-space:normal}
 .clarity-expansion{display:block;margin:.35em 0;padding:.35em .6em;border-inline-start:2px solid var(--ctl-edge);background:var(--raised);color:var(--text)}
-.clarity-popover{position:fixed;z-index:50;background:var(--raised);color:var(--text);padding:.6rem;border:1px solid var(--ctl-edge);border-radius:4px;box-sizing:border-box}
+.clarity-popover{position:fixed;z-index:51;background:var(--raised);color:var(--text);padding:.6rem;border:1px solid var(--ctl-edge);border-radius:4px;box-sizing:border-box}
 .clarity-popover{display:flex;flex-direction:column}.clarity-popover>.clarity-tooltip{display:block;min-height:0;max-height:calc(100dvh - 40px);overflow:auto}
-/* A note's tie points at its word's line. */
-[data-tie]::before{content:'';position:absolute;width:9px;height:9px;box-sizing:border-box;background:inherit;border:1px solid var(--ctl-edge);transform:rotate(45deg);pointer-events:none}
-[data-tie=right]::before{left:-5.5px;top:calc(var(--tie) - 4.5px);border-top-color:transparent;border-right-color:transparent}
-[data-tie=left]::before{right:-5.5px;top:calc(var(--tie) - 4.5px);border-bottom-color:transparent;border-left-color:transparent}
-[data-tie=top]::before{top:-5.5px;left:calc(var(--tie) - 4.5px);border-bottom-color:transparent;border-right-color:transparent}
-[data-tie=bottom]::before{bottom:-5.5px;left:calc(var(--tie) - 4.5px);border-top-color:transparent;border-left-color:transparent}
 /* Footnote markers stand apart from the text; a marker and its footnote mark each other. */
 .clarity-marker{color:var(--link);font-weight:bold;padding-inline:1px}.clarity-details li::marker{color:var(--link);font-weight:bold}
 .clarity-marked{background:color-mix(in srgb,var(--link) 22%,transparent);border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--link) 60%,transparent)}
@@ -26280,7 +26275,7 @@ button.clarity-reference-name:hover>.clarity-reference-label,.reference-current>
 .clarity-references-label+.clarity-reference{margin-top:.35em}
 .reference-written>.clarity-references{display:block}
 .reference-overlay,.reference-full{box-sizing:border-box;background:var(--tp-surface);color:var(--tp-text);border:1px solid var(--ctl-edge);border-radius:4px;overflow:hidden}
-.reference-overlay{position:fixed;z-index:50;display:flex;flex-direction:column}.reference-overlay[data-tie]{overflow:visible}
+.reference-overlay{position:fixed;z-index:50;display:flex;flex-direction:column}
 button.reference-icon-button{display:grid;place-items:center;flex:none;width:28px;height:28px;min-height:28px;margin:0;padding:0;color:var(--text);font:20px/1 Arial,sans-serif;background:var(--ctl);border:1px solid var(--ctl-edge);border-radius:3px;cursor:pointer}
 .reference-touch .reference-overlay-header button,.reference-full .reference-overlay-header button{width:36px;height:36px;min-height:36px}
 @media (pointer:coarse){.reference-panel button.reference-icon-button{width:36px;height:36px;min-height:36px}}
@@ -26340,6 +26335,7 @@ button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:fle
 .concept-body:has(.perk-tooltip:not([hidden]))>.snapshot{visibility:hidden}
 .tip{background:var(--tp-surface);color:var(--tp-text);padding:10px;font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:3px;min-width:0;overflow-wrap:anywhere}
 .wrap-example{max-inline-size:15ch}
+[data-link-row]>.clarity-references{margin:0;padding:0;border:0}
 .tip .clarity-note{min-height:0;border-radius:0;padding:0}
 .tip:has(>.tip-content){padding:0}.tip-content{padding:8px 10px}
 .perk-tooltip{position:fixed;z-index:45;display:flex;flex-direction:column;text-align:start}
@@ -26415,9 +26411,433 @@ thead th{background:var(--chrome)}tbody th{font-weight:normal}.symbol-rules :is(
 }
 `;
 
+// packages/export/src/site/reference/docs.ts
+var languageNames = {
+  en: "English",
+  de: "Deutsch",
+  es: "Espa\xF1ol",
+  "es-mx": "Espa\xF1ol (Latinoam\xE9rica)",
+  fr: "Fran\xE7ais",
+  it: "Italiano",
+  ja: "\u65E5\u672C\u8A9E",
+  ko: "\uD55C\uAD6D\uC5B4",
+  pl: "Polski",
+  "pt-br": "Portugu\xEAs (Brasil)",
+  ru: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+  "zh-chs": "\u7B80\u4F53\u4E2D\u6587",
+  "zh-cht": "\u7E41\u9AD4\u4E2D\u6587"
+};
+var referenceLabels = {
+  en: { buildsOn: "Builds on:", references: "References:" },
+  de: { buildsOn: "Baut auf:", references: "Verweise:" },
+  es: { buildsOn: "Se basa en:", references: "Referencias:" },
+  "es-mx": { buildsOn: "Se basa en:", references: "Referencias:" },
+  fr: { buildsOn: "S\u2019appuie sur :", references: "R\xE9f\xE9rences :" },
+  it: { buildsOn: "Si basa su:", references: "Riferimenti:" },
+  ja: { buildsOn: "\u524D\u63D0\uFF1A", references: "\u53C2\u7167\uFF1A" },
+  ko: { buildsOn: "\uAE30\uBC18:", references: "\uCC38\uC870:" },
+  pl: { buildsOn: "Opiera si\u0119 na:", references: "Odniesienia:" },
+  "pt-br": { buildsOn: "Baseia-se em:", references: "Refer\xEAncias:" },
+  ru: { buildsOn: "\u041E\u0441\u043D\u043E\u0432\u0430\u043D\u043E \u043D\u0430:", references: "\u0421\u0441\u044B\u043B\u043A\u0438:" },
+  "zh-chs": { buildsOn: "\u57FA\u4E8E\uFF1A", references: "\u53C2\u8003\uFF1A" },
+  "zh-cht": { buildsOn: "\u57FA\u65BC\uFF1A", references: "\u53C3\u8003\uFF1A" }
+};
+var showcaseName2 = "Feature showcase";
+var partDocs = {
+  text: {
+    description: "Plain text. Bullets and other typed characters are part of the text. Show it as it is; it never contains HTML.",
+    lines: [[47981717, 1]]
+  },
+  "style-bold": {
+    description: "Words the tooltip stresses, such as an important exception.",
+    lines: [[745965939, 6]]
+  },
+  "style-exotic": {
+    description: "The name of an Exotic item mentioned in the text.",
+    lines: [[1167468626, 6]]
+  },
+  "style-pve": {
+    description: "A value that applies in PvE. When the PvP value differs, it follows in brackets; show both so players can tell them apart.",
+    lines: [[25156515, 4]]
+  },
+  "style-pvp": {
+    description: "A value that applies in PvP, written in brackets after the PvE value.",
+    lines: [[25156515, 4]]
+  },
+  "line-style": {
+    description: "A style on the line applies to every part in it, here a line that only covers PvE.",
+    lines: [[557221067, 5]]
+  },
+  symbol: {
+    description: "One of the 16 game symbols (damage types, ammo types, champions, and classes), drawn in place of text. The part has no text: use the symbol id as its accessible name, or write it in brackets when you cannot draw it.",
+    lines: [[23371658, 2]]
+  },
+  "symbol-arrow": {
+    description: "Shows how a value changes. Read the old value on the left and the new value on the right."
+  },
+  "symbol-enhanced-arrow": {
+    description: "Marks what the Enhanced version of a perk adds or raises: a whole line only Enhanced perks have, or a single value that is higher on them. It never stands between two values.",
+    lines: [
+      [64866129, 10],
+      [23371658, 0]
+    ]
+  },
+  element: {
+    description: "Tints a word in its element colour. The element symbol before it is a separate part, unless the file turns Tag symbols off."
+  },
+  link: {
+    description: "A word that opens a web page. Open only http, https, and mailto addresses.",
+    lines: [[75282108, 2]]
+  },
+  note: {
+    description: "Extra text for a word, such as what a game term means. Show it on hover or tap, or as a footnote. A note inside a note is written inline.",
+    lines: [[136456835, 0]]
+  },
+  spacer: {
+    description: "An empty line that separates groups of lines.",
+    lines: [[1523832109, 1, 3]]
+  }
+};
+function compactJson(value2, depth = 0) {
+  const indent = "  ".repeat(depth);
+  const childIndent = indent + "  ";
+  if (Array.isArray(value2)) {
+    const inline2 = JSON.stringify(value2);
+    if (inline2.length <= 80 && !value2.some((item) => item?.parts)) return inline2;
+    return "[\n" + value2.map((item) => childIndent + compactJson(item, depth + 1)).join(",\n") + "\n" + indent + "]";
+  }
+  if (!value2 || typeof value2 !== "object") return JSON.stringify(value2);
+  const entries = Object.entries(value2);
+  if (!entries.length) return "{}";
+  return "{\n" + entries.map(([key, item]) => {
+    const printed = key === "parts" && Array.isArray(item) ? "[\n" + item.map((part) => childIndent + "  " + JSON.stringify(part)).join(",\n") + "\n" + childIndent + "]" : compactJson(item, depth + 1);
+    return childIndent + JSON.stringify(key) + ": " + printed;
+  }).join(",\n") + "\n" + indent + "}";
+}
+function fileSample(file2, decoded) {
+  const entries = Object.entries(file2.perks).slice(0, 2);
+  const descriptions = new Map(
+    entries.map(([hash2, perk]) => [perk.description, decoded[hash2].descriptions])
+  );
+  const indexes = [...descriptions.keys()];
+  return {
+    ...file2,
+    descriptions: [...descriptions.values()],
+    perks: Object.fromEntries(
+      entries.map(([hash2, perk]) => {
+        const { buildsOn, references, ...keys } = perk;
+        const context = buildsOn?.filter((target) => entries.some(([id]) => id === String(target)));
+        const further = references?.filter(
+          (target) => entries.some(([id]) => id === String(target))
+        );
+        return [
+          hash2,
+          {
+            ...keys,
+            ...context?.length ? { buildsOn: context } : {},
+            ...further?.length ? { references: further } : {},
+            description: indexes.indexOf(perk.description)
+          }
+        ];
+      })
+    )
+  };
+}
+var fileKeys = [
+  [
+    "format",
+    "Number",
+    "Required",
+    "The export format version. Reference files in this format carry the number 2."
+  ],
+  [
+    "shape",
+    "String",
+    "Required",
+    "How tooltip text is stored. The Reference file with shape \u201Clines\u201D stores separate lines and styled parts. The file with shape \u201Ctext\u201D stores one string per language."
+  ],
+  [
+    "languages",
+    "Array of ids",
+    "Required",
+    'The language codes this file can contain. The English Reference file lists ["en"].'
+  ],
+  [
+    "descriptions",
+    "Array of objects",
+    "Required",
+    "A list of tooltip descriptions. Each entry holds text by language. Perks with the same description share an entry. Weft Cutter\u2019s English lines are under en in its description entry."
+  ],
+  [
+    "perks",
+    "Object",
+    "Required",
+    'A lookup from perk hash to perk data. Look up perks["4620383"] to read Weft Cutter\u2019s fields.'
+  ],
+  [
+    "description",
+    "Number",
+    "Required",
+    "The position of this perk\u2019s text in the descriptions list, counting from zero. A value of 1 in Weft Cutter\u2019s perk entry points to descriptions[1]."
+  ],
+  ["name", "String", "Optional", "The perk\u2019s English display name, such as \u201CWeft Cutter\u201D."],
+  [
+    "parentHash",
+    "Number",
+    "Optional",
+    "The numeric game hash of the item that carries the perk. Weft Cutter\u2019s item hash is 1441805468 for The Navigator."
+  ],
+  [
+    "parentItem",
+    "String",
+    "Optional",
+    "The display name of the item that carries the perk. Weft Cutter\u2019s item name is \u201CThe Navigator\u201D."
+  ],
+  [
+    "category",
+    "String",
+    "Optional",
+    "Clarity\u2019s category ID for the perk. Weft Cutter uses \u201Cexotic-weapon-trait\u201D."
+  ],
+  [
+    "edited",
+    "Object",
+    "Optional",
+    "Last-edit details grouped by the language that was edited. Weft Cutter\u2019s English edit is under edited.en."
+  ],
+  [
+    "edited.<lang>.at",
+    "ISO timestamp",
+    "Optional",
+    "When the tooltip text in that language was last edited. Weft Cutter\u2019s English edit is recorded as 2026-01-18T20:26:33.529Z."
+  ],
+  [
+    "edited.<lang>.by",
+    "String",
+    "Optional",
+    "Who last edited the tooltip text in that language. Weft Cutter\u2019s English entry names \u201CHawkmoona\u201D."
+  ],
+  [
+    "buildsOn",
+    "Array of hashes",
+    "Optional",
+    "Perk hashes for context that helps explain this tooltip, in the order the author chose. Each hash points to a perk in the same file."
+  ],
+  [
+    "references",
+    "Array of hashes",
+    "Optional",
+    "Perk hashes for related reading, in the order the author chose. Each hash points to a perk in the same file."
+  ]
+];
+var rendererApi = [
+  [
+    "decode(file, options)",
+    "A parsed format v2 file. Current files need no options. Use published-reference for Reference URLs that can serve either vocabulary. Use published-legacy for historical files that use the icon key.",
+    "Perks keyed by hash, with normalized symbol parts."
+  ],
+  ["details(lines)", "A lines description.", "Numbered notes and links in reading order."],
+  [
+    "renderHeader(name, itemTypeDisplayName, options)",
+    "Pass the localized itemTypeDisplayName for the displayed hash. main: true for the main tooltip. iconPath: the same perk\u2019s manifest icon path. controls: optional DOM elements.",
+    "A name band with the manifest icon and type when available."
+  ],
+  [
+    "renderDom(lines, options)",
+    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. symbol(id) can provide custom artwork.",
+    "Tooltip content as a DOM element."
+  ],
+  [
+    "renderDetails(lines, options)",
+    "interactive: false writes addresses as text.",
+    "An ordered list of notes and links."
+  ],
+  [
+    "renderText(lines, options)",
+    "notes: inline, footnotes, or drop. links: address, markdown, or drop. symbols: names or drop. bold: markdown or drop.",
+    "Plain text. Text-shape strings pass through unchanged."
+  ],
+  [
+    "references(perks, hash, language, options)",
+    "nameForHash(hash): optional app name lookup when the file omits name.",
+    "One level of { hash, name, lines, category? } in file order. Missing or nameless targets are omitted."
+  ],
+  [
+    "referenceGroups(perks, hash, language, options)",
+    "nameForHash(hash): optional app name lookup.",
+    "A pair of ordered lists, { buildsOn, references }. Both resolve one level within the file."
+  ],
+  [
+    "renderReferences(entries, options)",
+    "label: the app\u2019s heading for the group, such as its translation of \u201CBuilds on:\u201D or \u201CReferences:\u201D. interactive: true for buttons. manifestForHash(hash): optional icon lookup for each tag.",
+    "Name tags, ready for the host to attach its interactions."
+  ],
+  [
+    "renderReference(entry, options)",
+    "interactive: false disables links. symbol(id) can provide custom symbol artwork. manifestForHash(hash) can provide the item icon and localized itemTypeDisplayName.",
+    "A named tooltip with notes written inline."
+  ]
+];
+var textStyles = [
+  ["Structured", "lines", "All symbols and styles kept", "Kept as structured parts"],
+  [
+    "Markdown",
+    "text",
+    "Game symbols become bracketed names such as [Arc], arrow \u2192, enhanced arrow [enh], bold **text**, and element text in italics; PvE, PvP, and Exotic styles dropped",
+    "Notes dropped and links written as [label](<address>)"
+  ],
+  [
+    "Plain",
+    "text",
+    "All symbols and styles dropped except arrow \u2192",
+    "Labels kept, with note bodies and link addresses dropped"
+  ]
+];
+var partNames = {
+  text: "Text",
+  "style-bold": "Bold",
+  "style-exotic": "Exotic",
+  "style-pve": "PvE",
+  "style-pvp": "PvP",
+  "line-style": "Line style",
+  symbol: "Game symbols",
+  "symbol-arrow": "Arrow",
+  "symbol-enhanced-arrow": "Enhanced arrow",
+  element: "Element tint",
+  link: "Link",
+  note: "Note",
+  spacer: "Spacer"
+};
+var partSample = (id, value2) => id === "symbol" ? { symbol: iconSymbols[0] } : value2;
+
+// packages/export/src/site/reference/examples.ts
+var showcaseHash = "-1";
+var partsOf = (line) => "parts" in line ? line.parts : [];
+var linesOf = (perk) => {
+  const lines = perk?.descriptions.en;
+  return Array.isArray(lines) ? lines : [];
+};
+function plainLine(line) {
+  return partsOf(line).map((part) => {
+    if (part.symbol === "arrow") return "\u2192";
+    if (part.symbol === "enhancedArrow") return "\u{1F845}";
+    if (part.symbol) return `[${part.symbol}]`;
+    if (part.note) return `${part.text} (${part.note.map(plainLine).join(" ")})`;
+    return part.link ? `${part.text} (${part.link})` : part.text ?? "";
+  }).join("");
+}
+var published = (perks) => Object.entries(perks).filter(([hash2, perk]) => hash2 !== showcaseHash && perk.name && linesOf(perk).length).sort(([a], [b]) => Number(a) - Number(b));
+var within = (value2, min, max) => value2 >= min && value2 <= max;
+function publishedLinks(perks, hash2, key) {
+  return (perks[hash2]?.[key] ?? []).filter(
+    (target) => String(target) !== hash2 && perks[target]?.name && linesOf(perks[target]).length
+  );
+}
+var listCount = (perks, hash2) => ["buildsOn", "references"].filter((key) => publishedLinks(perks, hash2, key).length).length;
+var preferredTooltips = ["2817499044", "968510818"];
+function displayTooltips(perks) {
+  const ranked = published(perks).filter(([, perk]) => linesOf(perk).some((line) => partsOf(line).some((part) => part.note))).map(([hash2, perk]) => {
+    const length = linesOf(perk).map(plainLine).join("").length;
+    const preferred = preferredTooltips.indexOf(hash2);
+    return {
+      hash: hash2,
+      name: perk.name,
+      order: [
+        -listCount(perks, hash2),
+        within(length, 120, 700) && linesOf(perk).length <= 12 ? 0 : 1,
+        preferred < 0 ? preferredTooltips.length : preferred,
+        length
+      ]
+    };
+  }).sort((a, b) => {
+    const at = a.order.findIndex((value2, index) => value2 !== b.order[index]);
+    return at < 0 ? 0 : a.order[at] - b.order[at];
+  });
+  const [first] = ranked;
+  const second = ranked.find((tooltip) => tooltip.name !== first?.name);
+  return [first, second].flatMap((tooltip) => tooltip ? [tooltip.hash] : []);
+}
+function displayPerks(perks, hashes) {
+  return Object.fromEntries(
+    hashes.flatMap((hash2) => [
+      hash2,
+      ...publishedLinks(perks, hash2, "buildsOn"),
+      ...publishedLinks(perks, hash2, "references")
+    ]).map((hash2) => [hash2, perks[hash2]])
+  );
+}
+function linkExample(perks, key) {
+  const hash2 = [...displayTooltips(perks), ...published(perks).map(([id]) => id)].find(
+    (id) => publishedLinks(perks, id, key).length
+  );
+  return hash2 ? { from: perks[hash2].name, hashes: publishedLinks(perks, hash2, key) } : void 0;
+}
+var hasPart = (test) => (line) => partsOf(line).some(test);
+var styled = (style) => hasPart((part) => part.style?.some((name) => name === style));
+var shows = {
+  text: [
+    (line) => !("style" in line) && partsOf(line).length === 1 && Object.keys(partsOf(line)[0]).join() === "text"
+  ],
+  "style-bold": [styled("bold")],
+  "style-exotic": [styled("exotic")],
+  "style-pve": [styled("pve")],
+  "style-pvp": [styled("pvp")],
+  "line-style": [(line) => "style" in line],
+  symbol: [hasPart((part) => iconSymbols.includes(part.symbol))],
+  "symbol-arrow": [hasPart((part) => part.symbol === "arrow")],
+  "symbol-enhanced-arrow": [hasPart((part) => part.symbol === "enhancedArrow")],
+  element: [hasPart((part) => part.element)],
+  link: [hasPart((part) => part.link)],
+  note: [hasPart((part) => part.note)],
+  spacer: [hasPart(() => true), (line) => "spacer" in line, hasPart(() => true)],
+  // The Lines shape section: a line, a spacer, and a line with its own style.
+  lines: [hasPart(() => true), (line) => "spacer" in line, (line) => "style" in line]
+};
+function docExample(perks, id) {
+  const tests = shows[id];
+  const runs = (perk) => linesOf(perk).flatMap((_, index, all) => {
+    const lines = all.slice(index, index + tests.length);
+    return lines.length === tests.length && lines.every((line, n) => tests[n](line)) ? [{ lines, from: [perk.name], length: lines.map(plainLine).join("").length }] : [];
+  });
+  const picks = (partDocs[id]?.lines ?? []).map(([hash2, from, to = from]) => {
+    const perk = perks[hash2];
+    const lines = linesOf(perk).slice(from, to + 1);
+    return perk?.name && lines.length === tests.length && lines.every((line, n) => tests[n](line)) ? { lines, from: perk.name } : void 0;
+  });
+  if (picks.length && picks.every((pick3) => pick3 !== void 0))
+    return {
+      lines: picks.flatMap((pick3) => pick3.lines),
+      from: [...new Set(picks.map((pick3) => pick3.from))]
+    };
+  const found = published(perks).flatMap(([, perk]) => runs(perk)).sort(
+    (a, b) => Number(!within(a.length, 20, 160)) - Number(!within(b.length, 20, 160)) || a.length - b.length
+  )[0];
+  const showcase = perks[showcaseHash];
+  const example2 = found ?? (showcase?.name ? runs(showcase)[0] : void 0);
+  return example2 && { lines: example2.lines, from: example2.from };
+}
+
 // packages/export/src/site/reference/overlays.ts
 var overlaySource = notePlacementSource + String.raw`
 const GAP = 4, INSET = 8, COLUMN_WIDTH = 320;
+
+function perkBounds(trigger) {
+  const button = trigger.getBoundingClientRect();
+  const label = trigger.parentElement.querySelector(':scope > .perk-label')?.getBoundingClientRect();
+  return label ? {
+    left: Math.min(button.left, label.left), right: Math.max(button.right, label.right),
+    top: Math.min(button.top, label.top), bottom: Math.max(button.bottom, label.bottom),
+  } : button;
+}
+
+function perkPopoverClearance(tip) {
+  if (!('perkAnchored' in tip.dataset)) return;
+  const trigger = tip.parentElement.querySelector(':scope > .perk-trigger');
+  if (!trigger) return;
+  const box = perkBounds(trigger);
+  // The two-pixel outline is offset by another two pixels.
+  return { left: box.left - 4, right: box.right + 4, top: box.top - 4, bottom: box.bottom + 4 };
+}
 
 function touchInput(event, touchDemo = false) {
   return touchDemo || event?.pointerType === 'touch';
@@ -26705,7 +27125,7 @@ export function interactiveReferences(tip, group, bodies, { touchDemo = false, m
   return () => { stopViewport(); abort.abort(); host.remove(); panels.forEach(panel => panel.remove()); all?.remove(); allItem?.remove(); };
 }
 
-/** Touch notes and links use one panel beside their term. Link navigation requires a second activation. */
+/** Clicked or tapped notes and links use one panel at their word. Link navigation requires a second activation. */
 export function anchoredDetails(host, details, { touchDemo = false } = {}) {
   const abort = new AbortController(), options = { signal: abort.signal };
   const { panel, header, title, type, close, content } = makeOverlay();
@@ -26715,12 +27135,11 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
   host.append(panel);
   const lines = host.matches('.clarity-tooltip') ? host : host.querySelector('.clarity-tooltip');
   const terms = lines.querySelectorAll('[data-clarity-detail]');
-  let opener, pointer;
+  let opener, pointer, at;
   function dismiss(restore = false) {
     const prior = opener;
     opener = undefined;
     panel.hidden = true;
-    delete panel.dataset.tie;
     prior?.setAttribute('aria-expanded', 'false');
     if (restore) prior?.focus({ preventScroll: true });
   }
@@ -26731,10 +27150,9 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
       const clip = opener.closest('.tip-content')?.getBoundingClientRect();
       if (visibleInViewport(rect) && (!clip || (rect.bottom > clip.top && rect.top < clip.bottom))) {
         placeAnchor(panel, rect, 420, undefined, perkPopoverClearance(host));
-        delete panel.dataset.tie;
         return;
       }
-    } else if (placeNote(panel, opener, host)) return;
+    } else if (placeNote(panel, opener, at)) return;
     dismiss(panel.contains(document.activeElement));
   }
   host.addEventListener('pointerdown', event => { pointer = event; }, options);
@@ -26749,6 +27167,9 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
       if (!detail) return;
       dismiss();
       opener = term;
+      // A mouse click opens the note at the pointer; a tap or a key, at the word.
+      const word = term.getBoundingClientRect();
+      at = event.detail && !touch ? { x: event.clientX - word.left, y: event.clientY - word.top } : undefined;
       const body = detail.cloneNode(true);
       body.querySelector('strong')?.remove();
       title.textContent = term.textContent;
@@ -27303,40 +27724,36 @@ document.documentElement.classList.add('js');
 // Each response can come from a different deployment or cache entry.
 const decodePublished = file => decode(file, { source: 'published-reference' });
 const showcase = decode(read('showcase-data'));
-const { examples, perks: samples } = read('display-examples'), labels = read('reference-labels');
-const sampleChoices = new Map(examples.map(example => ['example-' + example.hash, example]));
-const [demoHash = '-1', longDemoHash = demoHash] = sampleChoices.keys();
+// The start tooltip and a second one, chosen from the published file when the page was built.
+const { tooltips, perks: samples, linkTags } = read('display-examples'), labels = read('reference-labels');
+const [demoHash = '-1', secondHash = demoHash] = tooltips;
 const manifestHeaders = read('reference-manifest');
 const manifestTypeNames = JSON.parse($('reference-manifest-types')?.textContent ?? '{}');
-const manifestForHash = (hash, language, sample) => {
+const manifestForHash = (hash, language) => {
   const { icon, itemTypeDisplayName } = Object.hasOwn(manifestHeaders, hash) ? manifestHeaders[hash] : {};
   const type = typeof itemTypeDisplayName === 'string'
     ? (language === 'en' ? itemTypeDisplayName : undefined)
     : itemTypeDisplayName?.[language];
   const demoType = language === 'en' && Object.hasOwn(manifestTypeNames, hash) ? manifestTypeNames[hash] : undefined;
-  return { icon, itemTypeDisplayName: sample ? demoType ?? type : type ?? demoType };
+  return { icon, itemTypeDisplayName: Object.hasOwn(samples, hash) ? demoType ?? type : type ?? demoType };
 };
 const proposals = read('proposal-list');
 const rendering = {
   popover: ['popover', true], expand: ['expand', true], hold: ['numbered', false],
   footnotes: ['numbered', false], anchored: ['trigger', true], tap: ['numbered', false], long: ['numbered', false],
 };
-let perks = showcase, selected = demoHash, cleanups = [], request, status = 'loading';
+const embedded = { ...samples, ...showcase };
+let perks = embedded, selected = demoHash, cleanups = [], request, status = 'loading';
 let loadedLanguage = 'en';
 
 function contentFor(hash) {
-  const example = sampleChoices.get(hash);
-  const itemHash = example?.hash ?? hash;
-  const perk = (example ? samples : perks)[itemHash];
+  const perk = perks[hash];
   const language = Object.hasOwn(perk.descriptions, loadedLanguage) ? loadedLanguage : 'en';
-  const manifest = id => manifestForHash(id, language, Boolean(example));
-  const catalog = example
-    ? { ...samples, [itemHash]: { ...perk, buildsOn: example.buildsOn, references: example.references } }
-    : perks;
+  const manifest = id => manifestForHash(id, language);
   return {
-    perk, language, lines: perk.descriptions[language] ?? '', manifest: manifest(itemHash), manifestForHash: manifest,
+    perk, language, lines: perk.descriptions[language] ?? '', manifest: manifest(hash), manifestForHash: manifest,
     name: hash === '-1' ? (perk.name === 'Reference unavailable' ? perk.name : showcaseName) : perk.name || hash,
-    groups: referenceGroups(catalog, itemHash, language),
+    groups: referenceGroups(perks, hash, language),
     labels: labels[$('language').value],
   };
 }
@@ -27460,23 +27877,24 @@ function renderPerk(output, id, index, mode, content) {
 }
 function draw() {
   cleanups.forEach(cleanup => cleanup()); cleanups = [];
-  const content = contentFor(selected || demoHash);
-  $('live-summary').parentElement.hidden = !selected;
-  $('live-json').parentElement.hidden = !selected;
-  if (selected) {
-    const { perk, language, lines } = content;
-    const summary = demoTip(content, { notes: 'popover', interactive: true });
-    summary.querySelector('.clarity-header-copy strong').id = 'selected-name';
-    $('live-summary').replaceChildren(summary);
-    referenceLists(summary, content, 'live', { interactive: true });
-    $('live-json').textContent = compactJson({ ...perk, descriptions: { [language]: lines } });
-  }
-  for (const { id, mode } of proposals) {
+  const content = contentFor(selected);
+  const other = selected === secondHash ? demoHash : secondHash;
+  const second = other !== selected && Object.hasOwn(perks, other) ? contentFor(other) : null;
+  // Hints name the tags, Show all, and E only while a shown tooltip has links.
+  const linked = [content, second].some(shown => shown && Object.values(shown.groups).some(list => list.length));
+  $('display-links').hidden = !linked;
+  const { perk, language, lines } = content;
+  const summary = demoTip(content, { notes: 'popover', interactive: true });
+  summary.querySelector('.clarity-header-copy strong').id = 'selected-name';
+  $('live-summary').replaceChildren(summary);
+  referenceLists(summary, content, 'live', { interactive: true });
+  $('live-json').textContent = compactJson({ ...perk, descriptions: { [language]: lines } });
+  for (const { id, mode, hint, linkHint } of proposals) {
+    $(id + '-hint').textContent = linked && linkHint || hint;
     const host = $(id), output = host.querySelector('[data-render]');
     output.replaceChildren();
     renderPerk(output, id, 0, mode, content);
-    const alternate = selected === longDemoHash ? demoHash : longDemoHash;
-    if (alternate !== (selected || demoHash)) renderPerk(output, id, 1, mode, contentFor(alternate));
+    if (second) renderPerk(output, id, 1, mode, second);
     showSnapshot(host.querySelector('[data-snapshot]'), content, mode);
   }
 }
@@ -27486,14 +27904,13 @@ const LIST_LIMIT = 50, query = $('query'), list = $('perk-list');
 let matches = [], active = -1;
 const count = value => new Intl.NumberFormat('en').format(value);
 function nameOf(id) {
-  if (sampleChoices.has(id)) return samples[sampleChoices.get(id).hash]?.name ?? id;
   if (id === '-1') return showcaseName;
   return (perks[id]?.name || 'Perk') + ' (' + id + ')';
 }
 function search(text) {
   const term = text.trim().toLowerCase();
   const found = id => !term || (id + ' ' + nameOf(id)).toLowerCase().includes(term);
-  const examples = [...sampleChoices.keys(), '-1'].filter(found).map(id => ({ id, group: 'Display examples (example references)' }));
+  const features = ['-1'].filter(found).map(id => ({ id, group: 'All format features' }));
   // Names that start with the text come first, then a word that does, then the hash, then the rest.
   const rank = id => {
     const name = (perks[id]?.name || '').toLowerCase();
@@ -27501,12 +27918,12 @@ function search(text) {
   };
   const real = Object.keys(perks).filter(id => id !== '-1' && found(id)).map(id => ({ id, group: 'Published perks', rank: rank(id) }))
     .sort((a, b) => a.rank - b.rank);
-  return [...examples, ...real];
+  return [...features, ...real];
 }
 function showStatus() {
   const total = Object.keys(perks).filter(id => id !== '-1').length;
   const filtering = !list.hidden && query.value.trim() && query.value !== nameOf(selected);
-  const shown = matches.filter(match => match.id === '-1' || !sampleChoices.has(match.id)).length;
+  const shown = matches.length;
   $('load-state').textContent = status === 'loading' ? 'Loading the published file…' :
     status === 'error' ? 'Could not load this language. Retry to load its published perks.' :
     filtering ? count(shown) + (shown === 1 ? ' matching perk.' : ' matching perks.') : count(total) + ' perks loaded.';
@@ -27580,7 +27997,7 @@ function commit(index) {
   draw();
 }
 function choices() {
-  if (!sampleChoices.has(selected) && selected !== '-1' && !Object.hasOwn(perks, selected)) selected = demoHash;
+  if (!Object.hasOwn(perks, selected)) selected = Object.hasOwn(perks, demoHash) ? demoHash : '-1';
   if (list.hidden) query.value = nameOf(selected);
   else openList(query.value === nameOf(selected) ? '' : query.value);
   showStatus();
@@ -27619,7 +28036,7 @@ async function load(event) {
   status = 'loading'; showStatus(); $('retry').hidden = true;
   const textRequest = fetch('./v2/text/' + language + '.json', { signal, cache }).then(async response => {
     if (!response.ok) throw new Error('Text file unavailable');
-    return decodePublished(await response.json())['-1']?.descriptions[language];
+    return decodePublished(await response.json())[demoHash]?.descriptions[language];
   }).catch(() => null);
   try {
     const response = await fetch('./v2/lines/' + language + '.json', { signal, cache });
@@ -27634,7 +28051,7 @@ async function load(event) {
     choices();
   } catch {
     if (signal.aborted) return;
-    perks = showcase; loadedLanguage = 'en'; status = 'error';
+    perks = embedded; loadedLanguage = 'en'; status = 'error';
     $('file-json').textContent = 'The requested lines file is unavailable.';
     $('retry').hidden = false;
     choices();
@@ -27647,14 +28064,14 @@ $('theme').addEventListener('change', () => {
   if ($('theme').value === 'system') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = $('theme').value;
 });
-const sampleContent = contentFor(demoHash);
-$('references-example').replaceChildren(...Object.entries(sampleContent.groups).map(([kind, entries]) =>
-  renderReferences(entries, { label: labels.en[kind], manifestForHash: sampleContent.manifestForHash })));
+for (const row of document.querySelectorAll('[data-link-row]')) {
+  const key = row.dataset.linkRow;
+  row.replaceChildren(renderReferences(linkTags[key], { label: labels.en[key], manifestForHash: hash => manifestForHash(hash, 'en') }));
+}
 for (const feature of document.querySelectorAll('[data-feature]')) {
   const sample = JSON.parse(document.querySelector('[data-example="' + feature.dataset.feature + '"]').textContent);
-  // Rows show real published lines; a row without them falls back to its single-part example.
-  let lines = Array.isArray(sample) ? sample : [sample.parts || sample.spacer ? sample : { parts: [sample] }];
-  if (!Array.isArray(sample) && feature.dataset.feature === 'part-spacer') lines = [{ parts: [{ text: 'Above the gap.' }] }, sample, { parts: [{ text: 'Below the gap.' }] }];
+  // Rows show real published lines; a row without them shows its bare part.
+  const lines = Array.isArray(sample) ? sample : [sample.parts || sample.spacer ? sample : { parts: [sample] }];
   const note = feature.dataset.feature === 'part-note';
   const result = renderDom(lines, { notes: note ? 'expand' : 'inline' });
   feature.replaceChildren(result);
@@ -27708,311 +28125,6 @@ function scheduleNav() {
 for (const type of ['scroll', 'resize', 'hashchange']) window.addEventListener(type, scheduleNav, { passive: true });
 choices(); load(); scheduleNav();
 `;
-
-// packages/export/src/site/reference/docs.ts
-var languageNames = {
-  en: "English",
-  de: "Deutsch",
-  es: "Espa\xF1ol",
-  "es-mx": "Espa\xF1ol (Latinoam\xE9rica)",
-  fr: "Fran\xE7ais",
-  it: "Italiano",
-  ja: "\u65E5\u672C\u8A9E",
-  ko: "\uD55C\uAD6D\uC5B4",
-  pl: "Polski",
-  "pt-br": "Portugu\xEAs (Brasil)",
-  ru: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-  "zh-chs": "\u7B80\u4F53\u4E2D\u6587",
-  "zh-cht": "\u7E41\u9AD4\u4E2D\u6587"
-};
-var referenceLabels = {
-  en: { buildsOn: "Builds on:", references: "References:" },
-  de: { buildsOn: "Baut auf:", references: "Verweise:" },
-  es: { buildsOn: "Se basa en:", references: "Referencias:" },
-  "es-mx": { buildsOn: "Se basa en:", references: "Referencias:" },
-  fr: { buildsOn: "S\u2019appuie sur :", references: "R\xE9f\xE9rences :" },
-  it: { buildsOn: "Si basa su:", references: "Riferimenti:" },
-  ja: { buildsOn: "\u524D\u63D0\uFF1A", references: "\u53C2\u7167\uFF1A" },
-  ko: { buildsOn: "\uAE30\uBC18:", references: "\uCC38\uC870:" },
-  pl: { buildsOn: "Opiera si\u0119 na:", references: "Odniesienia:" },
-  "pt-br": { buildsOn: "Baseia-se em:", references: "Refer\xEAncias:" },
-  ru: { buildsOn: "\u041E\u0441\u043D\u043E\u0432\u0430\u043D\u043E \u043D\u0430:", references: "\u0421\u0441\u044B\u043B\u043A\u0438:" },
-  "zh-chs": { buildsOn: "\u57FA\u4E8E\uFF1A", references: "\u53C2\u8003\uFF1A" },
-  "zh-cht": { buildsOn: "\u57FA\u65BC\uFF1A", references: "\u53C3\u8003\uFF1A" }
-};
-var showcaseName2 = "Feature showcase";
-var displayExamples = [
-  { hash: 2817499044, buildsOn: [1523832109, 136456835], references: [398661035] },
-  { hash: 968510818, buildsOn: [3987942396, 1523832109], references: [398661035] }
-];
-var partDocs = {
-  text: {
-    description: "Plain text. Bullets and other typed characters are part of the text. Show it as it is; it never contains HTML.",
-    lines: [[47981717, 1]]
-  },
-  "style-bold": {
-    description: "Words the tooltip stresses, such as an important exception.",
-    lines: [[745965939, 6]]
-  },
-  "style-exotic": {
-    description: "The name of an Exotic item mentioned in the text.",
-    lines: [[1167468626, 6]]
-  },
-  "style-pve": {
-    description: "A value that applies in PvE. When the PvP value differs, it follows in brackets; show both so players can tell them apart.",
-    lines: [[25156515, 4]]
-  },
-  "style-pvp": {
-    description: "A value that applies in PvP, written in brackets after the PvE value.",
-    lines: [[25156515, 4]]
-  },
-  "line-style": {
-    description: "A style on the line applies to every part in it, here a line that only covers PvE.",
-    lines: [[557221067, 5]]
-  },
-  symbol: {
-    description: "One of the 16 game symbols (damage types, ammo types, champions, and classes), drawn in place of text. The part has no text: use the symbol id as its accessible name, or write it in brackets when you cannot draw it.",
-    lines: [[23371658, 2]]
-  },
-  "symbol-arrow": {
-    description: "Shows how a value changes. Read the old value on the left and the new value on the right.",
-    lines: [[-1, 5]]
-  },
-  "symbol-enhanced-arrow": {
-    description: "Marks what the Enhanced version of a perk adds or raises: a whole line only Enhanced perks have, or a single value that is higher on them. It never stands between two values.",
-    lines: [
-      [64866129, 10],
-      [23371658, 0]
-    ]
-  },
-  element: {
-    description: "Tints a word in its element colour. The element symbol before it is a separate part, unless the file turns Tag symbols off.",
-    lines: [[-1, 17]]
-  },
-  link: {
-    description: "A word that opens a web page. Open only http, https, and mailto addresses.",
-    lines: [[75282108, 2]]
-  },
-  note: {
-    description: "Extra text for a word, such as what a game term means. Show it on hover or tap, or as a footnote. A note inside a note is written inline.",
-    lines: [[136456835, 0]]
-  },
-  spacer: {
-    description: "An empty line that separates groups of lines.",
-    lines: [[1523832109, 1, 3]]
-  }
-};
-function compactJson(value2, depth = 0) {
-  const indent = "  ".repeat(depth);
-  const childIndent = indent + "  ";
-  if (Array.isArray(value2)) {
-    const inline2 = JSON.stringify(value2);
-    if (inline2.length <= 80 && !value2.some((item) => item?.parts)) return inline2;
-    return "[\n" + value2.map((item) => childIndent + compactJson(item, depth + 1)).join(",\n") + "\n" + indent + "]";
-  }
-  if (!value2 || typeof value2 !== "object") return JSON.stringify(value2);
-  const entries = Object.entries(value2);
-  if (!entries.length) return "{}";
-  return "{\n" + entries.map(([key, item]) => {
-    const printed = key === "parts" && Array.isArray(item) ? "[\n" + item.map((part) => childIndent + "  " + JSON.stringify(part)).join(",\n") + "\n" + childIndent + "]" : compactJson(item, depth + 1);
-    return childIndent + JSON.stringify(key) + ": " + printed;
-  }).join(",\n") + "\n" + indent + "}";
-}
-function fileSample(file2, decoded) {
-  const entries = Object.entries(file2.perks).slice(0, 2);
-  const descriptions = new Map(
-    entries.map(([hash2, perk]) => [perk.description, decoded[hash2].descriptions])
-  );
-  const indexes = [...descriptions.keys()];
-  return {
-    ...file2,
-    descriptions: [...descriptions.values()],
-    perks: Object.fromEntries(
-      entries.map(([hash2, perk]) => {
-        const { buildsOn, references, ...keys } = perk;
-        const context = buildsOn?.filter((target) => entries.some(([id]) => id === String(target)));
-        const further = references?.filter(
-          (target) => entries.some(([id]) => id === String(target))
-        );
-        return [
-          hash2,
-          {
-            ...keys,
-            ...context?.length ? { buildsOn: context } : {},
-            ...further?.length ? { references: further } : {},
-            description: indexes.indexOf(perk.description)
-          }
-        ];
-      })
-    )
-  };
-}
-var fileKeys = [
-  [
-    "format",
-    "Number",
-    "Required",
-    "The export format version. Reference files in this format carry the number 2."
-  ],
-  [
-    "shape",
-    "String",
-    "Required",
-    "How tooltip text is stored. The Reference file with shape \u201Clines\u201D stores separate lines and styled parts. The file with shape \u201Ctext\u201D stores one string per language."
-  ],
-  [
-    "languages",
-    "Array of ids",
-    "Required",
-    'The language codes this file can contain. The English Reference file lists ["en"].'
-  ],
-  [
-    "descriptions",
-    "Array of objects",
-    "Required",
-    "A list of tooltip descriptions. Each entry holds text by language. Perks with the same description share an entry. Weft Cutter\u2019s English lines are under en in its description entry."
-  ],
-  [
-    "perks",
-    "Object",
-    "Required",
-    'A lookup from perk hash to perk data. Look up perks["4620383"] to read Weft Cutter\u2019s fields.'
-  ],
-  [
-    "description",
-    "Number",
-    "Required",
-    "The position of this perk\u2019s text in the descriptions list, counting from zero. A value of 1 in Weft Cutter\u2019s perk entry points to descriptions[1]."
-  ],
-  ["name", "String", "Optional", "The perk\u2019s English display name, such as \u201CWeft Cutter\u201D."],
-  [
-    "parentHash",
-    "Number",
-    "Optional",
-    "The numeric game hash of the item that carries the perk. Weft Cutter\u2019s item hash is 1441805468 for The Navigator."
-  ],
-  [
-    "parentItem",
-    "String",
-    "Optional",
-    "The display name of the item that carries the perk. Weft Cutter\u2019s item name is \u201CThe Navigator\u201D."
-  ],
-  [
-    "category",
-    "String",
-    "Optional",
-    "Clarity\u2019s category ID for the perk. Weft Cutter uses \u201Cexotic-weapon-trait\u201D."
-  ],
-  [
-    "edited",
-    "Object",
-    "Optional",
-    "Last-edit details grouped by the language that was edited. Weft Cutter\u2019s English edit is under edited.en."
-  ],
-  [
-    "edited.<lang>.at",
-    "ISO timestamp",
-    "Optional",
-    "When the tooltip text in that language was last edited. Weft Cutter\u2019s English edit is recorded as 2026-01-18T20:26:33.529Z."
-  ],
-  [
-    "edited.<lang>.by",
-    "String",
-    "Optional",
-    "Who last edited the tooltip text in that language. Weft Cutter\u2019s English entry names \u201CHawkmoona\u201D."
-  ],
-  [
-    "buildsOn",
-    "Array of hashes",
-    "Optional",
-    "Perk hashes for context that helps explain this tooltip, in the order the author chose. Each hash points to a perk in the same file. The example on this page (Envious Arsenal builds on Reconstruction, 1523832109, and Reversal of Fortune, 136456835) is illustrative."
-  ],
-  [
-    "references",
-    "Array of hashes",
-    "Optional",
-    "Perk hashes for related reading, in the order the author chose. Each hash points to a perk in the same file. The example on this page (Envious Arsenal refers to Restoration Ritual, 398661035) is illustrative."
-  ]
-];
-var rendererApi = [
-  [
-    "decode(file, options)",
-    "A parsed format v2 file. Current files need no options. Use published-reference for Reference URLs that can serve either vocabulary. Use published-legacy for historical files that use the icon key.",
-    "Perks keyed by hash, with normalized symbol parts."
-  ],
-  ["details(lines)", "A lines description.", "Numbered notes and links in reading order."],
-  [
-    "renderHeader(name, itemTypeDisplayName, options)",
-    "Pass the localized itemTypeDisplayName for the displayed hash. main: true for the main tooltip. iconPath: the same perk\u2019s manifest icon path. controls: optional DOM elements.",
-    "A name band with the manifest icon and type when available."
-  ],
-  [
-    "renderDom(lines, options)",
-    "notes: popover, numbered, expand, inline, or trigger for host-handled notes. interactive: true or false. symbol(id) can provide custom artwork.",
-    "Tooltip content as a DOM element."
-  ],
-  [
-    "renderDetails(lines, options)",
-    "interactive: false writes addresses as text.",
-    "An ordered list of notes and links."
-  ],
-  [
-    "renderText(lines, options)",
-    "notes: inline, footnotes, or drop. links: address, markdown, or drop. symbols: names or drop. bold: markdown or drop.",
-    "Plain text. Text-shape strings pass through unchanged."
-  ],
-  [
-    "references(perks, hash, language, options)",
-    "nameForHash(hash): optional app name lookup when the file omits name.",
-    "One level of { hash, name, lines, category? } in file order. Missing or nameless targets are omitted."
-  ],
-  [
-    "referenceGroups(perks, hash, language, options)",
-    "nameForHash(hash): optional app name lookup.",
-    "A pair of ordered lists, { buildsOn, references }. Both resolve one level within the file."
-  ],
-  [
-    "renderReferences(entries, options)",
-    "label: the app\u2019s heading for the group, such as its translation of \u201CBuilds on:\u201D or \u201CReferences:\u201D. interactive: true for buttons. manifestForHash(hash): optional icon lookup for each tag.",
-    "Name tags, ready for the host to attach its interactions."
-  ],
-  [
-    "renderReference(entry, options)",
-    "interactive: false disables links. symbol(id) can provide custom symbol artwork. manifestForHash(hash) can provide the item icon and localized itemTypeDisplayName.",
-    "A named tooltip with notes written inline."
-  ]
-];
-var textStyles = [
-  ["Structured", "lines", "All symbols and styles kept", "Kept as structured parts"],
-  [
-    "Markdown",
-    "text",
-    "Game symbols become bracketed names such as [Arc], arrow \u2192, enhanced arrow [enh], bold **text**, and element text in italics; PvE, PvP, and Exotic styles dropped",
-    "Notes dropped and links written as [label](<address>)"
-  ],
-  [
-    "Plain",
-    "text",
-    "All symbols and styles dropped except arrow \u2192",
-    "Labels kept, with note bodies and link addresses dropped"
-  ]
-];
-var partNames = {
-  text: "Text",
-  "style-bold": "Bold",
-  "style-exotic": "Exotic",
-  "style-pve": "PvE",
-  "style-pvp": "PvP",
-  "line-style": "Line style",
-  symbol: "Game symbols",
-  "symbol-arrow": "Arrow",
-  "symbol-enhanced-arrow": "Enhanced arrow",
-  element: "Element tint",
-  link: "Link",
-  note: "Note",
-  spacer: "Spacer"
-};
-var partSample = (id, value2) => id === "symbol" ? { symbol: iconSymbols[0] } : value2;
 
 // packages/export/src/site/reference/site.ts
 var bytes = (value2) => Buffer.from(value2, "utf8");
@@ -28153,21 +28265,24 @@ var proposals = [
     id: "DI-P1",
     group: "Desktop, interactive",
     title: "Popover on hover",
-    hint: "Hover, focus, or tap a perk, then a note. Open a reference from its tag, or all of them with Show all (E).",
+    hint: "Hover, focus, or tap a perk, then a note.",
+    linkHint: "Hover, focus, or tap a perk, then a note. Open a reference from its tag, or all of them with Show all (E).",
     mode: "popover"
   },
   {
     id: "DI-P3",
     group: "Desktop, interactive",
     title: "Expand in place",
-    hint: "Open a note or a reference inside the tooltip, under its line.",
+    hint: "Open a note inside the tooltip, under its line.",
+    linkHint: "Open a note or a reference inside the tooltip, under its line.",
     mode: "expand"
   },
   {
     id: "DN-P1",
     group: "Desktop, non-interactive",
     title: "Hold a key",
-    hint: "Open a perk, then hold E, or press and hold the perk, for footnotes and references.",
+    hint: "Open a perk, then hold E, or press and hold the perk, for footnotes.",
+    linkHint: "Open a perk, then hold E, or press and hold the perk, for footnotes and references.",
     mode: "hold"
   },
   {
@@ -28181,21 +28296,24 @@ var proposals = [
     id: "TI-P1",
     group: "Touch, interactive",
     title: "Popover at the tap",
-    hint: "Open a perk, then tap or click an underlined word for its note, or a reference to open it next to the tooltip.",
+    hint: "Open a perk, then tap or click an underlined word for its note.",
+    linkHint: "Open a perk, then tap or click an underlined word for its note, or a reference to open it next to the tooltip.",
     mode: "anchored"
   },
   {
     id: "TI-P2",
     group: "Touch, interactive",
     title: "Expand in place",
-    hint: "Open a note or a reference inside the tooltip, under its line.",
+    hint: "Open a note inside the tooltip, under its line.",
+    linkHint: "Open a note or a reference inside the tooltip, under its line.",
     mode: "expand"
   },
   {
     id: "TN-P1",
     group: "Touch, non-interactive",
     title: "Tap the perk again",
-    hint: "Open a perk, then tap or click it again for notes and references.",
+    hint: "Open a perk, then tap or click it again for notes.",
+    linkHint: "Open a perk, then tap or click it again for notes and references.",
     mode: "tap"
   },
   {
@@ -28209,7 +28327,8 @@ var proposals = [
     id: "TN-P3",
     group: "Touch, non-interactive",
     title: "Long-press",
-    hint: "Press and hold the perk for half a second, or press Enter, for notes and references.",
+    hint: "Press and hold the perk for half a second, or press Enter, for notes.",
+    linkHint: "Press and hold the perk for half a second, or press Enter, for notes and references.",
     mode: "long"
   }
 ];
@@ -28220,11 +28339,11 @@ var navLabel = {
   renderer: "Renderer",
   agents: "For agents"
 };
-function displayGroups() {
+function displayGroups(linked) {
   return [...new Set(proposals.map((proposal) => proposal.group))].map(
     (group) => `<div class="display-group"><h3>${group}</h3><div class="concepts">${proposals.filter((p) => p.group === group).map((p) => {
       const snapshot = p.mode === "footnotes" ? "" : '<div class="snapshot" data-snapshot></div>';
-      return `<article id="${p.id}" aria-labelledby="${p.id}-title" data-case="${p.group.toLowerCase().replaceAll(", ", "-")}"><h4 id="${p.id}-title">${p.title}</h4><p class="muted concept-hint" id="${p.id}-hint">${p.hint}</p><div class="concept-body" data-js><div class="concept-live"><div class="perk-row" data-render></div></div>${snapshot}</div></article>`;
+      return `<article id="${p.id}" aria-labelledby="${p.id}-title" data-case="${p.group.toLowerCase().replaceAll(", ", "-")}"><h4 id="${p.id}-title">${p.title}</h4><p class="muted concept-hint" id="${p.id}-hint">${linked && p.linkHint || p.hint}</p><div class="concept-body" data-js><div class="concept-live"><div class="perk-row" data-render></div></div>${snapshot}</div></article>`;
     }).join("")}</div></div>`
   ).join("");
 }
@@ -28297,35 +28416,48 @@ const showcaseName = ${JSON.stringify(showcaseName2)};`
       perks: { "-1": { ...perk, description: 0 } }
     } : void 0;
   };
-  const published = linesFile ? decodeV2(linesFile, { source: "published-reference" }) : {};
-  const samplePerks = Object.fromEntries(
-    displayExamples.flatMap(
-      ({ hash: hash2, buildsOn, references }) => [hash2, ...buildsOn, ...references].flatMap(
-        (id) => published[id]?.name && Object.hasOwn(published[id].descriptions, "en") ? [[id, published[id]]] : []
-      )
-    )
+  const published2 = linesFile ? decodeV2(linesFile, { source: "published-reference" }) : {};
+  const tooltips = displayTooltips(published2);
+  const samplePerks = displayPerks(published2, tooltips);
+  const linked = tooltips.some((hash2) => listCount(published2, hash2));
+  const docExamples = Object.fromEntries(
+    features.map(({ id }) => [id, docExample(published2, id)])
   );
-  const availableExamples = displayExamples.filter(({ hash: hash2 }) => Object.hasOwn(samplePerks, hash2));
-  const docExample = (id) => {
-    const picks = (partDocs[id]?.lines ?? []).map(([hash2, from, to = from]) => {
-      const lines = published[hash2]?.descriptions?.en;
-      return Array.isArray(lines) && lines.length > to ? {
-        name: String(published[hash2].name ?? hash2),
-        lines: lines.slice(from, to + 1)
-      } : void 0;
-    });
-    return picks.length && picks.every(Boolean) ? {
-      lines: picks.flatMap((pick3) => pick3.lines),
-      from: [...new Set(picks.map((pick3) => pick3.name))]
-    } : void 0;
-  };
+  const linesExample = docExample(published2, "lines")?.lines ?? [
+    features.find(({ id }) => id === "spacer").example,
+    features.find(({ id }) => id === "line-style").example
+  ];
+  const linkRows = [
+    ["buildsOn", "Builds on", "Perks that add context to this tooltip."],
+    ["references", "References", "Perks for further reading."]
+  ].map(([key, label, description]) => {
+    const real = linkExample(published2, key);
+    return {
+      key,
+      label,
+      description: `${description} The list follows authored order. Look up each hash in the same file, one level deep.`,
+      hashes: real?.hashes ?? [weftCutterHash],
+      from: real?.from
+    };
+  });
+  const linkTags = Object.fromEntries(
+    linkRows.map(({ key, hashes }) => [
+      key,
+      hashes.flatMap(
+        (hash2) => published2[hash2]?.name ? [{ hash: hash2, name: published2[hash2].name }] : []
+      )
+    ])
+  );
   const wrapDocs = `When a game symbol touches the next word, keep them on the same line. The regular arrow (\u2192) always stays with the text on its left, even across a space. Keep the next word with it too if the whole group is ${arrowGlueLimit} characters or fewer, counting spaces and symbols. Longer groups can wrap after the arrow.`;
-  const wrapExample = docExample("symbol-arrow");
+  const wrapExample = docExamples["symbol-arrow"];
   const wrapSection = `<h3 id="line-wrap">Line wrapping</h3><p>${wrapDocs}</p>${wrapExample ? `<div data-js><div class="tip wrap-example" data-feature="part-symbol-arrow"></div><small class="part-source">From ${html(wrapExample.from.join(" and "))} in a narrow tooltip</small></div>` : ""}`;
   const arrowTipCss = "position: relative; top: -0.08em;";
   const arrowTipDocs = "If your app shows the plain \u2192 as text on a web page, it sits a little below the middle of the text in most fonts. Wrap it in a span to raise it to the middle of the line with one line of CSS (the right amount depends on your font). In plain-text places such as Discord, the character cannot be moved.";
   const arrowTipSection = `<h3 id="arrow-alignment">Plain arrow alignment</h3><p>${arrowTipDocs}</p>${code(arrowTipCss)}`;
-  const sampleHashes = new Set(Object.keys(samplePerks));
+  const sampleHashes = /* @__PURE__ */ new Set([
+    ...Object.keys(samplePerks),
+    ...Object.values(linkTags).flatMap((tags) => tags.map(({ hash: hash2 }) => String(hash2)))
+  ]);
   const publishedHashes = Object.keys(linesFile?.perks ?? {});
   const manifestHeaders = Object.fromEntries(
     publishedHashes.flatMap((hash2) => {
@@ -28342,7 +28474,9 @@ const showcaseName = ${JSON.stringify(showcaseName2)};`
       return typeof name === "string" && name.trim() ? [[hash2, name]] : [];
     })
   );
-  const linesShowcase = showcase(linesFile, published), textShowcase = showcase(textFile);
+  const linesShowcase = showcase(linesFile, published2), textShowcase = showcase(textFile);
+  const textPerk = tooltips[0] === void 0 ? void 0 : textFile?.perks[tooltips[0]];
+  const textExample = textFile && textPerk ? textFile.descriptions[textPerk.description]?.en : void 0;
   if (linesShowcase) put("reference/showcase/lines.json", linesShowcase);
   if (textShowcase) put("reference/showcase/text.json", textShowcase);
   const liveShowcase = linesShowcase ?? {
@@ -28373,15 +28507,7 @@ const perk = file.perks['2978966579'];
 const lines = file.descriptions[perk.description].en;`;
   const exportsPage = "https://control.d2clarity.com/#/exports";
   const clarityFile = "https://data.d2clarity.com/clarity/v2/descriptions.json";
-  const projectFiles = [
-    ["Clarity", clarityFile],
-    ...[
-      ["DIM", "dim"],
-      ["light.gg", "lightgg"],
-      ["Braytech", "braytech"]
-    ].map(([name, project]) => [name, `https://data.d2clarity.com/${project}/v2/descriptions.json`])
-  ];
-  const partsIntro = "Each row shows real published lines. The renderer ignores unknown keys, styles, and element values. An unknown symbol falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.";
+  const partsIntro = "Each row shows a real published line when the data has one. The renderer ignores unknown keys, styles, and element values. An unknown symbol falls back to its <code>text</code>, if present. The renderer writes nested notes inline. It numbers notes and links in reading order. Repeated notes or addresses keep the same number.";
   const textIntro = "A text description has one string per language. It contains no parts or note bodies. Your app cannot recover interactive behavior from it. A new file starts from one of these styles, and you can change every rule on the Exports page. Element words keep their text, but text files contain no element metadata.";
   const sectionBodies = [
     [
@@ -28401,23 +28527,23 @@ const lines = file.descriptions[perk.description].en;`;
         ["Key", "Type", "Presence", "Meaning"],
         fileKeys.map(([key, ...rest]) => [inline(key), ...rest.map(html)]),
         "file-keys"
-      )}<p>Download the <a href="v2/lines/en.json">complete file</a> for all perks and descriptions.</p>${code(linesFile ? compactJson(fileSample(linesFile, published)) : "The first reference build is not available yet.", "file-json")}`
+      )}<p>Download the <a href="v2/lines/en.json">complete file</a> for all perks and descriptions.</p>${code(linesFile ? compactJson(fileSample(linesFile, published2)) : "The first reference build is not available yet.", "file-json")}`
     ],
     [
       "lines",
       "Lines shape",
-      `<p>A description contains an array of lines. Each line is either <code>{"spacer":true}</code> or <code>{"parts":[...]}</code>, with optional <code>style</code>. A spacer creates a gap. Text keeps its own whitespace and bullets.</p>${code(compactJson([{ parts: [{ text: "Above the gap." }] }, { spacer: true }, { style: ["bold"], parts: [{ text: "A bold line." }] }]))}`
+      `<p>A description contains an array of lines. Each line is either <code>{"spacer":true}</code> or <code>{"parts":[...]}</code>, with optional <code>style</code>. A spacer creates a gap. Text keeps its own whitespace and bullets.</p>${code(compactJson(linesExample))}`
     ],
     [
       "parts",
       "Parts",
       `<p>${partsIntro}</p><table class="parts-table"><thead><tr><th scope="col">Part</th><th scope="col">JSON</th><th scope="col">Rendered</th></tr></thead><tbody>${features.map((f) => {
-        const real = docExample(f.id);
+        const real = docExamples[f.id];
         const sample = real?.lines ?? f.example;
-        return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "symbol" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
-      }).join(
-        ""
-      )}<tr id="perk-references"><th scope="row">Builds on and References <small><code>buildsOn</code>, <code>references</code></small><p>Each list follows authored order. Builds on adds context. References offers further reading. Look up both in the same file, one level deep.</p></th><td>${code(JSON.stringify({ buildsOn: displayExamples[0].buildsOn, references: displayExamples[0].references }))}</td><td><div class="tip" id="references-example"></div><small class="part-source">Illustrative links between published perks</small></td></tr></tbody></table>${wrapSection}${arrowTipSection}`
+        return `<tr id="part-${f.id}"><th scope="row">${partNames[f.id]} <small>${inline(f.id)}</small><p>${html(partDocs[f.id]?.description ?? partDescription(f.id, f.description))}</p></th><td>${code(real ? compactJson(real.lines) : compactPart(partSample(f.id, f.example)))}${f.id === "symbol" ? `<small class="symbol-ids">${iconSymbols.map(inline).join(" ")}</small>` : ""}${example("part-" + f.id, sample)}</td><td><div class="tip" data-feature="part-${f.id}">${real ? real.lines.map((line) => html(plainLine(line))).join("<br>") : html(f.fallback)}</div>${real ? `<small class="part-source">From ${html(real.from.join(" and "))}</small>` : ""}</td></tr>`;
+      }).join("")}${linkRows.map(
+        ({ key, label, description, hashes, from }) => `<tr id="perk-${key}"><th scope="row">${label} <small>${inline(key)}</small><p>${html(description)}</p></th><td>${code(JSON.stringify({ [key]: hashes }))}</td><td><div class="tip" data-link-row="${key}">${html(linkTags[key].map(({ name }) => name).join(", "))}</div><small class="part-source">${from ? `From ${html(from)}` : "Form only, not a published link"}</small></td></tr>`
+      ).join("")}</tbody></table>${wrapSection}${arrowTipSection}`
     ],
     [
       "text",
@@ -28426,7 +28552,7 @@ const lines = file.descriptions[perk.description].en;`;
         ["Style", "Shape", "Symbols and bold", "Notes and links"],
         textStyles.map((row) => row.map(html)),
         "starting-styles"
-      )}<details><summary>View every symbol rule for the starting styles</summary>${symbolRulesTable()}</details><p>The reference text file uses the Markdown starting style. <a href="v2/text/en.json">Download the complete text file</a>.</p>${code(textShowcase ? String(textShowcase.descriptions[0]?.en ?? "") : "The first reference build is not available yet.", "text-example")}`
+      )}<details><summary>View every symbol rule for the starting styles</summary>${symbolRulesTable()}</details><p>The reference text file uses the Markdown starting style. <a href="v2/text/en.json">Download the complete text file</a>.</p>${code(textExample ?? "The first reference build is not available yet.", "text-example")}`
     ],
     [
       "languages",
@@ -28446,7 +28572,7 @@ const lines = file.descriptions[perk.description].en;`;
     [
       "display",
       "Display options",
-      `<p>These examples use published tooltips; the links between them are illustrative. Builds on and References entries open only when asked for: one tag at a time, or all of them with Show all or E.</p>${displayGroups()}<h3>Use these behaviors in your app</h3><p>These are ideas to adapt, not a drop-in kit. Call a function after placing the rendered tooltip and pass its host element and details panel. The helpers place reference panels beside the tooltip or on its far edge, keep notes next to their words, and open the large readout when the text needs more space. Call the returned cleanup function before replacing the tooltip.</p><details><summary>Display example source</summary>${copyCode(behaviorSource, "behavior-code", "Copy behavior examples")}</details><p>Expand in place uses <code>renderDom(lines, { notes: 'expand' })</code>. Footnotes use <code>renderDom(lines, { notes: 'numbered', interactive: false })</code> followed by <code>renderDetails(lines, { interactive: false })</code>.</p>`
+      `<p>These examples use published tooltips.<span id="display-links"${linked ? "" : " hidden"}> Builds on and References entries open only when asked for: one tag at a time, or all of them with Show all or E.</span></p>${displayGroups(linked)}<h3>Use these behaviors in your app</h3><p>These are ideas to adapt, not a drop-in kit. Call a function after placing the rendered tooltip and pass its host element and details panel. The helpers place reference panels beside the tooltip or on its far edge, keep notes next to their words, and open the large readout when the text needs more space. Call the returned cleanup function before replacing the tooltip.</p><details><summary>Display example source</summary>${copyCode(behaviorSource, "behavior-code", "Copy behavior examples")}</details><p>Expand in place uses <code>renderDom(lines, { notes: 'expand' })</code>. Footnotes use <code>renderDom(lines, { notes: 'numbered', interactive: false })</code> followed by <code>renderDetails(lines, { interactive: false })</code>.</p>`
     ],
     [
       "renderer",
@@ -28474,7 +28600,7 @@ const lines = file.descriptions[perk.description].en;`;
   const title = "Clarity data reference";
   put(
     "reference/index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-examples">${embedded({ examples: availableExamples, perks: samplePerks })}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="${pageUrl}"></script></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clarity format v2, live tooltip display examples, and partner assets."><title>${title}</title><link rel="icon" type="image/svg+xml" href="kit/brand/clarity-icon.svg"><link rel="alternate" type="text/markdown" href="reference.md"><link rel="stylesheet" href="clarity-tooltip.css"><link rel="stylesheet" href="page.css"></head><body><header><a href="https://d2clarity.com" aria-label="Clarity home"><picture><img class="clarity-art-dark" src="kit/brand/clarity-text-dark.svg" alt="Clarity"><img class="clarity-art-light" src="kit/brand/clarity-text-light.svg" alt="Clarity"></picture></a><h1>${title}</h1><label data-js><span class="theme-label">Theme</span><select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header><div class="layout"><nav aria-label="Reference sections">${sectionBodies.map(([id, label]) => `<a href="#${id}">${navLabel[id] ?? label}</a>`).join("")}</nav><main><noscript><p>Enable JavaScript to try the renderer and display examples, or download the <a href="showcase/lines.json">Feature showcase JSON</a>.</p></noscript>${sectionBodies.map(([id, label, body]) => `<section id="${id}" aria-labelledby="heading-${id}"><h2 id="heading-${id}">${label}</h2>${body}</section>`).join("")}</main></div><script type="application/json" id="showcase-data">${embedded(liveShowcase)}</script><script type="application/json" id="display-examples">${embedded({ tooltips, perks: samplePerks, linkTags })}</script><script type="application/json" id="reference-labels">${embedded(referenceLabels)}</script><script type="application/json" id="reference-manifest">${embedded(manifestHeaders)}</script><script type="application/json" id="reference-manifest-types">${embedded(manifestTypeNames)}</script><script type="application/json" id="proposal-list">${embedded(proposals)}</script><script type="module" src="${pageUrl}"></script></body></html>`
   );
   const markdownTable = (columns, rows) => [columns, columns.map(() => "---"), ...rows].map((row) => "| " + row.join(" | ") + " |").join("\n");
   const markdownOverrides = {
@@ -28488,17 +28614,14 @@ const lines = file.descriptions[perk.description].en;`;
       [
         ...features.map((f) => [
           partNames[f.id],
-          "`" + JSON.stringify(docExample(f.id)?.lines ?? partSample(f.id, f.example)) + "`",
+          "`" + JSON.stringify(docExamples[f.id]?.lines ?? partSample(f.id, f.example)) + "`",
           partDocs[f.id]?.description ?? partDescription(f.id, f.description)
         ]),
-        [
-          "Builds on and References",
-          "`" + JSON.stringify({
-            buildsOn: displayExamples[0].buildsOn,
-            references: displayExamples[0].references
-          }) + "`",
-          "Use buildsOn for context and references for further reading. Resolve targets one level deep in the same file, in authored order. This example is illustrative."
-        ]
+        ...linkRows.map(({ key, label, description, hashes }) => [
+          label,
+          "`" + JSON.stringify({ [key]: hashes }) + "`",
+          description
+        ])
       ]
     ) + "\n\nGame symbols: " + iconSymbols.map((id) => "`" + id + "`").join(", ") + `.
 
@@ -28553,7 +28676,7 @@ ${arrowTipCss}
       "Asset sources and licence notes: https://data.d2clarity.com/reference/kit/usage.json",
       "",
       "Project files: https://data.d2clarity.com/<project>/v2/<file>.json, or <file>/<lang>.json with one file per language. Projects set up their files on the Exports page: " + exportsPage,
-      ...projectFiles.map(([name, url2]) => `Default structured file, ${name}: ${url2}`),
+      `Default structured file, Clarity: ${clarityFile}`,
       "The Reference file holds every published perk. A default project file holds the categories chosen for its project.",
       "The renderer and host behaviors are reference code to adapt, not a drop-in kit. Apps supply the item type name and icon from their own manifest.",
       wrapDocs,
@@ -28563,7 +28686,7 @@ ${arrowTipCss}
       "The lines shape contains parts and spacers. The text shape contains one string per language.",
       "Game symbols use the symbol key in a part. That key also carries arrow and enhancedArrow.",
       "Ignore unknown keys and styles. For unknown symbols, keep their text.",
-      "Use buildsOn for context and references for further reading. Resolve both one level deep in the same file, in authored order. The buildsOn and references example on the Reference page is illustrative.",
+      "Use buildsOn for context and references for further reading. Resolve both one level deep in the same file, in authored order.",
       "The edited key is optional. Unknown .at and .by fields are left out. In per-language files, English stand-ins carry edited.en when edited or editedBy is selected. The marker can be {} if both fields are unknown. With neither selected, there is no edited key or stand-in marker.",
       "Poll index.json for your file id and language. Fetch the file when sha256 changes.",
       "File status is current, stale, or frozen. Kept URLs include updatesUntil.",
@@ -28792,7 +28915,7 @@ async function buildSite(options) {
   for (const name of snapshotNames) writeFile(join3(work, name), snapshotBytes[name]);
   const projectsDir = join3(exportsDir, "projects");
   const configFiles = existsSync3(projectsDir) ? readdirSync(projectsDir).filter((name) => name.endsWith(".json")).sort() : [];
-  const published = (id) => Object.keys(previous?.files ?? {}).some((path) => path.startsWith(`${id}/`));
+  const published2 = (id) => Object.keys(previous?.files ?? {}).some((path) => path.startsWith(`${id}/`));
   const parsedConfigs = [];
   for (const name of configFiles) {
     const id = name.slice(0, -".json".length);
@@ -28815,13 +28938,13 @@ async function buildSite(options) {
     }
   }
   parsedConfigs.sort(
-    (a, b) => Number(published(b.id)) - Number(published(a.id)) || a.id.localeCompare(b.id)
+    (a, b) => Number(published2(b.id)) - Number(published2(a.id)) || a.id.localeCompare(b.id)
   );
   const configs = [];
   const brokenProjects = [];
   let slots = 0;
   for (const { id, name, parsed, error: error62 } of parsedConfigs) {
-    if (!parsed && !published(id)) {
+    if (!parsed && !published2(id)) {
       notices.push({ project: id, kind: "invalid-config", message: `${name}: ${error62}` });
       continue;
     }
@@ -29148,7 +29271,7 @@ async function buildSite(options) {
       await carryOrDropAll(entry, "build-failed", `${label}: ${result2.error}`);
       continue;
     }
-    let published2 = false;
+    let published3 = false;
     for (const output2 of result2.outputs) {
       const old = previous?.files[output2.path];
       let baseline;
@@ -29199,9 +29322,9 @@ async function buildSite(options) {
           ...baseline ? { baseline } : {}
         }
       });
-      published2 = true;
+      published3 = true;
     }
-    if (published2)
+    if (published3)
       for (const notice of result2.notices)
         notices.push({
           project: entry.project,

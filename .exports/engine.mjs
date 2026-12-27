@@ -22618,6 +22618,14 @@ var init_merge3 = __esm({
   }
 });
 
+// packages/core/src/compendium/copyTime.ts
+var init_copyTime = __esm({
+  "packages/core/src/compendium/copyTime.ts"() {
+    "use strict";
+    init_contentHash();
+  }
+});
+
 // packages/export/src/converter/data.ts
 var weaponTypes = [
   "AR",
@@ -25250,6 +25258,9 @@ init_types();
 // packages/core/src/compendium/link.ts
 init_aliases();
 init_categoryKeys();
+
+// packages/core/src/compendium/index.ts
+init_copyTime();
 
 // packages/core/src/compendium/guidance.ts
 init_zod();
