@@ -1,7 +1,7 @@
 {
   "dataVersion": 1,
-  "sourceCommit": "826241692261a8c98778e059c767a3008d82549a",
-  "generatedAt": "2026-12-28T20:56:00.741Z",
+  "sourceCommit": "b02fa3534e8c09d6a2982d64be55209bb3205704",
+  "generatedAt": "2026-12-28T20:57:10.621Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -69,9 +69,9 @@
       },
       "text": {
         "en": {
-          "text": "// This variale only shows up on enhanced perks. DO NOT CHANGE IT\n\n\n// vvv User-defined variables vvv\nvar CombatantScaling = https://url.d2clarity.com/combatant-scaling\n\nvar CombatantClassifications = https://url.d2clarity.com/combatants\n\nvar DamageBuffs = https://url.d2clarity.com/DamageBuffs\n\nvar GlobalTangleCooldown = Shares the 12 second global <strand/>Tangle creation cooldown.\n\nvar Reload = Counts as a manual reload and will activate reload-triggered perks such as Kill Clip.\n\nvar ElementalPickup = Elemental Pickups include <solar/>Firesprites, <arc/>Ionic Traces, <stasis/>Stasis Shards, <strand/>Tangles, and <void/>Void Breaches.\n\nvar ChunkEnergyScalars = Ability energy gained may be significantly decreased based on your selected ability's Chunk Energy Scalar. Learn more about this mechanic in <link our explainer blog post on the Clarity website [https://url.d2clarity.com/chunk-energy-scalars] />.\n\nvar ChunkEnergyUnaffected = Ability energy gained is NOT affected by Chunk Energy Scalars. Learn more about this mechanic in <link our explainer blog post on the Clarity website [https://url.d2clarity.com/chunk-energy-scalars] />.\n\nvar MeleeAbilityDisambiguation = Clarity tooltip editor's note: We're replacing the previous Powered Melee term with Elemental Melee. The former is now exclusively used for perks that require the consumption of a Melee Ability Charge. This note is temporary and will be removed in the future.\n\nvar ExplosiveBuffExclusion = Does not buff the Splash/Explosive damage elements of other perks.",
-          "updatedAt": "2025-12-27T19:06:57.397Z",
-          "updatedBy": "Stardust"
+          "text": "// This variale only shows up on enhanced perks. DO NOT CHANGE IT\n\n\n// vvv User-defined variables vvv\nvar CombatantScaling = https://url.d2clarity.com/combatant-scaling\n\nvar CombatantClassifications = https://url.d2clarity.com/combatants\n\nvar DamageBuffs = https://url.d2clarity.com/DamageBuffs\n\nvar GlobalTangleCooldown = Shares the 12 second global <strand/>Tangle creation cooldown.\n\nvar Reload = Counts as a manual reload and will activate reload-triggered perks such as Kill Clip.\n\nvar ElementalPickup = Elemental Pickups include <solar/>Firesprites, <arc/>Ionic Traces, <stasis/>Stasis Shards, <strand/>Tangles, and <void/>Void Breaches.\n\nvar ChunkEnergyScalars = Ability energy gained may be significantly decreased based on your selected ability's Chunk Energy Scalar and its associated Character Stat (e.g. Grenade).\n\nvar ChunkEnergyUnaffected = Ability energy gained is NOT affected by Chunk Energy Scalars or the ability's associated Character Stat (e.g. Grenade).\n\nvar MeleeAbilityDisambiguation = Clarity tooltip editor's note: We're replacing the previous Powered Melee term with Elemental Melee. The former is now exclusively used for perks that require the consumption of a Melee Ability Charge. This note is temporary and will be removed in the future.\n\nvar ExplosiveBuffExclusion = Does not buff the Splash/Explosive damage elements of other perks.",
+          "updatedAt": "2026-12-28T20:57:06.794Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -1065,13 +1065,40 @@
     },
     "37177486": {
       "hash": 37177486,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "A <solar Solar /> Elemental Pickup that grants 12.5% Grenade Ability Energy when collected. Allies do not receive <solar Firesprites /> you create.\n\n5 second cooldown between <solar Firesprite /> spawns. <solar Firesprites /> despawn after 25 seconds.\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Firesprite",
+        "description": "A luminous concentration of [Solar] Solar energy. When picked up, Firesprites grant grenade energy.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "37938188": {
       "hash": 37938188,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<stasis Frozen /> enemies can be <stasis Shattered /> by damaging them or through specific <stasis Stasis /> Aspects, dealing up to <pve 361 /> <pvp [?] /> damage to the <stasis Frozen /> enemy and other enemies within 7 meters.\n\n<stasis Shatter /> damage stuns <unstoppable/>Unstoppable Champions.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2968599152,
+          "kind": "key-context"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Shatter",
+        "description": "When a frozen target is shattered, they take damage and deal damage to nearby targets. \n\nShatter damage causes [Stagger] Unstoppable Champions to be stunned.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "40751621": {
       "hash": 40751621,
@@ -2098,8 +2125,28 @@
     },
     "106947924": {
       "hash": 106947924,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Each stack of <stasis Frost Armor /> grants <pve 7.14% /> <pvp [2.29%] /> Damage Resistance (DR) per stack (1/7th of the 7-stack maximum; this is relevant for later). Maximum of 5 stacks.\n\nStacks last 5 seconds and decay one at a time.\n\n<stasis Whisper of Rime /> increases the maximum to 7 stacks (<pve 50% /> <pvp [16%] /> Damage Resistance) and increases the stack duration to 6 seconds.\n\n<stasis Frost Armor /> has diminishing returns with many other DR sources, as well as with every source of generic \"Resist\" buffs. \n\nMaximum Damage Resistance at 7 stacks with No Resist | Resist x1 | x2 | x3 | x4:\n• Normally: <pve 50%|42%|34%|26%|18% /> <pvp [16%|13.75%|11.5%|9.25%|7%] />\n• While you have <strand Woven Mail />: <pve 30%|28%|26%|24%|22% /> <pvp [16%|13.75%|11.5%|9.25%|7%] />\n• While your Super is active: <pve 30%|27.5%|25%|22.5%|20% /> <pvp [8%|6.9%|5.7%|4.6%|3.5%] />",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2483898430,
+          "kind": "related"
+        },
+        {
+          "hash": 3173573497,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Frost Armor",
+        "description": "You are fortified by layers of durable [Stasis] Stasis matter, reducing incoming damage. Frost Armor damage resistance grows stronger as you gain additional stacks.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "109046536": {
       "hash": 109046536,
@@ -3107,8 +3154,24 @@
     },
     "157469667": {
       "hash": 157469667,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Grants <pve 20% /> <pvp [10%] /> increased Weapon damage for 10 seconds (15 with <solar Ember of Solace />). Also applies to <solar Golden Gun /> damage.\n\nThe maximum duration <solar Radiant /> can be <bold extended /> to is 15 seconds. Reapplying <solar Radiant /> refreshes its duration to its longest achieved duration.\n\nThe damage buff is increased to 30% against Champions. <solar Well of Radiance /> overrides this with its 25% buff.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2274196887,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Radiant",
+        "description": "Your weapons are enhanced by the power of the Traveler and deal increased damage to combatants. \n\nWhile you are radiant, your weapons pierce the shields of [Shield-Piercing] Barrier Champions and stun them.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "162561147": {
       "hash": 162561147,
@@ -5916,8 +5979,19 @@
     },
     "345967499": {
       "hash": 345967499,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Dealing Light and Darkness damage and applying elemental buffs or debuffs fill the corresponding alignment bars. Filling both bars makes <prismatic Transcendence /> available. <title Overkill damage [overkill_damage] /> does not grant <prismatic Transcendence Energy />.\n\n<kinetic Kinetic /> damage fills both bars at a 50% decreased rate. Having one full bar changes this to a 40% decreased rate for the remaining bar.\n\nActivating <prismatic Transcendence /> immediately recharges 2 Grenade and Melee Ability charges and replaces your Grenade with a class-specific <prismatic Prismatic Grenade /> that deals both Light and Darkness damage.\n\n<prismatic Transcendence /> lasts 20 seconds and grants the following benefits:\n• 5% increased Weapon Damage, stacking with all other damage increases\n• 10% additional Grenade and Melee Regeneration Speed\n• <pve 20% /> <pvp [5%] /> Damage Resistance\n\nGrenade Ability damage while <prismatic Transcendent /> increases Melee regeneration to 35% Melee Ability Energy per second for 2 seconds, and vice versa.\n\nKills extend Transcendence, with diminishing extensions for successive kills. Extension amounts depend on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1-2 Minors and T1 Elites: 5%\n• T3-4 Minors and T2 Elites: 10%\n• T3-4 Elites, Minibosses, and Bosses: 15%\n• Players: ?%\n\n#ChunkEnergyUnaffected\n\ntitle overkill_damage (\nDamage exceeding the target's remaining HP.\n)",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Transcendence",
+        "description": "You resonate in perfect harmony with Light and Darkness. You gain increased ability regeneration, increased weapon damage, and damage resistance against combatants.\n\nYour grenade is replaced with a unique Prismatic grenade that combines multiple damage types. Defeating targets while Transcendent extends its duration.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "350061697": {
       "hash": 350061697,
@@ -8495,8 +8569,19 @@
     },
     "500183315": {
       "hash": 500183315,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Disorients PVE Combatants for 10 seconds, preventing them from attacking or using abilities.\n\nRemoves Players' HUDs, whitens their screens, and distorts their audio for 3 seconds.\n\nStuns <unstoppable/>Unstoppable Champions.\n\n<link Champions, Hive Lightbearers, Bosses, and non-single-seater Vehicles [#CombatantClassifications] /> are immune to being Disoriented, but still count as <arc Blinded /> targets for other interactions.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Blind",
+        "description": "Combatants are disoriented and cannot fire their weapons. Opposing Guardians' HUD is removed and their vision is obscured.\n\nWhen blinded, [Stagger] Unstoppable Champions are stunned.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "501717180": {
       "hash": 501717180,
@@ -10676,8 +10761,24 @@
     },
     "655301426": {
       "hash": 655301426,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Cloaks you and prevents PvE Combatants from <title directly targeting [targeting] /> you for 5 seconds (7 with <void Echo of Persistence />). Reapplying <void Invisibility /> without breaking it refreshes the duration to the longest duration you've achieved.\n\nEnemy Players cannot see your Health bar. You ping enemy radars for 0.6 seconds every 5 seconds, and Loud Actions also ping their radars.\n\nTracking projectiles and abilities that scan for enemies, such as <solar Firebolt Grenades />, cannot target you. Projectiles already tracking you stop doing so.\n\nMaximum Radar Range is decreased to 24 meters while <void Invisible />. The Radar Booster weapon mod removes this reduction.\n\nOffensive Actions immediately end <void Invisibility />:\n• Firing a weapon\n• Using a Grenade, Melee, Super, or Blink Ability //Blink untagged due to being Arc on hunters\n• Placing a Barricade or Rift\n• Summoning a Vehicle\n\nLoud Actions ping enemy radars and allow Combatants to track you while keeping you <void Invisible />:\n• Starting to sprint\n• Using a movement ability other than Blink\n• Using a <hunter/>Hunter Class Ability\n\ntitle targeting (\nThey instead shoot at your last visible location or stop firing. Loud Actions allow Combatants to track you, but they will not fire.\n)",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2272984671,
+          "kind": "key-context"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Invisibility",
+        "description": "You vanish from sight and do not appear on radar. While invisible, your radar range is reduced. Performing offensive actions will end invisibility.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "656200654": {
       "hash": 656200654,
@@ -17037,8 +17138,24 @@
     },
     "1096356879": {
       "hash": 1096356879,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Deals damage over time based on <solar Scorch /> stacks. <solar Scorch /> damage is non-lethal in PvP.\n\nReaching 100 stacks consumes all of them and triggers an <solar Ignition />.\n\nDamage per tick scales with <solar Scorch /> stacks:\n• <pve 2.7 + (0.175 × stacks) />, with 20% increased damage against non-<link Boss [#CombatantClassifications] /> Combatants\n• <pvp [3|5|6.5|7.21|8.64] /> at 1|30|50|60|80 stacks\n\nDamage starts after 0.5 seconds and ticks every 0.56 seconds, except for a 0.93 second delay before the second tick. \n\nAt 60 or more stacks, tick damage is increased by 2.5%, indicated by yellow damage numbers.\n\n<solar Scorch /> duration and decay rate depend on difficulty in PvE. In PvP, it lasts <pvp [2.3] /> seconds, then loses 1 stack every 0.04 seconds (25 stacks per second).",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 3268862716,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Scorch",
+        "description": "The target is singed by destructive [Solar] Solar Light, taking damage over time. Scorch damage increases as the target accumulates more Scorch stacks.\n\nAfter enough Scorch stacks are applied to the target, they ignite.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "1096957638": {
       "hash": 1096957638,
@@ -23372,6 +23489,43 @@
         }
       }
     },
+    "1514833946": {
+      "hash": 1514833946,
+      "text": {
+        "en": {
+          "text": "Darkness debuffs include <stasis Slow />, <stasis Freeze />, <strand Sever />, <strand Suspend />, and <strand Unravel />.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 4239423954,
+          "kind": "related"
+        },
+        {
+          "hash": 2968599152,
+          "kind": "related"
+        },
+        {
+          "hash": 2519102437,
+          "kind": "related"
+        },
+        {
+          "hash": 2679722414,
+          "kind": "related"
+        },
+        {
+          "hash": 945613349,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Darkness Debuffs",
+        "description": "Darkness debuffs include [Stasis] Slow, [Stasis] Freeze, [Strand] Sever, [Strand] Suspend, and [Strand] Unravel.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
+    },
     "1515139595": {
       "hash": 1515139595,
       "text": {
@@ -24449,8 +24603,36 @@
     },
     "1577394840": {
       "hash": 1577394840,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "A <strand Strand /> Ability must be equipped to be able to spawn <strand Tangles />.\n\nKilling <strand Severed />, <strand Suspended />, or <strand Unraveled /> enemies spawns a <strand Tangle />. Tangles are constructs with ? HP that last for up to 20 seconds on the field.\n\nYou can pick up <strand Tangles /> within 5 meters and hold them for up to 20 seconds.\n\nYou can detonate <strand Tangles /> by damaging or throwing them, dealing <pve 346 /> <pvp [100] /> damage in an 8 meter radius. Both methods count as an Elemental Pickup Interaction for perks and effects.\n\n<strand Grappling /> a <strand Tangle /> pulls you toward it and fully refunds Grenade Energy.\n\n12 second cooldown after creating a <strand Tangle /> before another can be created, barring exceptions.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2519102437,
+          "kind": "key-context"
+        },
+        {
+          "hash": 2679722414,
+          "kind": "key-context"
+        },
+        {
+          "hash": 945613349,
+          "kind": "key-context"
+        },
+        {
+          "hash": 1225978592,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Tangle",
+        "description": "A knot of [Strand] Strand matter, swirling with potential. Tangles can be shot and destroyed, or picked up and thrown, dealing damage.\n\nDefeating targets afflicted by any [Strand] Strand debuff will unwind them and create a Tangle.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "1578165808": {
       "hash": 1578165808,
@@ -29187,6 +29369,31 @@
             }
           }
         }
+      }
+    },
+    "1891050213": {
+      "hash": 1891050213,
+      "text": {
+        "en": {
+          "text": "Darkness buffs include <stasis Frost Armor /> and <strand Woven Mail />.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 106947924,
+          "kind": "related"
+        },
+        {
+          "hash": 3173573497,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Darkness Buffs",
+        "description": "Darkness buffs include [Stasis] Frost Armor and [Strand] Woven Mail.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
       }
     },
     "1893041875": {
@@ -37496,8 +37703,24 @@
     },
     "2485406866": {
       "hash": 2485406866,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Grants a <void Void Overshield /> with up to 45 HP for 10 seconds (15 with <void Echo of Persistence />).\n\n<void Void Overshield /> has 70% Damage Resistance against PvE Combatants, providing 150 effective HP.\n\nDamage to the <void Void Overshield /> does not interrupt Health Regeneration.\n\nCan stack with other overshields, such as those from Turnabout and the Class stat. Overshields absorb damage in the order they were gained, with the oldest layer taking damage first.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2209918983,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Overshield",
+        "description": "You are armored with a protective barrier of [Void] Void Light. Reduces damage taken from combatants.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2485657760": {
       "hash": 2485657760,
@@ -37727,8 +37950,19 @@
     },
     "2519102437": {
       "hash": 2519102437,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Decreases the enemy's outgoing damage by <pve 40% /> <pvp [15%] /> for <pve 10 /> <pvp [5] /> seconds (<pve 15 /> <pvp [7] /> with <strand Thread of Continuity />).",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Sever",
+        "description": "The target's connections to the world around them are cut, and their outgoing damage is significantly reduced.\n\nSevered targets unwind into a Tangle when defeated.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2523469161": {
       "hash": 2523469161,
@@ -38442,8 +38676,24 @@
     },
     "2578642829": {
       "hash": 2578642829,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<void Suppression /> shuts down enemies' active abilities and prevents any further use of abilities for <pve 10 /> <pvp [5] /> seconds.\n\n<void Suppressed /> <link Minor and Elite Combatants [#CombatantClassifications] /> are also disoriented and unable to shoot.\n\n<void Suppression /> on Players:\n• Shuts down active Super or <prismatic Transcendence />\n• Disables usage of Grenade, Melee, Class, Super, or Movement Abilities, as well as <prismatic Transcendence />\n\n<void Suppression /> stuns <overload/>Overload Champion.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 345967499,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Suppression",
+        "description": "The target is taken out of any active abilities and cannot activate any abilities or movement modes while suppression persists. Afflicted combatants cannot fire their weapons.\n\nWhen suppressed, [Disruption] Overload Champions are stunned.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2578928832": {
       "hash": 2578928832,
@@ -40269,8 +40519,24 @@
     },
     "2679722414": {
       "hash": 2679722414,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<strand Suspended /> PvE Combatants cannot move, shoot, or use abilities. Duration depends on <link Enemy Rank [#CombatantClassifications] />:\n• Minor and Elite enemies: up to 6 seconds (8 with <strand Thread of Continuity />)\n• Minibosses: up to 3 seconds (4 with <strand Thread of Continuity />)\n\nBosses remain unimpeded and instead take <pve 300 /> <pvp [?] /> <strand Strand /> damage after 1 second as they snap the threads \"binding\" them. They still count as <strand Suspended /> for that time.\n\n<strand Suspended /> Players are lifted into the air for 2 seconds (2.5 with <strand Thread of Continuity />). They can slowly hover horizontally with 40% decreased Movement Speed and hip-fire their weapons in third person.\n\n<unstoppable/>Unstoppable Champions are stunned by <strand Suspend />.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 3192552690,
+          "kind": "key-context"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Suspend",
+        "description": "The target is immobilized by a web of [Strand] Strand matter, lifting them into the air. While suspended, Guardians are unable to move freely, combatants are unable to move or fire their weapon, and [Stagger] Unstoppable Champions are stunned.\n\nSuspended targets unwind into a Tangle when defeated.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2680121939": {
       "hash": 2680121939,
@@ -40524,6 +40790,22 @@
             }
           }
         }
+      }
+    },
+    "2713325501": {
+      "hash": 2713325501,
+      "text": {
+        "en": {
+          "text": "Light buffs include:\n• <arc Amplified /> and <arc Bolt Charge />\n• <solar Cure />, <solar Radiant />, and <solar Restoration />\n• <void Devour />, <void Invisibility />, and <void Void Overshield />",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Light Buffs",
+        "description": "Light buffs include [Arc] Amplified, [Arc] Bolt Charge, [Solar] Cure, [Solar] Radiant, [Solar] Restoration, [Void] Devour, [Void] Invisibility, and [Void] Overshield.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
       }
     },
     "2713678205": {
@@ -40828,8 +41110,19 @@
     },
     "2724747993": {
       "hash": 2724747993,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Creatures woven from <strand Strand /> matter that chase enemies within 20? meters and leap at their target from ? meters away.\n\n<strand Threadlings /> explode on contact, dealing up to <pve 366 /> <pvp [35] /> damage in a small radius. Losing their target before impact makes them land and seek another enemy instead of exploding.\n\n<strand Threadlings /> count as damage from the source that spawned them until they perch.\n\n<warlock/>Warlocks can hold up to 5 perched <strand Threadlings />. Threadlings return to perch after traveling 14 meters without starting to chase an enemy.\n\nDealing Weapon damage or landing a Powered Melee Hit releases a perched <strand Threadling />, which can track enemies at any range. Hits that instantly kill an enemy do not release <strand Threadlings />.\n\n0.5 second cooldown between releases.\n\n// The initial seeking distance is uncertain, and the leap distance is unknown.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Threadling",
+        "description": "A creature woven from pure Strand matter that seeks nearby targets and attacks, dealing damage.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2725575870": {
       "hash": 2725575870,
@@ -44350,8 +44643,19 @@
     },
     "2935077680": {
       "hash": 2935077680,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Landing sufficient weapon Hits within 5 seconds of each while <arc Bolt Charge /> is active grants a stack of <arc Bolt Charge />. Maximum of 10 stacks. Multiple simultaneous Hits can grant at most 1 stack. Swapping weapons resets the counter.\n\nAt 10 stacks, scoring an ability hit or Unpowered Melee damage (in addition to <title various other interactions [interactions] />) causes an <arc Arc /> bolt to discharge above the damaged enemy after 0.5 seconds. The discharge deals up to <pve 405 /> <pvp [36] /> bolt splash damage plus <pve 270 /> <pvp [30] /> ground splash damage in a ? meter radius. <arc Bolts /> do not count as ability damage.\n\nWeapon Hits required to prepare a stack:\n• 15% of Magazine Capacity, rounded down, plus 1\n• Swords and Grenade Launchers: 2\n• Sniper Rifles with a 3-round Magazine: 1\n\nEach stack gained grants 2.5% Melee Ability Energy. If you reach 10 stacks through a source that would take you over the cap, you still receive the Melee Energy benefits for each of those stacks.\n\n#ChunkEnergyScalars\n\ntitle interactions (\nThe following can also trigger a discharge:\n• <void Volatile /> explosions\n• <stasis Shattering /> a <stasis Frozen /> target, excluding automatic shatters on <link Bosses [#CombatantClassifications] />\n• <strand Tangle /> explosions, <strand Threadlings />, and <strand Unraveling /> threads\n• <strand Suspend /> snaps on <link Bosses [#CombatantClassifications] />\n• <exotic Forerunner />'s The Rock\n\nThe following do not trigger a discharge:\n• <arc Jolt /> chain lightning\n• <solar Scorch />, <solar Ignitions />, and <stasis Crystal /> shatters from non-ability sources\n• <exotic Gifted Conviction />'s explosives\n)",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Bolt Charge",
+        "description": "Accumulate stacks of Arc Bolt Charge. While you have Bolt Charge, sustained weapon damage generates stacks of Bolt Charge. At maximum stacks, any ability damage generates a powerful bolt of Arc lightning at the target's location.\n\nReceiving a stack of Bolt Charge grants you melee energy.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2938480696": {
       "hash": 2938480696,
@@ -44738,8 +45042,24 @@
     },
     "2968599152": {
       "hash": 2968599152,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<stasis Frozen /> enemies cannot shoot, use abilities, or move. Combatants remain immobilized for 6 seconds. Bosses are unhindered and automatically <stasis Shatter /> after 3 seconds.\n\n<stasis Frozen /> enemies receive the following damage changes:\n• 10% increased damage from <special/>Special and <heavy/>Heavy Ammo weapons\n• 5% increased damage from <arc Arc />, <solar Solar />, and <void Void /> abilities\n• <pve 5% /> <pvp [60%] /> decreased damage from <primary/>Primary Ammo weapons\n\n<stasis Frozen /> <link Minors, Elites, and Players [#CombatantClassifications] /> also receive 120% increased Unpowered Melee and Glaive Melee damage, in addition to the changes above.\n\n<stasis Frozen /> enemies <stasis Shatter /> after taking sufficient damage in PvE or 200 damage in PvP. They also receive 1000% increased Physics Damage.\n\nPlayers remain <stasis Frozen /> for 1.35 seconds when frozen by other Players, or 4.75 seconds when frozen by PVE Combatants or a <stasis Stasis /> Super. Grounded Players can cast their Super to break out immediately.\n\nProlonged <stasis Freeze /> replaces your Class Ability with Stasis Breakout (it also has its own dedicated keybind), allowing you to break out at the cost of ? HP.\n\nPlayers in a Roaming Super automatically break out after 1 second. One-off Supers are deactivated if the Player is <stasis Frozen /> during the cast animation, with the Super also getting consumed depending on the <stasis Freeze /> timing.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 37938188,
+          "kind": "key-context"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Freeze",
+        "description": "The target is trapped in [Stasis] Stasis matter and is unable to move.\n\nAfter taking additional damage while frozen, the target shatters.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "2969185026": {
       "hash": 2969185026,
@@ -45633,6 +45953,22 @@
         }
       }
     },
+    "3023190802": {
+      "hash": 3023190802,
+      "text": {
+        "en": {
+          "text": "Light debuffs include:\n• <arc Blind /> and <arc Jolt />\n• <solar Scorch /> and <solar Ignitions />\n• <void Suppression />, <void Volatile />, and <void Weaken />",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Light Debuffs",
+        "description": "Light debuffs include [Arc] Blind, [Arc] Jolt, [Solar] Scorch, [Solar] Ignitions, [Void] Suppression, [Void] Volatile, and [Void] Weaken.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
+    },
     "3024601835": {
       "hash": 3024601835,
       "text": {
@@ -46258,8 +46594,24 @@
     },
     "3078132110": {
       "hash": 3078132110,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Activating <void Devour /> restores 70 HP and grants the buff for 10 seconds (15 with <void Echo of Persistence />). Reactivating it restores 70 HP and refreshes 5 seconds of its duration (8 with <void Echo of Persistence />).\n\nKills while <void Devour /> is active restore 70 HP, refresh 5 seconds of its duration (8 with <void Echo of Persistence />), and grant Grenade Ability Energy based on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1 Minors: 7.5%\n• T2 Minors and T1 Elites: 11.6%\n• T3 Minors, T2 Elites: 13.75%\n• T4 Minors, T3 Elites, Players, and higher: 20%\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2272984671,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Devour",
+        "description": "Feast on the energy of your defeated foes. Final blows restore health, grant grenade energy, and extend Devour.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3078487919": {
       "hash": 3078487919,
@@ -48019,8 +48371,19 @@
     },
     "3221118171": {
       "hash": 3221118171,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<arc Jolted /> enemies release chain lightning whenever they take <pve 115 /> <pvp [45] /> damage, dealing <pve 119 /> <pvp [50] /> <arc Arc /> damage to all enemies within 12 meters. <arc Jolt /> lasts <pve 10 /> <pvp [5] /> seconds.\n\nHits that apply <arc Jolt /> count toward its chain lightning damage threshold.\n\n0.8 second cooldown between chain lightning activations.\n\nPlayers that release chain lightning only take its chain damage if it damages other Players.\n\n<arc Jolt /> damage stuns <link Overload Champions [#CombatantClassifications] />.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Jolted",
+        "description": "The target is energized with destructive [Arc] Arc Light. They take additional damage while jolted and chain lightning to nearby targets.\n\nJolt damage causes [Disruption] Overload Champions to be stunned.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3223187793": {
       "hash": 3223187793,
@@ -48483,8 +48846,19 @@
     },
     "3263723277": {
       "hash": 3263723277,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Restores HP over 0.1 seconds based on the number of <solar Cure /> stacks: <pve 60 /> <pvp [30] /> HP at x1, <pve 120 /> <pvp [60] /> HP at x2, and <pve 240 /> <pvp [120] /> HP at x3.\n\n1 second cooldown between activations. Further <solar Cure /> activations during this cooldown do not restore HP.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Cure",
+        "description": "You are healed in a burst of mending [Solar] Solar Light.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3267421167": {
       "hash": 3267421167,
@@ -48558,8 +48932,28 @@
     },
     "3268862716": {
       "hash": 3268862716,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "An explosion that deals <pve 676 /> <pvp [120 against Players, 250 against Constructs] /> <solar Solar /> damage in an 8 meter radius and stuns <unstoppable/>Unstoppable Champions. The explosion only has Damage Falloff in PvP.\n\nRemoves all <solar Scorch /> stacks and prevents <solar Scorch /> from being reapplied for 1.6 seconds.\n\nDamage can benefit from certain damage increases carried by the initial <solar Scorch /> source. For example, a <solar Fusion Grenade /> with <exotic Verity's Brow /> at 5 stacks grants 100% increased <solar Ignition /> damage if it applies the initial <solar Scorch /> stacks on an enemy.\n\n(Melee damage buffs do not affect <solar Ignition /> or <solar Scorch /> damage.)",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 1096356879,
+          "kind": "key-context"
+        },
+        {
+          "hash": 1013086087,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Ignition",
+        "description": "A large [Solar] Solar explosion which deals damage in an area around the target and stuns [Stagger] Unstoppable Champions.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3274907024": {
       "hash": 3274907024,
@@ -48757,8 +49151,19 @@
     },
     "3291013836": {
       "hash": 3291013836,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<arc Amplified /> lasts 15 seconds and grants the following benefits:\n• 50 Mobility and 30 Handling\n• 10% decreased Ready Animation Duration\n• Increases Sideways Strafing Speed by 1 m/s\n• Increases Slide Distance to 8.5 meters\n• Decreases the accuracy of PvE Combatants targeting you\n• 15% Damage Resistance against PvE Combatants\n\nWhile you have an <arc Arc /> ability or aspect equipped, scoring sufficient <arc Arc /> Kills within 6 seconds of each makes you <arc Amplified />. Activation progress depends on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 25%\n• Elites and Players: 50%\n• Minibosses and Bosses: 100%\n\nSprinting for 2.5 seconds while <arc Amplified /> grants <arc Speed Booster />, maximizing Movement Speed, increasing Slide Distance to 11 meters, granting 25% increased Jump Height, and granting 15% Damage Resistance against PvE Combatants (stacks with <arc Amplified />'s DR).\n\n<arc Speed Booster /> lingers for 2 seconds after you stop sprinting and can persist after <arc Amplified /> expires.\n\nPerforming a <arc Speed Booster /> slide increases your base Slide Distance from 6.5 to 8.5 meters until death.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Amplified",
+        "description": "Your movement speed and weapon handling are greatly increased. After sprinting for a short time, your movement speed is further increased.\n\nRapidly defeating targets with [Arc] Arc damage makes you amplified.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3291427296": {
       "hash": 3291427296,
@@ -49752,8 +50157,24 @@
     },
     "3385340084": {
       "hash": 3385340084,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Solid pillars that form on surfaces and last for up to 15 seconds. Small, Medium, and Large <stasis Stasis Crystals /> have ?|?|? HP, respectively.\n\nCreating a <stasis Crystal /> immediately <stasis Freezes /> PvE enemies within 2.6 meters. Players within the same radius instead receive 15 stacks of <stasis Slow /> for 1.5 seconds (2 with <stasis Whisper of Durance />).\n\nDepleting a <stasis Crystal />'s HP destroys it, dealing up to <pve 158 /> <pvp [25] /> damage in an 8 meter radius. You deal double damage to your own <stasis Crystals />.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 4239423954,
+          "kind": "key-context"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Stasis Crystal",
+        "description": "A crystal of solidified [Stasis] Stasis matter. Upon creation, freezes nearby combatants and slows nearby players.\n\nCrystals can be destroyed, dealing damage in an area.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3390457360": {
       "hash": 3390457360,
@@ -55252,8 +55673,19 @@
     },
     "3824458961": {
       "hash": 3824458961,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "An <arc Arc /> pickup that homes in on you at 6 meters per second. Picking it up grants 12.5% Grenade and Melee Ability Energy, and 15% Class Ability Energy.\n\nAllies cannot collect <arc Ionic Traces /> you create.\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Ionic Trace",
+        "description": "A bolt of pure [Arc] Arc energy that travels along the ground, seeking toward its creator. When picked up, Ionic Traces grant ability energy.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "3824622015": {
       "hash": 3824622015,
@@ -58310,8 +58742,52 @@
     },
     "4043161234": {
       "hash": 4043161234,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<stasis Shattering /> a <stasis Stasis Crystal /> or <stasis Frozen /> enemy, or killing a <stasis Slowed /> or <stasis Frozen /> enemy, spawns a <stasis Stasis Shard /> on a <stasis Stasis /> <bold subclass />.\n\nShard size depends on <link Enemy Rank [#CombatantClassifications] />: Minors spawn a small <stasis Shard /> while higher-tier PvE combatants and Players spawn large <stasis Shards />.\n\n<stasis Stasis Shards /> last for 20 seconds. Allies receive a copy of every Shard you create. Picking up a Small|Large Shard grants 10%|50% Melee Ability Energy.\n\nEquipping <stasis Glacial Harvest />, <stasis Grim Harvest />, or <stasis Tectonic Harvest /> also grants the following on pickup:\n• Small <stasis Shards /> restore 10 HP and grant 1 stack of <stasis Frost Armor />.\n• Large <stasis Shards /> restore 20 HP and grant 3 stacks of <stasis Frost Armor />.\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 37938188,
+          "kind": "key-context"
+        },
+        {
+          "hash": 3385340084,
+          "kind": "key-context"
+        },
+        {
+          "hash": 2968599152,
+          "kind": "key-context"
+        },
+        {
+          "hash": 2651551055,
+          "kind": "related"
+        },
+        {
+          "hash": 1920417385,
+          "kind": "related"
+        },
+        {
+          "hash": 2031919264,
+          "kind": "related"
+        },
+        {
+          "hash": 4239423954,
+          "kind": "key-context"
+        },
+        {
+          "hash": 106947924,
+          "kind": "key-context"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Stasis Shard",
+        "description": "A small shard of [Stasis] Stasis matter that can be collected to restore melee energy.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "4045335048": {
       "hash": 4045335048,
@@ -61576,8 +62052,19 @@
     },
     "4239423954": {
       "hash": 4239423954,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<stasis Slowed /> Combatants have 50% decreased Movement Speed and are less accurate. Reaching 100 stacks of <stasis Slow /> <stasis Freezes /> the enemy.\n\n<stasis Slowed /> Players are affected in the following ways:\n• Disabled movement abilities\n• 50% decreased forward Movement Speed\n• 40% decreased strafing and backwards Movement Speed\n• 40% decreased Jump Height\n• 40% increased Flinch\n• Stability, Reload Speed, Recoil Direction, and Ready/Stow Animation Duration are decreased by 75%\n• Aim Down Sights Animation Duration decreased to 50% of normal\n\nWeapon stat reductions apply after Weapon Perks and use uncapped values. For example, 160 Reload Speed becomes 40, and 80 Handling becomes 20.\n\n<stasis Slowing /> <overload/>Overload Champions stuns them.",
+          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Slow",
+        "description": "The target has slowed movement and ability regeneration; their weapon performance is reduced. [Disruption] Overload Champions are stunned.\n\nAfter accumulating enough Slow stacks, the target is frozen.",
+        "snapshotAt": "2026-12-28T20:56:14.959Z"
+      }
     },
     "4243059257": {
       "hash": 4243059257,
@@ -62666,15 +63153,15 @@
       "gid": "1186062409",
       "rowKey": "Firesprite",
       "section": "Glossary",
-      "snapshotAt": "2026-12-26T12:07:26.000Z",
+      "snapshotAt": "2026-12-28T20:56:14.959Z",
       "copy": "ab0a4c617f0ec8e7bd33c320bd69548b"
     },
     "37938188": {
       "gid": "1088259962",
       "rowKey": "Shatter",
       "section": "Glossary",
-      "snapshotAt": "2026-11-22T22:44:35.015Z",
-      "copy": "f317f132172121297849a0af63b524f4"
+      "snapshotAt": "2026-12-28T20:56:14.959Z",
+      "copy": "03c465ad9b38f6c703adc7a16868b871"
     },
     "40751621": {
       "gid": "1934379638",
@@ -62932,8 +63419,8 @@
       "gid": "1088259962",
       "rowKey": "Frost Armor",
       "section": "Glossary",
-      "snapshotAt": "2026-11-22T22:44:34.966Z",
-      "copy": "2cc5f4e9d48a48e3458ef0d95f2bf75c"
+      "snapshotAt": "2026-12-28T20:56:14.959Z",
+      "copy": "09b4c781b45592e5d8c70242d82ab080"
     },
     "109046536": {
       "gid": "1287885342",
@@ -63151,7 +63638,7 @@
       "gid": "1186062409",
       "rowKey": "Radiant",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.959Z",
       "copy": "96089948a5c50399809abd8d9094bcb8"
     },
     "162561147": {
@@ -63778,7 +64265,7 @@
       "gid": "1918152785",
       "rowKey": "Transcendence",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
       "copy": "e49d5c5f99c747b46482b60ec2efae0c"
     },
     "354401740": {
@@ -64345,7 +64832,7 @@
       "gid": "618967225",
       "rowKey": "Blind",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
       "copy": "a96d189811c2ea91854dcc4a19ab0327"
     },
     "501717180": {
@@ -64925,7 +65412,7 @@
       "gid": "1907852650",
       "rowKey": "Invisibility",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
       "copy": "363ab3fb4625e81f433fd20a25414259"
     },
     "656200654": {
@@ -66406,7 +66893,7 @@
       "gid": "1186062409",
       "rowKey": "Scorch",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
       "copy": "b8233b9fd298f0e39f820a8f426f1ae5"
     },
     "1097608874": {
@@ -68168,7 +68655,7 @@
       "gid": "1870531554",
       "rowKey": "Tangle",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
       "copy": "f4ce62c5033343a9a33b018d6879c751"
     },
     "1578165808": {
@@ -71183,7 +71670,7 @@
       "gid": "1907852650",
       "rowKey": "Overshield",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
       "copy": "8738b3a1113dc7760615c291c98d5cce"
     },
     "2485657760": {
@@ -71262,8 +71749,8 @@
       "gid": "1870531554",
       "rowKey": "Sever",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
-      "copy": "fc8de0c3fcd6ee7f65787ae3e2848e9e"
+      "snapshotAt": "2026-12-28T20:56:14.960Z",
+      "copy": "a1082f336e6cba7be704a9122dcd00f6"
     },
     "2523469161": {
       "gid": "1662574278",
@@ -71432,7 +71919,7 @@
       "gid": "1907852650",
       "rowKey": "Suppression",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.961Z",
       "copy": "7f16f1b6258a2e514277058001a5dd92"
     },
     "2578928832": {
@@ -72003,8 +72490,8 @@
       "gid": "1870531554",
       "rowKey": "Suspend",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
-      "copy": "3d3ac4151b3232ffb5e6064db06edeaa"
+      "snapshotAt": "2026-12-28T20:56:14.961Z",
+      "copy": "1e7ab247e61795194b70ac32a44de418"
     },
     "2682205016": {
       "gid": "1662574278",
@@ -72129,7 +72616,7 @@
       "gid": "1870531554",
       "rowKey": "Threadling",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.961Z",
       "copy": "4e813f22a6bad25977455e3631f3d423"
     },
     "2725575870": {
@@ -73031,7 +73518,7 @@
       "gid": "618967225",
       "rowKey": "Bolt Charge",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.961Z",
       "copy": "35d0427af8615090bd123e0980837d1c"
     },
     "2938480696": {
@@ -73136,7 +73623,7 @@
       "gid": "1088259962",
       "rowKey": "Freeze",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.962Z",
       "copy": "8d567ca11b5dfa846933779363724b4a"
     },
     "2976024267": {
@@ -73472,7 +73959,7 @@
       "gid": "1907852650",
       "rowKey": "Devour",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.962Z",
       "copy": "335d7ce90d8f3f5f02bfb09c32398f13"
     },
     "3078487919": {
@@ -74017,8 +74504,8 @@
       "gid": "618967225",
       "rowKey": "Jolted",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
-      "copy": "a9cdef7c4b3859aa842cac196414a802"
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
+      "copy": "cc328b181753533514efe961626c7ec8"
     },
     "3223187793": {
       "gid": "441434520",
@@ -74108,7 +74595,7 @@
       "gid": "1186062409",
       "rowKey": "Cure",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
       "copy": "b59c15904217f7ffdaf98af604bd14bf"
     },
     "3268255645": {
@@ -74122,7 +74609,7 @@
       "gid": "1186062409",
       "rowKey": "Ignition",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
       "copy": "e4362605b9799d2d22fa5900ef1e3c05"
     },
     "3274907024": {
@@ -74171,8 +74658,8 @@
       "gid": "618967225",
       "rowKey": "Amplified",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
-      "copy": "4be2c8d2ddbeb07a548a59123892af28"
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
+      "copy": "ddff0c11be21a7d3d2c6114c9b771e88"
     },
     "3291427296": {
       "gid": "1662574278",
@@ -74426,7 +74913,7 @@
       "gid": "1088259962",
       "rowKey": "Stasis Crystal",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
       "copy": "9754070b0b7f83b8b4775f8cff3749ee"
     },
     "3390457360": {
@@ -75892,7 +76379,7 @@
       "gid": "618967225",
       "rowKey": "Ionic Trace",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
       "copy": "fc1d53bba6d4f265598ca8c79dc5a7fe"
     },
     "3824622015": {
@@ -76659,7 +77146,7 @@
       "gid": "1088259962",
       "rowKey": "Stasis Shard",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T20:56:14.963Z",
       "copy": "c653a3d19ccfb56d4b37a03ef156f4c2"
     },
     "4045335048": {
@@ -77479,7 +77966,7 @@
       "gid": "1088259962",
       "rowKey": "Slow",
       "section": "Glossary",
-      "snapshotAt": "2026-12-26T12:07:26.000Z",
+      "snapshotAt": "2026-12-28T20:56:14.964Z",
       "copy": "1a30d166721cc5a30892f1a66c8c56e1"
     },
     "4243059257": {
@@ -84990,7 +85477,101 @@
     }
   },
   "publishQueue": [],
-  "globalsPending": [],
+  "globalsPending": [
+    {
+      "id": "g_3da985cf-ce28-4328-9fd4-2c2f487080ca",
+      "name": "ChunkEnergyUnaffected",
+      "kind": "variables",
+      "change": "changed",
+      "digest": "0fe063646e5de2cba66da00ee6fd063a32dc98ed1f0e36d78f0942bdd56fd17c",
+      "affected": [
+        117669763,
+        384759954,
+        426473317,
+        481860150,
+        553093017,
+        593361147,
+        921817150,
+        926349161,
+        1149655156,
+        1358612221,
+        1437147326,
+        1969105489,
+        2576986935,
+        3907299874
+      ],
+      "languages": {
+        "en": {
+          "before": "Ability energy gained is NOT affected by Chunk Energy Scalars. Learn more about this mechanic in <link our explainer blog post on the Clarity website [https://url.d2clarity.com/chunk-energy-scalars] />.",
+          "after": "Ability energy gained is NOT affected by Chunk Energy Scalars or the ability's associated Character Stat (e.g. Grenade)."
+        }
+      }
+    },
+    {
+      "id": "g_96cf34e1-a6c8-40cb-b5c0-e61003c781be",
+      "name": "ChunkEnergyScalars",
+      "kind": "variables",
+      "change": "changed",
+      "digest": "955f0126f7217f0363d0bb04baf3ca6723c91a56d0ee12d771b5b2738b8facc1",
+      "affected": [
+        362132301,
+        377010989,
+        537774541,
+        691659142,
+        722862450,
+        766321425,
+        880644845,
+        975429949,
+        1039115606,
+        1051276351,
+        1095471953,
+        1125986156,
+        1170405455,
+        1376049785,
+        1484442054,
+        1694242449,
+        1702976605,
+        1750845415,
+        1763780622,
+        1848187513,
+        2030760728,
+        2272984664,
+        2272984667,
+        2355041704,
+        2483898431,
+        2489430594,
+        2769013282,
+        2793473444,
+        2799418574,
+        2818140350,
+        3192552691,
+        3469412968,
+        3523296417,
+        3551049142,
+        3592538738,
+        3599522901,
+        3662465906,
+        3685945823,
+        3726719281,
+        4004774873,
+        4004774877,
+        4039026690,
+        4139916815,
+        4160037471,
+        4182064480,
+        4188291233,
+        4208512218,
+        4208512219,
+        4264904777
+      ],
+      "languages": {
+        "en": {
+          "before": "Ability energy gained may be significantly decreased based on your selected ability's Chunk Energy Scalar. Learn more about this mechanic in <link our explainer blog post on the Clarity website [https://url.d2clarity.com/chunk-energy-scalars] />.",
+          "after": "Ability energy gained may be significantly decreased based on your selected ability's Chunk Energy Scalar and its associated Character Stat (e.g. Grenade)."
+        }
+      }
+    }
+  ],
   "globalsReviewImports": {
     "11551321": {
       "associated": [],
@@ -94208,15 +94789,6 @@
       }
     }
   },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "beb71149a13b18cc48c594df1230253e7d4ec2e8",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
-    }
-  },
   "globals": {
     "entries": [
       {
@@ -94445,13 +95017,13 @@
         "id": "g_96cf34e1-a6c8-40cb-b5c0-e61003c781be",
         "kind": "variables",
         "name": "ChunkEnergyScalars",
-        "revision": "2ac7d1e01eda3970aca429808dc49b3bc9999562",
+        "revision": "7179f8f0-a280-4669-80c5-e716c3868a1e",
         "definitions": {
           "en": {
-            "body": "Ability energy gained may be significantly decreased based on your selected ability's Chunk Energy Scalar. Learn more about this mechanic in <link our explainer blog post on the Clarity website [https://url.d2clarity.com/chunk-energy-scalars] />.",
-            "revision": "2ac7d1e01eda3970aca429808dc49b3bc9999562",
-            "updatedAt": "2025-12-27T19:06:57.397Z",
-            "updatedBy": "Stardust",
+            "body": "Ability energy gained may be significantly decreased based on your selected ability's Chunk Energy Scalar and its associated Character Stat (e.g. Grenade).",
+            "revision": "7179f8f0-a280-4669-80c5-e716c3868a1e",
+            "updatedAt": "2026-12-28T20:57:06.794Z",
+            "updatedBy": "StardustD2",
             "provenance": {
               "repository": "Database-Clarity/Live-Clarity-Database",
               "revision": "2ac7d1e01eda3970aca429808dc49b3bc9999562",
@@ -94476,13 +95048,13 @@
         "id": "g_3da985cf-ce28-4328-9fd4-2c2f487080ca",
         "kind": "variables",
         "name": "ChunkEnergyUnaffected",
-        "revision": "2ac7d1e01eda3970aca429808dc49b3bc9999562",
+        "revision": "0f327975-78e2-4fa9-b675-ec3c433aa662",
         "definitions": {
           "en": {
-            "body": "Ability energy gained is NOT affected by Chunk Energy Scalars. Learn more about this mechanic in <link our explainer blog post on the Clarity website [https://url.d2clarity.com/chunk-energy-scalars] />.",
-            "revision": "2ac7d1e01eda3970aca429808dc49b3bc9999562",
-            "updatedAt": "2025-12-27T19:06:57.397Z",
-            "updatedBy": "Stardust",
+            "body": "Ability energy gained is NOT affected by Chunk Energy Scalars or the ability's associated Character Stat (e.g. Grenade).",
+            "revision": "0f327975-78e2-4fa9-b675-ec3c433aa662",
+            "updatedAt": "2026-12-28T20:57:06.794Z",
+            "updatedBy": "StardustD2",
             "provenance": {
               "repository": "Database-Clarity/Live-Clarity-Database",
               "revision": "2ac7d1e01eda3970aca429808dc49b3bc9999562",
