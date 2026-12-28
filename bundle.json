@@ -1,7 +1,7 @@
 {
   "dataVersion": 1,
-  "sourceCommit": "d5a636b676bfcad83c8794f1b7277253aaae4066",
-  "generatedAt": "2026-12-28T21:46:59.083Z",
+  "sourceCommit": "bdb4ba66e38e40859e45fd1c51c4d34250c8dbef",
+  "generatedAt": "2026-12-28T21:56:11.124Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -5305,9 +5305,9 @@
       "hash": 281315705,
       "text": {
         "en": {
-          "text": "Landing 3 Precision Hits within 2.5 seconds of each <title refills [G_refill] /> the magazine. Pulls 2 shots from reserves and generates 1 ammo from thin air.",
-          "updatedAt": "2026-01-10T21:06:07.119Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Landing 3 Precision Hits within 2.5 seconds of each other <title refills [G_refill] /> the magazine. Pulls 2 shots from reserves and generates 1 ammo from thin air.",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -20101,9 +20101,19 @@
       "hash": 1282254042,
       "text": {
         "en": {
-          "text": "Weapon Kills <title refill [G_refill] /> <exotic Sturm />'s Magazine and grant a stack of 'Sturm Overcharge', increasing its damage. Maximum of 25 stacks.\n\nScoring an additional Weapon Kill within 3 seconds grants 3 stacks of Sturm Overcharge. Further Weapon Kills within ? seconds of each grant 5 stacks.\n\n// The timing window for further kills is unknown.",
-          "updatedAt": "2026-11-20T00:05:24.708Z",
-          "updatedBy": "StardustD2"
+          "text": "Weapon Kills <title refill [G_refill] /> <exotic Sturm />'s Magazine and grant a stack of 'Sturm Overcharge', increasing its damage. Maximum of 25 stacks.\n\nScoring an additional Weapon Kill within 3 seconds grants 3 stacks of Sturm Overcharge. Further Weapon Kills within ? seconds of each other grant 5 stacks.\n\n// The timing window for further kills is unknown.",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "next": 6,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -21442,9 +21452,9 @@
       "hash": 1354429876,
       "text": {
         "en": {
-          "text": "Scoring 4 Precision Hits within <enhanced/>${2+#d} seconds of each <title refills [G_refill] /> 2 Ammo into the Magazine from thin air.\n\nCannot load the Magazine beyond its base capacity. Precision Hit counter persists through stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Allowed time between Precision Hits is increased by 1 second.\n)",
-          "updatedAt": "2024-07-30T16:51:25.495Z",
-          "updatedBy": "Stardust"
+          "text": "Scoring 4 Precision Hits within <enhanced/>${2+#d} seconds of each other <title refills [G_refill] /> 2 Ammo into the Magazine from thin air.\n\nCannot load the Magazine beyond its base capacity. Precision Hit counter persists through stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Allowed time between Precision Hits is increased by 1 second.\n)",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -24239,9 +24249,9 @@
       "hash": 1549056416,
       "text": {
         "en": {
-          "text": "Uncharged shots destroy all <stasis Stasis Crystals /> in a ? meter radius on hit.\n\n<stasis Shattering /> three <stasis Stasis Crystals /> within ? seconds of each instantly <title refills [G_refill] /> the magazine.",
-          "updatedAt": "2026-01-10T22:40:47.433Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Uncharged shots destroy all <stasis Stasis Crystals /> in a ? meter radius on hit.\n\n<stasis Shattering /> three <stasis Stasis Crystals /> within ? seconds of each other instantly <title refills [G_refill] /> the magazine.",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [
@@ -44811,8 +44821,8 @@
       "hash": 2935077680,
       "text": {
         "en": {
-          "text": "Landing sufficient weapon Hits within 5 seconds of each while <arc Bolt Charge /> is active grants a stack of <arc Bolt Charge />. Maximum of 10 stacks. Multiple simultaneous Hits can grant at most 1 stack. Swapping weapons resets the counter.\n\nAt 10 stacks, scoring an ability hit or Unpowered Melee damage (in addition to <title various other interactions [interactions] />) causes an <arc Arc /> bolt to discharge above the damaged enemy after 0.5 seconds. The discharge deals up to <pve 405 /> <pvp [36] /> bolt splash damage plus <pve 270 /> <pvp [30] /> ground splash damage in a ? meter radius. <arc Bolts /> do not count as ability damage.\n\nWeapon Hits required to prepare a stack:\n• 15% of Magazine Capacity, rounded down, plus 1\n• Swords and Grenade Launchers: 2\n• Sniper Rifles with a 3-round Magazine: 1\n\nEach stack gained grants 2.5% Melee Ability Energy. If you reach 10 stacks through a source that would take you over the cap, you still receive the Melee Energy benefits for each of those stacks.\n\n#ChunkEnergyScalars\n\ntitle interactions (\nThe following can also trigger a discharge:\n• <void Volatile /> explosions\n• <stasis Shattering /> a <stasis Frozen /> target, excluding automatic <stasis shatters /> on <link Bosses [#CombatantClassifications] />\n• <strand Tangle /> explosions, <strand Threadlings />, and <strand Unraveling /> threads\n• <strand Suspend /> snaps on <link Bosses [#CombatantClassifications] />\n• <exotic Forerunner />'s The Rock\n\nThe following do not trigger a discharge:\n• <arc Jolt /> chain lightning\n• <solar Scorch />, <solar Ignitions />, and <stasis Crystal /> <stasis shatters /> from non-ability sources\n• <exotic Gifted Conviction />'s explosives\n)",
-          "updatedAt": "2026-12-28T21:01:21.444Z",
+          "text": "Landing sufficient weapon Hits within 5 seconds of each other while <arc Bolt Charge /> is active grants a stack of <arc Bolt Charge />. Maximum of 10 stacks. Multiple simultaneous Hits can grant at most 1 stack. Swapping weapons resets the counter.\n\nAt 10 stacks, scoring an ability hit or Unpowered Melee damage (in addition to <title various other interactions [interactions] />) causes an <arc Arc /> bolt to discharge above the damaged enemy after 0.5 seconds. The discharge deals up to <pve 405 /> <pvp [36] /> bolt splash damage plus <pve 270 /> <pvp [30] /> ground splash damage in a ? meter radius. <arc Bolts /> do not count as ability damage.\n\nWeapon Hits required to prepare a stack:\n• 15% of Magazine Capacity, rounded down, plus 1\n• Swords and Grenade Launchers: 2\n• Sniper Rifles with a 3-round Magazine: 1\n\nEach stack gained grants 2.5% Melee Ability Energy. If you reach 10 stacks through a source that would take you over the cap, you still receive the Melee Energy benefits for each of those stacks.\n\n#ChunkEnergyScalars\n\ntitle interactions (\nThe following can also trigger a discharge:\n• <void Volatile /> explosions\n• <stasis Shattering /> a <stasis Frozen /> target, excluding automatic <stasis shatters /> on <link Bosses [#CombatantClassifications] />\n• <strand Tangle /> explosions, <strand Threadlings />, and <strand Unraveling /> threads\n• <strand Suspend /> snaps on <link Bosses [#CombatantClassifications] />\n• <exotic Forerunner />'s The Rock\n\nThe following do not trigger a discharge:\n• <arc Jolt /> chain lightning\n• <solar Scorch />, <solar Ignitions />, and <stasis Crystal /> <stasis shatters /> from non-ability sources\n• <exotic Gifted Conviction />'s explosives\n)",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
           "updatedBy": "StardustD2"
         }
       },
@@ -49374,9 +49384,33 @@
       "hash": 3291013836,
       "text": {
         "en": {
-          "text": "<arc Amplified /> lasts 15 seconds and grants the following benefits:\n• 50 Mobility and 30 Handling\n• 10% decreased Ready Animation Duration\n• Increases Sideways Strafing Speed by 1 m/s\n• Increases Slide Distance to 8.5 meters\n• Decreases the accuracy of PvE Combatants targeting you\n• 15% Damage Resistance against PvE Combatants\n\nWhile you have an <arc Arc /> ability or aspect equipped, scoring sufficient <arc Arc /> Kills within 6 seconds of each makes you <arc Amplified />. Activation progress depends on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 25%\n• Elites and Players: 50%\n• Minibosses and Bosses: 100%\n\nSprinting for 2.5 seconds while <arc Amplified /> grants <arc Speed Booster />, maximizing Movement Speed, increasing Slide Distance to 11 meters, granting 25% increased Jump Height, and granting 15% Damage Resistance against PvE Combatants (stacks with <arc Amplified />'s DR).\n\n<arc Speed Booster /> lingers for 2 seconds after you stop sprinting and can persist after <arc Amplified /> expires.\n\nPerforming a <arc Speed Booster /> slide increases your base Slide Distance from 6.5 to 8.5 meters until death.",
-          "updatedAt": "2026-12-28T20:56:14.958Z",
-          "updatedBy": "StardustD2"
+          "text": "<arc Amplified /> lasts 15 seconds and grants the following benefits:\n• 50 Mobility and 30 Handling\n• 10% decreased Ready Animation Duration\n• Increases Sideways Strafing Speed by 1 m/s\n• Increases Slide Distance to 8.5 meters\n• Decreases the accuracy of PvE Combatants targeting you\n• 15% Damage Resistance against PvE Combatants\n\nWhile you have an <arc Arc /> ability or aspect equipped, scoring sufficient <arc Arc /> Kills within 6 seconds of each other makes you <arc Amplified />. Activation progress depends on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 25%\n• Elites and Players: 50%\n• Minibosses and Bosses: 100%\n\nSprinting for 2.5 seconds while <arc Amplified /> grants <arc Speed Booster />, maximizing Movement Speed, increasing Slide Distance to 11 meters, granting 25% increased Jump Height, and granting 15% Damage Resistance against PvE Combatants (stacks with <arc Amplified />'s DR).\n\n<arc Speed Booster /> lingers for 2 seconds after you stop sprinting and can persist after <arc Amplified /> expires.\n\nPerforming a <arc Speed Booster /> slide increases your base Slide Distance from 6.5 to 8.5 meters until death.",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ],
+            "next": 29,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -50472,9 +50506,9 @@
       "hash": 3400784728,
       "text": {
         "en": {
-          "text": "Scoring 3 Precision Hits within <enhanced/>${2+#d} seconds of each <title refills [G_refill] /> 1 Ammo into the Magazine from thin air.\n\nCannot load the Magazine beyond its base capacity. Precision Hit counter persists through stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Allowed time between Precision Hits is increased by 1 second.\n)",
-          "updatedAt": "2024-07-30T16:51:36.357Z",
-          "updatedBy": "Stardust"
+          "text": "Scoring 3 Precision Hits within <enhanced/>${2+#d} seconds of each other <title refills [G_refill] /> 1 Ammo into the Magazine from thin air.\n\nCannot load the Magazine beyond its base capacity. Precision Hit counter persists through stow.\n\nenhanced (\nvar d = 1\n<enhanced/> Allowed time between Precision Hits is increased by 1 second.\n)",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -51365,9 +51399,24 @@
       "hash": 3459475454,
       "text": {
         "en": {
-          "text": "Grants the Kinetic Tremors trait:\n\nScoring multiple Direct Hits against a target within 3 seconds of each emits 3 damaging shockwaves from its location at the time of activation. Shockwaves appear 0.25 seconds after scoring enough Hits and have a 1 second delay between each pulse. Shockwaves inherit Weapon Damage Buffs.\n\nThe perk cannot be retriggered by anyone on a target until 2? seconds after the last shockwave.\n\nFor The Huckleberry, these shockwaves activate after 14 hits. Each shockwave deals <pve 215 /> <pvp [20] /> damage in a 6 meter radius and scales with its improved version of Rampage. ",
-          "updatedAt": "2026-07-13T19:21:19.594Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Grants the Kinetic Tremors trait:\n\nScoring multiple Direct Hits against a target within 3 seconds of each other emits 3 damaging shockwaves from its location at the time of activation. Shockwaves appear 0.25 seconds after scoring enough Hits and have a 1 second delay between each pulse. Shockwaves inherit Weapon Damage Buffs.\n\nThe perk cannot be retriggered by anyone on a target until 2? seconds after the last shockwave.\n\nFor The Huckleberry, these shockwaves activate after 14 hits. Each shockwave deals <pve 215 /> <pvp [20] /> damage in a 6 meter radius and scales with its improved version of Rampage. ",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              10,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "next": 11,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -54168,9 +54217,9 @@
       "hash": 3668782036,
       "text": {
         "en": {
-          "text": "Scoring a Precision Kill or 3 Precision Hits  within 2 seconds of each <title refills [G_refill] /> the magazine and grants 1 stack of 'Fate of All Fools'. Maximum of 15 stacks. \n\nFate of All Fools grants 100% increased damage to Firefly explosions while active.\n\nNon-precision Direct Hits consume one stack of Fate of All Fools and make the shot deal precision damage. ",
-          "updatedAt": "2026-07-09T03:57:48.756Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Scoring a Precision Kill or 3 Precision Hits  within 2 seconds of each other <title refills [G_refill] /> the magazine and grants 1 stack of 'Fate of All Fools'. Maximum of 15 stacks. \n\nFate of All Fools grants 100% increased damage to Firefly explosions while active.\n\nNon-precision Direct Hits consume one stack of Fate of All Fools and make the shot deal precision damage. ",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -56837,9 +56886,37 @@
       "hash": 3891536761,
       "text": {
         "en": {
-          "text": "Scoring multiple Direct Hits against a target within 3 seconds of each emits 3 damaging shockwaves from its location at the time of activation. Hit counter persists through stow.\n\nShockwaves appear 0.25 seconds after scoring enough Hits and have a 1 second delay between each pulse. With Bows, the initial delay is decreased to 0.167 seconds. \n\nEach shockwave deals up to <pve 90 /> <pvp [20] /> damage in a 6 meter radius. Shockwaves deal 33.33% more damage when activated on <link Miniboss or higher tier [#CombatantClassifications] /> PvE Combatants.\n\nShockwaves inherit Weapon Damage Buffs, the weapon's passive <kinetic Kinetic /> Damage Bonus in PVE (10% on <primary/>Primary, 15% on <special/>Special), and its <link Combatant Damage Scaling [#CombatantScaling] />. They also count as non-direct Hits with the weapon for other interactions.\n\nThe perk cannot be retriggered by anyone on a target until 2? seconds after the last shockwave.\n\nHits required for Activation:\n• Submachine Guns: <enhanced/>${14-#d}\n• Auto Rifles: <enhanced/>${12-#d}\n• Pulse Rifles: <enhanced/>${11-#d}\n• Sidearms: <enhanced/>${8-#d}\n• Hand Cannons or Scout Rifles (Rapid-Fire and Precision-Frame): <enhanced/>${6-#d}\n• All other Hand Cannons and Scout Rifles: <enhanced/>${5-#d}\n• Rocket Sidearms: <enhanced/>${4-#d}\n• Bows, Sniper Rifles: <enhanced/>${3-#d}\n\nenhanced (\nvar d = 1\n<enhanced/> Hit Requirements are decreased by 1.\n)",
-          "updatedAt": "2026-12-28T21:01:21.444Z",
-          "updatedBy": "StardustD2"
+          "text": "Scoring multiple Direct Hits against a target within 3 seconds of each other emits 3 damaging shockwaves from its location at the time of activation. Hit counter persists through stow.\n\nShockwaves appear 0.25 seconds after scoring enough Hits and have a 1 second delay between each pulse. With Bows, the initial delay is decreased to 0.167 seconds. \n\nEach shockwave deals up to <pve 90 /> <pvp [20] /> damage in a 6 meter radius. Shockwaves deal 33.33% more damage when activated on <link Miniboss or higher tier [#CombatantClassifications] /> PvE Combatants.\n\nShockwaves inherit Weapon Damage Buffs, the weapon's passive <kinetic Kinetic /> Damage Bonus in PVE (10% on <primary/>Primary, 15% on <special/>Special), and its <link Combatant Damage Scaling [#CombatantScaling] />. They also count as non-direct Hits with the weapon for other interactions.\n\nThe perk cannot be retriggered by anyone on a target until 2? seconds after the last shockwave.\n\nHits required for Activation:\n• Submachine Guns: <enhanced/>${14-#d}\n• Auto Rifles: <enhanced/>${12-#d}\n• Pulse Rifles: <enhanced/>${11-#d}\n• Sidearms: <enhanced/>${8-#d}\n• Hand Cannons or Scout Rifles (Rapid-Fire and Precision-Frame): <enhanced/>${6-#d}\n• All other Hand Cannons and Scout Rifles: <enhanced/>${5-#d}\n• Rocket Sidearms: <enhanced/>${4-#d}\n• Bows, Sniper Rifles: <enhanced/>${3-#d}\n\nenhanced (\nvar d = 1\n<enhanced/> Hit Requirements are decreased by 1.\n)",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              23,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "next": 24,
+            "retired": {}
+          }
         }
       },
       "associated": [],
@@ -57788,9 +57865,9 @@
       "hash": 3970637031,
       "text": {
         "en": {
-          "text": "Scoring 3 <void Void /> Kills from any source within 4.5 seconds of each <title refills [G_refill] /> the magazine.\n\nKills with Telesto count as 2.",
-          "updatedAt": "2026-01-17T20:38:10.632Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Scoring 3 <void Void /> Kills from any source within 4.5 seconds of each other <title refills [G_refill] /> the magazine.\n\nKills with Telesto count as 2.",
+          "updatedAt": "2026-12-28T21:54:47.923Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
@@ -95116,15 +95193,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "beb71149a13b18cc48c594df1230253e7d4ec2e8",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
