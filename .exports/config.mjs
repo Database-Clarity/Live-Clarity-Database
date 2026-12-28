@@ -21873,6 +21873,7 @@ init_model();
 // packages/core/src/showcasePublication.ts
 init_prepare();
 init_aliases();
+init_associations();
 
 // packages/core/src/globals/inPlace.ts
 init_numbers();

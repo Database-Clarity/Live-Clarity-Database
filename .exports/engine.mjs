@@ -20789,6 +20789,15 @@ var init_types = __esm({
 });
 
 // packages/core/src/aliases.ts
+function resolveAlias(hash2, aliases) {
+  const seen = /* @__PURE__ */ new Set();
+  while (aliases[hash2]) {
+    if (seen.has(hash2)) throw new Error(`Cyclic tooltip alias at ${hash2}`);
+    seen.add(hash2);
+    hash2 = aliases[hash2].to;
+  }
+  return hash2;
+}
 var aliasesSchema;
 var init_aliases = __esm({
   "packages/core/src/aliases.ts"() {
@@ -20803,6 +20812,17 @@ var init_aliases = __esm({
 });
 
 // packages/core/src/associations.ts
+function projectAssociations(associated, aliases = {}) {
+  const seen = /* @__PURE__ */ new Set();
+  const projected = [];
+  for (const entry of associated) {
+    const hash2 = resolveAlias(entry.hash, aliases);
+    if (seen.has(hash2)) continue;
+    seen.add(hash2);
+    projected.push({ hash: hash2, kind: entry.kind });
+  }
+  return projected.some(({ kind: kind2 }) => kind2 === "key-context") ? projected : projected.map(associationHash);
+}
 var associationKindSchema, associationEntrySchema, associationSchema, associationHash;
 var init_associations = __esm({
   "packages/core/src/associations.ts"() {
@@ -23705,6 +23725,7 @@ init_model();
 // packages/core/src/showcasePublication.ts
 init_prepare();
 init_aliases();
+init_associations();
 
 // packages/core/src/globals/inPlace.ts
 init_numbers();
@@ -26665,6 +26686,16 @@ function fileUrls(projectId, file2) {
   return isPerLanguage(file2) ? languages3.map((language) => ({ path: `${key}/${language}.json`, languages: [language] })) : [{ path: key, languages: languages3 }];
 }
 
+// packages/core/src/associationPublication.ts
+init_aliases();
+function publishedAssociationTarget(perks, hash2, aliases = {}) {
+  const row = perks[hash2];
+  const target = row ? "aliasOf" in row ? row.aliasOf : hash2 : resolveAlias(hash2, aliases);
+  const candidate = perks[target];
+  if (target >= 50 && candidate?.hash === target && "editor" in candidate && candidate.editor.en?.main.trim())
+    return target;
+}
+
 // packages/export/decoder/decode-v2.mjs
 function decodeV2(file2, options) {
   const symbolKey = validateV2(file2, options);
@@ -27135,6 +27166,15 @@ function readFormatV2Lines(text, globals2, hash2, language) {
 function showcaseSource(input2) {
   return input2.showcase ?? { name: showcaseName, text: showcaseText };
 }
+function showcaseTargets(perks, associated = []) {
+  return projectAssociations(
+    associated.flatMap((entry) => {
+      const hash2 = publishedAssociationTarget(perks, associationHash(entry));
+      const kind2 = typeof entry === "number" ? "related" : entry.kind;
+      return hash2 === void 0 ? [] : [{ hash: hash2, kind: kind2 }];
+    })
+  );
+}
 function compileStyle(input2, file2, options) {
   const { data, format, shape } = file2;
   const notices = [];
@@ -27232,19 +27272,21 @@ function compileStyle(input2, file2, options) {
   };
   ran.push("select-keys");
   const inFile = new Set(selected.map(Number));
-  if (keys.has("references"))
-    for (const [hash2, item] of picked) {
-      const buildsOn = [];
-      const references = [];
-      for (const entry of lookup[hash2].associated ?? []) {
-        const target = associationHash(entry);
-        if (!inFile.has(target)) continue;
-        if (typeof entry !== "number" && entry.kind === "key-context") buildsOn.push(target);
-        else references.push(target);
-      }
-      if (buildsOn.length) item.buildsOn = buildsOn;
-      if (references.length) item.references = references;
+  const linksOf = (associated = []) => {
+    const buildsOn = [];
+    const references = [];
+    for (const entry of keys.has("references") ? associated : []) {
+      const target = associationHash(entry);
+      if (!inFile.has(target)) continue;
+      if (typeof entry !== "number" && entry.kind === "key-context") buildsOn.push(target);
+      else references.push(target);
     }
+    return {
+      ...buildsOn.length ? { buildsOn } : {},
+      ...references.length ? { references } : {}
+    };
+  };
+  for (const [hash2, item] of picked) Object.assign(item, linksOf(lookup[hash2].associated));
   ran.push("references");
   const notes = emptyNotes();
   const transformed = /* @__PURE__ */ new Map();
@@ -27257,6 +27299,7 @@ ${language}`;
   };
   let showcase;
   const sample = showcaseSource(input2);
+  const sampleLinks = linksOf(showcaseTargets(input2.perks, sample.associated));
   if (data.includeShowcase) {
     const { lines: lines2, diagnostics } = parseMarkup(sample.text, {
       ...showcaseGlobals,
@@ -27295,6 +27338,7 @@ ${language}`;
       expanded[showcaseId] = {
         hash: Number(showcaseId),
         ...keys.has("name") ? { name: sample.name } : {},
+        ...sampleLinks,
         descriptions: Object.fromEntries(outputLanguages.map((language) => [language, showcase]))
       };
     return expanded;
