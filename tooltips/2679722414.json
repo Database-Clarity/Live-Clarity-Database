@@ -1,13 +1,24 @@
 {
   "hash": 2679722414,
-  "text": {},
-  "associated": [],
+  "text": {
+    "en": {
+      "text": "<strand Suspended /> PvE Combatants cannot move, shoot, or use abilities. Duration depends on <link Enemy Rank [#CombatantClassifications] />:\n• Minor and Elite enemies: up to 6 seconds (8 with <strand Thread of Continuity />)\n• Minibosses: up to 3 seconds (4 with <strand Thread of Continuity />)\n\nBosses remain unimpeded and instead take <pve 300 /> <pvp [?] /> <strand Strand /> damage after 1 second as they snap the threads \"binding\" them. They still count as <strand Suspended /> for that time.\n\n<strand Suspended /> Players are lifted into the air for 2 seconds (2.5 with <strand Thread of Continuity />). They can slowly hover horizontally with 40% decreased Movement Speed and hip-fire their weapons in third person.\n\n<unstoppable/>Unstoppable Champions are stunned by <strand Suspend />.",
+      "updatedAt": "2026-12-28T20:56:14.958Z",
+      "updatedBy": "StardustD2"
+    }
+  },
+  "associated": [
+    {
+      "hash": 3192552690,
+      "kind": "key-context"
+    }
+  ],
   "compendium": {
     "gid": "1870531554",
     "rowKey": "Suspend",
     "section": "Glossary",
     "snapshot": {
-      "plain": "Suspended Combatants are unable to move, shoot, or use abilities.\nRank-and-File and Elite Combatants are suspended for up to 6+2 seconds. Minibosses are only suspended for up to 3+1 seconds.\nBoss Combatants are unimpeded by suspension's effects, snapping out of them after 1 second, receiving instead 300 Strand Damage.\nBoss Combatants still count as being afflicted by the Suspend debuff during its brief duration despite not receiving its effects.\n\nSuspended Guardians are lifted midair, being able to slowly hover horizontally with -40% Movement Speed, and hipfire their weapons for 2+1 seconds in a third-person perspective.\n\nUnstoppable Champions are stunned upon being Suspended.",
+      "plain": "Suspended Combatants are unable to move, shoot, or use abilities.\nRank-and-File and Elite Combatants are suspended for up to 6+2 seconds. Minibosses are only suspended for up to 3+1 seconds.\nBoss Combatants are unimpeded by suspension's effects, snapping out of them after 1 second, receiving instead 300 Strand Damage.\nBoss Combatants still count as being afflicted by the Suspend debuff during its brief duration despite not receiving its effects.\n\nSuspended Guardians are lifted midair, being able to slowly hover horizontally with -40% Movement Speed, and hipfire their weapons for 2+0.5 seconds in a third-person perspective.\n\nUnstoppable Champions are stunned upon being Suspended.",
       "runs": [
         {
           "textAlign": "center",
@@ -231,7 +242,7 @@
           "color": "#93c47d",
           "bold": true,
           "sizePt": 7,
-          "text": "+1"
+          "text": "+0.5"
         },
         {
           "textAlign": "center",
@@ -291,6 +302,11 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-28T20:56:14.961Z"
+  },
+  "bungieSnapshot": {
+    "name": "Suspend",
+    "description": "The target is immobilized by a web of [Strand] Strand matter, lifting them into the air. While suspended, Guardians are unable to move freely, combatants are unable to move or fire their weapon, and [Stagger] Unstoppable Champions are stunned.\n\nSuspended targets unwind into a Tangle when defeated.",
+    "snapshotAt": "2026-12-28T20:56:14.959Z"
   }
 }

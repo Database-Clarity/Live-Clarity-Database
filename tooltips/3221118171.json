@@ -1,13 +1,19 @@
 {
   "hash": 3221118171,
-  "text": {},
+  "text": {
+    "en": {
+      "text": "<arc Jolted /> enemies release chain lightning whenever they take <pve 115 /> <pvp [45] /> damage, dealing <pve 119 /> <pvp [50] /> <arc Arc /> damage to all enemies within 12 meters. <arc Jolt /> lasts <pve 10 /> <pvp [5] /> seconds.\n\nHits that apply <arc Jolt /> count toward its chain lightning damage threshold.\n\n0.8 second cooldown between chain lightning activations.\n\nPlayers that release chain lightning only take its chain damage if it damages other Players.\n\n<arc Jolt /> damage stuns <link Overload Champions [#CombatantClassifications] />.",
+      "updatedAt": "2026-12-28T20:56:14.958Z",
+      "updatedBy": "StardustD2"
+    }
+  },
   "associated": [],
   "compendium": {
     "gid": "618967225",
     "rowKey": "Jolted",
     "section": "Glossary",
     "snapshot": {
-      "plain": "Jolted Enemies will release chain lightning for 10 [5] seconds, dealing 119 [51] Arc Damage to all enemies within 12 meters upon taking 115 [45] damage. \nDuration can be refreshed by reinflicting Jolt.\n The damage from the hit that applies Jolt counts towards the damage threshold. Jolt has a 0.8 second cooldown between chain lightning activations.\n\nGuardians that release Chain Lightning do not receive chain damage unless it deals damage to other Guardians.\n\nOverload Champions become Stunned upon receiving Jolt damage.",
+      "plain": "Jolted Enemies will release chain lightning for 10 [5] seconds, dealing 119 [50] Arc Damage to all enemies within 12 meters upon taking 115 [45] damage. \nDuration can be refreshed by reinflicting Jolt.\n The damage from the hit that applies Jolt counts towards the damage threshold. Jolt has a 0.8 second cooldown between chain lightning activations.\n\nGuardians that release Chain Lightning do not receive chain damage unless it deals damage to other Guardians.\n\nOverload Champions become Stunned upon receiving Jolt damage.",
       "runs": [
         {
           "textAlign": "center",
@@ -84,7 +90,7 @@
           "color": "#ea9999",
           "bold": true,
           "sizePt": 9,
-          "text": "[51]"
+          "text": "[50]"
         },
         {
           "textAlign": "center",
@@ -295,6 +301,11 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-28T20:56:14.963Z"
+  },
+  "bungieSnapshot": {
+    "name": "Jolted",
+    "description": "The target is energized with destructive [Arc] Arc Light. They take additional damage while jolted and chain lightning to nearby targets.\n\nJolt damage causes [Disruption] Overload Champions to be stunned.",
+    "snapshotAt": "2026-12-28T20:56:14.959Z"
   }
 }

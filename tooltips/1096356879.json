@@ -1,7 +1,18 @@
 {
   "hash": 1096356879,
-  "text": {},
-  "associated": [],
+  "text": {
+    "en": {
+      "text": "Deals damage over time based on <solar Scorch /> stacks. <solar Scorch /> damage is non-lethal in PvP.\n\nReaching 100 stacks consumes all of them and triggers an <solar Ignition />.\n\nDamage per tick scales with <solar Scorch /> stacks:\n• <pve 2.7 + (0.175 × stacks) />, with 20% increased damage against non-<link Boss [#CombatantClassifications] /> Combatants\n• <pvp [3|5|6.5|7.21|8.64] /> at 1|30|50|60|80 stacks\n\nDamage starts after 0.5 seconds and ticks every 0.56 seconds, except for a 0.93 second delay before the second tick. \n\nAt 60 or more stacks, tick damage is increased by 2.5%, indicated by yellow damage numbers.\n\n<solar Scorch /> duration and decay rate depend on difficulty in PvE. In PvP, it lasts <pvp [2.3] /> seconds, then loses 1 stack every 0.04 seconds (25 stacks per second).",
+      "updatedAt": "2026-12-28T20:56:14.958Z",
+      "updatedBy": "StardustD2"
+    }
+  },
+  "associated": [
+    {
+      "hash": 3268862716,
+      "kind": "related"
+    }
+  ],
   "compendium": {
     "gid": "1186062409",
     "rowKey": "Scorch",
@@ -208,6 +219,11 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-28T20:56:14.960Z"
+  },
+  "bungieSnapshot": {
+    "name": "Scorch",
+    "description": "The target is singed by destructive [Solar] Solar Light, taking damage over time. Scorch damage increases as the target accumulates more Scorch stacks.\n\nAfter enough Scorch stacks are applied to the target, they ignite.",
+    "snapshotAt": "2026-12-28T20:56:14.959Z"
   }
 }
