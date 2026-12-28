@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1358612221,
-  "english": "Grants an additional <strand Frenzied Blade /> Ability Charge.\n\n<strand Frenzied Blade /> or <strand Flechette Storm /> Hits grant a Stack of 'Wish-Dragon's Talons' for 2.4 seconds. Maximum of 3 Stacks.\n\nCan only grant 1 Stack every 0.3 seconds, preventing multihits from granting more.\n\n'Wish-Dragon's Talons' grants 24%|60%|120% increased <strand Frenzied Blade /> and <strand Flechette Storm /> damage at 1|2|3 stacks.\n\n<strand Banner of War />'s Pulses grant 5% <strand Frenzied Blade /> Ability Energy and an additional 5% for each ally within 10 meters.\n\n#ChunkEnergyUnaffected",
+  "english": "Grants an additional <strand Frenzied Blade /> Ability Charge.\n\n<strand Frenzied Blade /> or <strand Flechette Storm /> Hits grant a Stack of 'Wish-Dragon's Talons' for 2.4 seconds. Maximum of 3 Stacks.\n\nCan only grant 1 Stack every 0.3 seconds, preventing multihits from granting more.\n\n'Wish-Dragon's Talons' grants <pve 24%|60%|120% /> <pvp [20%|50%|100%] /> increased <strand Frenzied Blade /> and <pve 24%|60%|120% /> <pvp [10%|25%|50%] /> increased <strand Flechette Storm /> damage at 1|2|3 stacks.\n\n<strand Banner of War />'s Pulses grant 5% <strand Frenzied Blade /> Ability Energy and an additional 5% for each ally within 10 meters.\n\n#ChunkEnergyUnaffected",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Armors",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:37:20.328Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Grants an additional <strand Frenzied Blade /> Ability Charge.\n\n<strand Frenzied Blade /> or <strand Flechette Storm /> Hits grant a Stack of 'Wish-Dragon's Talons' for 2.75 seconds. Maximum of 3 Stacks.\n\nCan only grant 1 Stack per ability usage.\n\n'Wish-Dragon's Talons' grants 25%|60%|120% increased <strand Frenzied Blade /> and <strand Flechette Storm /> damage at 1|2|3 stacks.\n\n<strand Banner of War />'s Pulses grant 5% <strand Frenzied Blade /> Ability Energy and an additional 5% for each ally within 10 meters.\n\n#ChunkEnergyUnaffected",
-  "mismatchNote": "Owner: duration 2.4 s, 24% at x1, 0.3 s limit. Cell also lists 20|50|100% Blade and 10|25|50% Flechette, not added.",
+  "mismatchNote": "Owner: duration 2.4 s, 24% at x1, 0.3 s limit. Added the PvP values: 20|50|100% Blade and 10|25|50% Flechette.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }
