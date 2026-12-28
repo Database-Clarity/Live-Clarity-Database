@@ -18,7 +18,7 @@
     "rowKey": "Shatter",
     "section": "Glossary",
     "snapshot": {
-      "plain": "Frozen Enemies can be shattered through damage or directly through specific Stasis Aspects, dealing up to 361 [?] damage to enemies within 7 metres.\n\nUnstoppable Champions become Stunned upon receiving shatter damage. ",
+      "plain": "Frozen Enemies can be shattered through damage or directly through specific Stasis Aspects, dealing up to 361 [?] damage to the Frozen Enemy and other enemies within 7 metres.\n\nUnstoppable Champions become Stunned upon receiving shatter damage. ",
       "runs": [
         {
           "textAlign": "center",
@@ -81,7 +81,21 @@
           "color": "#cccccc",
           "bold": true,
           "sizePt": 9,
-          "text": " damage to enemies within 7 metres.\n"
+          "text": " damage to the "
+        },
+        {
+          "textAlign": "center",
+          "color": "#3d85c6",
+          "bold": true,
+          "sizePt": 9,
+          "text": "Frozen Enemy"
+        },
+        {
+          "textAlign": "center",
+          "color": "#cccccc",
+          "bold": true,
+          "sizePt": 9,
+          "text": " and other enemies within 7 metres.\n"
         },
         {
           "textAlign": "center",
@@ -142,7 +156,7 @@
         }
       ]
     },
-    "snapshotAt": "2026-12-28T20:56:14.959Z"
+    "snapshotAt": "2026-12-28T21:46:11.071Z"
   },
   "bungieSnapshot": {
     "name": "Shatter",
