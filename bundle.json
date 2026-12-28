@@ -1,7 +1,7 @@
 {
   "dataVersion": 1,
-  "sourceCommit": "b94bbafd13b146e9736cd8a1aab3bec245146d9c",
-  "generatedAt": "2026-12-28T21:04:45.964Z",
+  "sourceCommit": "2bb286ba4071efe9578afb0d152a40b55570f9de",
+  "generatedAt": "2026-12-28T21:44:25.963Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -6016,8 +6016,8 @@
       "hash": 345967499,
       "text": {
         "en": {
-          "text": "Dealing Light and Darkness damage and applying elemental buffs or debuffs fill the corresponding alignment bars. Filling both bars makes <prismatic Transcendence /> available. <title Overkill damage [overkill_damage] /> does not grant <prismatic Transcendence Energy />.\n\n<kinetic Kinetic /> damage fills both bars at a 50% decreased rate. Having one full bar changes this to a 40% decreased rate for the remaining bar.\n\nActivating <prismatic Transcendence /> immediately recharges 2 Grenade and Melee Ability charges and replaces your Grenade with a class-specific <prismatic Prismatic Grenade /> that deals both Light and Darkness damage.\n\n<prismatic Transcendence /> lasts 20 seconds and grants the following benefits:\n• 5% increased Weapon Damage, stacking with all other damage increases\n• 10% additional Grenade and Melee Regeneration Speed\n• <pve 20% /> <pvp [5%] /> Damage Resistance\n\nGrenade Ability damage while <prismatic Transcendent /> increases Melee regeneration to 35% Melee Ability Energy per second for 2 seconds, and vice versa.\n\nKills extend Transcendence, with diminishing extensions for successive kills. Extension amounts depend on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1-2 Minors and T1 Elites: 5%\n• T3-4 Minors and T2 Elites: 10%\n• T3-4 Elites, Minibosses, and Bosses: 15%\n• Players: ?%\n\n#ChunkEnergyUnaffected\n\ntitle overkill_damage (\nDamage exceeding the target's remaining HP.\n)",
-          "updatedAt": "2026-12-28T20:56:14.958Z",
+          "text": "Dealing Light and Darkness damage and applying elemental buffs or debuffs fill the corresponding alignment bars. Filling both bars makes <prismatic Transcendence /> available. <title Overkill damage [overkill_damage] /> does not grant <prismatic Transcendence Energy />.\n\n<kinetic Kinetic /> damage fills both bars at a 50% decreased rate. Having one full bar changes this to a 40% decreased rate for the remaining bar.\n\nActivating <prismatic Transcendence /> immediately recharges 2 Grenade and Melee Ability charges and replaces your Grenade with a class-specific <prismatic Prismatic Grenade /> that deals both Light and Darkness damage.\n\n<prismatic Transcendence /> lasts 20 seconds and grants the following benefits:\n• 5% increased Weapon Damage, stacking with all other damage increases\n• 10% additional Grenade and Melee Regeneration Speed (untested behavior post-EoF and is worded terribly)\n• <pve 20% /> <pvp [5%] /> Damage Resistance\n\nGrenade Ability damage while <prismatic Transcendent /> increases Melee regeneration to 35% Melee Ability Energy per second for 2 seconds, and vice versa.\n\nKills extend Transcendence, with diminishing extensions for successive kills. Extension amounts depend on <link Enemy Rank [#CombatantClassifications] />:\n• Tier 1-2 Minors and T1 Elites: 5%\n• T3-4 Minors and T2 Elites: 10%\n• T3-4 Elites, Minibosses, and Bosses: 15%\n• Players: ?%\n\n#ChunkEnergyUnaffected\n\ntitle overkill_damage (\nDamage exceeding the target's remaining HP.\n)",
+          "updatedAt": "2026-12-28T21:43:58.300Z",
           "updatedBy": "StardustD2"
         }
       },
@@ -6025,7 +6025,7 @@
       "bungieSnapshot": {
         "name": "Transcendence",
         "description": "You resonate in perfect harmony with Light and Darkness. You gain increased ability regeneration, increased weapon damage, and damage resistance against combatants.\n\nYour grenade is replaced with a unique Prismatic grenade that combines multiple damage types. Defeating targets while Transcendent extends its duration.",
-        "snapshotAt": "2026-12-28T20:56:14.959Z"
+        "snapshotAt": "2026-12-28T21:43:58.300Z"
       }
     },
     "350061697": {
@@ -14876,8 +14876,19 @@
     },
     "945613349": {
       "hash": 945613349,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<strand Unravel /> lasts 4.5 seconds by default. <strand Unraveled /> enemies release 3 seeking projectiles toward enemies within ? meters (including the <strand Unraveled /> enemy itself) 0.25 seconds after receiving 40 damage.\n\nEach projectile deals <pve 26 /> <pvp [4] /> damage and <strand Unravels /> enemies on hit. Projectile hits refresh <strand Unravel /> to the duration applied by its original source.\n\n1.2 second cooldown between projectile releases.",
+          "updatedAt": "2026-12-28T21:43:58.300Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Unravel",
+        "description": "The target is permeated with destructive [Strand] Strand matter. As they take additional damage, they create unraveled projectiles that seek out nearby targets.\n\nUnraveling Rounds from your [Strand] Strand weapons pierce the shields of [Shield-Piercing] Barrier Champions and stun them.\n\nUnraveled targets unwind into a Tangle when defeated.",
+        "snapshotAt": "2026-12-28T21:43:58.300Z"
+      }
     },
     "951095735": {
       "hash": 951095735,
@@ -47932,8 +47943,19 @@
     },
     "3173573497": {
       "hash": 3173573497,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "Grants <pve 45% /> <pvp [25%] /> Damage Resistance.\n\nPrecision Hits and Melee Attacks from Players bypass this protection.\n\nCasting any Super removes <strand Woven Mail />.",
+          "updatedAt": "2026-12-28T21:43:58.300Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Woven Mail",
+        "description": "Your body is encased in a protective mesh of tightly woven [Strand] Strand matter, greatly reducing any incoming non-precision damage.",
+        "snapshotAt": "2026-12-28T21:43:58.300Z"
+      }
     },
     "3174300811": {
       "hash": 3174300811,
@@ -49882,8 +49904,19 @@
     },
     "3328352616": {
       "hash": 3328352616,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "A <void Void /> Elemental Pickup that grants 12.5% Class Ability Energy when collected and lasts 25 seconds on the field.\n\n5 second cooldown between <void Void Breach /> spawns. Your <void Void Breaches /> are not available to allies.\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-28T21:43:58.300Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Void Breach",
+        "description": "A dimensional rupture teeming with [Void] Void energy. When picked up, Void Breaches grant class ability energy.",
+        "snapshotAt": "2026-12-28T21:43:58.300Z"
+      }
     },
     "3333994164": {
       "hash": 3333994164,
@@ -49937,8 +49970,28 @@
     },
     "3336638905": {
       "hash": 3336638905,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<void Weakened /> enemies take <pve 15% /> <pvp [7.5%] /> increased damage and have 20% decreased Movement Speed for <pve 6 /> <pvp [3] /> seconds (default duration). PvE Combatants also become less accurate.\n\nSome sources apply a stronger <void Weaken /> effect that increases incoming damage even more:\n• <void Shadowshot: Deadfall />: <pve 35% /> <pvp [50%?] /> against tethered enemies\n• <void Shadowshot: Moebius Quiver />: <pve 30% /> <pvp [50%] /> against tethered enemies\n• <exotic Felwinter's Helm />: 30% against enemies hit by its weakening burst\n• <exotic Tractor Cannon /> and <exotic Fafnir /> with Quantum Nova active: <pve 30% /> <pvp [50%] /> against enemies they damage\n\nApplying another <void Weaken /> effect can extend the duration of the stronger debuffs from <exotic Fafnir />, <exotic Felwinter's Helm />, and <exotic Tractor Cannon />.",
+          "updatedAt": "2026-12-28T21:43:58.300Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [
+        {
+          "hash": 2722573683,
+          "kind": "related"
+        },
+        {
+          "hash": 2722573681,
+          "kind": "related"
+        }
+      ],
+      "bungieSnapshot": {
+        "name": "Weaken",
+        "description": "The target takes increased damage and has their movement speed slowed.",
+        "snapshotAt": "2026-12-28T21:43:58.300Z"
+      }
     },
     "3336648220": {
       "hash": 3336648220,
@@ -59824,8 +59877,19 @@
     },
     "4105407564": {
       "hash": 4105407564,
-      "text": {},
-      "associated": []
+      "text": {
+        "en": {
+          "text": "<void Volatile /> enemies explode after dying or receiving <pve 190 /> <pvp [200] /> damage. The explosion deals up to <pve 145 /> <pvp [80] /> <void Void /> Ability Damage in a 5 meter radius and removes <void Volatile />.\n\nThe hit that applies <void Volatile /> does not count toward the explosion damage threshold. The debuff lasts <pve 10 /> <pvp [6] /> seconds and expires harmlessly if no explosion is triggered.\n\n1 second cooldown after the explosion before <void Volatile /> can be reapplied to that enemy.",
+          "updatedAt": "2026-12-28T21:43:58.300Z",
+          "updatedBy": "StardustD2"
+        }
+      },
+      "associated": [],
+      "bungieSnapshot": {
+        "name": "Volatile",
+        "description": "The target is afflicted with unstable [Void] Void energy and will explode upon taking additional damage. \n\nVolatile Rounds from your [Void] Void weapons pierce the shields of [Shield-Piercing] Barrier Champions and stun them.",
+        "snapshotAt": "2026-12-28T21:43:58.300Z"
+      }
     },
     "4110483280": {
       "hash": 4110483280,
@@ -64496,7 +64560,7 @@
       "gid": "1918152785",
       "rowKey": "Transcendence",
       "section": "Glossary",
-      "snapshotAt": "2026-12-28T20:56:14.960Z",
+      "snapshotAt": "2026-12-28T21:43:58.301Z",
       "copy": "e49d5c5f99c747b46482b60ec2efae0c"
     },
     "354401740": {
@@ -66589,7 +66653,7 @@
       "gid": "1870531554",
       "rowKey": "Unravel",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T21:43:58.301Z",
       "copy": "24aafa75c7757d8ff4db495ec0dca147"
     },
     "951095735": {
@@ -74595,7 +74659,7 @@
       "gid": "1870531554",
       "rowKey": "Woven Mail",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T21:43:58.301Z",
       "copy": "d5e3107bba5e2a3217a777140a5b6c4e"
     },
     "3174300811": {
@@ -75006,7 +75070,7 @@
       "gid": "1907852650",
       "rowKey": "Void Breach",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T21:43:58.301Z",
       "copy": "1046fa008f47de298810050f353a547e"
     },
     "3333994164": {
@@ -75027,7 +75091,7 @@
       "gid": "1907852650",
       "rowKey": "Weaken",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T21:43:58.301Z",
       "copy": "9201946d114839df135a8d8ff3f2e37a"
     },
     "3336648220": {
@@ -77612,7 +77676,7 @@
       "gid": "1907852650",
       "rowKey": "Volatile",
       "section": "Glossary",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-28T21:43:58.301Z",
       "copy": "7ff1fd1ded10a7799f2dafd268984689"
     },
     "4110483280": {
@@ -95052,15 +95116,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "beb71149a13b18cc48c594df1230253e7d4ec2e8",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
