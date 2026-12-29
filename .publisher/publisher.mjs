@@ -31724,17 +31724,22 @@ function bungieIdentical(input2, inventoryItem, sandboxPerk) {
 function buildLegacy(input2, preset, options = {}) {
   if (!isLegacyPreset(preset)) throw new Error(`Unknown legacy preset: ${String(preset)}`);
   const identical = new Set([...options.identical ?? []].map(String));
+  const perks = withSetBonusType(
+    lowerInput(
+      input2,
+      preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
+    ).perks
+  );
   const output2 = databaseConverter(
     preset,
-    withSetBonusType(
-      lowerInput(
-        input2,
-        preset === "clarityV2" ? options.arrowFallback ? "fallback" : void 0 : "legacy"
-      ).perks
-    ),
+    perks,
     identical,
     options.retained === true && retainedLegacyIncludesBungieIdentical(preset)
   );
+  if (preset !== "clarityV2" && !options.keywords) {
+    for (const [hash2, { type }] of Object.entries(expandAliases(perks)))
+      if (type && currentCategoryKey(type) === "keyword") delete output2[hash2];
+  }
   const text = customJsonStringify(output2, ["stat", "multiplier", "weaponTypes", "classNames"]);
   return encoder.encode(text);
 }
@@ -40273,7 +40278,9 @@ var Publisher = class _Publisher {
         const emptyRows = (input2, identical) => {
           try {
             const rows2 = JSON.parse(
-              new TextDecoder().decode(buildLegacy(input2, preset, { identical }))
+              new TextDecoder().decode(
+                buildLegacy(input2, preset, { identical, keywords: true })
+              )
             );
             return new Set(
               Object.entries(rows2).flatMap(
