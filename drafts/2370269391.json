@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2370269391,
-  "english": "Grants <pve 90% /> <pvp [53%] /> Damage Resistance.\n\nSilence deals <pve 338 /> <pvp [847] /> direct damage and <stasis Freezes /> enemies within 8.5 meters.\n\nSquall deals <pve 338 /> <pvp [847] /> direct damage and creates a <stasis Stasis /> storm on detonation. The storm lasts 14+2 seconds and deals <pve 28 /> <pvp [14] /> damage while applying 20 stacks of <stasis Slow /> for 1 second every <pve 0.1 /> <pvp [0.17] /> seconds for 6 seconds within a 5.5 meter radius. Deals 300% increased damage against <stasis Frozen /> enemies other than <link Bosses [#CombatantClassifications] />.\n\n// Source gives a 14+2 second storm duration without identifying the bonus, but describes damage/Slow ticking for 6 seconds; their relationship is unverified.",
+  "english": "Grants <pve 90% /> <pvp [53%] /> Damage Resistance.\n\nSilence deals <pve 338 /> <pvp [847] /> direct damage and <stasis Freezes /> enemies within 8.5 meters.\n\nSquall deals <pve 338 /> <pvp [847] /> direct damage and creates a <stasis Stasis /> storm on detonation. The storm lasts 14 seconds and deals <pve 28 /> <pvp [14] /> damage while applying 20 stacks of <stasis Slow /> for 1 second every <pve 0.1 /> <pvp [0.17] /> seconds for 6 seconds within a 5.5 meter radius. Deals 300% increased damage against <stasis Frozen /> enemies other than <link Bosses [#CombatantClassifications] />.\n\n// Source gives a 14 second storm duration, but describes damage/Slow ticking for 6 seconds; their relationship is unverified.",
   "sourceCommit": "00d915fee26f39accff407b348b57e63e1e6ef61",
   "source": {
     "tab": "Stasis",
@@ -20,7 +20,6 @@
   ],
   "copyOf": {
     "hash": 2625980631,
-    "text": "Grants <pve 90% /> <pvp [53%] /> Damage Resistance.\n\nSilence deals <pve 338 /> <pvp [847] /> direct damage and <stasis Freezes /> enemies within 8.5 meters.\n\nSquall deals <pve 338 /> <pvp [847] /> direct damage and creates a <stasis Stasis /> storm on detonation. The storm lasts 14+2 seconds and deals <pve 28 /> <pvp [14] /> damage while applying 20 stacks of <stasis Slow /> for 1 second every <pve 0.1 /> <pvp [0.17] /> seconds for 6 seconds within a 5.5 meter radius. Deals 300% increased damage against <stasis Frozen /> enemies other than <link Bosses [#CombatantClassifications] />.\n\n// Source gives a 14+2 second storm duration without identifying the bonus, but describes damage/Slow ticking for 6 seconds; their relationship is unverified."
-  },
-  "question": "The sheet says the storm lasts \"14+2 seconds\", and does not say where the 2 come from. It may be the bonus of Whisper of Durance, which Prismatic does not have. The draft keeps 14+2. Should it say 14?"
+    "text": "Grants <pve 90% /> <pvp [53%] /> Damage Resistance.\n\nSilence deals <pve 338 /> <pvp [847] /> direct damage and <stasis Freezes /> enemies within 8.5 meters.\n\nSquall deals <pve 338 /> <pvp [847] /> direct damage and creates a <stasis Stasis /> storm on detonation. The storm lasts 14 seconds (16 with <stasis Whisper of Durance />) and deals <pve 28 /> <pvp [14] /> damage while applying 20 stacks of <stasis Slow /> for 1 second every <pve 0.1 /> <pvp [0.17] /> seconds for 6 seconds within a 5.5 meter radius. Deals 300% increased damage against <stasis Frozen /> enemies other than <link Bosses [#CombatantClassifications] />.\n\n// Source gives a 14 second storm duration, but describes damage/Slow ticking for 6 seconds; their relationship is unverified."
+  }
 }
