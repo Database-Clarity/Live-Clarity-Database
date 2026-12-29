@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "hash": 1262901522,
+  "english": "Scoring <pve 1 /> <pvp [3] /> kills with <stasis Stasis /> Weapons, any Ability, or <stasis Shatter /> spawns a <stasis/>'Diamond Lance' at the enemy's death location. Enters a <pve 7 /> <pvp [17] /> second cooldown upon creation. <arc Knockout /> Melee kills on Players do not spawn one.\n\n<stasis Diamond Lance /> is a single-use weapon that stays on the ground for 25 seconds, can be picked up within 3 meters, and lasts for 10 seconds upon pickup. \n\nThrowing the Lance with [Fire] launches it forward, <stasis Freezing /> enemies and <stasis Shattering /> <stasis Stasis Crystals /> within a 5 meters radius of its impact.\n\nPressing [Melee] will instead slam the lance onto the ground below you, <stasis Freezing /> enemies within an <pve 8 /> <pvp [6.75?] /> meter radius and <stasis Shattering /> any <stasis Stasis Crystals /> it damages. Slamming the <stasis Diamond Lance /> grants you and allies within a ? meter radius x2 <stasis Frost Armor /> for 5 seconds.\n\n<stasis Diamond Lance /> damage counts as Generic <stasis Stasis /> Ability damage, not Grenade or Melee damage.",
+  "sourceCommit": "f937a44768c45b165cfccd38d38dbec3c6d9d32f",
+  "source": {
+    "tab": "Prismatic",
+    "gid": "1918152785",
+    "range": "D78:M78",
+    "text": "Creates a Stasis Lance upon scoring 1 [3] Stasis Weapon Kills, an Ability Kill, or a Shatter Kill.\nKnockout-Infused Unpowered Melee Guardian Kills will not create a Stasis Lance.\n\nStasis Lance is a single-use weapon that can be picked up while it is within 3 meters and can held for up to 10 seconds.\nRemains for up to 25 seconds on the ground.\n\n[Fire] throws the Stasis Lance, freezing enemies within 5 metres of the impact, shattering crystals on direct impact, and dealing 150 [45] damage. \n[Melee] slams the Stasis Lance, freezing enemies within 8 [6.75?] metres, dealing up to 200 [90] damage, and bestowing the user and their allies within ? meters x2 Frost Armor.\nDiamond Lances instantly shatter Stasis Crystals upon damaging them.\nDiamond Lance Damage is considered Generic Stasis Ability Damage. Not Grenade nor Melee Damage.\n\nIncurs a 7 [17] second cooldown after spawning a Stasis Lance before another can be spawned."
+  },
+  "styleGuide": "v4.15",
+  "createdAt": "2026-12-28T23:22:29.000Z",
+  "model": "claude-opus-5-6",
+  "references": [
+    {
+      "hash": 37938188,
+      "kind": "key-context"
+    },
+    {
+      "hash": 2968599152,
+      "kind": "key-context"
+    },
+    {
+      "hash": 3385340084,
+      "kind": "key-context"
+    },
+    {
+      "hash": 106947924,
+      "kind": "key-context"
+    }
+  ],
+  "copyOf": {
+    "hash": 3866705246,
+    "text": "Scoring <pve 1 /> <pvp [3] /> kills with <stasis Stasis /> Weapons, Abilities, or <stasis Shatter /> spawns a <stasis/>'Diamond Lance' at the enemy's death location. Enters a <pve 7 /> <pvp [17] /> second cooldown upon creation.\n\n<stasis Diamond Lance /> is a single-use weapon that stays on the ground for 25 seconds, can be picked up within 3 meters, and lasts for 10 seconds upon pickup. \n\nThrowing the Lance with [Fire] launches it forward, <stasis Freezing /> enemies and <stasis Shattering /> <stasis Stasis Crystals /> within a 5 meters radius of its impact.\n\nPressing [Melee] will instead slam the lance onto the ground below you, <stasis Freezing /> enemies within an <pve 8 /> <pvp [6.75?] /> meter radius and <stasis Shattering /> any <stasis Stasis Crystals /> it damages. Slamming the <stasis Diamond Lance /> grants you and allies within a ? meter radius x2 <stasis Frost Armor /> for 5 seconds (6 with <stasis Whisper of Rime />).\n\n<stasis Diamond Lance /> damage counts as Generic <stasis Stasis /> Ability damage, not Grenade or Melee damage."
+  },
+  "question": "The Prismatic sheet says unpowered melee kills on Guardians with Knockout do not create a lance, and the normal one does not mention it. The draft says it. Is that right? The Prismatic sheet and Bungie also count kills with any ability, and the normal ones only Stasis abilities. The draft says \"any Ability\". Is that right?"
+}

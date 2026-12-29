@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 2519102437,
-  "english": "Decreases the enemy's outgoing damage by <pve 40% /> <pvp [15%] /> for <pve 10 /> <pvp [5] /> seconds.\n\n// Source gives durations of 10+5 [5+2] seconds without identifying the condition for the additional 5 [2] seconds. No fragment attribution is assumed.",
-  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
+  "english": "Decreases the enemy's outgoing damage by <pve 40% /> <pvp [15%] />.",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
   "source": {
     "tab": "Strand",
     "gid": "1870531554",
     "range": "D10:N10",
     "text": "Decreases the enemy's outgoing damage dealt by 40% [15%] for 10+5 [5+2] seconds."
   },
-  "styleGuide": "v4.17",
-  "createdAt": "2026-12-26T12:58:45.539Z",
-  "model": "claude-sonnet-5-6"
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "Decreases the enemy's outgoing damage by <pve 40% /> <pvp [15%] /> for <pve 10 /> <pvp [5] /> seconds (<pve 15 /> <pvp [7] /> with <strand Thread of Continuity />).",
+  "mismatchNote": "Takes out how long Sever lasts, because each tooltip that applies it now says so.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
 }

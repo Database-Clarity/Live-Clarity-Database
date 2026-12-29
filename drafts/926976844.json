@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 926976844,
-  "english": "Scoring 2 to 3 <arc Arc /> Kills within 10 seconds of each other grants 1 Stack of <arc Arc /> Weapon Surge for <pve 11 /> <pvp [6] /> seconds. Maximum of 4 Stacks. <arc Arc /> Kills while at 4 Stacks refresh the buff's duration.\n\nGrants a 75 HP Overshield upon casting the <arc Fists of Havoc /> Super that negates Precision Damage. As long as it does not get fully destroyed, the overshield regenerates over 7 seconds after not receiving damage for 5 seconds.\n\nScoring Kills with <arc Fists of Havoc /> refunds up to <pve 13% /> <pvp [12%] /> Super Energy per Kill, scaling down to 3.25% after <pve 14 /> <pvp [3] /> Kills. 0.5 second cooldown between refunds.\n\nOnce <arc Fists of Havoc /> ends, it grants 4 Stacks of <arc Arc /> Weapon Surge for <pve 30 /> <pvp [6] /> seconds.",
+  "english": "Scoring 2 to 3 <arc Arc /> Kills within 10 seconds of each other grants 1 Stack of <arc Arc /> Weapon Surge for <pve 11 /> <pvp [6] /> seconds. Maximum of 4 Stacks. <arc Arc /> Kills while at 4 Stacks refresh the buff's duration.\n\nGrants a 75 HP Overshield upon casting the <arc Fists of Havoc /> Super that negates Precision Damage. As long as it does not get fully destroyed, the overshield regenerates over 7 seconds after not receiving damage for 5 seconds.\n\nScoring Kills with <arc Fists of Havoc /> refunds up to <pve 13% /> <pvp [12%] /> Super Energy per Kill, scaling down to 3.25% after <pve 14 /> <pvp [3] /> Kills. 0.5 second cooldown between refunds.\n\nOnce <arc Fists of Havoc /> ends, it grants <arc Arc /> Weapon Surge x4 for <pve 30 /> <pvp [6] /> seconds.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Armors",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:31:04.116Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Scoring 2 to 3 <arc/>Arc Kills within 10 seconds of each grants 1 Stack of <arc/>Arc Weapon Surge for <pve 11 /> <pvp [6] /> seconds. Maximum of 4 Stacks. <arc/>Arc Kills while at 4 Stacks refresh the buff's duration.\n\nGrants a 75 HP Overshield upon casting the <arc Fists of Havoc /> Super that negates Precision Damage. As long as it does not get fully destroyed, the overshield regenerates over 7 seconds after not receiving damage for 5 seconds.\n\nScoring Kills with <arc Fists of Havoc /> refunds ?% Super Energy.\n\nOnce <arc Fists of Havoc /> ends, it grants 4 Stacks of <arc/>Arc Weapon Surge for <pve 30 /> <pvp [6] /> seconds.",
-  "mismatchNote": "Super refund filled in: up to 13% (PvP 12%), down to 3.25% after 14 (PvP 3) kills, with a 0.5s cooldown.",
+  "mismatchNote": "Super refund filled in: up to 13% (PvP 12%), down to 3.25% after 14 (PvP 3) kills, with a 0.5s cooldown. Fixed buff levels are written as x4, because they do not stack.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

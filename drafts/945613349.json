@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 945613349,
-  "english": "<strand Unraveled /> enemies release 3 seeking threads toward enemies within ? meters, 0.25 seconds after receiving 40 damage. <strand Unravel /> lasts 4.5 seconds. Each thread deals <pve 26 /> <pvp [4] /> damage and applies <strand Unravel /> on hit.\n\nThread hits refresh <strand Unravel /> to the duration applied by its original source.\n\n1.2 second cooldown between thread releases.\n\n// The source writes \"after receiving 40 damage for 4.5 seconds\", read here as Unravel's duration, although its refresh note implies sources can apply other durations.\n// The source does not specify the threads' seeking radius.",
-  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
+  "english": "<strand Unraveled /> enemies release 3 seeking projectiles toward enemies within ? meters (including the <strand Unraveled /> enemy itself) 0.25 seconds after receiving 40 damage.\n\nEach projectile deals <pve 26 /> <pvp [4] /> damage and <strand Unravels /> enemies on hit. Projectile hits refresh <strand Unravel /> to the duration applied by its original source.\n\n1.2 second cooldown between projectile releases.",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
   "source": {
     "tab": "Strand",
     "gid": "1870531554",
     "range": "D12:N12",
     "text": "Unraveled Enemies release 3 seeking threads towards enemies within ? metres 0.25 seconds after receiving 40 damage for 4.5 seconds.\nEach Thread deals 26 [4] damage and inflicts Unravel on hit.\nUnravel has a 1.2 second cooldown between thread releases. \n\n Thread hits refresh the duration of Unravel, up to its original duration. \n(If the Unravel source applied a 9 second debuff, thread hits will reapply it to 9 seconds)"
   },
-  "styleGuide": "v4.17",
-  "createdAt": "2026-12-26T12:58:45.539Z",
-  "model": "claude-sonnet-5-6"
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "<strand Unravel /> lasts 4.5 seconds by default. <strand Unraveled /> enemies release 3 seeking projectiles toward enemies within ? meters (including the <strand Unraveled /> enemy itself) 0.25 seconds after receiving 40 damage.\n\nEach projectile deals <pve 26 /> <pvp [4] /> damage and <strand Unravels /> enemies on hit. Projectile hits refresh <strand Unravel /> to the duration applied by its original source.\n\n1.2 second cooldown between projectile releases.",
+  "mismatchNote": "Takes out how long Unravel lasts, because each tooltip that applies it now says so.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
 }

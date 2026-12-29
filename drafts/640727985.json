@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 640727985,
-  "english": "Press [Heavy Attack] immediately after landing 3 Light Attacks to perform an overhead strike, dealing <pve 689 /> <pvp [368] /> damage followed by 3 additional ticks of <pve 417 /> <pvp [220] /> damage each.\n\n<bold With Impact Core Equipped: /> Blade Melee Hits apply elemental effects matching your subclass:\n• Grants x1 <arc Bolt Charge />\n• 25? <solar Scorch /> (35? with <solar Ember of Ashes />)\n• <void Weakens /> for 6 seconds\n• 40 <stasis Slow /> for 1? second (2? with <stasis Whisper of Durance />)\n• <strand Severs /> for 10 seconds (15 with <strand Thread of Continuity />)",
+  "english": "Press [Heavy Attack] immediately after landing 3 Light Attacks to perform an overhead strike, dealing <pve 689 /> <pvp [368] /> damage followed by 3 additional ticks of <pve 417 /> <pvp [220] /> damage each.\n\n<bold With Impact Core Equipped: /> Blade Melee Hits apply elemental effects matching your subclass:\n• Grants x1 <arc Bolt Charge />\n• 25? <solar Scorch /> (35? with <solar Ember of Ashes />)\n• <void Weakens /> for <pve 6 /> <pvp [3] /> seconds\n• 40 <stasis Slow /> for 1? second (2? with <stasis Whisper of Durance />)\n• <strand Severs /> for <pve 10 /> <pvp [5] /> seconds (<pve 15 /> <pvp [7] /> with <strand Thread of Continuity />)",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:52:20.242Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Press [Heavy Attack] immediately after landing 3 Light Attacks to perform an overhead strike, dealing <pve 689 /> <pvp [?] /> damage followed by 3 additional ticks of <pve 417 /> <pvp [?] /> damage each.\n\n<bold With Impact Core Equipped: /> Blade Melee Hits apply elemental effects matching your subclass:\n• <arc/> Grants x1 Bolt Charge\n• <solar/> 25? Scorch (35? with <solar Ember of Ashes />)\n• <void  Weakens /> for 6 seconds\n• <stasis/> 40 Slow for 1? second (2? with <stasis Whisper of Durance />)\n• <strand  Severs /> for 10 seconds (15 with <strand Thread of Continuity />)",
-  "mismatchNote": "Fills the PvP damage from the Compendium (368 strike, 220 per tick).",
+  "mismatchNote": "Fills the PvP damage from the Compendium (368 strike, 220 per tick). Adds the PvP duration of Weaken and Sever, from their own cells.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

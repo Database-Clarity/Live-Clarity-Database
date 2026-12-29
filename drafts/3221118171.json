@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 3221118171,
-  "english": "<arc Jolted /> enemies release chain lightning whenever they take <pve 115 /> <pvp [45] /> damage, dealing <pve 119 /> <pvp [50] /> <arc Arc /> damage to all enemies within 12 meters. Lasts <pve 10 /> <pvp [5] /> seconds. Reapplying <arc Jolt /> refreshes its duration, and the hit that applies it counts toward the damage threshold.\n\n0.8 second cooldown between chain lightning activations.\n\nPlayers that release chain lightning only take its chain damage if it damages other Players.\n\n<arc Jolt /> damage stuns <link Overload Champions [#CombatantClassifications] />.",
-  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
+  "english": "<arc Jolted /> enemies release chain lightning whenever they take <pve 115 /> <pvp [45] /> damage, dealing <pve 119 /> <pvp [50] /> <arc Arc /> damage to all enemies within 12 meters.\n\nHits that apply <arc Jolt /> count toward its chain lightning damage threshold.\n\n0.8 second cooldown between chain lightning activations.\n\nPlayers that release chain lightning only take its chain damage if it damages other Players.\n\n<arc Jolt /> damage stuns <link Overload Champions [#CombatantClassifications] />.",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
   "source": {
     "tab": "Arc",
     "gid": "618967225",
     "range": "D10:N10",
     "text": "Jolted Enemies will release chain lightning for 10 [5] seconds, dealing 119 [50] Arc Damage to all enemies within 12 meters upon taking 115 [45] damage. \nDuration can be refreshed by reinflicting Jolt.\n The damage from the hit that applies Jolt counts towards the damage threshold. Jolt has a 0.8 second cooldown between chain lightning activations.\n\nGuardians that release Chain Lightning do not receive chain damage unless it deals damage to other Guardians.\n\nOverload Champions become Stunned upon receiving Jolt damage."
   },
-  "styleGuide": "v4.17",
-  "createdAt": "2026-12-26T12:58:45.539Z",
-  "model": "claude-sonnet-5-6"
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "<arc Jolted /> enemies release chain lightning whenever they take <pve 115 /> <pvp [45] /> damage, dealing <pve 119 /> <pvp [50] /> <arc Arc /> damage to all enemies within 12 meters. <arc Jolt /> lasts <pve 10 /> <pvp [5] /> seconds.\n\nHits that apply <arc Jolt /> count toward its chain lightning damage threshold.\n\n0.8 second cooldown between chain lightning activations.\n\nPlayers that release chain lightning only take its chain damage if it damages other Players.\n\n<arc Jolt /> damage stuns <link Overload Champions [#CombatantClassifications] />.",
+  "mismatchNote": "Takes out how long Jolt lasts, because each tooltip that applies it now says so.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
 }

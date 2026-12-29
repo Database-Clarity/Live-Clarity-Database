@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 2578642829,
-  "english": "<void Suppressed /> enemies are removed from active abilities and cannot use abilities for <pve 10 /> <pvp [5] /> seconds.\n\n<void Suppressed /> <link Rank-and-File and Elite Combatants [#CombatantClassifications] /> are also disoriented and unable to shoot.\n\n<void Suppressed /> Players are removed from their active Super and <prismatic Transcendence />. They cannot use Grenade, Melee, Class, Super, or Movement Abilities, or <prismatic Transcendence />.\n\n<overload/>Overload Champions are stunned by <void Suppression />.",
-  "sourceCommit": "00d915fee26f39accff407b348b57e63e1e6ef61",
+  "english": "<void Suppression /> shuts down enemies' active abilities and prevents any further use of abilities.\n\n<void Suppressed /> <link Minor and Elite Combatants [#CombatantClassifications] /> are also disoriented and unable to shoot.\n\n<void Suppression /> on Players:\n• Shuts down active Super or <prismatic Transcendence />\n• Disables usage of Grenade, Melee, Class, Super, or Movement Abilities, as well as <prismatic Transcendence />\n\n<void Suppression /> stuns <overload/>Overload Champion.",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
   "source": {
     "tab": "Void",
     "gid": "1907852650",
     "range": "D10:N10",
     "text": "Suppressed Enemies are removed from active abilities and are unable to use abilities for 10 [5] seconds.\n\nSuppressed Rank-and-File and Elite Combatants also become disoriented and will be unable to shoot.\n\nSuppressed Guardians are removed from their active Super Ability and Transcendence, and cannot use Grenade, Melee, Class, Super, Movement Abilities, and Transcendence.\n\nOverload Champions become Stunned upon being Suppressed."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-15T02:25:12.518Z",
-  "model": "gpt-6.1-sol"
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "<void Suppression /> shuts down enemies' active abilities and prevents any further use of abilities for <pve 10 /> <pvp [5] /> seconds.\n\n<void Suppressed /> <link Minor and Elite Combatants [#CombatantClassifications] /> are also disoriented and unable to shoot.\n\n<void Suppression /> on Players:\n• Shuts down active Super or <prismatic Transcendence />\n• Disables usage of Grenade, Melee, Class, Super, or Movement Abilities, as well as <prismatic Transcendence />\n\n<void Suppression /> stuns <overload/>Overload Champion.",
+  "mismatchNote": "Takes out how long Suppression lasts, because each tooltip that applies it now says so.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
 }

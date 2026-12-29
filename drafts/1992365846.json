@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1992365846,
-  "english": "Kills or 2 Direct Hits within 2 seconds of each other spawn a seeking Hive Moth.\n\nHive Moths deal <pve 596 /> <pvp [31] /> damage (<pvp [201] /> against Constructs) with a blast radius of 7 meters and <arc Blind /> for 10 seconds.\n\nWearing <exotic Mothkeeper's Wraps /> spawns an additional Hive Moth that grants 22.5 HP <void Void Overshield /> to the nearest ally. \n\n3 second cooldown between activations.\n\nMoths count as Weapon Damage and deal no self-damage.\n",
+  "english": "Kills or 2 Direct Hits within 2 seconds of each other spawn a seeking Hive Moth.\n\nHive Moths deal <pve 596 /> <pvp [31] /> damage (<pvp [201] /> against Constructs) with a blast radius of 7 meters and <arc Blind /> for <pve 10 /> <pvp [3] /> seconds.\n\nWearing <exotic Mothkeeper's Wraps /> spawns an additional Hive Moth that grants 22.5 HP <void Void Overshield /> to the nearest ally for 10 seconds (15 with <void Echo of Persistence />). \n\n3 second cooldown between activations.\n\nMoths count as Weapon Damage and deal no self-damage.\n",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T21:11:35.085Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Kills or 2 Direct Hits within ? seconds of each other spawn a seeking Hive Moth.\n\nHive Moths deal <pve 525 /> <pvp [31] /> damage with a blast radius of 7 meters and <arc Blind /> for 10 seconds.\n\nWearing <exotic Mothkeeper's Wraps /> spawns an additional Hive Moth that grants 22.5 HP <void Void Overshield /> to the nearest ally. \n\n3 second cooldown between activations.\n",
-  "mismatchNote": "PvE damage is 596, not 525; added Construct damage, the 2s window, and that Moths are Weapon Damage.",
+  "mismatchNote": "PvE damage is 596, not 525; added Construct damage, the 2s window, and that Moths are Weapon Damage. Adds how long Overshield lasts, from Overshield's own cell, and the PvP duration of Blind.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

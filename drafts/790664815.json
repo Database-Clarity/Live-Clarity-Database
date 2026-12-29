@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hash": 790664815,
+  "english": "Ability kills grant <void Devour /> for 10 seconds. <bold (Prismatic Only: Kills with Shatter, Volatile Explosions, and Tangles also grant Devour />).\n\nYour <void Devour /> is enhanced, granting twice as much HP (70HP<arrow/>140 HP) and Grenade Ability Energy. \n\nKills while <void Devour /> is active add 5 seconds to the timer. \n//Base devour behavior, doesn't need to be said?\n\nEnhanced <void Devour /> Grenade Energy granted is based on <link Combatant Tier [#CombatantClassifications] />:\n• Tier 1: 15%\n• Tier 2: 23.2%\n• Tier 3: 27.5%\n• Tier 4 or Players: 40%",
+  "sourceCommit": "f937a44768c45b165cfccd38d38dbec3c6d9d32f",
+  "source": {
+    "tab": "Prismatic",
+    "gid": "1918152785",
+    "range": "D98:M98",
+    "text": "Grants Enhanced Devour upon scoring an Ability Kill, Frozen Enemy Shatter Kill, Volatile Explosion Kill, or a Tangle Kill. \nDevour becomes Enhanced Devour.\n\nEnhanced Devour:\nRestores 140 HP on activation and grants Enhanced Devour for 10 seconds. Reactivating Enhanced Devour restores 140 HP and refreshes 5 seconds.\nScoring a kill while Enhanced Devour is active restores 140 HP, grants doubled Grenade Ability Energy, and refreshes 5 seconds of its duration.\n\nGrenade Ability Energy on Kill:\nTier 1 Combatant = 15% | T2 = 23.2% | T3 = 27.5% | T4 = 40% | Guardians = 40%"
+  },
+  "styleGuide": "v4.17",
+  "createdAt": "2026-12-28T23:22:29.000Z",
+  "model": "claude-opus-5-6",
+  "references": [
+    {
+      "hash": 3078132110,
+      "kind": "key-context"
+    }
+  ],
+  "copyOf": {
+    "hash": 2321824284,
+    "text": "Ability kills grant <void Devour /> for 10 seconds (15 with <void Echo of Persistence />). <bold (Prismatic Only: Kills with Shatter, Volatile Explosions, and Tangles also grant Devour />).\n\nYour <void Devour /> is enhanced, granting twice as much HP (70HP<arrow/>140 HP) and Grenade Ability Energy. \n\nKills while <void Devour /> is active add 5 seconds to the timer (8 with <void Echo of Persistence />). \n//Base devour behavior, doesn't need to be said?\n\nEnhanced <void Devour /> Grenade Energy granted is based on <link Combatant Tier [#CombatantClassifications] />:\n• Tier 1: 15%\n• Tier 2: 23.2%\n• Tier 3: 27.5%\n• Tier 4 or Players: 40%"
+  }
+}

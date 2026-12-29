@@ -1,45 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 4043161234,
-  "english": "<stasis Shattering /> a <stasis Stasis Crystal /> or <stasis Frozen /> enemy, or killing an enemy affected by <stasis Slow /> or <stasis Freeze />, spawns a <stasis Stasis Shard /> on a <stasis Stasis /> subclass.\n\nShard size depends on <link Enemy Rank [#CombatantClassifications] />:\n• Rank-and-File enemies: Small\n• Elites, Minibosses, Bosses, and Players: Large\n\n<stasis Stasis Shards /> last for 20 seconds. Allies receive a copy of every Shard you create. Picking up a Small|Large Shard grants 10%|50% Melee Ability Energy.\n\nEquipping <stasis Glacial Harvest />, <stasis Grim Harvest />, or <stasis Tectonic Harvest /> also grants the following on pickup:\n• Small Shards restore 10 HP and grant 1 stack of <stasis Frost Armor />.\n• Large Shards restore 20 HP and grant 3 stacks of <stasis Frost Armor />.\n\n#ChunkEnergyScalars",
-  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
+  "english": "<stasis Shattering /> a <stasis Stasis Crystal /> or <stasis Frozen /> enemy, or killing a <stasis Slowed /> or <stasis Frozen /> enemy, spawns a <stasis Stasis Shard /> on a <stasis Stasis /> <bold subclass />.\n\nShard size depends on <link Enemy Rank [#CombatantClassifications] />: Minors spawn a small <stasis Shard /> while higher-tier PvE combatants and Players spawn large <stasis Shards />.\n\n<stasis Stasis Shards /> last for 20 seconds. Allies receive a copy of every Shard you create. Picking up a Small|Large Shard grants 10%|50% Melee Ability Energy.\n\nEquipping <stasis Glacial Harvest />, <stasis Grim Harvest />, or <stasis Tectonic Harvest /> also grants the following on pickup:\n• Small <stasis Shards /> restore 10 HP and grant 1 stack of <stasis Frost Armor /> for 5 seconds (6 with <stasis Whisper of Rime />).\n• Large <stasis Shards /> restore 20 HP and grant 3 stacks of <stasis Frost Armor />.\n\n#ChunkEnergyScalars",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
   "source": {
     "tab": "Stasis",
     "gid": "1088259962",
     "range": "D6:N6",
     "text": "Stasis Subclass Intrinsic:\nShattering a Stasis Crystal or Frozen Enemy, or killing an enemy affected by a Stasis Debuff (Slow, Freeze) spawns a Stasis Shard. \nSmall Stasis Shard = Rank-And-File\nLarge Stasis Shard = Elites, Minibosses, Bosses, and Guardians.\n\nStasis Elemental Pickup:\nStasis Shards grant Melee Ability Energy on pickup and last for 20 seconds. Allies receive a copy of all Shards created by the user.\nSmall Stasis Shards grant 10% Melee Energy.\nLarge Stasis Shards grant 50% Melee Energy.\n\nWhile Glacial, Grim or Tectonic Harvest is equipped:\nSmall Stasis Shards restore 10 HP and grant x1 Frost Armor.\nLarge Stasis Shards restore 20 HP and x3 Frost Armor."
   },
-  "styleGuide": "v4.12",
-  "createdAt": "2026-11-15T02:25:12.518Z",
-  "model": "gpt-6.1-sol",
-  "references": [
-    {
-      "hash": 3385340084,
-      "kind": "key-context"
-    },
-    {
-      "hash": 4239423954,
-      "kind": "key-context"
-    },
-    {
-      "hash": 2968599152,
-      "kind": "key-context"
-    },
-    {
-      "hash": 2651551055,
-      "kind": "related"
-    },
-    {
-      "hash": 1920417385,
-      "kind": "related"
-    },
-    {
-      "hash": 2031919264,
-      "kind": "related"
-    },
-    {
-      "hash": 106947924,
-      "kind": "key-context"
-    }
-  ]
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "<stasis Shattering /> a <stasis Stasis Crystal /> or <stasis Frozen /> enemy, or killing a <stasis Slowed /> or <stasis Frozen /> enemy, spawns a <stasis Stasis Shard /> on a <stasis Stasis /> <bold subclass />.\n\nShard size depends on <link Enemy Rank [#CombatantClassifications] />: Minors spawn a small <stasis Shard /> while higher-tier PvE combatants and Players spawn large <stasis Shards />.\n\n<stasis Stasis Shards /> last for 20 seconds. Allies receive a copy of every Shard you create. Picking up a Small|Large Shard grants 10%|50% Melee Ability Energy.\n\nEquipping <stasis Glacial Harvest />, <stasis Grim Harvest />, or <stasis Tectonic Harvest /> also grants the following on pickup:\n• Small <stasis Shards /> restore 10 HP and grant 1 stack of <stasis Frost Armor />.\n• Large <stasis Shards /> restore 20 HP and grant 3 stacks of <stasis Frost Armor />.\n\n#ChunkEnergyScalars",
+  "mismatchNote": "Adds how long Frost Armor lasts, from Frost Armor's own cell.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 364132014,
-  "english": "Precision Kills with Amalgamation Rounds trigger an explosion dealing <pve 140 /> <pvp [?] /> damage in a 5 meter radius, while also applying <void Weaken /> to all enemies within an 8 meter radius for 6 seconds.\n\nExplosive damage deals 20% damage at the edge of its radius.",
+  "english": "Precision Kills with Amalgamation Rounds trigger an explosion dealing <pve 140 /> <pvp [?] /> damage in a 5 meter radius, while also applying <void Weaken /> to all enemies within an 8 meter radius for <pve 6 /> <pvp [3] /> seconds.\n\nExplosive damage deals 20% damage at the edge of its radius.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:44:22.004Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Precision Kills with Amalgamation Rounds trigger an explosion dealing <pve 145 /> <pvp [?] /> damage in a 5 meter radius, while also applying <void Weaken /> to all enemies within an 8 meter radius for 6 seconds.\n\nExplosive damage deals 20% damage at the edge of its radius.",
-  "mismatchNote": "Explosion deals up to 140 damage (was 145).",
+  "mismatchNote": "Explosion deals up to 140 damage (was 145). Adds the PvP duration of Weaken, from Weaken's own cell.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

@@ -1,21 +1,18 @@
 {
   "schemaVersion": 1,
   "hash": 3336638905,
-  "english": "<void Weakened /> enemies take <pve 15% /> <pvp [7.5%] /> increased damage and have 20% decreased Movement Speed for <pve 6 /> <pvp [3] /> seconds. PvE Combatants also become less accurate.\n\nSome sources apply a stronger <void Weaken /> effect, increasing damage received by:\n• <void Shadowshot: Moebius />: <pve 30% /> <pvp [50%] /> against tethered enemies.\n• <exotic Felwinter's Helm /> (Warlord's End): 30% against enemies hit by its weakening burst.\n• <exotic Tractor Cannon /> (Repulsor Force) and <exotic Fafnir /> with Quantum Nova active: <pve 30% /> <pvp [50%] /> against enemies they damage.\n• <void Shadowshot: Deadfall />: <pve 35% /> <pvp [50%?] /> against tethered enemies.\n\nApplying another <void Weaken /> effect can extend the duration of the stronger debuffs from <exotic Fafnir />, <exotic Felwinter's Helm />, and <exotic Tractor Cannon />.\n\n// Shadowshot: Deadfall's PvP damage increase is marked 50%? in the source.",
-  "sourceCommit": "bb6307d0b71bf8f6f0b02e0d7dd2b088fbe28936",
+  "english": "<void Weakened /> enemies take <pve 15% /> <pvp [7.5%] /> increased damage and have 20% decreased Movement Speed. PvE Combatants also become less accurate.\n\nSome sources apply a stronger <void Weaken /> effect that increases incoming damage even more:\n• <void Shadowshot: Deadfall />: <pve 35% /> <pvp [50%?] /> against tethered enemies\n• <void Shadowshot: Moebius Quiver />: <pve 30% /> <pvp [50%] /> against tethered enemies\n• <exotic Felwinter's Helm />: 30% against enemies hit by its weakening burst\n• <exotic Tractor Cannon /> and <exotic Fafnir /> with Quantum Nova active: <pve 30% /> <pvp [50%] /> against enemies they damage\n\nApplying another <void Weaken /> effect can extend the duration of the stronger debuffs from <exotic Fafnir />, <exotic Felwinter's Helm />, and <exotic Tractor Cannon />.",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
   "source": {
     "tab": "Void",
     "gid": "1907852650",
     "range": "D13:N13",
     "text": "Weakened Enemies receive 15% [7.5%] increased damage and -20% Movement Speed for 6 [3] seconds.\n\nWeakened Combatants become less accurate.\n\nUnique Weaken Effects:\nCertain sources of Weaken inflict a dramatically stronger weaken that grants 30% [generally 50%] increased damage.\n\nShadowshot: Moebius grants 30% [50%] increased damage against tethered enemies.\n\nFelwinter's Helm's Warlord's End grants 30% [30%] increased damage against enemies affected by its weakening burst.\nTractor Cannon's Repulsor Force and Fafnir (Quantum Nova Active) grants 30% [50%] increased damage against enemies it damages.\nFafnir's, Felwinter's, Tractor's weaken duration can be extended by any other Weaken effect.\n\nShadowshot: Deadfall uniquely grants 35% [50%?] increased damage against tethered enemies."
   },
-  "styleGuide": "v4.17",
-  "createdAt": "2026-12-26T12:58:45.539Z",
-  "model": "claude-sonnet-5-6",
-  "references": [
-    {
-      "hash": 2722573683,
-      "kind": "related"
-    }
-  ]
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "<void Weakened /> enemies take <pve 15% /> <pvp [7.5%] /> increased damage and have 20% decreased Movement Speed for <pve 6 /> <pvp [3] /> seconds (default duration). PvE Combatants also become less accurate.\n\nSome sources apply a stronger <void Weaken /> effect that increases incoming damage even more:\n• <void Shadowshot: Deadfall />: <pve 35% /> <pvp [50%?] /> against tethered enemies\n• <void Shadowshot: Moebius Quiver />: <pve 30% /> <pvp [50%] /> against tethered enemies\n• <exotic Felwinter's Helm />: 30% against enemies hit by its weakening burst\n• <exotic Tractor Cannon /> and <exotic Fafnir /> with Quantum Nova active: <pve 30% /> <pvp [50%] /> against enemies they damage\n\nApplying another <void Weaken /> effect can extend the duration of the stronger debuffs from <exotic Fafnir />, <exotic Felwinter's Helm />, and <exotic Tractor Cannon />.",
+  "mismatchNote": "Takes out how long Weaken lasts, because each tooltip that applies it now says so.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
 }

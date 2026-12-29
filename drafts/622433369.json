@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 622433369,
+  "english": "Does not work with <strand Grapple /> melee or <solar Song of Flame /> melees.\n\nPowered Melee damage <void Weakens /> targets for <pve 6 /> <pvp [3] /> seconds (15% debuff).\n\nPowered Melee and Finisher Kills disorient and apply a stronger (30%) <void Weaken /> debuff to enemies in a given radius around the target.\n\nThe debuff Duration and application radius are dependent on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 15 meter radius, 10 second duration\n• Elites, Players: 20m radius, 15s duration\n• Minibosses, Bosses: 25m radius, 20s duration\n\nFinishers increase the debuff duration by 5 seconds and the application radius by 5 meters. Both duration and radius are capped at the values provided by killing (Mini)Bosses.\n\nAdditional PvP effects of on-kill debuffs: screen is blackened for 7.5 seconds before gradually fading away over the following 7.5 seconds. (HUD remains unobstructed)\n\nApplying <void Weaken /> to the target extends the debuff's duration.",
+  "sourceCommit": "d0e2506add2561ae34c49039195a4a4b277eb0c0",
+  "source": {
+    "tab": "Exotic Armors",
+    "gid": "1500097863",
+    "range": "I49:I51",
+    "text": "Powered Melee Damage inflicts regular weaken for 6 seconds.\n Does not work with Grapple Melee nor Song of Flame.\n\nOn Powered Melee Kill or Finisher:\nEnemy triggers a Highly Weakening Burst centered on the Enemy Death Location, disorienting and increasing damage by 30% for a variable duration.\nWeakening Burst Duration and Range are dependent on Enemy Rank (Finisher).\nScreen becomes blackened for 7.5 seconds, progressively getting clearer as the debuff reaches its 15 second duration. HUD does not disappear.\n\nWarlord's End.\nRank-and-File: Debuffs in a 15 (20) meter radius for 10 (15) seconds.\nElite: Debuffs in a 20 (25) meter radius for 15 (20) seconds.\nMiniboss+: Debuffs in a 25 (25) meter radius for 20 (20) seconds."
+  },
+  "styleGuide": "v4.18",
+  "createdAt": "2026-12-29T01:15:20.605Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "Does not work with <strand Grapple /> melee or <solar Song of Flame /> melees.\n\nPowered Melee damage <void Weakens /> targets for 6 seconds (15% debuff).\n\nPowered Melee and Finisher Kills disorient and apply a stronger (30%) <void Weaken /> debuff to enemies in a given radius around the target.\n\nThe debuff Duration and application radius are dependent on <link Enemy Rank [#CombatantClassifications] />:\n• Minors: 15 meter radius, 10 second duration\n• Elites, Players: 20m radius, 15s duration\n• Minibosses, Bosses: 25m radius, 20s duration\n\nFinishers increase the debuff duration by 5 seconds and the application radius by 5 meters. Both duration and radius are capped at the values provided by killing (Mini)Bosses.\n\nAdditional PvP effects of on-kill debuffs: screen is blackened for 7.5 seconds before gradually fading away over the following 7.5 seconds. (HUD remains unobstructed)\n\nApplying <void Weaken /> to the target extends the debuff's duration.",
+  "mismatchNote": "Adds the PvP duration of Weaken, from Weaken's own cell.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91"
+}

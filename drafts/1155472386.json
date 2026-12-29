@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1155472386,
-  "english": "Melee Hits grant 1 Stack of Armor Charge. (Each damage instance is counted separately)\n\nHaving active Armor Charges grants Melee Damage Resistance against Combatants. Receiving a Melee Attack consumes all Armor Charges and emits a <arc Jolting /> <arc Arc /> Burst in an 8 meter radius.\n\nBenefits with 1|2|…|6 Armor Charges:\n• <arc Arc /> Burst Damage: 90|130|170|200|225|245\n• Melee Damage Resistance against Combatants: 23.3% | 46.7% | 70% | 73.3% | 76.7% | 80%",
+  "english": "Melee Hits grant 1 Stack of Armor Charge. (Each damage instance is counted separately)\n\nHaving active Armor Charges grants Melee Damage Resistance against Combatants. Receiving a Melee Attack consumes all Armor Charges and emits a <arc Jolting /> <arc Arc /> Burst in an 8 meter radius. Its <arc Jolt /> lasts <pve 10 /> <pvp [5] /> seconds.\n\nBenefits with 1|2|…|6 Armor Charges:\n• <arc Arc /> Burst Damage: 90|130|170|200|225|245\n• Melee Damage Resistance against Combatants: 23.3% | 46.7% | 70% | 73.3% | 76.7% | 80%",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Armors",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:30:49.117Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Melee Hits grant 1 Stack of Armor Charge. (Each damage instance is counted separately)\n\nHaving active Armor Charges grants Melee Damage Resistance against Combatants. Receiving a Melee Attack consumes all Armor Charges and emits a <arc/>Jolting <arc/>Arc Burst in a ? meter radius.\n\nBenefits with 1|2|…|6 Armor Charges:\n• <arc/>Arc Burst Damage: 90|130|170|200|225|245\n• Melee Damage Resistance against Combatants: 23.3% | 46.7% | 70% | 73.3% | 76.7% | 80%",
-  "mismatchNote": "Arc Burst radius is 8 meters.",
+  "mismatchNote": "Arc Burst radius is 8 meters. Adds how long Jolt lasts, from Jolt's own cell.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

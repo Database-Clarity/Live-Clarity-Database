@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1468523096,
-  "english": "Holding down the trigger for 16 rounds (is supposed to) make the 16th round <void Weaken /> for 6 Seconds. \n\nDue to an unresolved bug, this gun actually only <void Weakens /> after 32 uninterrupted rounds.\n\nReleasing the trigger after firing a Vexadecimal round (16 shots) <title refills [G_refill] /> 12 ammo from reserves on trigger release, as long as the current magazine isn't empty.",
+  "english": "Holding down the trigger for 16 rounds (is supposed to) make the 16th round <void Weaken /> for <pve 6 /> <pvp [3] /> Seconds. \n\nDue to an unresolved bug, this gun actually only <void Weakens /> after 32 uninterrupted rounds.\n\nReleasing the trigger after firing a Vexadecimal round (16 shots) <title refills [G_refill] /> 12 ammo from reserves on trigger release, as long as the current magazine isn't empty.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-27T00:31:20.909Z",
   "model": "gemini-4-neon",
   "basedOn": "Holding down the trigger for 16 rounds (is supposed to) make the 16th round <void Weaken /> for 6 Seconds. \n\nDue to an unresolved bug, this gun actually only <void Weakens /> after 32 uninterrupted rounds.\n\nReleasing the trigger after firing a Vexadecemial round (16 shots) <title refills [G_refill] /> 12 ammo from reserves on trigger release, as long as the current magazine isn't empty.",
-  "mismatchNote": "Spelling: vexadecemial.",
+  "mismatchNote": "Spelling: vexadecemial. Adds the PvP duration of Weaken, from Weaken's own cell.",
   "styleGuideSha": "df6c483274cbab544d68249d5901fb625ddb3193"
 }

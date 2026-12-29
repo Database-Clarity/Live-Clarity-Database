@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 458552176,
-  "english": "Blocking grants <pve 100% /> <pvp [~46%] /> damage resistance against attacks that are within a ? degree cone in front of you.\n\nGuarding while taking <bold any /> damage fires a <pve 255 /> <pvp [50] /> <kinetic Kinetic /> damage Blaster Bolt towards your reticle.\n\n//Even fall damage, lol\n//Wanted to say \"taking any damage\", but that conflicts with the 100% DR I guess\n\n<bold With Refraction Core Equipped: /> Blaster Bolt Hits apply elemental effects matching your subclass:\n• Grants x1 <arc Bolt Charge />\n• 10? <solar Scorch /> (17? with <solar Ember of Ashes />)\n• <void Weakens /> for 6 seconds\n• 20 <stasis Slow /> for 1? second (2? with <stasis Whisper of Durance />)\n• <strand Severs /> for 10 seconds (15 with <strand Thread of Continuity />)",
+  "english": "Blocking grants <pve 100% /> <pvp [~46%] /> damage resistance against attacks that are within a ? degree cone in front of you.\n\nGuarding while taking <bold any /> damage fires a <pve 255 /> <pvp [50] /> <kinetic Kinetic /> damage Blaster Bolt towards your reticle.\n\n//Even fall damage, lol\n//Wanted to say \"taking any damage\", but that conflicts with the 100% DR I guess\n\n<bold With Refraction Core Equipped: /> Blaster Bolt Hits apply elemental effects matching your subclass:\n• Grants x1 <arc Bolt Charge />\n• 10? <solar Scorch /> (17? with <solar Ember of Ashes />)\n• <void Weakens /> for <pve 6 /> <pvp [3] /> seconds\n• 20 <stasis Slow /> for 1? second (2? with <stasis Whisper of Durance />)\n• <strand Severs /> for <pve 10 /> <pvp [5] /> seconds (<pve 15 /> <pvp [7] /> with <strand Thread of Continuity />)",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-23T00:30:40.824Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Blocking grants <pve 100% /> <pvp [?] /> damage resistance against attacks that are within a ? degree cone in front of you.\n\nGuarding while taking <bold any /> damage fires a <pve 255 /> <pvp [50] /> <kinetic/>Kinetic damage Blaster Bolt towards your reticle.\n\n//Even fall damage, lol\n//Wanted to say \"taking any damage\", but that conflicts with the 100% DR I guess\n\n<bold With Refraction Core Equipped: /> Blaster Bolt Hits apply elemental effects matching your subclass:\n• <arc/> Grants x1 Bolt Charge\n• <solar/> 10? Scorch (17? with <solar Ember of Ashes />)\n• <void  Weakens /> for 6 seconds\n• <stasis/> 20 Slow for 1? second (2? with <stasis Whisper of Durance />)\n• <strand  Severs /> for 10 seconds (15 with <strand Thread of Continuity />)",
-  "mismatchNote": "PvP damage resistance while blocking is about 46%.",
+  "mismatchNote": "PvP damage resistance while blocking is about 46%. Adds the PvP duration of Weaken and Sever, from their own cells.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

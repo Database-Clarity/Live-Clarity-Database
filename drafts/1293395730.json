@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1293395730,
-  "english": "Using your Charged Melee Ability while sliding teleports you 10 meters forward, calling down 5 lightning bolts around your exit point in a 7 meter radius. The bolts deal <pve 761 /> <pvp [152] /> damage and <arc Jolt /> enemies. \n\nGrants <arc Amplified /> upon use and x1 <arc Bolt Charge /> for each enemy hit.\n\nGrants ? damage resistance against Combatants for ? seconds upon use.\n\nFiring your weapon during the slide disables this ability.",
+  "english": "Using your Charged Melee Ability while sliding teleports you 10 meters forward, calling down 5 lightning bolts around your exit point in a 7 meter radius. The bolts deal <pve 761 /> <pvp [152] /> damage and <arc Jolt /> enemies for <pve 10 /> <pvp [5] /> seconds. \n\nGrants <arc Amplified /> for 15 seconds and x1 <arc Bolt Charge /> upon use, and x1 <arc Bolt Charge /> for each enemy hit.\n\nGrants ? damage resistance against Combatants for ? seconds upon use.\n\nFiring your weapon during the slide disables this ability.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Arc",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:29:07.713Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Using your Charged Melee Ability while sliding teleports you 10 meters forward, calling down 5 lightning bolts around your exit point in a 7 meter radius. \n\nGrants <arc Amplified /> upon use and x1 <arc Bolt Charge /> for each enemy hit.\n\nGrants ? damage resistance against Combatants for ? seconds upon use.\n\nFiring your weapon during the slide disables this ability.",
-  "mismatchNote": "Owner: added bolt damage and Jolt. Compendium also says no Bolt Charge past x1 without hits; does use itself grant 1?",
+  "mismatchNote": "Added bolt damage and Jolt. Added x1 Bolt Charge on use: the sheet's Prismatic tab says it, and the Arc tab says that there is none past x1 without hits. Adds how long Jolt and Amplified last, from their own cells.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

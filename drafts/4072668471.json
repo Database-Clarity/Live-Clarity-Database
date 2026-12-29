@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 4072668471,
-  "english": "Intrinsically deals 30% increased damage to <link Minor [#CombatantClassifications] /> combatants. \n\nCharged Heavy Attacks consume 3 Ammo and 50% Sword Energy to launch a <void Void /> projectile that <void Suppresses /> over a 3 meter radius. Two projectiles can be fired in quick succession with any amount of Sword Energy.\n\nAt 0% Sword Energy, projectiles deal <pve 455 /> <pvp [152] /> direct impact damage only and consume only 1 Ammo.\n\nProjectile hits on <void Suppressed /> targets <void Suppresses /> nearby enemies in an 8 meter radius.",
+  "english": "Intrinsically deals 30% increased damage to <link Minor [#CombatantClassifications] /> combatants. \n\nCharged Heavy Attacks consume 3 Ammo and 50% Sword Energy to launch a <void Void /> projectile that <void Suppresses /> for <pve 10 /> <pvp [5] /> seconds over a 3 meter radius. Two projectiles can be fired in quick succession with any amount of Sword Energy.\n\nAt 0% Sword Energy, projectiles deal <pve 455 /> <pvp [152] /> direct impact damage only and consume only 1 Ammo.\n\nProjectile hits on <void Suppressed /> targets <void Suppresses /> nearby enemies in an 8 meter radius.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T23:50:51.772Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Intrinsically deals 30% increased damage to <link Minor [#CombatantClassifications] /> combatants. \n\nCharged Heavy Attacks consume 50% Sword Energy to launch a <void/>Suppressing Void projectile.\n\nProjectile hits on <void/>Suppressed targets <void/>Suppresses nearby enemies in an 8 meter radius.",
-  "mismatchNote": "Added the 3 Ammo cost, the 3 meter Suppression radius, the double shot, and the weaker 1 Ammo shot at 0% Sword Energy.",
+  "mismatchNote": "Added the 3 Ammo cost, the 3 meter Suppression radius, the double shot, and the weaker 1 Ammo shot at 0% Sword Energy. Adds how long Suppression lasts, from Suppression's own cell.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

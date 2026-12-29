@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 4194622037,
-  "english": "Killing <arc Jolted /> enemies grants x1 <arc Bolt Charge />. This does not stack with Dielectric's x1 <arc Bolt Charge />.\n\nUsing your Charged Melee Ability while sliding launches an <arc Arc /> Uppercut that travels 22 meters and <arc Jolts /> all enemies hit, dealing <pve 739 /> <pvp [125] /> damage. Grants 75% damage resistance against Combatants for 4 seconds after cast. \n\nTempest Strike can consume and receive the benefits of <arc Combination Blow /> and <arc Lethal Current />'s aftershock. It does not interact with <arc Disorienting Blow />.\n\nFiring your weapon during the slide disables this ability.",
+  "english": "Killing <arc Jolted /> enemies grants x1 <arc Bolt Charge />. This does not stack with Dielectric's x1 <arc Bolt Charge />.\n\nUsing your Charged Melee Ability while sliding launches an <arc Arc /> Uppercut that travels 22 meters and <arc Jolts /> all enemies hit for <pve 10 /> <pvp [5] /> seconds, dealing <pve 739 /> <pvp [125] /> damage. Grants 75% damage resistance against Combatants for 4 seconds after cast. \n\nTempest Strike can consume and receive the benefits of <arc Combination Blow /> and <arc Lethal Current />'s aftershock. It does not interact with <arc Disorienting Blow />.\n\nFiring your weapon during the slide disables this ability.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Arc",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:31:39.080Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Killing <arc Jolted /> enemies grants x1 <arc Bolt Charge />.\n\nUsing your Charged Melee Ability while sliding launches an <arc/>Arc Uppercut that travels 22 meters and <arc Jolts /> all enemies hit. Grants 75% damage resistance against Combatants for 4 seconds after cast. \n\nTempest Strike can consume and receive the benefits of <arc Combination Blow /> and <arc Lethal Current />'s aftershock.\n\nFiring your weapon during the slide disables this ability.",
-  "mismatchNote": "Added the 739 [125] damage, no Bolt Charge stacking with Dielectric, and no Disorienting Blow interaction.",
+  "mismatchNote": "Added the 739 [125] damage, no Bolt Charge stacking with Dielectric, and no Disorienting Blow interaction. Adds how long Jolt lasts, from Jolt's own cell.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

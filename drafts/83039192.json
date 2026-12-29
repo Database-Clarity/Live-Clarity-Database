@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "hash": 83039192,
+  "english": "Casting your Class Ability grants 'Hellion' for 20 seconds. \n\nHellion fires <solar Scorching /> projectiles every 1.35 seconds up to a distance of 32 meters (<bold Prismatic Only: 40 />), and inflict 30 <solar Scorch /> per hit in a 4 meter radius (40 <solar Scorch /> with <solar Ember of Ashes />).\n\nHellion projectiles count as a Grenade Ability and are buffed by, and trigger, grenade-specific effects. However, <solar Scorch /> and <solar Ignitions /> sourced by Hellion itself do not scale.",
+  "sourceCommit": "f937a44768c45b165cfccd38d38dbec3c6d9d32f",
+  "source": {
+    "tab": "Solar",
+    "gid": "1186062409",
+    "range": "D146:M146",
+    "text": "On Class Ability Usage:\nGrants Hellion for 20 seconds.\n\nHellion:\nLobs scorching Solar projectiles every 1.35 seconds towards enemies up to 32 meters away.\nSolar projectiles deal up to 217 [38] Solar Grenade Ability Damage and inflict x30+10 Scorch per hit in a 4 meter radius.\nCan trigger Grenade Ability interactions. Hellion-inflicted Solar Effects are not scaled by Grenade Damage."
+  },
+  "styleGuide": "v4.18",
+  "basedOn": "Casting your Class Ability grants 'Hellion' for 20 seconds. \n\nHellion fires <solar Scorching /> projectiles every 1.35 seconds up to a distance of 32 meters, and inflict 30 <solar Scorch /> per hit in a 4 meter radius (40 <solar Scorch /> with <solar Ember of Ashes />).\n\nHellion projectiles count as a Grenade Ability and are buffed by, and trigger, grenade-specific effects. However, <solar Scorch /> and <solar Ignitions /> sourced by Hellion itself do not scale.",
+  "mismatchNote": "Added the Prismatic range. Source: the sheet's Prismatic tab, row 96.",
+  "styleGuideSha": "65df69a2bf15675d02e1a74d8771594b8ac9ee91",
+  "createdAt": "2026-12-29T00:19:55.000Z",
+  "model": "claude-opus-5-6",
+  "question": "The Prismatic sheet says 40 meters for the range, and the normal one says 32. The draft shows both. Is that right, or is one of them out of date?"
+}

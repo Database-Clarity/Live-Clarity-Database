@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 938999636,
-  "english": "Hits while a target is highlighted apply <arc Jolt />.\n\nAiming at a target for 0.5 seconds highlights them, grants 'Target Acquired', and reports their Health and Shield percentages, Distance, and Power Level into the scope. The highlight persists for 1 second after being off-target.\n\nMaximum Highlight Range of 150 Meters.",
+  "english": "Hits while a target is highlighted apply <arc Jolt /> for <pve 10 /> <pvp [5] /> seconds.\n\nAiming at a target for 0.5 seconds highlights them, grants 'Target Acquired', and reports their Health and Shield percentages, Distance, and Power Level into the scope. The highlight persists for 1 second after being off-target.\n\nMaximum Highlight Range of 150 Meters.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:46:12.281Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Hits apply <arc/>Jolt.\n\nAiming at a target for 0.5 seconds highlights them and reports their Health and Shield percentages, Distance, and Power Level into the scope.\n\nMaximum Highlight Range of 150 Meters.",
-  "mismatchNote": "Jolt only applies while a target is highlighted; added Target Acquired and the 1s highlight persistence.",
+  "mismatchNote": "Jolt only applies while a target is highlighted; added Target Acquired and the 1s highlight persistence. Adds how long Jolt lasts, from Jolt's own cell.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

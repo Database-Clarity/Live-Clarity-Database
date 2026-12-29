@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 4249729124,
-  "english": "Detonating a <strand Tangle /> morphs it into a spinning, seeking, damaging construct that roams the environment. \n\nWhirling <strand Tangles /> last for 12 seconds and continually seek targets, dealing <pve 29 /> <pvp [?] /> damage to enemies in a 2 meter radius every 0.1 seconds.\n\nDefeating enemies with a <strand Whirling Maelstrom /> releases <strand Unraveling /> projectiles, and these kills count as <strand Tangle /> Kills. It still counts as a <strand Grapple Tangle />.\n\nWhirling Maelstrom hits do not count as <strand Tangle /> Hits or Ability Damage.\n\n//Thread of Fury: Works 100% of the time\n//Foetracer: Inconsistently works??? Literally just RNG lmao\n//<<Might just be tangles themselves without whirling that count? Test Foetracer with plain tangles? Tagles alone work in PvP, see Cammy Corrundum video @13:05>>",
+  "english": "Detonating a <strand Tangle /> morphs it into a spinning, seeking, damaging construct that roams the environment. \n\nWhirling <strand Tangles /> last for 12 seconds and continually seek targets, dealing <pve 29 /> <pvp [?] /> damage to enemies in a 2 meter radius every 0.1 seconds.\n\nDefeating enemies with a <strand Whirling Maelstrom /> releases <strand Unraveling /> projectiles that <strand Unravel /> enemies for 4.5 seconds, and these kills count as <strand Tangle /> Kills. It still counts as a <strand Grapple Tangle />.\n\nWhirling Maelstrom hits do not count as <strand Tangle /> Hits or Ability Damage.\n\n//Thread of Fury: Works 100% of the time\n//Foetracer: Inconsistently works??? Literally just RNG lmao\n//<<Might just be tangles themselves without whirling that count? Test Foetracer with plain tangles? Tagles alone work in PvP, see Cammy Corrundum video @13:05>>",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Strand",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:31:39.706Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Detonating a <strand Tangle /> morphs it into a spinning, seeking, damaging construct that roams the environment. \n\nWhirling <strand/>Tangles last for 12 seconds and continually seek targets, dealing damage to enemies in a 2 meter radius every 0.1 seconds.\n\nDefeating enemies with a <strand Whirling Maelstrom /> releases <strand/>Unraveling projectiles.\n\nWhirling Maelstrom counts as Tangle Hits and (inconsistently) counts as Ability Damage.\n\n//Thread of Fury: Works 100% of the time\n//Foetracer: Inconsistently works??? Literally just RNG lmao\n//<<Might just be tangles themselves without whirling that count? Test Foetracer with plain tangles? Tagles alone work in PvP, see Cammy Corrundum video @13:05>>",
-  "mismatchNote": "Adds 29 damage and the kill and grapple rules; its hits no longer count as Tangle or Ability damage.",
+  "mismatchNote": "Adds 29 damage and the kill and grapple rules; its hits no longer count as Tangle or Ability damage. Adds how long Unravel lasts, from Unravel's own cell.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }
