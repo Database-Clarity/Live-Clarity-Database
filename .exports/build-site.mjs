@@ -26084,12 +26084,22 @@ var notePlacementSource = String.raw`
 // by keyboard or touch, it sits 4px under the word, left edges aligned, or above it. Taller than
 // the room on that side, it scrolls. The at value is the pointer's offset from the word when the note
 // opened, so the note stays with its word while the page scrolls. False: the word is out of view.
+// A note's words can break over several lines. The word here is then only the line under the pointer,
+// or the first line when the note is opened by keyboard or touch.
+function notePoint(term, x, y) {
+  const lines = [...term.getClientRects()];
+  const far = word => Math.max(word.top - y, y - word.bottom, 0);
+  const line = lines.reduce((best, word, n) => far(word) < far(lines[best]) ? n : best, 0);
+  return { line, x: x - (lines[line]?.left ?? 0), y: y - (lines[line]?.top ?? 0) };
+}
 function placeNote(panel, term, at) {
   const edge = 8, gap = 4;
   const view = document.documentElement.clientWidth, height = window.innerHeight;
-  const word = term.getBoundingClientRect();
+  const lines = term.getClientRects();
+  if (!lines.length) return false;
+  const word = lines[Math.min(at?.line ?? 0, lines.length - 1)];
   const clip = term.closest('.tip-content')?.getBoundingClientRect();
-  if (!term.getClientRects().length || word.bottom <= Math.max(edge, clip?.top ?? edge) ||
+  if (word.bottom <= Math.max(edge, clip?.top ?? edge) ||
       word.top >= Math.min(height - edge, clip?.bottom ?? height)) return false;
   const width = Math.min(320, view - 2 * edge);
   panel.style.width = width + 'px';
@@ -26270,6 +26280,39 @@ export function renderText(lines, options = {}) {
   if (opts.notes === 'footnotes') text += entries.filter(d => d.note || opts.links !== 'drop').map(d => '\n[' + d.n + '] ' + d.label + ': ' + (d.note ? renderText(d.note, { ...opts, notes: 'inline' }) : safeUrl(d.link) || 'Unsafe link omitted')).join('');
   return text;
 }
+/** A note's words, as an inline element with a button's role: a real button never breaks over two lines. */
+const noteButton = text => {
+  const result = node('span', text || '', 'clarity-note');
+  result.setAttribute('role', 'button');
+  result.tabIndex = 0;
+  // Enter presses at once and Space when it is let go, as on a button. Neither scrolls the page.
+  let spaceHeld = false;
+  result.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (event.key === ' ') spaceHeld = true;
+    else if (!event.repeat) result.click();
+  });
+  result.addEventListener('keyup', event => {
+    if (event.key !== ' ' || !spaceHeld) return;
+    spaceHeld = false;
+    result.click();
+  });
+  result.addEventListener('blur', () => { spaceHeld = false; });
+  return result;
+};
+/**
+ * Symbols at the start of a join that ends in a note or link. Safari breaks the line between the two
+ * even where no break is allowed; an invisible word joiner beside the symbols' box stops it. It is
+ * display only: hidden from screen readers, and never selected or copied.
+ */
+const heldSymbols = icons => {
+  const held = node('span', null, 'clarity-held'), symbols = node('span'), joiner = node('span', '\u2060');
+  symbols.append(...icons);
+  joiner.setAttribute('aria-hidden', 'true');
+  held.append(symbols, joiner);
+  return held;
+};
 /** Render tooltip content. symbol(id) may replace bundled artwork. */
 export function renderDom(lines, options = {}) {
   const opts = { notes: 'popover', interactive: true, ...options };
@@ -26305,11 +26348,10 @@ export function renderDom(lines, options = {}) {
       if (opts.notes === 'inline' || opts.nested) {
         result.append(document.createTextNode(' ('), renderDom(part.note, { ...opts, notes: 'inline', nested: true, interactive: false }), document.createTextNode(')'));
       } else if (opts.interactive && opts.notes === 'trigger') {
-        result = node('button', part.text || '', 'clarity-note');
-        result.type = 'button';
+        result = noteButton(part.text);
       } else if (opts.interactive && opts.notes !== 'numbered') {
         const wrapper = node('span', null, 'clarity-term');
-        result = node('button', part.text || '', 'clarity-note'); result.type = 'button';
+        result = noteButton(part.text);
         const body = node(opts.notes === 'expand' ? 'div' : 'span', null, 'clarity-note-body');
         body.id = 'clarity-note-' + (++serial); body.hidden = true;
         body.append(renderDom(part.note, { ...opts, notes: 'inline', nested: true, interactive: false }));
@@ -26347,8 +26389,7 @@ export function renderDom(lines, options = {}) {
             if (!body.hidden) return;
             if (closeNote !== hide) closeNote?.();
             closeNote = hide;
-            const word = result.getBoundingClientRect();
-            at = pointer && { x: pointer.x - word.left, y: pointer.y - word.top };
+            at = pointer && notePoint(result, pointer.x, pointer.y);
             body.hidden = false;
             result.classList.add('clarity-note-open');
             controller = new AbortController();
@@ -26360,6 +26401,14 @@ export function renderDom(lines, options = {}) {
             };
             window.addEventListener('scroll', schedule, options);
             window.addEventListener('resize', schedule, options);
+            // Safari moves no focus when plain text is tapped, so a blur alone would leave the note open.
+            // A scroll ends in no pointerup, and the note follows it. The event itself tells a tap in
+            // here from one elsewhere: a closed shadow root hides its target.
+            let inside;
+            wrapper.addEventListener('pointerup', event => { inside = event; }, options);
+            document.addEventListener('pointerup', event => {
+              if (event.pointerType === 'touch' && event !== inside) hide();
+            }, { signal: controller.signal });
             const anchored = root.closest('[data-perk-anchored]');
             anchored?.addEventListener('perk-close', hide, options);
             // A reference panel opening or closing in the same tooltip closes the note.
@@ -26425,10 +26474,15 @@ export function renderDom(lines, options = {}) {
           row.append(...slices.map(drawSlice));
           continue;
         }
-        const group = node('span', null, 'clarity-glue');
+        const group = node('span', null, slices.some(slice => layout[slice.index].atomic)
+          ? 'clarity-glue clarity-glue-wraps' : 'clarity-glue');
         for (const edge of wrapEdges(layout, slices)) {
           const target = edge.glued ? node('span', null, 'clarity-join') : group;
-          target.append(...edge.slices.map(drawSlice));
+          const drawn = edge.slices.map(drawSlice);
+          const symbols = layout[edge.slices.at(-1).index].atomic
+            ? edge.slices.findIndex(slice => !layout[slice.index].symbol) : 0;
+          if (symbols > 0) target.append(heldSymbols(drawn.splice(0, symbols)));
+          target.append(...drawn);
           if (edge.glued) group.append(target);
         }
         row.append(group);
@@ -26535,9 +26589,12 @@ ${Object.keys(themeTokens.dark).filter((key) => key.startsWith("el-")).map((key)
 .clarity-glue{display:inline-block;max-inline-size:100%;word-break:break-all}.clarity-note,.clarity-link{color:var(--link);text-decoration:underline;text-underline-offset:.15em}
 .clarity-join{display:inline-flex;align-items:baseline;max-inline-size:100%}
 .clarity-join>.clarity-icon{flex-shrink:0}
-.clarity-note{display:inline-flex;min-height:0;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal}
+.clarity-note{overflow-wrap:anywhere;white-space:normal}
+/* A note or link stays one element: its symbol holds on to the first word, and the rest wraps like the sentence.
+   Only that join is unbreakable: Japanese and Chinese have no spaces, so the group can hold the whole sentence. */
+.clarity-glue-wraps{display:inline;word-break:normal}.clarity-glue-wraps>.clarity-join{display:inline;white-space:nowrap}.clarity-glue-wraps [data-clarity-detail]{white-space:normal}.clarity-held{-webkit-user-select:none;user-select:none}.clarity-held>:first-child{-webkit-user-select:text;user-select:text}.clarity-held>:last-child{display:contents}@supports(hanging-punctuation:first){.clarity-held>:first-child{display:inline-block}}
 .clarity-note{text-decoration-style:dotted}.clarity-tooltip sup{line-height:0;font-size:.75em}
-.clarity-note{font:inherit;line-height:inherit;background:transparent;border:0;padding:0;cursor:pointer;text-align:start}
+.clarity-note{cursor:pointer}
 .clarity-note.clarity-note-open,.clarity-note[aria-expanded=true]{text-decoration-style:solid;background:color-mix(in srgb,var(--link) 16%,transparent)}
 .clarity-note-body>.clarity-tooltip{display:inline}.clarity-note-body{white-space:normal}
 .clarity-expansion{display:block;margin:.35em 0;padding:.35em .6em;border-inline-start:2px solid var(--ctl-edge);background:var(--raised);color:var(--text)}
@@ -26642,7 +26699,6 @@ button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:fle
 .tip{background:var(--tp-surface);color:var(--tp-text);padding:10px;font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:3px;min-width:0;overflow-wrap:anywhere}
 .wrap-example{max-inline-size:15ch}
 [data-link-row]>.clarity-references{margin:0;padding:0;border:0}
-.tip .clarity-note{min-height:0;border-radius:0;padding:0}
 .tip:has(>.tip-content){padding:0}.tip-content{padding:8px 10px}
 .perk-tooltip{position:fixed;z-index:45;display:flex;flex-direction:column;text-align:start}
 .perk-tooltip>.tip-content{min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -26671,7 +26727,7 @@ button{cursor:pointer;white-space:nowrap}label{min-width:0}.controls{display:fle
   .concepts :is(.clarity-reference-name,.reference-all,.reference-footer .clarity-references-label){min-height:28px}
   .concepts .clarity-reference-name>.clarity-perk-icon{width:22px;height:22px}
   .concepts .reference-panel button.reference-icon-button{width:36px;height:36px;min-height:36px}
-  .concepts .tip :is(.clarity-note,.clarity-link){padding-block:6px;margin-block:-6px}.concepts .tip .clarity-link{display:inline-block}
+  .concepts .tip :is(.clarity-note,.clarity-link){padding-block:6px;background-clip:content-box}
 }
 pre{font:12px/1.5 Consolas,monospace;background:var(--raised);padding:10px;border:1px solid var(--line);border-radius:3px;white-space:pre;overflow:auto;max-width:100%;margin:8px 0}
 code{font-family:Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}pre code{font:inherit;overflow-wrap:normal}
@@ -27112,7 +27168,7 @@ export function interactiveReferences(tip, group, bodies, { touchDemo = false, m
   tip.addEventListener('pointerdown', event => { lastPointer = event; }, options);
   tip.addEventListener('click', event => {
     if (!event.detail || !touchInput(event.pointerType ? event : lastPointer, touchDemo) ||
-        event.target.closest('a,button,input,select,textarea,.reference-panel')) return;
+        event.target.closest('a,button,.clarity-note,input,select,textarea,.reference-panel')) return;
     // Touch: give unclaimed points to the nearest tag within its 36 px band, including wrapped rows.
     let target, nearest = Infinity;
     for (const tag of tags) {
@@ -27164,7 +27220,7 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
   }
   host.addEventListener('pointerdown', event => { pointer = event; }, options);
   terms.forEach(term => {
-    if (!term.matches('button,a')) return;
+    if (!term.matches('.clarity-note,a')) return;
     term.addEventListener('click', event => {
       const touch = touchDemo || (event.detail > 0 && touchInput(event.pointerType ? event : pointer));
       if (term.matches('a') && !touch) return;
@@ -27175,8 +27231,7 @@ export function anchoredDetails(host, details, { touchDemo = false } = {}) {
       dismiss();
       opener = term;
       // A mouse click opens the note at the pointer; a tap or a key, at the word.
-      const word = term.getBoundingClientRect();
-      at = event.detail && !touch ? { x: event.clientX - word.left, y: event.clientY - word.top } : undefined;
+      at = event.detail && !touch ? notePoint(term, event.clientX, event.clientY) : undefined;
       const body = detail.cloneNode(true);
       body.querySelector('strong')?.remove();
       title.textContent = term.textContent;
@@ -28082,7 +28137,7 @@ for (const feature of document.querySelectorAll('[data-feature]')) {
   const note = feature.dataset.feature === 'part-note';
   const result = renderDom(lines, { notes: note ? 'expand' : 'inline' });
   feature.replaceChildren(result);
-  if (note) result.querySelector('button').click();
+  if (note) result.querySelector('.clarity-note').click();
   // The symbols row draws the whole set in the documented order.
   const ids = feature.closest('tr')?.querySelectorAll('.symbol-ids code') ?? [];
   if (ids.length) {
