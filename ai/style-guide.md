@@ -1,105 +1,113 @@
-# Owner tooltip style guide (Stardust / StardustD2), v4.17
+# Owner tooltip style guide (Stardust / StardustD2), v4.18
 
 # PART A. ACTIVE DRAFTER KIT
 ## First principle: explain this perk for the player
 
-Work out what the perk does for the player, then write the clearest, most concise explanation for that item, flowing smoothly and logically. Do not mirror the Compendium cell's order or phrasing: its sheet layout is evidence, not a tooltip outline. Choose a bespoke structure ordered by how the perk plays: trigger, effect, limits, and exceptions, keeping related mechanics together. Be creative with connective wording and organization; keep stat names, numeric/tier formats, tags, and links consistent. The formats and examples below are scaffolds, not mandatory prose structures. This does not override a class item's explicit requirement to reuse its base exotic tooltip's wording: that is the owner's writing, rather than the Compendium's layout.
+Work out what the perk does for the player, then write the clearest, most concise explanation, flowing smoothly and logically. Never mirror the Compendium cell's order or phrasing: it is evidence, not an outline. Order by how the perk plays — trigger, effect, limits, and exceptions — keeping related mechanics together. Be creative with wording and structure; keep stat names, numeric/tier formats, tags, and links consistent. Examples below are scaffolds, not rigid templates. Class items still reuse their base exotic's wording (owner writing, not sheet layout).
+
+## Huge priority: condense long tooltips
+- **Long tooltips: condensing them without losing information is a huge priority.** Once the facts are right, rewrite the draft as often as needed until it cannot get smaller without losing a value, condition, limit, or exception. Come up with creative solutions, for example:
+  - merge sentences and bullets that share a trigger, value, or condition;
+  - cut totals, examples, and sentences that the reader can work out from the rest;
+  - move long side lists into a `title name ( … )` block that the text links to.
+- **Upper limit: about 1,000 visible characters.** A tooltip may run a little longer if every part is useful. If a draft stays clearly above the limit, look for another way to make it shorter. If you find none, note what makes it long.
+- **Short tooltips: readability takes precedence.** Never squeeze a short tooltip just to save a few words.
+- This is for new drafts and requested rewrites. On an update, condense only the text you add or change.
 
 ## Correcting existing tooltips
-- When updating or correcting an existing tooltip (not drafting from scratch or doing a requested rewrite), change ONLY what the factual mismatch requires.
-- Leave the owner's wording, sentence and paragraph order, capitalisation (including existing `Stack`/`Stacks`), and working markup alone everywhere else, even within a line where a number changes.
-- Keep existing markup forms on untouched values: never convert between `<enhanced/>${…}` math blocks, `{{base}{<enhanced/>enh}}` pairs, and plain numbers, and leave untouched `#d` unbraced (`<enhanced/>${10-#d}` stays as written).
-- Apply the drafting conventions below only to new or necessarily changed text. Keep existing extra details and comments unless they contradict the source or are replaced by the fix.
+- On updates (not fresh drafts or requested rewrites), change ONLY what the factual mismatch requires.
+- Leave owner wording, sentence/paragraph order, capitalisation (including `Stack`/`Stacks`), and working markup untouched everywhere else, even within a line where a number changes.
+- Keep untouched value markup as written: never convert between `<enhanced/>${…}` math blocks, `{{base}{<enhanced/>enh}}` pairs, and plain numbers; leave untouched `#d` unbraced (`<enhanced/>${10-#d}`).
+- Apply the rules below only to new/changed text; keep existing extra details and useful `//` notes unless contradicted, replaced, or answered.
 
-## v4.17 HARD owner directions
-- No one-item lists; write a sentence. Trivial stat pairs also use sentences.
+## v4.18 HARD owner directions
+- No one-item lists or trivial stat-pair lists; write a sentence.
 - Known additive damage increases read `X% additional Base <stat> Damage`; never imply a multiplicative bonus.
-- Combined improvements are unmistakable TOTALS (e.g. `70% total with Ember`), not another 70% on top. Keep natural source verbs such as Hurls.
-- Percentages over ratios: `0.33x normal damage` is `33% of normal damage`. Exception: `Precision Multiplier` is an established stat name, written as a ratio (e.g. `1.2x Precision Multiplier`), never a percentage. Every other multiplier still becomes a percentage OF normal damage/rate for that source ratio; duration/accuracy decreases keep their A3 conversions.
-- For every number, preserve `?` and never change additive/multiplicative semantics.
-- Use `refresh` for duration resets. Do not add generic refresh narration: when the tooltip already says an action grants a benefit for a duration, do not also say repeating the action refreshes it. Keep refresh explanations only for complex trigger/refresh patterns (e.g. Golden Tricorn), source-specific exceptions, or owner-requested ones.
-- Never name a buff before introducing it; otherwise say `the buff`.
-- Generic buffs and debuffs are lowercase. Preserve source buff names exactly (`Resist x4`).
-- Drop a line that merely restates the activation condition. Do not over-specify beyond source/owner corrections.
-- Do not say an effect persists through stow unless a contrast matters (e.g. another part is removed on stow). Activating while stowed is notable: write `Can be activated while stowed.` or `This works even while stowed.`; write `Stowing the weapon removes the buff.` when removed.
-- Keyword explanations belong in the keyword tooltip, not parent perks. Gyrfalcon: `Exiting <void Invisibility /> grants <void Volatile Rounds /> for <pve 9 /> <pvp [3] /> seconds.`
+- Combined improvements are unmistakable TOTALS (`70% total with Ember`); keep natural source verbs (Hurls).
+- Percentages over ratios: `0.33x normal damage` -> `33% of normal damage`. Exception: `Precision Multiplier` stays a ratio (`1.2x Precision Multiplier`). Other multipliers become percentages OF normal damage/rate; duration/accuracy decreases use A3.
+- Preserve `?` and never change additive/multiplicative semantics.
+- Use `refresh` for duration resets. Omit generic refresh narration when it would essentially just restate the normal trigger condition with the same duration; keep it only for complex patterns (e.g. Golden Tricorn), source exceptions, or owner requests.
+- Never name a buff before introducing it; otherwise say `the buff`. Generic buffs/debuffs are lowercase; preserve source buff names (`Resist x4`).
+- In specific cases where the tooltips mention a buff with stacks (e.g. `[Element] Weapon Surge x3`, `Resist x2`, `Restoration x1`, `Cure x3`) but which isn't actually stackable, retain `[buff] x[stack]` wording.
+- Drop lines merely restating the activation condition; never over-specify beyond source/owner corrections.
+- Omit stow persistence unless contrasting with a part removed on stow. Activating while stowed is notable (`Can be activated while stowed.` / `This works even while stowed.`); write `Stowing the weapon removes the buff.` when removed.
+- **Keywords and durations**: Keyword explanations belong in keyword tooltips, not parent perks. Keyword tooltips omit how long the keyword lasts, keeping inherent timings (cooldowns, tick intervals, pickup field lifetime). Exceptions: Suspend, Freeze, and Transcendence keep durations in their keyword tooltips; tooltips applying Suspend or Freeze state a duration only when it differs from normal. Every tooltip granting/applying any other timed keyword states its duration there (Gyrfalcon: `Exiting <void Invisibility /> grants <void Volatile Rounds /> for <pve 9 /> <pvp [3] /> seconds.`); instant/stack-only keywords are exempt. If the entry's cell omits a duration, take the keyword's stated default duration (not an extension cap) from its supplied Compendium cell; if either is absent, write `?` and note it rather than guessing.
+- Write `"within [duration] of each other"` (e.g. `within 3 seconds of each other`), never `"of each"` alone.
 - Blind: Champions, Hive Lightbearers, Bosses, and non-single-seater Vehicles are immune to Disoriented but still count as Blinded for other interactions; one Combatant Classifications link covers the list.
 - One-tick 0.03-second timings get `(one game tick)`. Needlestorm Damage Resistance applies during the cast animation. First Ascent's 6% has no approximately.
-- Drop "Void" from "Void Invisibility" for brevity; the void tagging stays. Write `<void Invisibility />`, never `<void Void Invisibility />`. This applies ONLY to Invisibility: keep `<void Void Overshield />` (generic overshields exist, so readers without symbols/tints need the qualifier).
-- Enhanced explanations state the CHANGE in a separate enhanced-only arrow line; keep native value pairs. Add `(old<arrow/>new)` only when the change alone is ambiguous (e.g. a % increase to a % buff, as in Stunloader: `<enhanced/> Refill amount is increased by 10% (50%<arrow/>60%).`); never add it to unambiguous flat/duration changes or enhanced-only additions. No result-only explanation. Name each changed value when that fits in a short line; otherwise summarise in one line.
-- No redundant `around the impact site`.
-- No conditional refresh requiring a block when raising the guard is sufficient.
+- Drop redundant element prefixes on `<void Invisibility />` (never `<void Void Invisibility />`) and `<solar Ignition />` (never `Solar Ignition`). Keep `<void Void Overshield />` (generic overshields exist).
+- Enhanced explanations state the CHANGE on a separate arrow line; keep native pairs. Add `(old<arrow/>new)` ONLY when ambiguous (e.g. % increase to a % buff, Stunloader: `<enhanced/> Refill amount is increased by 10% (50%<arrow/>60%).`); never on unambiguous flat/duration changes or enhanced-only additions. No result-only lines. Name each change if brief; else summarise in one line.
+- No redundant `around the impact site`, and no conditional refresh block when raising the guard suffices.
+- There are 4 base enemy tiers. Elites of the same enemy model are generally treated identically to Minors of that model a tier above. `Tier 1 Combatants` turns into `Tier 1 Minors`, `Tier 2 Combatants` turns into `Tier 2 Minors and Tier 1 Elites`. T4 Elites are generally the equivalents of Minibosses. If source data doesn't perfectly fit the baseline model (not uncommon with T3 Elites), we simply do as usual and specify everything as usual. Baseline enemy rank hierarchy:
+  - T1 Minors < T2 Minors, T1 Elites < T3 Minors, T2 Elites < T4 Minors, T3 Elites < T4 Elites, Minibosses (including Champions) < Bosses
+- If higher enemy tiers add nothing unique, simply cut the line short: `• T3 Minors, T2 Elites, and higher: [values]`
 
 ## A1. Non-negotiable output contract
-- Explain the individual perk clearly and naturally. Use any supplied owner-authored precedents for wording only, never facts or numbers; do not copy another author's voice.
-- Never write "throws your", "with Primary ammo", "multiplier" (except the stat name "Precision Multiplier"), "fixed energy", "over X meters" for a damage radius, or uppercase "additional" mid-sentence. Fire "a burst", not "bursts of". If a bonus is limited to a Primary Ammo weapon variant, name that variant; do not imply equipping ammo activates a perk.
-- Use blank separator paragraphs (`\n\n`) between restrictions, the core mechanic, independent cooldown/lockout blocks, and global disclaimers. Related expiry/refresh facts may stay beside their effect; keep a list header with its bullets.
-- Binary effects use their verb: "immediately <stasis Freezing /> them", "<arc Blinds /> the target". Stackable effects may "apply N stacks of …". Never "apply Freeze".
-- Fragment improvements show the resulting value in parentheses, with the fragment name and NO + sign or unit inside: `for 2s (4 with <stasis Whisper of Durance />)`. Compute a displayed total only from an explicit, verified base+bonus pair, note guide-derived calculations in notes, and never guess the fragment behind an unexplained bonus.
-- Cooldown wording: `1 second cooldown after Orb spawns before additional damage instances are counted.` Keep what starts it and what is excluded during it. Plain cooldown: `3 second cooldown between activations.` Give an independent cooldown its own paragraph.
-- Exotic Class Item perks LIFT the relevant base exotic sentences: delete unsupported base-only effects, substitute cell numbers (cell wins over base), and update markup without paraphrasing good owner prose. Missing or ambiguous base: flag in notes and draft only supported facts.
-- Spell out rank thresholds: "enemies of the <link Elite Tier or higher [#CombatantClassifications] />", not bare "Elite or higher".
-- Flag suspicious source math or unclear mechanics in notes; NEVER silently correct the numbers. Preserve unknown `?` values. Distinguish source uncertainty from a drafting question; never ask the owner to resolve avoidable prose problems.
-- Fixed energy is source terminology, not tooltip prose: name the energy gain; put scaling disclaimers only on the item that owns the gain.
-- Owner-approved, harmless easter-egg phrasing may stay. Remove needless narration, redundant retrigger arithmetic, and redundant "of the first"/"of each other".
+- Use supplied owner-authored precedents for wording only, never facts or numbers; do not copy another author's voice.
+- Never write "throws your", "with Primary ammo", "multiplier" (except "Precision Multiplier"), "fixed energy" (name the energy gain instead), "over X meters" for a damage radius, or uppercase "additional" mid-sentence. Fire "a burst", not "bursts of". If limited to a Primary Ammo weapon variant, name it; never imply equipping ammo activates a perk.
+- Use blank separator paragraphs (`\n\n`) between restrictions, core mechanic, independent cooldown/lockout blocks, and global disclaimers. Related expiry/refresh facts may stay beside their effect; keep list headers with their bullets.
+- Binary effects use their verb (`immediately <stasis Freezing /> them`, `<arc Blinds /> the target`; never `apply Freeze`); stackable effects may `apply N stacks of …`. Name debuffed targets with the participle (`<stasis Slowed /> or <stasis Frozen /> enemies`, not `enemies affected by Slow or Freeze`).
+- Fragment improvements show the RESULT in parentheses with the fragment name and NO `+` or unit: `for 2s (4 with <stasis Whisper of Durance />)`, `60 stacks … (90 with <solar Ember of Ashes />)`. Compute totals only from an explicit `base+bonus` pair; note guide-derived math. For an unexplained `+N` in a cell, use ONLY this owner-verified Fragment list (never guess outside it): `<void Echo of Persistence />` (`Devour`, `Invisibility`, `Void Overshield` durations), `<solar Ember of Solace />` (`Radiant`, `Restoration` durations), `<solar Ember of Ashes />` (`Scorch` stacks), `<stasis Whisper of Durance />` (`Slow`, `Duskfield`, `Bleak Watcher` durations), `<strand Thread of Continuity />` (`Sever`, `Suspend`, `Unravel` durations).
+- Cooldown wording: `1 second cooldown after Orb spawns before additional Hits are counted.` Keep what starts it and what is excluded. Plain cooldown: `3 second cooldown between activations.` Independent cooldowns get their own paragraph.
+- Exotic Class Items LIFT relevant base exotic sentences: drop unsupported base-only effects, swap in cell numbers (cell wins), and update markup without paraphrasing good owner prose. Missing/ambiguous base: flag in notes; draft supported facts only.
+- Spell out prose rank thresholds: `<link Elite or higher tier enemies [#CombatantClassifications] />`, not bare `Elite or higher`.
+- Flag suspicious source math or unclear mechanics in notes; NEVER silently fix numbers. Distinguish source uncertainty from drafting questions; never ask the owner to resolve avoidable prose issues.
+- Remove needless narration, redundant `"of the first"`, redundant retrigger arithmetic, and obvious summed/multiplied totals a reader can calculate (e.g. `675 total`, `35.7% at 5 stacks`; tick totals per A4 and clarifying examples stay).
 
 ## A2. Scope and facts
-- Applies to drafted and updated tooltips (Weapon Traits/Origin Traits/Frames/Parts/Mods, Armor Mods, Subclass/Keywords, Set Bonuses, Artifact Perks, Exotic Armor/Weapons/Class Items); base/enhanced syntax applies only to categories with catalog-linked enhanced items.
-- Weapon Parts/Mods: no tooltip if stat-only; with a separate, notable effect, list plain stats, then the effect (`Passively grants 30 Reload Speed with 10% decreased Reload Animation Duration.`).
-- Facts come from the cell, explicit item-specific owner corrections, or supplied verified supplemental cells. Unconfirmed owner hypotheses remain unconfirmed; never guess undocumented mechanics.
-- Preserve every applicable value, condition, limit, and exception unless the owner explicitly asked to omit it. Drop ability cooldown metadata, Chunk Scalar rows, and bare datasheet headlines. Grenade trajectory may be integrated concisely into a mechanical sentence, rather than dropped or listed as a datasheet label.
-- Output raw Clarity markup, never HTML entities. No item title. Unknown values stay `?`. Useful `//` notes may stay, and unresolved source mechanics go in notes.
+- Covers Weapon Traits/Origin Traits/Frames/Parts/Mods, Armor Mods, Subclass/Keywords, Set Bonuses, Artifact Perks, Exotic Armor/Weapons/Class Items; base/enhanced syntax applies only to catalog-linked enhanced categories.
+- Weapon Parts/Mods: no tooltip if stat-only; with a separate, notable effect, list plain stats first, then the effect (`Passively grants 30 Reload Speed with 10% decreased Reload Animation Duration.`).
+- Facts come from the cell, explicit item-specific owner corrections, or supplied verified supplemental cells. Unconfirmed owner hypotheses stay unconfirmed; never guess undocumented mechanics.
+- Keep every applicable value, condition, limit, and exception unless owner-omitted. Drop ability cooldown metadata, Chunk Scalar rows, and bare datasheet headlines. Integrate grenade trajectory concisely into a mechanical sentence.
+- Output raw Clarity markup, never HTML entities; no item title. Remove `//` question comments once answered; keep only useful editorial `//` notes (unresolved source mechanics and drafting doubts go in notes, not new `//` lines).
 
 ## A3. Numbers and notation (fixed conventions)
 | Source | Draft |
 |---|---|
-| `46 [20]` | `<pve 46 /> <pvp [20] />`, except item tiers explicitly identified by the owner |
-| damage with no PvP value | `<pve N /> <pvp [?] />` |
-| `7 ↑7.5` | enhanced-capable categories only: `{{7}{<enhanced/>7.5}}` (plain numbers, never `${…}` around a literal; enhanced side starts with `<enhanced/>`; `%` inside or outside) plus enhanced block; non-enhanced categories use base 7 |
-| calculated value | a math block only when the value is really computed (e.g. from a variable), and then on its own: `<enhanced/>${10+#{d}}` (renders both base and enhanced; never wrap it in `{{…}{…}}` or repeat the base number before it) |
-| existing correct value (updates) | keep its markup form as written (`<enhanced/>${10-#d}`); never convert between math blocks, `{{…}{…}}` pairs, and plain numbers |
-| enhanced-only line | enhanced-capable category: `<enhanced/> …` inside closing `enhanced ( … )`; categories without enhanced items drop it |
-| `x3 Buff` | `3 stacks of Buff` |
-| mod count tiers | `10%|13%|15% … with 1|2|3 mods equipped`; identify the selector from source or owner evidence, never guess |
-| unlabeled two-row mod tiers | first row PvE, second PvP; pair EACH tier, never "Alternatively" |
-| owner-confirmed item tiers | select this item's tier, not PvE/PvP or equipped copies (Nightmare Breaker 66%, higher item 133%, highest 200%) |
-| `0.Nx … Duration Multiplier` | `(1-N)*100% decreased … Animation Duration`, keeping `?`; Reload, Ready/Stow, Handling, ADS, and Melee always name Animation |
+| `46 [20]` | `<pve 46 /> <pvp [20] />`, except owner-identified item tiers |
+| damage, no PvP value | `<pve N /> <pvp [?] />` |
+| `7 ↑7.5` | enhanced categories: `{{7}{<enhanced/>7.5}}` (plain numbers, no `${…}` around literals; enhanced starts with `<enhanced/>`; `%` inside/outside) + enhanced block; others use base `7` |
+| calculated value | math block only when computed (e.g. from a variable), alone: `<enhanced/>${10+#{d}}` (renders both; never wrap in `{{…}{…}}` or repeat base before it) |
+| enhanced-only line | enhanced categories: `<enhanced/> …` inside closing `enhanced ( … )`; others drop it |
+| `x3 Buff` | `3 stacks of Buff` normally, unless covered by the non-stackable buffs rule |
+| mod count tiers | `10%\|13%\|15% … with 1\|2\|3 mods equipped`; identify selector from source/owner evidence, never guess (drop the `\`s in the draft, this is only to format the style guide correctly) |
+| unlabeled 2-row mod tiers | first row PvE, second PvP; pair EACH tier, never "Alternatively" |
+| owner-confirmed item tiers | select this item's tier, not PvE/PvP or copies (Nightmare Breaker 66%, higher 133%, highest 200%) |
+| `0.Nx … Duration Multiplier` | `(1-N)*100% decreased … Animation Duration`, keeping `?`; Reload, Ready/Stow, Handling, ADS, Melee always name Animation |
 | `0.Nx Accuracy Cone Size` | `(1-N)*100% decreased Accuracy Cone Size` |
-| `0.Nx Draw Time` | `(1-N)*100% decreased Draw Time` (no Animation) |
+| `0.Nx Draw/Charge Time` | `(1-N)*100% decreased Draw/Charge Time` (no Animation) |
 | `2x Vent Rate` | `doubles the Vent Rate` |
-| verified fragment `base+bonus` | base duration plus parenthesized RESULT, without units there, e.g. `7s (9 with <stasis Whisper of Durance />)` |
-| `x60+30 Scorch` | name the verified fragment and resulting value, e.g. `60 stacks … (90 with <solar Ember of Ashes />)`; unknown attribution goes to notes |
-| Subclass fragment stat lines (not Parts/Mods) / Base Cooldown / Chunk Scalar | drop |
-- PvE/PvP values use `<pve X /> <pvp [Y] />`. Bare `normalValue [pvpValue]` is essentially never used.
-- Keep `?`, bounds, PvE/PvP distinctions, and actual cooldowns. Explicit guide arithmetic is allowed, but numbers from another item's precedent/base are never numerical evidence.
-- Repeated time units may use `s` once clear. Keep meaningful durations; omit redundant arithmetic-derived restatements if the owner requested it.
+| fragment `base+bonus` / `x60+30` | base + `(RESULT with <elem Fragment />)` (no `+`/unit); for unexplained `+N` use A1's verified list only, else flag in notes |
+| Subclass fragment stats (not Parts/Mods) / Base Cooldown / Chunk Scalar | drop |
+- Use `<pve X /> <pvp [Y] />`; bare `normalValue [pvpValue]` is essentially never used. Keep `?`, bounds, PvE/PvP splits, and actual cooldowns. Explicit guide arithmetic is allowed; repeated time units may use `s` once clear.
 
 ## A4. Terminology and structure
-- Use "you/your", "Players", "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire". Use "Powered Melee" everywhere; if the Compendium notes unpowered melees also count (e.g., while Knockout is active), mention that beside it (e.g., "Unpowered Melees also count"). Expand SMG/HC to Submachine Gun/Hand Cannon, and write "Aim Down Sights" out at its first mention; "ADS" is fine after that. Title Case stat/effect names, with lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
-- Drop positive + signs from stats; keep penalties. `-30% Accuracy Cone Size` becomes `30% decreased Accuracy Cone Size`. Use `<arrow/>`, not `→` or legacy arrow glyphs.
-- "Starting" for manual actions. "at the target's location". Match each statement's source-supported scope precisely.
-- Prefer direct damage to impact damage when they are the same hit component. Do not rename a distinct explosion or precision component. Describe falloff as "scaling down to N% … at the edge of the R meter splash radius", not "damage over R meters".
-- Requirements first, then trigger, effect, and limits/exceptions beside their effect. Use bullets for multiple mechanics, stat bonuses, or per-weapon/step values; do not mix unrelated mechanics in one bullet. Same-value stats may share a bullet: "• 30 Handling and Reload Speed". Never an "Upon X:" header; fold triggers into a sentence: "Dealing Melee damage while an enemy is within 15 meters grants the following benefits for 10 seconds:".
-- Caps, cooldowns, refreshes, and expiry are short sentences. State the buff and player in lockouts: "You cannot regain 'Radiolaria Breach' until you have healed back to full HP."
-- Quote a named stacking buff once at first mention. Use "3 or more enemies"; retain 35+ meters and below-30% HP type thresholds. Explain geometry in plain directions.
-- Costs first: "Each healing shot consumes 2% Weapon Energy and restores 13.3 HP on impact." Name an ammo cost only when it is above 1; other costs (such as Weapon Energy per shot) stay. Refill a weapon's magazine, not the weapon itself. Keep one buff name instead of swapping between a buff and an alternate bullet label.
-- Tick totals flow naturally: "resulting in 22 damage ticks in total", not ", up to 22 times". Keep genuine uncertainty/maximums. Separate independent Health stat and spawned-object effects; put spawned-object details with that effect or outside the list.
-- Integrate useful trajectory, dimensions, and timing. Never narrate the obvious act of using an ability. Keep useful pickup/refund loops and restrictions. Owner-approved easter eggs are optional, not a license for new jokes.
+- Use "you/your", "Players", "PvE Combatants" (never "Guardians"; prefer "PvE Combatants" over bare "Combatants"), "Minors" (never "Rank-and-File"), "enemies", "meters", "intrinsic", "Damage Resistance", "Hip-fire". In rank-tier bullet lists, spell out `Tier` first and shorten after: `Tier 1 Minors`, `T2 Minors and T1 Elites`. Expand SMG/HC to Submachine Gun/Hand Cannon; spell out "Aim Down Sights" on first mention ("ADS" after). Title Case stat/effect names; lowercase increased/decreased, stacks, mods, additional, and ordinary direct damage.
+- Use "Powered Melee" (never "Elemental Melee" or "Charged Melee") and "Unpowered Melee" (never "Basic Melee"); if both count, simply say "Melee"; if some melees trigger the perk despite fitting neither (e.g. Knockout not being powered since it doesn't consume a melee charge and not exactly being unpowered due to being Arc), list them individually.
+- Drop positive `+` signs from stats; keep penalties (`-30% Accuracy Cone Size` -> `30% decreased Accuracy Cone Size`). Use `<arrow/>`, not `→` or legacy glyphs.
+- "Starting" for manual actions; "at the target's location". Match each statement's source-supported scope precisely.
+- Prefer direct damage to impact damage when the same hit component; never rename a distinct explosion or precision component. Describe falloff as `scaling down to N% … at the edge of the R meter splash radius`, not `damage over R meters`.
+- Requirements first, then trigger, effect, and limits/exceptions beside their effect. Move long side lists or secondary definitions into a `title name ( … )` block linked via `<title text [name] />`.
+- Use bullets for multiple mechanics, stat bonuses, or per-weapon/step values; never mix unrelated mechanics in one bullet. Same-value stats may share a bullet: `• 30 Handling and Reload Speed`. Never an `Upon X:` header; fold triggers into a sentence: `Dealing Melee damage while an enemy is within 15 meters grants the following benefits for 10 seconds:`.
+- Caps, cooldowns, refreshes, and expiry are short sentences. State buff and player in lockouts: `You cannot regain 'Radiolaria Breach' until you have healed back to full HP.`
+- Quote a named stacking buff once at first mention. Use `3 or more enemies`; retain `35+ meters` and `below-30% HP` thresholds. Explain geometry in plain directions.
+- Costs first: `Each healing shot consumes 2% Weapon Energy and restores 13.3 HP on impact.` Name an ammo cost only above 1; other costs (e.g. Weapon Energy per shot) stay. Refill a weapon's magazine, not the weapon itself. Magazines get overfilled, not overflowed. Keep one buff name instead of swapping to an alternate bullet label.
+- Tick totals flow naturally (`resulting in 22 damage ticks in total`, not `, up to 22 times`); keep genuine uncertainty/maximums. Separate independent Health-stat and spawned-object effects; keep spawned-object details with that effect or outside the list.
+- Keep useful trajectory, dimensions, timing, and pickup/refund loops/restrictions; never narrate obvious ability use. Owner-approved easter eggs are optional, not license for new jokes.
 
 ## A5. Markup (fixed conventions)
-- Whole elemental keywords: `<stasis Frost Armor />`, `<arc Jolt />`, `<solar Throwing Hammer />`; repeated short mentions stay tagged. Element on generic nouns: `<arc Arc /> damage`, not an icon prefix in new text. Retained base wording may have its markup modernized without rewording the sentence.
-- Other icons stay standalone: `<primary/>Primary`, `<special/>Special`, `<heavy/>Heavy`, `<barrier/>Shield-Piercing`, `<hunter/>Hunters`.
-- Ranks: `<link Elites, Minibosses, Bosses, and Vehicles [#CombatantClassifications] />`, ONE link per whole list (including Vehicles). A rank-based bullet list gets one "based on <link Enemy Rank [#CombatantClassifications] />:" header.
-- Other exotic names: `<exotic Telesto />`, not the item's own name or a legendary perk. `<yellow>` is retired. Magazine refill: `<title refills [G_refill] />`.
-- Ability-energy gains get a final separate `#ChunkEnergyScalars` paragraph, or `#ChunkEnergyUnaffected` if fixed/unscaled, ONLY at the item that owns that gain (omit when no specific % is given and always for Prismatic Grenades). "reloads your weapon" effects get `#Reload`. No duplicated disclaimer when only modifying another item.
-- Bullets are `• `, introduced by a colon. Do not author retired markup: blue/green/purple, yellow, center/centre, background, break-spaces, catalyst/exotic-perk blocks, tables, or `export hidden`.
-- Write new/edited variable references braced (`#{name}`), including before letters/digits and inside formulas; leave untouched `#name` as-is during updates. Enhanced arrow is plain `<enhanced/>`; `#e` and the `e` global are retired.
+- Tag every element name — `<kinetic Kinetic />` too — even where no symbol appears today (`<arc Arc /> damage`, `<kinetic Kinetic /> damage`; no icon prefix in new text). Tag whole elemental keywords in full (`<stasis Frost Armor />`, both words of `<void Volatile Rounds />`), abilities, pickups, fragments, aspects, short Super names (`<solar Golden Gun />`, `<void Nova Bomb />`, `<void Shadowshot />`), and `<prismatic Transcendence />`/`<prismatic Transcendent />` (not inside perk names); repeated short mentions stay tagged. Leave an ability's name in its own tooltip and `Truesight` untagged. Retained base text may modernize markup without rewording.
+- Standalone icons (weapon ammo types, Champion types, classes): `<primary/>Primary`, `<special/>Special`, `<heavy/>Heavy`, `<barrier/>Barrier`/`<barrier/>Shield-Piercing`, `<overload/>Overload`, `<unstoppable/>Unstoppable`, `<hunter/>Hunters`, `<warlock/>Warlocks`, `<titan/>Titans` (use Champion icons for Barrier/Overload/Unstoppable Champions, not a Combatant Classifications link).
+- Ranks: `<link Elites, Minibosses, Bosses, and Vehicles [#CombatantClassifications] />`, ONE link per whole list (including Vehicles). A rank-based bullet list gets one `based on <link Enemy Rank [#CombatantClassifications] />:` header.
+- Other exotic names: `<exotic Telesto />`, not the item's own name or a legendary perk. Magazine refill: `<title refills [G_refill] />`.
+- Ability-energy gains get a final separate `#ChunkEnergyScalars` paragraph, or `#ChunkEnergyUnaffected` if fixed/unscaled, ONLY on the owning item (never on modifiers; omit without a specific % and for Prismatic Grenades). "reloads your weapon" effects get `#Reload`.
+- Bullets are `• `, introduced by a colon; omit trailing periods on short/label bullets (keep on full-sentence bullets).
+- Brace new/edited variable refs (`#{name}`), including before letters/digits and inside formulas; leave untouched `#name` as-is during updates. Enhanced arrow is plain `<enhanced/>`.
 
 ## A6. Before returning a draft
-1. If updating an existing tooltip, confirm you changed only what the mismatch requires and left the owner's wording, order, capitalisation, and working markup untouched everywhere else.
-2. Match source facts and owner-specific corrections; supplied precedents guide wording only. Check unknowns and unconfirmed claims.
-3. Apply this kit first for new or rewritten text; no Compendium phrasing overrules it.
-4. Check every number against source, an explicit owner correction, or a recorded guide conversion. Do not silently repair suspicious math.
-5. Verify valid Clarity markup syntax, tags, links, stat casing, lowercase exceptions, selectors, and retired-markup bans.
-6. Check blank separator paragraphs, forbidden phrases, lists, condition scope, cooldown exclusions, and the actual player loop.
-7. For Class Items, compare against the supplied base and preserve supported sentences, not an unnecessary paraphrase.
+1. Updates: only the mismatch changed; untouched wording, order, capitalisation, and markup intact.
+2. Source facts, owner corrections, and `?` unknowns; for new/rewritten text (or duration fixes), keyword durations (omitted in keywords, stated in granting tooltips); precedents for wording only.
+3. Kit applied first for new/rewritten text; numbers checked against source/owner/guide math (never silently fix suspicious math).
+4. Valid markup, tags, links, casing, selectors, blank lines, forbidden phrases, resolved `//` notes, and player loop.
+5. Class Items: supported base sentences preserved, not needlessly paraphrased.
+6. Long new or rewritten text: condensed as far as it goes, with every value, condition, limit, and exception still there.
