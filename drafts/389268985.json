@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 389268985,
-  "english": "Grenades fired are Arc Traps that lay inactive for 30 seconds and connect to other bolts within 15 meters. Up to 6 Arc Traps can exist at a time. Traps do not link to allies' traps, and allies' traps deal their damage independently. \n\nEnemies within 2 meters of a trap activate all linked traps. Activated traps deal damage once every 0.5 seconds and detonate after 10 seconds.\n\nUnlinked <arc Arc /> Bolts deal damage in a 4 meter radius after detecting an enemy within 5 meters. Linked <arc Arc /> Bolts only damage enemies touching the tripwire.\n\nTraps that are linked together deal 100% bonus tick damage (compared to a single bolt).",
+  "english": "Grenades fired are Arc Traps that lay inactive for 30 seconds and connect to other bolts within 15 meters. Up to 6 Arc Traps can exist at a time. Traps do not link to allies' traps, and allies' traps deal their damage independently. \n\nEnemies within 2 meters of a trap activate all linked traps. Activated traps deal damage once every 0.5 seconds and detonate after 10 seconds (or upon expiring), dealing up to <pve 223 /> <pvp [40] /> damage scaling down to 50% at the edge of a 4 meter radius.\n\nUnlinked <arc Arc /> Bolts deal <pve 218 /> <pvp [35] /> damage per tick in a 4 meter radius, scaling down to 30% at the edge, after detecting an enemy within 5 meters. Linked <arc Arc /> Bolts only damage enemies touching the tripwire, dealing <pve 435 /> <pvp [?] /> damage per tick.\n\nTraps that are linked together deal 100% bonus tick damage (compared to a single bolt).",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:44:22.143Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Grenades fired are Arc Traps that lay inactive for 30 seconds and connect to other bolts within 15 meters. Up to 6 Arc Traps can exist at a time. \n\nEnemies within 2 meters of a trap activate all linked traps. Activated traps deal damage once every 0.5 seconds and detonate after 10 seconds.\n\nUnlinked Arc Bolts deal damage in a 4 meter radius after detecting an enemy within 5 meters. Linked Arc Bolts only damage enemies touching the tripwire.\n\nTraps that are linked together deal 100% bonus tick damage (compared to a single bolt).",
-  "mismatchNote": "Adds that traps do not link with allies' traps. The 2 m linked trigger stays, though the sheet omits it.",
+  "mismatchNote": "Adds that traps do not link with allies' traps. The 2 m linked trigger stays, though the sheet omits it. Damage values added: 218 (35) per unlinked tick (scaling down to 30% at 4 meters), 435 (?) per linked tick, and 223 (40) detonation (scaling down to 50% at 4 meters).",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

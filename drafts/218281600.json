@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 218281600,
-  "english": "Rounds must be chambered after every shot. Animation can be sprint-cancelled as soon as the bolt is drawn in (at the 'clink'), allowing for an increased rate of fire.\n\nScoring a Precision Hit grants one stack of 'The Master' up to a maximum of 999. Past 20 stacks, the bonus slowly increases, up to 73% over 100 stacks, and shots visually explode.\n\nGrants diminishing increases to Precision Damage across 1|2|3|....|20 stacks:\n• Stacks 1-5: 15.7%|22.2%|27%|31.3%|35%\n• Stacks 6-10: 38%|41%|44%|47%|49.5%\n• Stacks 11-15: 52%|54%|56.5%|59%|60.6%\n• Stacks 16-20: 63%|64.5%|66%|68%|70%\n\nBuff persists until death.\n\n//Math Analysis reports \"Each stack adds roughly 10-15% of the remaining distance to 70%.\" This could be a sentence worth adding? Might confuse people due to how asymptomatic curves work though, lol.",
+  "english": "Fires a bullet that deals <pve 970 /> <pvp [155] /> <kinetic Kinetic /> damage with a 2.75x Precision Multiplier.\n\nRounds must be chambered after every shot. Animation can be sprint-cancelled as soon as the bolt is drawn in (at the 'clink'), allowing for an increased rate of fire.\n\nScoring a Precision Hit grants one stack of 'The Master' up to a maximum of 999. Past 20 stacks, the bonus slowly increases, up to 73% over 100 stacks, and shots visually explode.\n\nGrants diminishing increases to Precision Damage across 1|2|3|....|20 stacks:\n• Stacks 1-5: 15.7%|22.2%|27%|31.3%|35%\n• Stacks 6-10: 38%|41%|44%|47%|49.5%\n• Stacks 11-15: 52%|54%|56.5%|59%|60.6%\n• Stacks 16-20: 63%|64.5%|66%|68%|70%\n\nBuff persists until death.\n\n//Math Analysis reports \"Each stack adds roughly 10-15% of the remaining distance to 70%.\" This could be a sentence worth adding? Might confuse people due to how asymptomatic curves work though, lol.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:46:07.493Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Rounds must be chambered after every shot. Animation can be sprint-cancelled as soon as the bolt is drawn in (at the 'clink'), allowing for an increased rate of fire.\n\nScoring a Precision Hit grants one stack of 'The Master' up to an infinite amount, with effective benefits ending after 20 stacks. Shots visually explode after 20 stacks with no added benefit.\n\nGrants diminishing increases to Precision Damage across 1|2|3|....|20 stacks:\n• Stacks 1-5: 16%|22%|27%|31%|35%\n• Stacks 6-10: 38%|41%|44%|47%|49.5%\n• Stacks 11-15: 52%|54%|56.5%|59%\n• Stacks 16-20: 63%|64.5%|66%|68%|70%\n\nBuff persists until death.\n\n//Math Analysis reports \"Each stack adds roughly 10-15% of the remaining distance to 70%.\" This could be a sentence worth adding? Might confuse people due to how asymptomatic curves work though, lol.",
-  "mismatchNote": "Max 999 stacks (not infinite), bonus reaches 73% past 20. Added the 15th stack; early values less rounded (rounding).",
+  "mismatchNote": "Max 999 stacks (not infinite), bonus reaches 73% past 20. Added the 15th stack; early values less rounded (rounding). Damage values added: 970 (155) Kinetic damage per shot with a 2.75x Precision Multiplier.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

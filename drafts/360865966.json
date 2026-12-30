@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 360865966,
-  "english": "Hold [Reload] to <title refill [G_refill] /> 3 ammo and switch between firing modes:\n• <arc Arc /> Mode fires at 150 RPM\n• <stasis Stasis /> Mode fires at 95 RPM and deals explosive splash damage in a 3 meter radius.\n\nCompared to <arc Arc /> Mode, <stasis Stasis /> Mode has 20% increased Auto Aim, Magnetism Strength, and Damage Falloff Distance, and 30 more Range, but its Stability, Handling, and Aim Assist are each 15 lower.\n\nScoring 3 Kills or Precision Hits within 7 seconds of each other grants 'Arc|Stasis Overcharge' when in Stasis|Arc firing mode. Overcharge drains at a rate of 4.5% per second once earned, even while stowed.\n\nBuff is removed if you swap off the mode matching its element.",
+  "english": "Hold [Reload] to <title refill [G_refill] /> 3 ammo and switch between firing modes:\n• <arc Arc /> Mode fires at 150 RPM, dealing <pve 141 /> <pvp [42.03] /> damage with a 1.85x Precision Multiplier\n• <stasis Stasis /> Mode fires at 95 RPM, dealing <pve 185 /> <pvp [43.2] /> direct damage and up to <pve 149 /> <pvp [21.02] /> explosive damage, scaling down to 0% at the edge of the 3 meter radius, with a 1.85x Precision Multiplier.\n\nCompared to <arc Arc /> Mode, <stasis Stasis /> Mode has 20% increased Auto Aim, Magnetism Strength, and Damage Falloff Distance, and 30 more Range, but its Stability, Handling, and Aim Assist are each 15 lower.\n\nScoring 3 Kills or Precision Hits within 7 seconds of each other grants 'Arc|Stasis Overcharge' when in Stasis|Arc firing mode. Overcharge drains at a rate of 4.5% per second once earned, even while stowed.\n\nBuff is removed if you swap off the mode matching its element.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-29T17:55:37.443Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Hold [Reload] to <title refill [G_refill] /> 3 ammo and switch between firing modes:\n• <arc/>Arc Mode fires at 150 RPM\n• <stasis/>Stasis Mode fires at 95 RPM and deals explosive splash damage in a 3 meter radius.\n\nScoring 3 Kills or Precision Hits within 7 seconds of each grants 'Arc|Stasis Overcharge' when in Stasis|Arc firing mode. Overcharge drains at a rate of 4.5% per second once earned.\n\nBuff is removed if you swap off the mode matching its element.",
-  "mismatchNote": "Added that Overcharge also drains while the weapon is stowed. Also added Stasis Mode's stats compared to Arc Mode, which are new in the Compendium.",
+  "mismatchNote": "Added that Overcharge also drains while the weapon is stowed. Also added Stasis Mode's stats compared to Arc Mode, which are new in the Compendium. Damage values added: 141 (42.03) in Arc Mode, and 185 (43.2) direct plus up to 149 (21.02) explosive scaling down to 0% at 3 meters in Stasis Mode, both with a 1.85x Precision Multiplier.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1408800487,
-  "english": "Dealing damage grants one stack of 'Missiles Loaded'. Maximum of 20 stacks.\n\nHold [Reload] to convert these stacks into an equal number of <arc Arc /> Missiles that fire on next trigger pull, dealing <pve 1138 /> <pvp [237] /> damage each.\n\nMissiles can be fired in groups of five or all at once. They track targets and consume 'Missiles Loaded' stacks instead of ammo.",
+  "english": "Dealing damage grants one stack of 'Missiles Loaded'. Maximum of 20 stacks.\n\nHold [Reload] to convert these stacks into an equal number of <arc Arc /> Missiles that fire on next trigger pull, each dealing <pve 250 /> <pvp [52] /> direct damage and up to <pve 888 /> <pvp [185] /> explosive damage.\n\nMissiles can be fired in groups of five or all at once. They track targets and consume 'Missiles Loaded' stacks instead of ammo.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T21:11:35.359Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Dealing damage grants one stack of 'Missiles Loaded'. Maximum of 20 stacks.\n\nHold [Reload] to convert these stacks into an equal number of Arc Missiles that fire on next trigger pull, dealing <pve 1138 /> <pvp [237] /> damage each.\n\nMissiles can be fired in groups of five or all at once.",
-  "mismatchNote": "Owner: added tracking and stack cost; the cell only lists 5-round bursts, not 'all at once'.",
+  "mismatchNote": "Owner: added tracking and stack cost; the cell only lists 5-round bursts, not 'all at once'. Damage values added: 250 (52) direct and up to 888 (185) explosive damage per missile (split from the 1138 (237) total).",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

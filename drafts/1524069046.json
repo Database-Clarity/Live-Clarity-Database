@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1524069046,
-  "english": "Scoring 12 hits on a single target or construct within 1 second of each other generates 20% Blight.\n\nBlighted Seekers detonate on impact, each dealing <pve 587 /> <pvp [30?] /> damage in a 1 meter radius.",
+  "english": "Scoring 12 hits on a single target or construct within 1 second of each other generates 20% Blight.\n\nBlighted Seekers detonate on impact, each dealing <pve 45 /> <pvp [9?] /> direct damage and <pve 542 /> <pvp [21?] /> explosive damage in a 1 meter radius.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:53:23.556Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Scoring 12 hits on a single target within ? seconds of each other generates 22% Blight.\n\nBlighted Seekers detonate on impact, each dealing <pve 587 /> <pvp [30?] /> damage in a 0.25 meter radius.",
-  "mismatchNote": "Blight is 20% (12 hits within 1 s, constructs count) and the explosion radius is 1 m, not 0.25 m.",
+  "mismatchNote": "Blight is 20% (12 hits within 1 s, constructs count) and the explosion radius is 1 m, not 0.25 m. Damage values added: 45 (9?) direct damage and 542 (21?) explosive damage per Blighted Seeker (split from the 587 (30?) total).",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

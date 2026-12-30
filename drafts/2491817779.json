@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2491817779,
-  "english": "This rocket's tracking capabilities are stronger than other traditional tracking rocket launchers, and have a blast radius of 11 meters. Rockets automatically detonate within 2 meters of enemies, so they cannot deal Impact damage.\n\nDealing damage with 3 rockets without reloading generates <heavy/>1 Ammo. Finishing a reload after having dealt damage with all three rockets grants 'Prototype Trueseeker', which lasts until you reload or deal damage with 3 different rockets.\n\nPrototype Trueseeker grants the following benefits:\n• 80% Faster Rate of Fire\n• +100 Stability\n• Significantly improved tracking capabilities\n• Rockets now explode into 8 cluster munitions upon detonation, each cluster having a blast radius of 3 meters.",
+  "english": "This rocket's tracking capabilities are stronger than other traditional tracking rocket launchers, and have a blast radius of 11 meters, dealing up to <pve 1,821 /> <pvp [?] /> damage that scales down to 0% at the edge. Rockets automatically detonate within 2 meters of enemies, so they cannot deal Impact damage.\n\nDealing damage with 3 rockets without reloading generates <heavy/>1 Ammo. Finishing a reload after having dealt damage with all three rockets grants 'Prototype Trueseeker', which lasts until you reload or deal damage with 3 different rockets.\n\nPrototype Trueseeker grants the following benefits:\n• 80% Faster Rate of Fire\n• +100 Stability\n• Significantly improved tracking capabilities\n• Rockets now explode into 8 cluster munitions upon detonation, each cluster dealing <pve 177 /> <pvp [?] /> damage and having a blast radius of 3 meters.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T21:13:08.666Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "This rocket's tracking capabilities are stronger than other traditional tracking rocket launchers, and have a blast radius of 11 meters.\n\nDealing damage with 3 rockets without reloading generates <heavy/>1 Ammo. Finishing a reload after having dealt damage with all three rockets grants 'Prototype Trueseeker'.\n\nPrototype Trueseeker grants the following benefits:\n• 80% Faster Rate of Fire\n• ? Stability\n• Significantly improved tracking capabilities\n• Rockets now explode into 8 cluster munitions upon detonation, each cluster having a blast radius of 3 meters.",
-  "mismatchNote": "Added +100 Stability, how long the buff lasts, and proximity detonation preventing Impact damage.",
+  "mismatchNote": "Added +100 Stability, how long the buff lasts, and proximity detonation preventing Impact damage. Damage values added: up to 1,821 (?) per rocket scaling down to 0% at 11 meters, and 177 (?) per cluster munition.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

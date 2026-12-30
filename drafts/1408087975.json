@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1408087975,
-  "english": "Right-side scope. While this scope is active, gain: \n• 15 Range\n• 10 Zoom\n• Charge Time is set to 633ms\n\nFires a single Bolt that chains up to 5 times to the closest enemy within 10 meters. Applies <arc Arc Blind /> to all enemies hit for 9 seconds. The first hit deals <pve 439 /> <pvp [180] /> damage and chain hits deal <pve 347 /> <pvp [?] /> damage. Each enemy can only be damaged once per chain.\n\nThis scope also displays charge status and remaining magazine ammo.",
+  "english": "Right-side scope. While this scope is active, gain: \n• 15 Range\n• 10 Zoom\n• Charge Time is set to 633ms\n\nFires a single Bolt that chains up to 5 times to the closest enemy within 10 meters. Applies <arc Arc Blind /> to all enemies hit for 9 seconds. The first hit deals <pve 439 /> <pvp [180] /> damage with a 3.44x Precision Multiplier, and chain hits deal <pve 347 /> <pvp [?] /> damage. Each enemy can only be damaged once per chain.\n\nThis scope also displays charge status and remaining magazine ammo.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:46:29.254Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Right-side scope. While this scope is active, gain: \n• 15 Range\n• 10 Zoom\n• Charge Time is set to 633ms\n\nFires a single Bolt that chains up to 5 enemies within a 10 meter radius of the original target. Applies <arc/>Arc Blind to all enemies hit for 9 seconds. The chaining bolts deal 27% reduced damage.\n\nThis scope also displays charge status and remaining magazine ammo.",
-  "mismatchNote": "First hit 439 [180], chain hits 347 (was 27% less); chains go to the closest enemy, once each.",
+  "mismatchNote": "First hit 439 [180], chain hits 347 (was 27% less); chains go to the closest enemy, once each. Damage values added: 3.44x Precision Multiplier for Marksman Sights.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 3131590896,
+  "english": "Scoring hits with Tracking Missiles grant one stack of 'Grenades Prepped'. Maximum of 3 stacks.\n\nHold [Reload] to switch the gun to Grenade Launcher mode, loading a grenade for each stack gained. \n\nGrenades deal <pve 30 /> <pvp [14] /> direct damage (<pvp [81] /> against Constructs) and up to <pve 1,278 /> <pvp [120] /> explosive damage (<pvp [960] /> against Constructs) in a 5 meter radius, scaling down to 30% at the edge. Grenades deal no self-damage.",
+  "sourceCommit": "b3f9741bb2bba7a82325e4a1f403a5fa051ae472",
+  "source": {
+    "tab": "Exotic Weapons",
+    "gid": "441434520",
+    "range": "D42:I42",
+    "text": "Kinetic ↑Strand Rapid-Fire Auto Rifle\n Displayed Damage Numbers are for the Strand Version.\n\nHits progress a Tracking Micro-Missile counter which, upon reaching 100% Progress, which will overwrite a regular bullet when firing. \nPrecision Hits = ~10.25% | Bodyshots = ~7.7% | Hit Counter persists through stow, and is removed on reload.\n\nTracking Micro-Missile aggressively tracks enemies, dealing 5 [2.7] Impact Damage, and up to 155 [20 Guardians | 80 Constructs] Explosive damage on impact. \nTracking Missile Hits grant a stack of Grenades Prepped for Grenade Launcher Mode, up to 3 Grenades Prepped.\nGrenade Prepped stacks and hit counter persist through stow. Missile cannot travel further than 50 metres.\n\nGrenade Launcher Mode:\nHold [Reload] to swap into Grenade Launcher Mode once a Grenade Prepped stack is gained. Firing Mode persist through stow.\nFiring consumes a stack to fire a Grenade that deals 30 [14 Guardians | 81 Constructs] Impact Damage.\nGrenade Explosion deals up to 1,278 [120 Guardians | 960 Constructs] Explosive Damage, down to 30% Damage over 5 metres. \nGrenade deals no self-damage. Automatically queues up a reload to load the next grenade after firing. If out of grenades, it will instead perform a regular reload.\n\n↑Nano-entanglement:\nConverts the Damage Type to Strand. No longer receives Kinetic Damage Bonus.\nGrenade Launcher Mode Kills create a Tangle."
+  },
+  "styleGuide": "v4.19",
+  "createdAt": "2026-12-30T19:13:56.836Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "Scoring hits with Tracking Missiles grant one stack of 'Grenades Prepped'. Maximum of 3 stacks.\n\nHold [Reload] to switch the gun to Grenade Launcher mode, loading a grenade for each stack gained. \n\nGrenades deal <pve 1,308 /> <pvp [134] /> damage on impact in a 5 meter radius with up to 30% fall off at the edges. Grenades deal no self-damage.",
+  "mismatchNote": "Damage values added: 30 (14, or 81 against Constructs) direct and up to 1,278 (120, or 960 against Constructs) explosive damage per grenade, which were one total before. The damage falls to 30% at the edge, not by 30%.",
+  "styleGuideSha": "3c48d00c8f641bc6a50123be22fd6e925b550617"
+}

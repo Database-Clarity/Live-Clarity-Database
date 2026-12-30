@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 2024652627,
-  "english": "Hold [Reload] to consume your grenade charge over a 2.3 second animation that <title refills [G_refill] /> the magazine and prepares an explosive <bold [projectile | shape | language] />. Can consume both <prismatic Transcendence Grenades /> and <solar Song of Flame /> Wisps, the latter at no cost.\n\nThe explosive's damage type always matches your equipped grenade, and deals up to <pve 3,802 /> <pvp [223] /> damage on impact, with the explosion damage scaling down to 25% at the edge of the 6 meter radius. Kills trigger a second explosion for <pve 67.2? /> <pvp [44.8?] /> damage in a 2.4? meter radius.\n\nThe <bold [projectile | shape | language] />'s damage is increased by 19% if you are <prismatic Transcendent />.",
+  "english": "Hold [Reload] to consume your grenade charge over a 2.3 second animation that <title refills [G_refill] /> the magazine and prepares an explosive <bold [projectile | shape | language] />. Can consume both <prismatic Transcendence Grenades /> and <solar Song of Flame /> Wisps, the latter at no cost.\n\nThe explosive's damage type always matches your equipped grenade, and deals <pve 250 /> <pvp [57] /> direct damage and up to <pve 3,552 /> <pvp [166] /> explosive damage on impact, with the explosion damage scaling down to 25% at the edge of the 6 meter radius. Kills trigger a second explosion for <pve 67.2? /> <pvp [44.8?] /> damage in a 2.4? meter radius.\n\nThe <bold [projectile | shape | language] />'s damage is increased by 19% if you are <prismatic Transcendent />.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T22:52:12.868Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Hold [Reload] to consume your grenade charge over a 2.3 second animation that <title refills [G_refill] /> the magazine and prepares an explosive <bold [projectile | shape | language] />. Can consume both Transcendence Grenades and <solar Song of Flame /> Wisps.\n\nThe explosive's damage type always matches your equipped grenade, and deals <pve 3,311 /> <pvp [223] /> damage in a 6 meter radius on impact. Kills trigger a second explosion for <pve 67.2? /> <pvp [44.8?] /> damage in a 2.4? meter radius.\n\nThe <bold [projectile | shape | language] />'s damage is increased by 19% if you are Transcendent.",
-  "mismatchNote": "Explosive now deals up to 3,802 (was 3,311) with falloff to 25%; Song of Flame Wisps cost nothing.",
+  "mismatchNote": "Explosive now deals up to 3,802 (was 3,311) with falloff to 25%; Song of Flame Wisps cost nothing. Damage values added: 250 (57) direct damage and up to 3,552 (166) explosive damage (split from the 3,802 (223) total).",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

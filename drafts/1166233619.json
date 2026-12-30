@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1166233619,
-  "english": "Every Nanite that attaches to you grants 5% progress to 'Nano-Assault'. Requires 21 Nanites to reach full charge.\n\nHold [Reload] at full Nano-Assault charge to enter 'Assault Mode' for 12 seconds. Assault Mode immediately grants 14 ammo, 25% increased damage, and 30% Sword Energy per second for the duration of the buff. Stowing the blade during Assault Mode ends it and sets your charge to 25%.\n\nWhile Nano-Assault is active, Fully-Charged Heavy Attacks launch a <solar solar /> wave that travels 10 meters and creates a 'Swarm-Nado' on impact. This detonates in a 7? meter radius with no damage falloff. Swarm-Nado deals ? damage in a 5 meter radius every 0.3 seconds for 3 seconds, and constantly generates ? nanites that return back to you.",
+  "english": "Every Nanite that attaches to you grants 5% progress to 'Nano-Assault'. Requires 21 Nanites to reach full charge.\n\nHold [Reload] at full Nano-Assault charge to enter 'Assault Mode' for 12 seconds. Assault Mode immediately grants 14 ammo, 25% increased damage, and 30% Sword Energy per second for the duration of the buff. Stowing the blade during Assault Mode ends it and sets your charge to 25%.\n\nWhile Nano-Assault is active, Fully-Charged Heavy Attacks launch a <solar solar /> wave that travels 10 meters and creates a 'Swarm-Nado' on impact. This detonates for <pve 421? /> <pvp [376] /> damage in a 7? meter radius with no damage falloff. Swarm-Nado deals <pve 55? /> <pvp [55] /> damage in a 5 meter radius every 0.3 seconds for 3 seconds, and constantly generates ? nanites that return back to you.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T21:11:35.132Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Every Nanite that attaches to you grants 4.5% progress to 'Nano-Assault'. Requires 21 Nanites to reach full charge.\n\nHold [Reload] at full Nano-Assault charge to enter 'Assault Mode'. Assault Mode immediately grants 14 ammo, 25% increased damage, and 30% Sword Energy per second for the duration of the buff. Stowing the blade during Assault Mode ends it and refunds 50% charge.\n\nWhile Nano-Assault is active, Fully-Charged Heavy Attacks launch a solar wave that travels 13 meters and creates a 'Swarm-Nado' on impact. This detonates in a 7? meter radius with no damage falloff. Swarm-Nado deals ? damage in a 5 meter radius every 0.3 seconds for 3 seconds, and constantly generates ? nanites that return back to you.",
-  "mismatchNote": "Owner: cell's 5% x 21 Nanites exceeds 100%, and it calls Assault Mode 'Overclock'; please check both.",
+  "mismatchNote": "Owner: cell's 5% x 21 Nanites exceeds 100%, and it calls Assault Mode 'Overclock'; please check both. Damage values added: 421? (376) for the Solar Wave detonation and filled '?' with 55? (55) per Swarm-Nado tick.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }

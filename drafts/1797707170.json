@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 1797707170,
-  "english": "Deals 50% less damage than Legendary Trace Rifles.\n\nDealing <pve 10 /> <pvp [5] /> hits within 0.15 seconds of each other creates a 'Vex Cage' around the target for 1.5 seconds. At maximum rate of fire, this cage forms in 0.67 seconds.\n\nMaintaining the cage does not require continuous fire.\n\nTargets within a Vex Cage receive 15% increased damage from all sources (30% for Divinity). For sources that can deal precision damage, any damage dealt to a Vex Cage is treated as a Precision Hit, but does not count as a Weakspot Hit.\n\nEnemies that remain in the Vex Cage for 3.75 seconds suffer Penance, taking <pve 1735 /> <pvp [520] /> damage.",
+  "english": "Deals 50% less damage than Legendary Trace Rifles. Fires a continuous beam at 900 RPM, dealing <pve 21 /> <pvp [7.5] /> <arc Arc /> damage with a 1.38x Precision Multiplier.\n\nDealing <pve 10 /> <pvp [5] /> hits within 0.15 seconds of each other creates a 'Vex Cage' around the target for 1.5 seconds. At maximum rate of fire, this cage forms in 0.67 seconds.\n\nMaintaining the cage does not require continuous fire.\n\nTargets within a Vex Cage receive 15% increased damage from all sources (30% for Divinity). For sources that can deal precision damage, any damage dealt to a Vex Cage is treated as a Precision Hit, but does not count as a Weakspot Hit.\n\nEnemies that remain in the Vex Cage for 3.75 seconds suffer Penance, taking <pve 1735 /> <pvp [520] /> damage.",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Exotic Weapons",
@@ -13,6 +13,6 @@
   "createdAt": "2026-12-22T20:46:12.198Z",
   "model": "claude-sonnet-5-6",
   "basedOn": "Deals 50% less damage than Legendary Trace Rifles.\n\nDealing <pve 10 /> <pvp [5] /> hits within 0.15 seconds of each creates a 'Vex Cage' around the target for 1.25 seconds. At maximum rate of fire, this cage forms in 0.67 seconds.\n\nMaintaining the cage does not require continuous fire.\n\nTargets within a Vex Cage receive 15% increased damage from all sources (30% for Divinity). For sources that can deal precision damage, any damage dealt to a Vex Cage is treated as a Precision Hit.",
-  "mismatchNote": "Owner: cage lasts 1.5s; added Penance. Compendium also says its timer is 3s after the first strike, not 3.75s.",
+  "mismatchNote": "Owner: cage lasts 1.5s; added Penance. Compendium also says its timer is 3s after the first strike, not 3.75s. Damage values added: 21 (7.5) Arc damage per beam hit at 900 RPM with a 1.38x Precision Multiplier.",
   "styleGuideSha": "5741a43d616ce155ffc6487885d891cdace2d0a2"
 }
