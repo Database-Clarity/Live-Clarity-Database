@@ -1,7 +1,7 @@
 {
   "dataVersion": 1,
-  "sourceCommit": "291ec756bc2464c2ee7c39ca1bb8efb70820947f",
-  "generatedAt": "2026-12-29T23:32:56.358Z",
+  "sourceCommit": "92cec5ea6061519ba469fb1c7e3e58885334d216",
+  "generatedAt": "2026-12-30T19:04:57.953Z",
   "tooltips": {
     "0": {
       "hash": 0,
@@ -127,28 +127,53 @@
       },
       "text": {
         "en": {
-          "text": "var stacks = 3\nvar optional = empty\ntitle Showcase (\nThis text is the note: apps show it on hover or tap.\n)\n<bold Bold /> marks key words and <exotic Exotic /> marks Exotic names.\n<bold/>A bold line is bold from start to end.\n<pve 30% /> <pvp [15%] /> pairs a PvE value with its PvP value.\n10|20|30 lists values at 1|2|3 stacks/copies.\n30%<arrow/>33% marks a value that changes.\n{{Base perks get this line; Enhanced perks get their own.}{Enhanced perks get this line; base perks get their own.}}\nVariables and math arrive worked out: #stacks stacks, ${#stacks * 10}%, #{stacks}x.#optional\n<title Notes [Showcase] /> carry extra text for a word.\n<link Links [https://d2clarity.com] /> open a web page.\n\nexport Showcase (\n• Bullets start list lines.\n• The gap above this list is a spacer line.\n)\n<kinetic/>Kinetic <arc/>Arc <solar/>Solar <void/>Void <stasis/>Stasis <strand/>Strand <prismatic/>Prismatic\n<primary/>Primary <special/>Special <heavy/>Heavy\n<barrier/>Barrier <overload/>Overload <unstoppable/>Unstoppable\n<hunter/>Hunter <titan/>Titan <warlock/>Warlock\nElement words carry an element, so you can show its symbol, tint the text, or both: <kinetic Kinetic />, <arc Jolt />, <solar Scorch />, <void Volatile />, <stasis Slow />, <strand Sever />, <prismatic Transcendence />.\nenhanced (\nvar d = 5\n<enhanced/>${10+#{d}}% is an enhanced value: only Enhanced perks have this line.\n)\n// Comments and variables are for editors: no file contains them.\n/* A block comment. */",
-          "updatedAt": "2026-12-05T17:07:58.283Z",
+          "text": "<bold Bold /> marks select key words and <exotic Exotic /> marks Exotics and exotic traits.\nStyling can apply to entire lines, with bold able to stack with a color tag too.<exotic/><bold/>\n<pve 30% /> <pvp [15%] /> pairs a PvE value with its PvP value (PvP-specific values are provided in brackets by convention).\n<enhanced/>{{10}{15}}|<enhanced/>{{20}{25}}|<enhanced/>{{30}{35}} lists values at 1|2|3 stacks/copies.\n<title Notes [Showcase] /> carry extra context for parts of the tooltip.\n<link Links [https://d2clarity.com] /> refer readers to outside explanation sources for overly complex concepts.\n\n• Bullets start list lines (provided as regular text).\n• The gap above this list is a spacer line.\n\nSymbol list:\n<kinetic/>Kinetic <arc/>Arc <solar/>Solar <void/>Void <stasis/>Stasis <strand/>Strand <prismatic/>Prismatic <primary/>Primary <special/>Special <heavy/>Heavy <barrier/>Barrier <overload/>Overload <unstoppable/>Unstoppable <hunter/>Hunter <titan/>Titan <warlock/>Warlock <arrow/>Arrow\n\nText can have an element property specified to allow you to tint or highlight it accordingly: <kinetic Kinetic />, <arc Jolt />, <solar Scorch />, <void Volatile />, <stasis Slow />, <strand Sever />, <prismatic Transcendence />.\nenhanced (\nvar d = 5\n<enhanced/> Perks with an enhanced version always end on a section that starts with the last enhanced arrow in the tooltip. This section explains what the enhancement changes. (convention)\n)\n\ntitle Showcase (\nThis text is the note: our apps show it on hover or tap.\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
           "updatedBy": "StardustD2",
           "numbers": {
             "ids": [
-              1,
               2,
               3,
-              14,
-              15,
-              7,
-              8,
-              9,
-              10,
-              11
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              10
             ],
-            "next": 16,
+            "next": 23,
             "retired": {}
           }
         }
       },
-      "associated": []
+      "associated": [
+        {
+          "hash": 3221118171,
+          "kind": "key-context"
+        },
+        {
+          "hash": 1096356879,
+          "kind": "key-context"
+        },
+        {
+          "hash": 4105407564,
+          "kind": "key-context"
+        },
+        {
+          "hash": 4239423954,
+          "kind": "related"
+        },
+        {
+          "hash": 2519102437,
+          "kind": "related"
+        },
+        {
+          "hash": 345967499,
+          "kind": "related"
+        }
+      ]
     },
     "1399216": {
       "hash": 1399216,
@@ -2564,7 +2589,7 @@
       "hash": 124726498,
       "text": {
         "en": {
-          "text": "Collecting Orbs of Power grants Elemental buffs based on your equipped Super's element:\n• <arc/>Arc: 1 <arc Bolt Charge /> Stack\n• <solar/>Solar: <solar Restoration /> x1 for 5 seconds\n• <void/>Void: 22.5 HP <void Overshield /> for 5 seconds\n• <stasis/>Stasis: 2 <stasis Frost Armor /> Stacks for 9 seconds\n• <strand/>Strand: <strand Woven Mail /> for 5 seconds",
+          "text": "Collecting Orbs of Power grants Elemental buffs based on your equipped Super's element:\n• <arc/>Arc: 1 <arc Bolt Charge /> Stack\n• <solar/>Solar: <solar Restoration x1 /> for 5 seconds\n• <void/>Void: 22.5 HP <void Overshield /> for 5 seconds\n• <stasis/>Stasis: 2 <stasis Frost Armor /> Stacks for 9 seconds\n• <strand/>Strand: <strand Woven Mail /> for 5 seconds",
           "updatedAt": "2025-02-07T16:42:14.699Z",
           "updatedBy": "Stardust"
         }
@@ -2758,9 +2783,19 @@
       "hash": 124726503,
       "text": {
         "en": {
-          "text": "Grenade Kills grant <void Volatile /> Rounds to <void/>Void Weapons for <pve 11 /> <pvp [7.5] /> seconds.\n\nPowered Melee Kills (including <arc Knockout />) grant <strand/>Unraveling Rounds to <strand/>Strand Weapons for 11 <pvp [7.5] /> seconds.",
-          "updatedAt": "2026-07-13T09:36:11.639Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Grenade Kills grant <void Volatile Rounds /> to <void Void /> Weapons for <pve 11.25 /> <pvp [7.5] /> seconds.\n\nPowered Melee Kills (including <arc Knockout />) grant <strand Unraveling Rounds /> to <strand Strand /> Weapons for <pve 11.25 /> <pvp [7.5] /> seconds.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "next": 9,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -2777,6 +2812,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Facet of Bravery",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -4465,12 +4505,17 @@
       "hash": 242794439,
       "text": {
         "en": {
-          "text": "Upon sliding after sprinting for at least 1.5 seconds with your Class Ability fully charged: \nProjects a 180° frontal shield that reflects all incoming projectiles for 0.45 seconds.\n\nReflected projectiles deal 50% increased damage.\n\nAfter shield deactivation, 2% Class Ability energy is drained for every point of damage reflected.\n\nCurrently partially bugged and does not drain Class Ability Energy for projectiles reflected at the end of your slide.",
-          "updatedAt": "2023-10-20T12:29:49.660Z",
-          "updatedBy": "Stardust"
+          "text": "Upon sliding after sprinting for at least 1.5 seconds with your Class Ability fully charged: \nProjects a 180° frontal shield that reflects all incoming projectiles for 0.6 seconds.\n\nReflected projectiles deal 50% increased damage.\n\nAfter shield deactivation, 2% Class Ability energy is drained for every point of damage reflected.\n\nCurrently partially bugged and does not drain Class Ability Energy for projectiles reflected at the end of your slide.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Reflective Vents",
+        "description": "While sliding with full class ability energy, you gain a frontal shield that reflects incoming damage. After reflecting damage, your class ability energy is depleted based on the amount of damage reflected.",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -5570,12 +5615,17 @@
       "hash": 299272945,
       "text": {
         "en": {
-          "text": "While Aiming Down Sights, fires in 5 round bursts. \n\nWhile Hip-Firing, Lord of Wolves becomes fully-automatic and grants the following benefits:\n• 60% increased Rate of Fire\n• 200% increased Accuracy Cone Size\n• ? reduced Range\n• 39% increased bodyshot damage and 20% increased precision damage. <link Bosses [#CombatantClassifications] /> take 10% increased bodyshot damage and receive no increase to precision damage. \n\n/*Elite Training Dummy, matches DDC:\nADS Bodyshot: 136\nADS Headshot: 244\n\nHip Bodyshot: 189\nHip Headshot: 294\n-------------------------\nBoss Combatant: \nADS Bodyshot: 98\nADS Headshot: 176\n\nHip Bodyshot: 110 (+11%)\nHip Headshot: 171 (-3%)\n-------------------------\nIgnition: 676\nLoW: 837 (20%, down from 110% against elites)\n*/",
-          "updatedAt": "2026-07-08T20:18:38.659Z",
-          "updatedBy": "Hawkmoona"
+          "text": "While Aiming Down Sights, fires in 5 round bursts. \n\nWhile Hip-Firing, Lord of Wolves becomes fully-automatic and grants the following benefits:\n• 60% increased Rate of Fire\n• 275% increased Accuracy Cone Size\n• ? reduced Range\n• 39% increased bodyshot damage and 20% increased precision damage. <link Bosses [#CombatantClassifications] /> take 10% increased bodyshot damage and receive no increase to precision damage. \n\n/*Elite Training Dummy, matches DDC:\nADS Bodyshot: 136\nADS Headshot: 244\n\nHip Bodyshot: 189\nHip Headshot: 294\n-------------------------\nBoss Combatant: \nADS Bodyshot: 98\nADS Headshot: 176\n\nHip Bodyshot: 110 (+11%)\nHip Headshot: 171 (-3%)\n-------------------------\nIgnition: 676\nLoW: 837 (20%, down from 110% against elites)\n*/",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Release the Wolves",
+        "description": "When firing from the hip, this weapon shoots in full auto and damage and rate of fire are increased, but accuracy and range are decreased.",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -5710,12 +5760,17 @@
       "hash": 319908131,
       "text": {
         "en": {
-          "text": "While Aiming Down Sights with #element:\nGrants 25%|30%|35% Flinch Resistance with 1|2|3 Mods equipped.\n\nStacks multiplicatively with other Flinch Resistance sources.\n\nvar element = <arc/>Arc Weapons",
-          "updatedAt": "2024-04-03T19:28:25.675Z",
-          "updatedBy": "Stardust"
+          "text": "While Aiming Down Sights with #element:\nGrants 25%|40%|50% Flinch Resistance with 1|2|3 Mods equipped.\n\nStacks multiplicatively with other Flinch Resistance sources.\n\nvar element = <arc Arc /> Weapons",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Unflinching Arc Aim",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -6859,12 +6914,17 @@
       "hash": 377257911,
       "text": {
         "en": {
-          "text": "Grants Lightweight Frame bonuses. \n\nRadar remains active while Aiming Down Sights with this weapon.\n\nGrants 12.5% increased Movement Speed while held. This benefit is shared across all equipped MIDA-Synergy weapons.",
-          "updatedAt": "2026-07-09T04:04:40.788Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Grants Lightweight Frame bonuses. \n\nRadar remains active while Aiming Down Sights with this weapon.\n\nGrants 11% increased Movement Speed while held. This benefit is shared across all equipped MIDA-Synergy weapons.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "MIDA Multi-Tool",
+        "description": "This weapon boosts movement speed. Radar stays active while aiming down sights.",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -8106,12 +8166,26 @@
       "hash": 466087222,
       "text": {
         "en": {
-          "text": "Passively grants 15 Range but increases Shotgun Pellet Spread by 7.5%",
-          "updatedAt": "2023-09-25T16:47:59.035Z",
-          "updatedBy": "Stardust"
+          "text": "Passively grants {{15}{<enhanced/>17}} Range but increases Shotgun Pellet Spread by 7.5%",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              3,
+              4,
+              2
+            ],
+            "next": 5,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Smoothbore",
+        "description": "Smooth shotgun barrel. Greatly increases range at the cost of more projectile spread.",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -9055,12 +9129,17 @@
       "hash": 531057500,
       "text": {
         "en": {
-          "text": "Swords are granted 30|50|60 Charge Rate with 1|2|3 Mods equipped.\n\nGlaive Projectile Hits grant 20%|30%|35% Increased Weapon Energy. (Stacks additively with Immovable Object)",
-          "updatedAt": "2023-04-17T22:07:02.922Z",
-          "updatedBy": "Stardust"
+          "text": "Swords are granted 30|53|60 Charge Rate with 1|2|3 Mods equipped.\n\nGlaive Projectile Hits grant 20%|30%|35% Increased Weapon Energy. (Stacks additively with Immovable Object)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Lucent Blades",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -9627,12 +9706,25 @@
       "hash": 566815328,
       "text": {
         "en": {
-          "text": "<title Refills [G_refill] /> 50% of the Magazine (rounded up) from reserves upon breaking Elemental, Barrier Champion, or Player Shields.",
-          "updatedAt": "2024-11-22T21:13:24.477Z",
-          "updatedBy": "Stardust"
+          "text": "<title Refills [G_refill] /> {{50}{<enhanced/> 60}}% of the Magazine (rounded up) from reserves upon breaking Elemental, Barrier Champion, or Player Shields.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              2,
+              3
+            ],
+            "next": 4,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Rasputin's Arsenal",
+        "description": "Breaking a target's shield partially reloads this weapon's magazine.",
+        "snapshotAt": "2026-12-30T19:03:40.195Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -11075,12 +11167,17 @@
       "hash": 674410190,
       "text": {
         "en": {
-          "text": "Holding [Reload] within 4 seconds of a kill consumes 4 ammo, <title refills [G_refill] /> the magazine, and grants 'The Rock'.\n\nThe Rock replaces your grenade ability with a tossed <kinetic/>Kinetic grenade that explodes for <pve 2072 /> <pvp [181] /> damage in a 9 meter radius, dealing 20% damage at the edge of its radius. Detonates 0.6 seconds after it slows down enough.\n\nThe Rock counts as a grenade ability and is buffed by, and triggers, grenade-associated effects.",
-          "updatedAt": "2026-01-11T00:17:55.232Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Holding [Reload] within 4 seconds of a kill consumes 4 ammo, <title refills [G_refill] /> the magazine, and grants 'The Rock'.\n\nThe Rock replaces your grenade ability with a tossed <kinetic Kinetic /> grenade that explodes for <pve 1863 /> <pvp [181] /> damage in a 9 meter radius, dealing 20% damage at the edge of its radius. Detonates 0.6 seconds after it slows down enough.\n\nThe Rock counts as a grenade ability and is buffed by, and triggers, grenade-associated effects.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Forerunner Catalyst",
+        "description": "Upgrades this weapon to a Masterwork. Once upgraded, the weapon will obtain enhanced capabilities, such as increased stats and/or additional perks.\n\nDefeat targets using this weapon to unlock this upgrade.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -11445,12 +11542,17 @@
       "hash": 695800688,
       "text": {
         "en": {
-          "text": "Enemies that are afflicted by this weapon's Potent Corruption create a 'Soulfire Crystal' upon death.\n\nSoulfire Crystals have 400 HP and linger in the world for 15 seconds upon creation. Upon destruction, the crystals explode for <pve 1,065 /> <pvp [?] /> damage in an 8 meter radius, experiencing up to 25% damage falloff at the edge of the blast radius.",
-          "updatedAt": "2026-07-21T18:51:09.118Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Enemies that are afflicted by this weapon's Potent Corruption create a 'Soulfire Crystal' upon death.\n\nSoulfire Crystals have 350 HP and linger in the world for 15 seconds upon creation. Upon destruction, the crystals explode for <pve 1,065 /> <pvp [?] /> damage in an 8 meter radius, experiencing up to 25% damage falloff at the edge of the blast radius.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Soulforge",
+        "description": "Targets afflicted by corruption from Soulfire Charges coalesce into soulfire crystals when defeated. Crystals detonate in a damaging radius when destroyed.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -11950,12 +12052,17 @@
       "hash": 736000386,
       "text": {
         "en": {
-          "text": "Passively decreases Hip-Fire Accuracy Cone Size by 30% and grants 5% decreased Ready Animation Duration.",
-          "updatedAt": "2026-11-11T22:42:23.000Z",
+          "text": "Passively decreases Hip-Fire Accuracy Cone Size by 30% and grants 10% decreased Ready Animation Duration.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
           "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Freehand Grip",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -14539,9 +14646,9 @@
       "hash": 926349161,
       "text": {
         "en": {
-          "text": "Grants the following with <solar Fusion Grenades /> equipped:\n• An extra Grenade Charge\n• 100% Class Ability Energy on <solar Fusion Grenade /> Kills\n• Passive 20% Additional Base Grenade Ability Recharge Rate\n\nWhile <solar Radiant />, in an Empowering Rift, or in a <solar Well of Radiance />:\n• Weapon Kills grant 15% <solar Fusion Grenade /> energy\n• Weapon Hits grant 5% <solar Fusion Grenade /> energy (0.4 second cooldown between activations)\n\n#ChunkEnergyUnaffected",
-          "updatedAt": "2025-12-23T21:39:21.002Z",
-          "updatedBy": "Stardust"
+          "text": "Grants the following with <solar Fusion Grenades /> equipped:\n• An extra Grenade Charge\n• 100% Class Ability Energy on <solar Fusion Grenade /> Kills\n• Passive 20% Additional Base Grenade Ability Recharge Rate\n\nWhile <solar Radiant />, in an Empowering Rift, or in a <solar Well of Radiance />:\n• Weapon Kills grant 16.5% <solar Fusion Grenade /> energy\n• Weapon Hits grant 5% <solar Fusion Grenade /> energy (0.4 second cooldown between activations)\n\n#ChunkEnergyUnaffected",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [
@@ -14550,6 +14657,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Fusion Harness",
+        "description": "Fusion Grenades have an additional charge and recharge from empowered weapon damage, with empowered weapon final blows granting more energy. Defeating targets with Fusion Grenades grant Rift energy.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -14853,12 +14965,17 @@
       "hash": 944506345,
       "text": {
         "en": {
-          "text": "Kills have a 25% chance to grant 20 HP and begin Health Regeneration.\n\nLinearly grants 5% to 10% increased damage as the magazine decreases from 50% capacity.",
-          "updatedAt": "2026-01-11T02:09:35.800Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Kills have a 33% chance to grant 10 HP and begin Health Regeneration.\n\nLinearly grants 5% to 10% increased damage as the magazine decreases from 50% capacity.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "SUROS Legacy",
+        "description": "The bottom half of each magazine deals bonus damage and has a chance to return health on kill.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -17128,12 +17245,32 @@
       "hash": 1089671869,
       "text": {
         "en": {
-          "text": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${20+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. Kinetic Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• Kinetic: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1.25%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 3\n<enhanced/> Buff duration is increased by 3 seconds.\n)",
-          "updatedAt": "2026-01-06T15:30:42.862Z",
-          "updatedBy": "Stardust"
+          "text": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${21+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. <kinetic Kinetic /> Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• <kinetic Kinetic />: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 2\n<enhanced/> Buff duration is increased by 2 seconds.\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              6,
+              7,
+              8,
+              9
+            ],
+            "next": 11,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Elemental Honing",
+        "description": "Dealing unique elemental damage grants this weapon a stacking damage bonus. This bonus is increased for kinetic weapons.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -17485,12 +17622,17 @@
       "hash": 1125523126,
       "text": {
         "en": {
-          "text": "Grants the following to #element ~0.5 seconds after readying them:\n• 10|15|18 Reload Speed with 1|2|3 Mods equipped\n• 15% decreased Reload Animation Duration\n\nvar element = <arc/>Arc Weapons",
-          "updatedAt": "2026-11-11T22:42:23.000Z",
+          "text": "Grants the following to #element ~0.5 seconds after readying them:\n• 10|15|17 Reload Speed with 1|2|3 Mods equipped\n• 15% decreased Reload Animation Duration\n\nvar element = <arc Arc /> Weapons",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
           "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Arc Loader",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -19485,12 +19627,17 @@
       "hash": 1249968538,
       "text": {
         "en": {
-          "text": "Grants 25% increased Flinch Resistance while at maximum Rate of Fire.",
-          "updatedAt": "2025-12-31T22:23:53.889Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Grants 50% increased Flinch Resistance while at maximum Rate of Fire.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Sweet Business Catalyst",
+        "description": "When upgraded to a Masterwork, this weapon will obtain enhanced capabilities, such as increased stats and/or additional perks.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -21055,12 +21202,17 @@
       "hash": 1319823571,
       "text": {
         "en": {
-          "text": "Precision Hits grant one stack of 'Cranial Spike' for 4 seconds. Maximum of 5 stacks.\n\nCranial Spike's benefits at 1|2|3|4|5 stacks:\n• 3.5%|7%|10%|14%|17% increased damage against Combatants\n• 1|2|3|4|5 Rounds added each reload\n• 8|16|24|32|40 Range\n• 2|4|6|8|10 Stability\n• 4|8|12|16|20 Aim Assist\n• 3%|6%|9%|11%|14% decreased Reload Animation Duration",
-          "updatedAt": "2026-01-18T05:44:23.203Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Precision Hits grant one stack of 'Cranial Spike' for 4.5 seconds. Maximum of 5 stacks.\n\nCranial Spike's benefits at 1|2|3|4|5 stacks:\n• 3.4%|6.8%|10.2%|13.6%|17% increased damage against Combatants\n• 1|2|3|4|5 Rounds added each reload\n• 8|16|24|32|40 Range\n• 2|4|6|8|10 Stability\n• 4|8|12|16|20 Aim Assist\n• 6%|7%|8%|9%|10% decreased Reload Animation Duration",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Cranial Spike",
+        "description": "Chaining precision hits grants bonus target acquisition, range, rounds reloaded, and damage against combatants.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -21632,9 +21784,9 @@
       "hash": 1376049785,
       "text": {
         "en": {
-          "text": "<arc Ionic Traces /> move 66% faster and grant increased Ability Energy.\n\nTotal ability energy gained per <arc Ionic Trace />:\nGrenade: 25% | Melee: 25% | Class Ability: 30%\n\n<arc Ionic Trace /> pickups grant 10% Grenade, Melee, and Class Ability energy to allies within 15 meters.\n\n#ChunkEnergyScalars",
-          "updatedAt": "2026-07-12T19:27:28.275Z",
-          "updatedBy": "Hawkmoona"
+          "text": "<arc Ionic Traces /> move 66% faster and grant increased Ability Energy.\n\nTotal ability energy gained per <arc Ionic Trace />:\nGrenade: 25% | Melee: 25% | Class Ability: 30%\n\n<arc Ionic Trace /> pickups grant 10% Grenade, Melee, and Class Ability energy to allies within 20 meters.\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [
@@ -21643,6 +21795,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Ionic Conductor",
+        "description": "Ionic traces you create move faster and grant you additional ability energy. Nearby allies also gain ability energy when you collect an ionic trace.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -22361,8 +22518,8 @@
       "hash": 1421772400,
       "text": {
         "en": {
-          "text": "Passively grants <enhanced/>{{20}{30}} Ammo Generation Stat. #g  \n\nBeing Airborne grants the following benefits:\n• <enhanced/>{{50}{55}} Reload Speed\n• 20% decreased Reload Animation Duration\n• <enhanced/>{{20%}{75%}} decreased Accuracy Cone Size and <title Growth [G_conegrowth] />\n• 35% decreased Auto Aim Cone Size\n\nvar g = (Equivalent of 1 Ammo Generation Armor Mod)\nenhanced (\nvar d = 10\nvar f = 5\nvar g = (Equivalent of 1 Ammo Generation Armor Mod + 1 Non-Enhanced Abundant Ammo Weapon Mod)\n<enhanced/> Ammo Generation bonus is increased by 10, Reload Speed bonus is increased by 5, and Accuracy Cone benefits are increased by... uh... 375% (20%<arrow/>75%).\n)",
-          "updatedAt": "2026-12-04T01:53:16.382Z",
+          "text": "Passively grants <enhanced/>{{20}{30}} Ammo Generation Stat. #g  \n\nBeing Airborne grants the following benefits:\n• <enhanced/>{{50}{55}} Reload Speed\n• 20% decreased Reload Animation Duration\n• <enhanced/>{{10%}{75%}} decreased Accuracy Cone Size and <title Growth [G_conegrowth] />\n• 35% decreased Auto Aim Cone Size\n\nvar g = (Equivalent of 1 Ammo Generation Armor Mod)\nenhanced (\nvar d = 10\nvar f = 5\nvar g = (Equivalent of 1 Ammo Generation Armor Mod + 1 Non-Enhanced Abundant Ammo Weapon Mod)\n<enhanced/> Ammo Generation bonus is increased by 10, Reload Speed bonus is increased by 5, and Accuracy Cone benefits are increased by... uh... 750% (10%<arrow/>75%).\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
           "updatedBy": "StardustD2",
           "numbers": {
             "ids": [
@@ -22392,8 +22549,9 @@
       },
       "associated": [],
       "bungieSnapshot": {
+        "name": "Air Trigger",
         "description": "Increased ammo generation. When airborne, accuracy and reload speed are increased but target acquisition is decreased.",
-        "snapshotAt": "2026-12-04T01:53:16.383Z"
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -23966,12 +24124,17 @@
       "hash": 1530804125,
       "text": {
         "en": {
-          "text": "While Arc Conductor is active: \nGain 10% increased damage, 100 Handling, and each shot fired has a 33% chance to fully <title refill [G_refill] /> the magazine.\n\nScoring 2 to 3 hits within 0.2 seconds of each other causes the target to chain 'weak' lightning to the closest enemy within an 8 meter radius for <pve 22 /> <pvp [?] /> damage.\n\nEnemies hit by this 'weak' lightning release multiple stronger chains of lightning around them, striking up to 4 targets in an 8 meter radius for <pve 28 /> <pvp [?] /> damage.\n\nThe stronger chains of lightning only target enemies that haven't been hit by them for 0.33 seconds.",
-          "updatedAt": "2026-07-13T22:52:24.256Z",
-          "updatedBy": "Hawkmoona"
+          "text": "While Arc Conductor is active: \nGain 10% increased damage, 100 Handling, and each shot fired has a 33% chance to fully <title refill [G_refill] /> the magazine.\n\nScoring 2 to 3 hits within 0.2 seconds of each other causes the target to chain 'weak' lightning to the closest enemy within an 8 meter radius for <pve 21 /> <pvp [?] /> damage.\n\nEnemies hit by this 'weak' lightning release multiple stronger chains of lightning around them, striking up to 4 targets in an 8 meter radius for <pve 28 /> <pvp [?] /> damage.\n\nThe stronger chains of lightning only target enemies that haven't been hit by them for 0.33 seconds.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Superconductor",
+        "description": "When Arc Conductor is active, shots fired have the chance to become chain lightning and return ammo.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -25777,10 +25940,6 @@
       },
       "associated": [
         {
-          "hash": 3277705906,
-          "kind": "related"
-        },
-        {
           "hash": 500183315,
           "kind": "key-context"
         },
@@ -25795,6 +25954,10 @@
         {
           "hash": 3824458961,
           "kind": "key-context"
+        },
+        {
+          "hash": 1727069374,
+          "kind": "related"
         }
       ],
       "legacy": {
@@ -25816,9 +25979,22 @@
       "hash": 1656549673,
       "text": {
         "en": {
-          "text": "Sprinting for ? seconds with full Class Ability Energy grants a 50 HP frontal overshield. Shield grants x1 <arc  Bolt Charge /> per hit absorbed.\n\nWhile <arc Amplified />, the shield gains an additional 33% damage resistance, effectively increasing to 67 HP.\n\nThis overshield grants <pve 60% /> <pvp [10%] /> Splash Damage Resistance, and an additional <pve 10% /> Damage Resistance against combatants. \n\nUpon being destroyed, Overshield consumes your Class Ability Energy. Overshield will fully absorb any overkill damage on the last hit.\n\nJuggernaut Overshield stacks with other Overshields.",
-          "updatedAt": "2026-05-22T21:11:11.952Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Sprinting for ? seconds with full Class Ability Energy grants a 50 HP frontal overshield. Shield grants x1 <arc Bolt Charge /> per hit absorbed.\n\nWhile <arc Amplified />, the shield gains 33% damage resistance, increasing its effective HP to 75.\n\nThis overshield grants <pve 60% /> <pvp [10%] /> Splash Damage Resistance, and an additional <pve 10% /> Damage Resistance against combatants. \n\nUpon being destroyed, Overshield consumes your Class Ability Energy. Overshield will fully absorb any overkill damage on the last hit.\n\nJuggernaut Overshield stacks with other Overshields.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              8,
+              9,
+              5,
+              6,
+              7
+            ],
+            "next": 10,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -25831,6 +26007,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Juggernaut",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -29220,12 +29401,27 @@
       "hash": 1882549863,
       "text": {
         "en": {
-          "text": "Passively grants 6 Draw Time Stat and 6 Accuracy.",
-          "updatedAt": "2024-10-09T17:22:48.862Z",
-          "updatedBy": "Stardust"
+          "text": "Passively grants {{6}{<enhanced/>7}} Draw Time Stat and {{6}{<enhanced/>7}} Accuracy.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "next": 7,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Tension",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -29638,12 +29834,28 @@
       "hash": 1905044254,
       "text": {
         "en": {
-          "text": "Weapon kills while your Super Ability is charged grant 20 Grenade stat and 20 Melee stat for 12 seconds.",
-          "updatedAt": "2025-07-25T20:08:15.864Z",
-          "updatedBy": "Stardust"
+          "text": "Weapon kills while your Super Ability is charged grant {{20}{<enhanced/> 25}} Grenade stat and {{20}{<enhanced/> 25}} Melee stat for 12 seconds.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              4,
+              5,
+              6,
+              7,
+              3
+            ],
+            "next": 8,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "To Excess",
+        "description": "Final blows with this weapon while your Super is full grant a bonus to melee and grenade stat for a moderate duration.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -29736,12 +29948,17 @@
       "hash": 1909124648,
       "text": {
         "en": {
-          "text": "While above 50% Heat:\n• Grants <pve 8.25% /> <pvp [3.5] /> to <pve 14% /> <pvp [?] /> increased weapon damage as Heat increases from 50% to 100%\n• Enemies explode on direct damage kills, dealing up ? damage matching the weapon's element in a 7.5 meter radius.\n\nDetonation damage by weapon type:\n• Hand Cannons: <pve 74 (lol) /> <pvp [77?] />\n• Submachine Guns: <pve 289 /> <pvp [?] />\n• Sniper Rifles: <pve 552 /> <pvp [?] />\n\nDetonation damage falls off to 0% damage at the edge of the radius.\n\n#ExplosiveBuffExclusion\n\nenhanced (\n<enhanced/> Unknown Benefit\n)",
-          "updatedAt": "2026-02-22T21:45:34.071Z",
-          "updatedBy": "Hawkmoona"
+          "text": "While above 50% Heat:\n• Grants <pve 8.25% /> <pvp [3.5] /> to <pve 15% /> <pvp [?] /> increased weapon damage as Heat increases from 50% to 100%\n• Enemies explode on direct damage kills, dealing up ? damage matching the weapon's element in a 6 meter radius.\n\nDetonation damage by weapon type:\n• Hand Cannons: <pve 74 (lol) /> <pvp [77?] />\n• Submachine Guns: <pve 289 /> <pvp [?] />\n• Sniper Rifles: <pve 552 /> <pvp [?] />\n\nDetonation damage falls off to 0% damage at the edge of the radius.\n\n#ExplosiveBuffExclusion\n\nenhanced (\n<enhanced/> Unknown Benefit\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Thermal Atomization",
+        "description": "While at high heat, this weapon deals increased damage and causes targets to explode when defeated.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -31329,12 +31546,29 @@
       "hash": 2005566727,
       "text": {
         "en": {
-          "text": "Fires Hive-Knight <arc/>Arc Projectiles that deal <pve 372 /> <pvp [21] /> impact damage and <pve 355 /> <pvp [119] /> explosive damage in a 4.5 meter radius. \n\nDamage is decreased by 70% at the edge of the radius.\n\n//Be me\n//Bungie dev\n//Make gun that never needs to reload\n//Completely irrelevant reload stat\n//Set reload speed to 69 anyway\n//comedy.jpg",
-          "updatedAt": "2026-07-13T20:41:50.011Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Fires Hive-Knight <arc Arc /> Projectiles that deal <pve 422 /> <pvp [21] /> impact damage and <pve 355 /> <pvp [119] /> explosive damage in a 4.5 meter radius. \n\nDamage is decreased by 70% at the edge of the radius.\n\n//Be me\n//Bungie dev\n//Make gun that never needs to reload\n//Completely irrelevant reload stat\n//Set reload speed to 69 anyway\n//comedy.jpg",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              7,
+              3,
+              8,
+              5,
+              6
+            ],
+            "next": 9,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Nucleosynthetic Magazine",
+        "description": "This magazine continuously draws ammo from reserves. The magazine also enables firing Arc projectiles that detonate on impact.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -31563,12 +31797,17 @@
       "hash": 2030760728,
       "text": {
         "en": {
-          "text": "Every point of damage taken while Guarding grants Class Ability Energy:\n• <enhanced/>${1.5+#d}% when Melee Damage is Blocked\n• <enhanced/>${1+#f}% when non-Melee Damage is Blocked\n• <enhanced/>${0.5+#g}% when damage isn't Blocked (getting hit from behind)\n\n#ChunkEnergyScalars\n\nenhanced (\nvar d = 0.055\nvar f = 0.5\nvar g = 0.125\n<enhanced/> Increases Class Ability Energy gains by an additive 0.055%, 0.5%, and 0.125% in that order.\n)",
-          "updatedAt": "2024-12-17T12:32:01.032Z",
-          "updatedBy": "Stardust"
+          "text": "Every point of damage taken while Guarding grants Class Ability Energy:\n• <enhanced/>${1.5+#d}% when Melee Damage is Blocked\n• <enhanced/>${1+#f}% when non-Melee Damage is Blocked\n• <enhanced/>${0.5+#g}% when damage isn't Blocked (getting hit from behind)\n\n#ChunkEnergyScalars\n\nenhanced (\nvar d = 0.05\nvar f = 0.25\nvar g = 0.125\n<enhanced/> Increases Class Ability Energy gains by an additive 0.05%, 0.25%, and 0.125% in that order.\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Energy Transfer",
+        "description": "Guarding while receiving damage generates class ability energy.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -31931,12 +32170,33 @@
       "hash": 2053642371,
       "text": {
         "en": {
-          "text": "Grants 20 Stability, 60 Handling, and 60 Reload Speed while Grenade, Melee, and Class Abilities are all uncharged.\n\nSwords receive 50 Charge Rate and 40 Guard Endurance instead.",
-          "updatedAt": "2023-07-25T21:25:55.088Z",
-          "updatedBy": "Stardust"
+          "text": "Grants {{20}{<enhanced/> 25}} Stability, {{60}{<enhanced/> 65}} Handling, and {{60}{<enhanced/> 65}} Reload Speed while Grenade, Melee, and Class Abilities are all uncharged.\n\nSwords receive {{50}{<enhanced/> 55}} Charge Rate and {{20}{<enhanced/> 25}} Guard Endurance instead.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "next": 16,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Unsated Hunger",
+        "description": "Increased handling, reload speed, and stability when no abilities are fully charged.\n\nSwords gain increased guard resistance and charge rate instead.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -33076,12 +33336,17 @@
       "hash": 2152442764,
       "text": {
         "en": {
-          "text": "Grants 8% increased damage to Combatant Shields.\n\nBreaking a Combatant Shield with a <primary/>Primary or <heavy/>Heavy weapon grants 6% <special/>Special Ammo Meter progress. \n\nBreaking a Combatant Shield with a <special/>Special weapon grants 6% <heavy/>Heavy Ammo Meter progress.\n\nAmmo Meter Progress increases to <enhanced/> 8% when enhanced.",
-          "updatedAt": "2026-01-30T17:48:28.737Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Grants 10% increased damage to Combatant Shields.\n\nBreaking a Combatant Shield with a <primary/>Primary or <heavy/>Heavy weapon grants 6% <special/>Special Ammo Meter progress. \n\nBreaking a Combatant Shield with a <special/>Special weapon grants 6% <heavy/>Heavy Ammo Meter progress.\n\nAmmo Meter Progress increases to <enhanced/> 8% when enhanced.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Nail, Meet Hammer",
+        "description": "This weapon is more effective against combatant shields. Destroying a shield with this weapon grants bonus Special ammo progress if it uses Primary or Heavy ammo, or Heavy ammo progress if it uses Special ammo.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -34743,9 +35008,21 @@
       "hash": 2272984666,
       "text": {
         "en": {
-          "text": "Improves lingering <void/>Void Grenade Abilities:\n• <void Axion Bolt />: tracks enemies for ?% longer\n• <void Void Spike />: lasts 40% longer and starts dealing damage 0.1 seconds earlier\n• <void Void Wall />: lasts 60% longer\n• <void Vortex Grenade />: lasts 25% longer (55% longer when overcharged by <void Chaos Accelerant />) and starts dealing damage 0.13 seconds earlier",
-          "updatedAt": "2024-04-27T11:44:46.455Z",
-          "updatedBy": "Stardust"
+          "text": "Improves lingering <void Void /> Grenade Abilities:\n• <void Axion Bolt />: tracks enemies for ?% longer\n• <void Void Spike />: lasts 50% longer and starts dealing damage 0.1 seconds earlier\n• <void Void Wall />: lasts 50% longer\n• <void Vortex Grenade />: lasts 25% longer (55% longer when overcharged by <void Chaos Accelerant />) and starts dealing damage 0.13 seconds earlier",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "next": 13,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -34754,6 +35031,11 @@
           "kind": "related"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Echo of Remnants",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -34828,12 +35110,17 @@
       "hash": 2272984669,
       "text": {
         "en": {
-          "text": "Kills grant an additional Super Energy while surrounded by at least 3 enemies within 8 meters.\n\nGain 0.3%|0.65%|1%|1.6%|2.3% additional Super Energy per kill when surrounded by 3|4|5|6|7+ enemies.\n\n1 second cooldown between activations.",
-          "updatedAt": "2026-07-13T09:27:42.048Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Kills grant an additional Super Energy while surrounded by at least 3 enemies within 8 meters.\n\nGain 0.3%|0.65%|1%|1.6%|2.3% additional Super Energy per kill when surrounded by 3|4|5|6|7+ enemies.\n\n0.75 second cooldown between activations.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Echo of Reprisal",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -37713,9 +38000,21 @@
       "hash": 2483898428,
       "text": {
         "en": {
-          "text": "<primary/>Primary Ammo Weapons deal 100% Increased Damage against <stasis/>Stasis Crystals and 50% Increased Damage against <stasis/>Frozen Enemies.\n\nAlso applies to Fighting Lion, Revision Zero, Vex Mythoclast, and their alternate fire modes.\n\n<stasis/>Frozen enemies normally receive <pve 5% /> <pvp [50%] /> decreased damage from <primary/>Primary Weapons. Using the fragment results in a 42.5% overall Damage Increase in PVE and a 25% overall Decrease in PVP.",
-          "updatedAt": "2023-11-08T16:15:24.249Z",
-          "updatedBy": "Stardust"
+          "text": "<primary/>Primary Ammo Weapons deal 50% increased damage against <stasis Stasis Crystals /> and 50% increased damage against <stasis Frozen /> Enemies.\n\nAlso applies to Fighting Lion, Revision Zero, Vex Mythoclast, and their alternate fire modes.\n\n<stasis Frozen /> enemies normally receive <pve 5% /> <pvp [50%] /> decreased damage from <primary/>Primary Weapons. Using the fragment results in a 42.5% overall damage increase in PVE and a 25% overall decrease in PVP.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              7,
+              3,
+              4,
+              5,
+              6
+            ],
+            "next": 8,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -37728,6 +38027,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Whisper of Rending",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -39450,12 +39754,17 @@
       "hash": 2621346526,
       "text": {
         "en": {
-          "text": "Grants <enhanced/>${30+#d} Handling and <enhanced/>${40+#d} Reload Speed while within 15 meters of an ally.\n\nBuff lingers for 1.5 seconds once you're no longer near allies.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5.\n)",
-          "updatedAt": "2026-01-06T15:47:30.523Z",
-          "updatedBy": "Stardust"
+          "text": "Grants <enhanced/>${50+#d} Handling and <enhanced/>${50+#d} Reload Speed while within 15 meters of an ally.\n\nBuff lingers for 1.5 seconds once you're no longer near allies.\n\nenhanced (\nvar d = 5\n<enhanced/> Stat bonuses are increased by 5.\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Ensemble",
+        "description": "Improved handling and reload speed when allies are nearby.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -40564,12 +40873,17 @@
       "hash": 2674202880,
       "text": {
         "en": {
-          "text": "Temporal Sprint is granted 50% faster (1s<arrow/>0.5s).",
-          "updatedAt": "2026-01-02T04:34:53.144Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Temporal Sprint is granted 58.3% faster (1.2s<arrow/>0.5s).",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Worldline Catalyst",
+        "description": "When upgraded to a Masterwork, this weapon will obtain enhanced capabilities, such as increased stats and/or additional perks.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -43216,12 +43530,29 @@
       "hash": 2839173408,
       "text": {
         "en": {
-          "text": "The upper 50% of the Magazine has up to 20 Stability and 30 Reload Speed.\n\nThe benefits decrease linearly as the Magazine approaches 50% capacity.",
-          "updatedAt": "2023-07-25T21:24:20.775Z",
-          "updatedBy": "Stardust"
+          "text": "The upper 50% of the Magazine has up to {{20}{<enhanced/> 25}} Stability and {{30}{<enhanced/> 35}} Reload Speed.\n\nThe benefits decrease linearly as the Magazine approaches 50% capacity.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              4
+            ],
+            "next": 9,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Omolon Fluid Dynamics",
+        "description": "This weapon has increased reload speed and stability for the top half of the magazine.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -45828,12 +46159,17 @@
       "hash": 2988596335,
       "text": {
         "en": {
-          "text": "While 1 teammate is currently dead:\nGrants 10 Range, 10 Stability, 25 Reload Speed, and 5 Aim Assist.\n\nWhile Solo or 2+ teammates are currently dead:\nGrants 20 Range, 20 Stability, 50 Reload Speed, and 10 Aim Assist.\n\nOnly activates when the weapon has been readied for 1 second.\n\nDoes not work in the Rumble Crucible Game Mode.",
-          "updatedAt": "2026-01-06T15:55:24.549Z",
-          "updatedBy": "Stardust"
+          "text": "While 1 teammate is currently dead:\nGrants 10 Range, 10 Stability, 25 Reload Speed, and 5 Aim Assist.\n\nWhile Solo or 2+ teammates are currently dead:\nGrants 15 Range, 20 Stability, 50 Reload Speed, and 15 Aim Assist.\n\nOnly activates when the weapon has been readied for 1 second.\n\nDoes not work in the Rumble Crucible Game Mode.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Alacrity",
+        "description": "Gain increased reload, stability, aim assist, and range when an ally is defeated. Bonus increases when multiple allies are dead at the same time or when you are running solo.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -48365,12 +48701,17 @@
       "hash": 3200860608,
       "text": {
         "en": {
-          "text": "Counts as a <strand/>Strand Weapon for most armor mods. <solar/>Solar Explosion will only be buffed by Solar Surge mods. \n\nHold down the trigger to charge this weapon's rocket through three stages. At base, it takes 4.85 seconds to fully charge Whirling Ovation. \n\nUpon reaching the first stage, a high damage delayed <solar/>Solar Explosive is added to the rocket, which detonates after 1? second and deals damage in a 10 meter radius. \n\nHolding down the trigger for 0.4 seconds after reaching maximum charge automatically fires the rocket. \n\nBenefits at 33%-66%|66%-99%|100% Charge Level:\n• 55%|109%|212% increased impact damage\n• [N/A] |35%|52% increased explosion damage\n• 207%|315%|525% overall damage increase",
-          "updatedAt": "2026-01-18T05:54:37.404Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Counts as a <strand Strand /> Weapon for most armor mods. <solar Solar /> Explosion will only be buffed by <solar Solar /> Surge mods. \n\nHold down the trigger to charge this weapon's rocket through three stages. At base, it takes 4.85 seconds to fully charge Whirling Ovation. \n\nUpon reaching the first stage, a high damage delayed <solar Solar /> Explosive is added to the rocket, which detonates after 1? second and deals damage in a 10 meter radius. \n\nHolding down the trigger for 0.4 seconds after reaching maximum charge automatically fires the rocket. \n\nBenefits at 34%-66%|67%-99%|100% Charge Level:\n• 55%|109%|212% increased impact damage\n• [N/A] |35%|52% increased explosion damage\n• 207%|315%|525% overall damage increase",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Coronal Culmination",
+        "description": "[Shoot]  : Hold to charge; release to fire.\nCharged projectiles have a delayed Solar payload.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -51057,12 +51398,42 @@
       "hash": 3436462433,
       "text": {
         "en": {
-          "text": "Grants Stat Bonuses depending on the number of Charged Abilities.\n\nStat Bonuses with 1|2|3+ Charged Abilities:\n• 5|15|25 Stability\n• 5|25|60 Handling\n• 10|25|60 Reload Speed\n\nenhanced (\n<enhanced/> Stronger Effect.\n)",
-          "updatedAt": "2023-08-22T15:49:56.051Z",
-          "updatedBy": "Stardust"
+          "text": "Grants Stat Bonuses depending on the number of Charged Abilities.\n\nStat Bonuses with 1|2|3+ Charged Abilities:\n• {{5}{<enhanced/>6}}|{{13}{<enhanced/>16}}|{{30}{<enhanced/>38}} Stability\n• {{9}{<enhanced/>11}}|{{26}{<enhanced/>32}}|{{60}{<enhanced/>75}} Handling\n• {{9}{<enhanced/>11}}|{{25}{<enhanced/>32}}|{{60}{<enhanced/>75}} Reload Speed\n\nenhanced (\n<enhanced/> Stronger Effect.\n)",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "next": 23,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Surplus",
+        "description": "Increases handling, reload speed, and stability for each fully charged ability.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -51693,9 +52064,21 @@
       "hash": 3469412971,
       "text": {
         "en": {
-          "text": "<stasis/>Shattering enemies or <stasis/>Crystals creates an additional damage instance, dealing up to <pve 25 /> <pvp [9] /> damage in a <pve 10 /> <pvp [8] /> meter radius.\n\nDamage falls off to <pve 17 /> <pvp [4] /> damage at the edge of the radius.\n\n// This translates to <pve 12.5% /> <pvp [4.5%] /> total <stasis/>Shatter Damage Increase.",
-          "updatedAt": "2025-02-07T16:49:53.697Z",
-          "updatedBy": "Stardust"
+          "text": "<stasis Shattering /> enemies or <stasis Crystals /> creates an additional damage instance, dealing up to <pve 25 /> <pvp [9] /> damage in a <pve 10 /> <pvp [8] /> meter radius.\n\nDamage falls off to <pve 15 /> <pvp [4] /> damage at the edge of the radius.\n\n// This translates to <pve 12.5% /> <pvp [4.5%] /> total <stasis/>Shatter Damage Increase.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              7,
+              3,
+              8,
+              5,
+              6
+            ],
+            "next": 9,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -51708,6 +52091,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Whisper of Fissures",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -51917,9 +52305,23 @@
       "hash": 3481195123,
       "text": {
         "en": {
-          "text": "Decreases Class Ability Regeneration Speed by 50% for 19 seconds upon Class Ability usage.\n\nGrants the following to <strand/>Threaded Specters:\n• <pve 50% /> <pvp [25%] /> Damage Resistance (bypassed by damage from you)\n• 34% increased duration\n• 2 Perched <strand/>Threadlings\n\nPerched <strand/>Threadlings are released when the <strand/>Specter takes 40 damage. Destroying the Specter releases both <strand/>Threadlings.\n\nBeing within 15 meters of your own <strand/>Specter grants the 'Hidden' buff which removes you from enemy radar.",
-          "updatedAt": "2025-12-22T20:35:12.581Z",
-          "updatedBy": "Stardust"
+          "text": "Decreases Class Ability Regeneration Speed by 50% for 19 seconds upon Class Ability usage.\n\nGrants the following to <strand Threaded Specters />:\n• <pve 50% /> <pvp [25%] /> Damage Resistance (bypassed by damage from you)\n• 67% increased duration\n• 2 Perched <strand Threadlings />\n\nPerched <strand Threadlings /> are released when the <strand Specter /> takes 40 damage. Destroying the Specter releases both <strand Threadlings />.\n\nBeing within 15 meters of your own <strand Specter /> grants the 'Hidden' buff which removes you from enemy radar.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "next": 15,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -51928,6 +52330,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Double Down",
+        "description": "Your Threaded Specter has increased duration and durability, and damaging it releases additional Threadlings. While near your Threaded Specter, you do not appear on radar.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -52527,8 +52934,8 @@
       "hash": 3551326236,
       "text": {
         "en": {
-          "text": "<exotic Huckleberry /> has a unique version of Rampage with a higher PvE damage buff.<bold/>\n\nWeapon Kills grant one stack of Rampage. Maximum of 3 stacks. Stacks expire one at a time every 4.5 seconds.\n\nEach stack increases weapon damage by <pve 22% /> <pvp [11%] />, up to <pve 66% /> <pvp [33%] /> at 3 stacks.",
-          "updatedAt": "2026-11-29T23:54:03.530Z",
+          "text": "<exotic Huckleberry /> has a unique version of Rampage with a higher PvE damage buff.<bold/>\n\nWeapon Kills grant one stack of Rampage. Maximum of 3 stacks. Stacks expire one at a time every 3.5 seconds.\n\nEach stack increases weapon damage by <pve 22% /> <pvp [11%] />, up to <pve 66% /> <pvp [33%] /> at 3 stacks.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
           "updatedBy": "StardustD2",
           "numbers": {
             "ids": [
@@ -52547,8 +52954,9 @@
       },
       "associated": [],
       "bungieSnapshot": {
+        "name": "Rampage",
         "description": "Kills with this weapon temporarily grant increased damage. Stacks 3x.",
-        "snapshotAt": "2026-11-29T23:54:03.531Z"
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
       },
       "legacy": {
         "uploadedBy": "Stardust",
@@ -54840,12 +55248,17 @@
       "hash": 3726719281,
       "text": {
         "en": {
-          "text": "Grants Class Ability Energy upon dealing Grenade Ability Damage. 7 second cooldown after activation.\n\nClass Ability Energy Gains with 1|2|3 Mods:\n<pve 12% /> <pvp [6%] /> | <pve 17% /> <pvp [8.5%] /> | <pve 20% /> <pvp [10%] />\n\n#ChunkEnergyScalars",
-          "updatedAt": "2024-12-17T13:12:15.525Z",
-          "updatedBy": "Stardust"
+          "text": "Grants Class Ability Energy upon dealing Grenade Ability Damage. 6 second cooldown after activation.\n\nClass Ability Energy Gains with 1|2|3 Mods:\n<pve 12% /> <pvp [6%] /> | <pve 17% /> <pvp [8.5%] /> | <pve 20% /> <pvp [10%] />\n\n#ChunkEnergyScalars",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Bolstering Detonation",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -55040,12 +55453,17 @@
       "hash": 3755070117,
       "text": {
         "en": {
-          "text": "Collecting an Ammo Brick <title refills [G_refill] /> the magazine.\n\nAt maximum rate of fire, Hipfire Accuracy Cone Size is reduced by 15%.",
-          "updatedAt": "2026-07-13T19:36:24.378Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Collecting an Ammo Brick <title refills [G_refill] /> the magazine.\n\nAt maximum rate of fire, Hipfire Accuracy Cone Size is reduced by 30%.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Payday",
+        "description": "Larger magazine. Increased accuracy when firing from the hip. Picking up Special or Heavy ammo immediately reloads this weapon.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -56501,9 +56919,9 @@
       "hash": 3854948621,
       "text": {
         "en": {
-          "text": "Killing an enemy while at Critical Health grants a 45 HP <void Void Overshield /> for 5 seconds (7.5 with <void Echo of Persistence />).\n\n8 second cooldown between activations.\t\t\t",
-          "updatedAt": "2023-10-21T13:12:05.742Z",
-          "updatedBy": "Stardust"
+          "text": "Killing an enemy while at Critical Health grants a 45 HP <void Void Overshield /> for 5 seconds (7.5 with <void Echo of Persistence />).\n\n10 second cooldown between activations.\t\t\t",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [
@@ -56516,6 +56934,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Echo of Vigilance",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -57099,12 +57522,30 @@
       "hash": 3907865655,
       "text": {
         "en": {
-          "text": "Dealing Melee damage grants 10 Aim Assist and 10 Range for 10 seconds.\n\nDealing additional Melee damage while the Buff is active extends the duration by 10 seconds, up to the maximum of 20 seconds.",
-          "updatedAt": "2024-07-30T21:32:16.586Z",
-          "updatedBy": "Stardust"
+          "text": "Dealing Melee damage grants {{15}{<enhanced/> 20}} Aim Assist and {{15}{<enhanced/> 20}} Range for 10 seconds.\n\nDealing additional Melee damage while the Buff is active extends the duration by 10 seconds, up to the maximum of 20 seconds.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              6,
+              7,
+              8,
+              9,
+              3,
+              4,
+              5
+            ],
+            "next": 10,
+            "retired": {}
+          }
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Right Hook",
+        "description": "Dealing melee damage gives this weapon increased target acquisition and range for a short period of time.\nDealing melee damage again extends the effect.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -57383,12 +57824,17 @@
       "hash": 3927963100,
       "text": {
         "en": {
-          "text": "Passively grants 15 Airborne Effectiveness and 45% Additional Base Grenade, Melee, and Class Ability Regeneration Rate.\n\nHighlights enemies below 50% HP in a red outline, and Enemy Players with fully-charged Supers in a yellow outline. Highlighting bypasses invisibility.",
-          "updatedAt": "2026-07-12T19:26:36.483Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Passively grants 15 Airborne Effectiveness and 50% Additional Base Grenade, Melee, and Class Ability Regeneration Rate.\n\nHighlights enemies below 50% HP in a red outline, and Enemy Players with fully-charged Supers in a yellow outline. Highlighting bypasses invisibility.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Cerebral Uplink",
+        "description": "Highlights priority targets and improves the regeneration speed of your grenade, melee, and Rift abilities. Provides a small benefit to the airborne effectiveness stat of all weapons.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -58636,12 +59082,17 @@
       "hash": 4015745376,
       "text": {
         "en": {
-          "text": "Landing 14 Hits or 7 Precision Hits within 3 seconds of each other, or scoring a kill, triggers a burst of Potent Corruption (Poison) at the target's location in a 5 meter radius. \n\nPotent Corruption deals <pve 32.35 /> <pvp [5?] /> damage on the first tick, then increases in damage every <pve 0.52 /> <pvp [0.7] /> seconds for a total of <pve 19 /> <pvp [?] /> ticks over <pve 10 /> <pvp [?] /> seconds. \n\nPotent Corruption damage increases by 11% per tick for the first 14 ticks, then by an average of 41% per tick for the last 5 ticks, dealing <pve 1366 /> <pvp [?] /> damage over the entire duration.\n\nTargets that die to the corruption trigger another burst of poison around them. Cooldown of 2 seconds.\n\nOsteo Striga's poison counts as weapon damage and benefits from all related buffs. Reapplying the poison resets it back to the first stack.\n\n",
-          "updatedAt": "2026-07-13T06:40:47.704Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Landing 14 Hits or 7 Precision Hits within 3 seconds of each other, or scoring a kill, triggers a burst of Potent Corruption (Poison) at the target's location in a 7 meter radius. \n\nPotent Corruption deals <pve 32.35 /> <pvp [5?] /> damage on the first tick, then increases in damage every <pve 0.52 /> <pvp [0.7] /> seconds for a total of <pve 19 /> <pvp [?] /> ticks over <pve 10 /> <pvp [?] /> seconds. \n\nPotent Corruption damage increases by 11% per tick for the first 14 ticks, then by an average of 41% per tick for the last 5 ticks, dealing <pve 1366 /> <pvp [?] /> damage over the entire duration.\n\nTargets that die to the corruption trigger another burst of poison around them. Cooldown of 2 seconds.\n\nOsteo Striga's poison counts as weapon damage and benefits from all related buffs. Reapplying the poison resets it back to the first stack.\n\n",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [],
+      "bungieSnapshot": {
+        "name": "Toxic Overload",
+        "description": "Landing a final blow or multiple precision hits triggers a burst that inflicts nearby targets with potent corruption.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -59982,9 +60433,21 @@
       "hash": 4115637021,
       "text": {
         "en": {
-          "text": "Kills cause targets to explode, dealing <pve 432 /> <pvp [160] /> damage and applying <solar/>10 Scorch (15 with <solar Ember of Ashes />) in a 6 meter radius.\n\nExplosion damage falls to 40% at the edge of its radius.\n\nExplosion kills can chain into additional explosions.",
-          "updatedAt": "2026-07-13T23:30:27.280Z",
-          "updatedBy": "Hawkmoona"
+          "text": "Kills cause targets to explode, dealing <pve 432 /> <pvp [160] /> damage and applying 10 <solar Scorch /> (15 with <solar Ember of Ashes />) in a 5 meter radius.\n\nExplosion damage falls to 40% at the edge of its radius.\n\nExplosion kills can chain into additional explosions.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2",
+          "numbers": {
+            "ids": [
+              1,
+              2,
+              7,
+              8,
+              5,
+              6
+            ],
+            "next": 9,
+            "retired": {}
+          }
         }
       },
       "associated": [
@@ -59997,6 +60460,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Sun Blast",
+        "description": "Targets defeated with Sunshot explode in Solar energy, scorching other nearby targets.",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -61635,9 +62103,9 @@
       "hash": 4208512211,
       "text": {
         "en": {
-          "text": "<strand/>Threadlings deal <pve 33% /> <pvp [12.5%] /> increased damage, move 30?% faster, and travel farther.",
-          "updatedAt": "2024-06-04T21:35:07.731Z",
-          "updatedBy": "Stardust"
+          "text": "<strand Threadlings /> deal <pve 33% /> <pvp [10%] /> increased damage, move 30?% faster, and travel farther.",
+          "updatedAt": "2026-12-30T19:03:40.191Z",
+          "updatedBy": "StardustD2"
         }
       },
       "associated": [
@@ -61646,6 +62114,11 @@
           "kind": "key-context"
         }
       ],
+      "bungieSnapshot": {
+        "name": "Thread of Evolution",
+        "description": "",
+        "snapshotAt": "2026-12-30T19:03:40.196Z"
+      },
       "legacy": {
         "uploadedBy": "Stardust",
         "lastUpload": 1791495267470,
@@ -63933,7 +64406,7 @@
       "gid": "1918152785",
       "rowKey": "Bravery",
       "section": "Fragments",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.196Z",
       "copy": "d03d686fff07db217a7d0b839023b512"
     },
     "124726504": {
@@ -64332,7 +64805,7 @@
       "gid": "1500097863",
       "rowKey": "Reflective Vents",
       "section": "Armor",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.197Z",
       "copy": "7dbc9922364c0b19c50aa6dabb32b6d2"
     },
     "243981275": {
@@ -64560,7 +65033,7 @@
       "gid": "441434520",
       "rowKey": "Lord of Wolves\n\nShrapnel Launcher\nRelease the Wolves\n↑Fang and Claw",
       "section": "Energy Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.197Z",
       "copy": "0f400b87d06635076f2de5f16445b845"
     },
     "307683764": {
@@ -64574,7 +65047,7 @@
       "gid": "1934379638",
       "rowKey": "Unflinching Aim\n[2–3 Energy]",
       "section": "Chest",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.197Z",
       "copy": "0ab196b5684b7ef24ae7da51f09c29e9"
     },
     "320071920": {
@@ -64819,7 +65292,7 @@
       "gid": "441434520",
       "rowKey": "MIDA Multi-Tool\n\nMIDA Multi-Tool\nMIDA Software Package\nMIDA Radar\n↑Vital Intel",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.197Z",
       "copy": "754706fb80fc97e9fd28070d543624bb"
     },
     "383825919": {
@@ -65078,7 +65551,7 @@
       "gid": "1662574278",
       "rowKey": "Smoothbore",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-11-20T22:02:54.471Z",
+      "snapshotAt": "2026-12-30T19:03:40.198Z",
       "copy": "6f804556d66388b883eb4b5612eb5f81"
     },
     "466834938": {
@@ -65336,7 +65809,7 @@
       "gid": "1934379638",
       "rowKey": "Lucent Blades\n[2 Energy]",
       "section": "Chest",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.198Z",
       "copy": "8e7cff32b8b1abefc908be99587d3d52"
     },
     "532888623": {
@@ -65455,7 +65928,7 @@
       "gid": "1662574278",
       "rowKey": "Rasputin's Arsenal\n\nSeason of the Seraph:\nIKELOS_v1.0.3\nSeraph",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:35.006Z",
+      "snapshotAt": "2026-12-30T19:03:40.198Z",
       "copy": "3d6123846556768857f96ae4b80825a3"
     },
     "569260333": {
@@ -65833,7 +66306,7 @@
       "gid": "441434520",
       "rowKey": "Forerunner\n\nFull Stop\nPace Yourself\n↑The Rock",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.198Z",
       "copy": "9904952101c52de895841181b1bdf904"
     },
     "674546187": {
@@ -65912,7 +66385,7 @@
       "gid": "441434520",
       "rowKey": "Cull's Shadow\n\nSoulburn\nSoulforge\nBlades of Unmaking\n↑Selectable Trait",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.199Z",
       "copy": "d99ff2c60155d3c4a0a16d46858e99e8"
     },
     "695966445": {
@@ -66076,7 +66549,7 @@
       "gid": "1662574278",
       "rowKey": "Freehand Grip",
       "section": "Enhanced Weapon Mods are equippable only on Tier 4 and Tier 5 Weapons.",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.199Z",
       "copy": "ed4dd7bd887a6132352cd69327537299"
     },
     "743139589": {
@@ -66646,7 +67119,7 @@
       "gid": "1500097863",
       "rowKey": "Fusion Harness",
       "section": "Armor",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.199Z",
       "copy": "a1f86c7d069d822efc0ddfebf681e002"
     },
     "926976844": {
@@ -66723,8 +67196,8 @@
       "gid": "441434520",
       "rowKey": "SUROS Regime\n\nSUROS Legacy\nSelectable Trait\n↑SUROS Ascendance",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
-      "copy": "0650b3b3afdf3ca583a1cce76cd62012"
+      "snapshotAt": "2026-12-30T19:03:40.199Z",
+      "copy": "14148583626a64facd8e250d3da3e188"
     },
     "945613349": {
       "gid": "1870531554",
@@ -67244,7 +67717,7 @@
       "gid": "1662574278",
       "rowKey": "Elemental Honing",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.200Z",
       "copy": "243355bb5f5041f763cc8d04f322ab76"
     },
     "1092016998": {
@@ -67314,7 +67787,7 @@
       "gid": "1934379638",
       "rowKey": "Loader\n[2–3 Energy]",
       "section": "Arms",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.200Z",
       "copy": "be66d9840ebcd60ece0c203df258c2a9"
     },
     "1125986156": {
@@ -67794,7 +68267,7 @@
       "gid": "441434520",
       "rowKey": "Sweet Business\n\nPayday\nBusiness Time\n↑Serious Business",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.200Z",
       "copy": "52049a50bc7ebe36ffcb998ed923d1de"
     },
     "1249968539": {
@@ -68168,7 +68641,7 @@
       "gid": "441434520",
       "rowKey": "Dead Man's Tale\n\nCranial Spike I–IV\nCraftable Trait\n↑Dark-Forged Trigger",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.200Z",
       "copy": "330ecfa33d6e3ba385dff6b277ed38e0"
     },
     "1323461861": {
@@ -68327,7 +68800,7 @@
       "gid": "1500097863",
       "rowKey": "Ionic Conductor",
       "section": "Armor",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.200Z",
       "copy": "c8f0ec3dd90cdcd431ce0d1331cff5f2"
     },
     "1377143502": {
@@ -68480,7 +68953,7 @@
       "gid": "1662574278",
       "rowKey": "Air Trigger",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-12-04T01:53:16.384Z",
+      "snapshotAt": "2026-12-30T19:03:40.200Z",
       "copy": "544ae0c29971f1416b2e41ae22f7e21d"
     },
     "1427256713": {
@@ -68779,7 +69252,7 @@
       "gid": "441434520",
       "rowKey": "Riskrunner\n\nArc Conductor\nSuperconductor\n↑Chain Reaction",
       "section": "Energy Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.201Z",
       "copy": "253646f3e5658111c0b4689cca4fd093"
     },
     "1531126198": {
@@ -69265,7 +69738,7 @@
       "gid": "618967225",
       "rowKey": "Juggernaut",
       "section": "Aspect",
-      "snapshotAt": "2026-11-20T20:16:05.956Z",
+      "snapshotAt": "2026-12-30T19:03:40.201Z",
       "copy": "fab4e4476ef01ac465a04417ebd41511"
     },
     "1656549674": {
@@ -70019,7 +70492,7 @@
       "gid": "1662574278",
       "rowKey": "Tension",
       "section": "Enhanced Weapon Mods are equippable only on Tier 4 and Tier 5 Weapons.",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.201Z",
       "copy": "155e47bbe03f099f4d4192aa6b885245"
     },
     "1885339915": {
@@ -70112,7 +70585,7 @@
       "gid": "1662574278",
       "rowKey": "To Excess\n\nSeason of the Haunted\nMenagerie Reprises",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:35.037Z",
+      "snapshotAt": "2026-12-30T19:03:40.201Z",
       "copy": "0f46a1abac76f27c753c095eb360ea26"
     },
     "1905598698": {
@@ -70140,7 +70613,7 @@
       "gid": "1662574278",
       "rowKey": "Thermal Atomization",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.201Z",
       "copy": "88d67ac2113dbd0a1b763f73adc25375"
     },
     "1918398421": {
@@ -70463,7 +70936,7 @@
       "gid": "441434520",
       "rowKey": "Ex Diris\n\nCorrupted Nucleosynthesis\nLoyal Moths\n↑Berserk Rush",
       "section": "Energy Slot Weapons",
-      "snapshotAt": "2026-11-20T22:02:54.447Z",
+      "snapshotAt": "2026-12-30T19:03:40.202Z",
       "copy": "cfdc319fdd7006bd58b6e4140feaf7cd"
     },
     "2010801679": {
@@ -70526,7 +70999,7 @@
       "gid": "1662574278",
       "rowKey": "Energy Transfer",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.202Z",
       "copy": "9b5564f868ceb96d5db3a71383d0815d"
     },
     "2031919264": {
@@ -70610,7 +71083,7 @@
       "gid": "1662574278",
       "rowKey": "Unsated Hunger\n\nSeason of the Deep\nReckoning Reprises",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:35.044Z",
+      "snapshotAt": "2026-12-30T19:03:40.202Z",
       "copy": "246d728db1797b763b2a2fcee8464c6a"
     },
     "2054520291": {
@@ -70871,8 +71344,8 @@
       "gid": "1662574278",
       "rowKey": "Nail, Meet Hammer\n\nRenegades\nArms Week Event",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:34.993Z",
-      "copy": "01ae377dca4f2110308cea1bfa158554"
+      "snapshotAt": "2026-12-30T19:03:40.202Z",
+      "copy": "b390a75cd9acfd4fdb600e647314590f"
     },
     "2158846614": {
       "gid": "1934379638",
@@ -71273,7 +71746,7 @@
       "gid": "1907852650",
       "rowKey": "Remnants",
       "section": "Fragments",
-      "snapshotAt": "2026-11-22T19:37:44.535Z",
+      "snapshotAt": "2026-12-30T19:03:40.202Z",
       "copy": "baff4e996415eab548702a900be895ba"
     },
     "2272984667": {
@@ -71294,7 +71767,7 @@
       "gid": "1907852650",
       "rowKey": "Reprisal",
       "section": "Fragments",
-      "snapshotAt": "2026-11-22T19:37:44.535Z",
+      "snapshotAt": "2026-12-30T19:03:40.203Z",
       "copy": "06a2378f1cc004da8054eb6d817036c9"
     },
     "2272984670": {
@@ -72014,7 +72487,7 @@
       "gid": "1088259962",
       "rowKey": "Rending",
       "section": "Fragments",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.203Z",
       "copy": "c55279e180377b324649ba87968d132c"
     },
     "2483898429": {
@@ -72513,7 +72986,7 @@
       "gid": "1662574278",
       "rowKey": "Ensemble",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.203Z",
       "copy": "1c47dfe510b6ee9f746775d557eba4bd"
     },
     "2625980631": {
@@ -72834,7 +73307,7 @@
       "gid": "441434520",
       "rowKey": "Worldline Zero\n\nTesseract\nInfinite Guard\nTireless Blade\n↑Another Dimension",
       "section": "Power Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.203Z",
       "copy": "214f21ac063aba4f1f5a0af807938436"
     },
     "2675184851": {
@@ -73450,7 +73923,7 @@
       "gid": "1662574278",
       "rowKey": "Omolon Fluid Dynamics\n\nOmolon\nFoundry",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:34.995Z",
+      "snapshotAt": "2026-12-30T19:03:40.203Z",
       "copy": "18ae7a4a0d88c63674f1b106f0f30f61"
     },
     "2840280304": {
@@ -74100,7 +74573,7 @@
       "gid": "1662574278",
       "rowKey": "Alacrity\n\nTrials of Osiris\nRitual",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:34.932Z",
+      "snapshotAt": "2026-12-30T19:03:40.203Z",
       "copy": "19315f9a4703f4d6a48cb1054f1a5035"
     },
     "2993090545": {
@@ -74834,7 +75307,7 @@
       "gid": "441434520",
       "rowKey": "Whirling Ovation\n\nCoronal Culmination\nAnticipation\n↑Filled Determination",
       "section": "Power Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.204Z",
       "copy": "16894e3be92a975dfb9866897049e144"
     },
     "3201496230": {
@@ -75443,7 +75916,7 @@
       "gid": "1662574278",
       "rowKey": "Surplus",
       "section": "Weapon Traits",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.204Z",
       "copy": "e1f3c8802ef4c2a4f2e55197eedfe38a"
     },
     "3437323171": {
@@ -75643,7 +76116,7 @@
       "gid": "1088259962",
       "rowKey": "Fissures",
       "section": "Fragments",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.204Z",
       "copy": "77ef9703663f7b86394d57badd55f1f8"
     },
     "3469412974": {
@@ -75692,7 +76165,7 @@
       "gid": "1500097863",
       "rowKey": "Double Down",
       "section": "Armor",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.204Z",
       "copy": "e8ad75eae7ac592c405790688b1df9ce"
     },
     "3487893044": {
@@ -75838,7 +76311,7 @@
       "gid": "441434520",
       "rowKey": "Huckleberry\n\nRide The Bull\n\"Yeehaw\" Rampage\n↑Bull Rider",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-29T23:54:03.533Z",
+      "snapshotAt": "2026-12-30T19:03:40.204Z",
       "copy": "e737fe83c3c1c73854375137decad607"
     },
     "3551884421": {
@@ -76457,7 +76930,7 @@
       "gid": "1934379638",
       "rowKey": "Bolstering Detonation\n[2 Energy]",
       "section": "Arms",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.205Z",
       "copy": "755b6d81fa9850a69bf6cfc693f14a55"
     },
     "3731491409": {
@@ -76569,7 +77042,7 @@
       "gid": "441434520",
       "rowKey": "Sweet Business\n\nPayday\nBusiness Time\n↑Serious Business",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.205Z",
       "copy": "52049a50bc7ebe36ffcb998ed923d1de"
     },
     "3755250867": {
@@ -76901,7 +77374,7 @@
       "gid": "1907852650",
       "rowKey": "Vigilance",
       "section": "Fragments",
-      "snapshotAt": "2026-11-22T19:37:44.535Z",
+      "snapshotAt": "2026-12-30T19:03:40.205Z",
       "copy": "e12c5d419361f0d20d8348ced799929e"
     },
     "3865920552": {
@@ -77036,7 +77509,7 @@
       "gid": "1662574278",
       "rowKey": "Right Hook\n\nSeason of Plunder",
       "section": "Origin Traits",
-      "snapshotAt": "2026-11-22T22:44:35.012Z",
+      "snapshotAt": "2026-12-30T19:03:40.205Z",
       "copy": "78c67925823013b25bac9cd2206554bb"
     },
     "3911709647": {
@@ -77115,7 +77588,7 @@
       "gid": "1500097863",
       "rowKey": "Cerebral Uplink",
       "section": "Armor",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.205Z",
       "copy": "6ee8209608f704b25d0a3996b16794e5"
     },
     "3927963101": {
@@ -77400,7 +77873,7 @@
       "gid": "441434520",
       "rowKey": "Osteo Striga\n\nScreaming Swarm\nToxic Overload\n↑Osteo Striga Catalyst",
       "section": "Kinetic Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.206Z",
       "copy": "7ee7a65b43c8b696d3414f772b03e266"
     },
     "4016776973": {
@@ -77776,7 +78249,7 @@
       "gid": "441434520",
       "rowKey": "Sunshot\n\nSunburn\nSun Blast\n↑Loose Change",
       "section": "Energy Slot Weapons",
-      "snapshotAt": "2026-11-28T20:23:12.671Z",
+      "snapshotAt": "2026-12-30T19:03:40.206Z",
       "copy": "0a14e274d8a169bf76a932d4d28c0f07"
     },
     "4116820839": {
@@ -78163,7 +78636,7 @@
       "gid": "1870531554",
       "rowKey": "Evolution",
       "section": "Fragments",
-      "snapshotAt": "2026-11-22T19:37:44.535Z",
+      "snapshotAt": "2026-12-30T19:03:40.206Z",
       "copy": "dd023f0b5c0b78534e1c0a132edb5a29"
     },
     "4208512216": {
@@ -95770,15 +96243,6 @@
           }
         }
       }
-    }
-  },
-  "translationPublish": {
-    "version": "translation-publish-v1",
-    "liveCommit": "1af3cf07c03c067f2380ca4bcccea40cb9d37135",
-    "lanes": {},
-    "only": {
-      "tooltips": [],
-      "globals": []
     }
   },
   "globals": {
