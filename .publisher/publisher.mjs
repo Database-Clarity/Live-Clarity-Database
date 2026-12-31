@@ -27974,6 +27974,9 @@ init_schemas3();
 var currentSaveStagingCapability = "currentSaveStagingV1";
 var currentSavePartBytes = 32 * 1024;
 var currentSaveMaxParts = 512;
+var currentSavePackedPartBytes = 64 * 1024;
+var currentSaveUnpackedBytes = 48 * 1024 * 1024;
+var currentSaveRowLength = 2 * 1024 * 1024;
 var currentSaveStartsPerHour = 120;
 var currentSaveStartWindow = 60 * 6e4;
 var currentSaveStageLifetime = 24 * 60 * 6e4;
@@ -27986,15 +27989,21 @@ var requester2 = external_exports.object({
   id: external_exports.number().int().positive().max(Number.MAX_SAFE_INTEGER),
   login: external_exports.string().regex(/^[a-z0-9][a-z0-9-]{0,38}$/i)
 }).strict();
+var upload = (maxBytes) => external_exports.object({
+  requestId: publishOpIdSchema,
+  part: ordinal,
+  content: external_exports.string().min(4).max(Math.ceil(maxBytes / 3) * 4).regex(/^[A-Za-z0-9+/]+={0,2}$/).refine(
+    (content) => content.length % 4 === 0 && content.length / 4 * 3 - (content.endsWith("==") ? 2 : Number(content.endsWith("="))) <= maxBytes
+  ),
+  globals
+}).strict();
 var currentSaveStageInput = external_exports.union([
-  external_exports.object({
-    requestId: publishOpIdSchema,
-    part: ordinal,
-    content: external_exports.string().min(4).max(Math.ceil(currentSavePartBytes / 3) * 4).regex(/^[A-Za-z0-9+/]+={0,2}$/).refine(
-      (content) => content.length % 4 === 0 && content.length / 4 * 3 - (content.endsWith("==") ? 2 : Number(content.endsWith("="))) <= currentSavePartBytes
-    ),
-    globals
-  }).strict(),
+  // `digest` comes with the last part.
+  upload(currentSavePackedPartBytes).extend({
+    packed: external_exports.literal(true),
+    digest: digest3.optional()
+  }),
+  upload(currentSavePartBytes),
   external_exports.object({ requestId: publishOpIdSchema, parts: ordinal.min(1), digest: digest3, globals }).strict()
 ]);
 var currentSaveIntent = external_exports.object({
@@ -36314,6 +36323,7 @@ function validateScheduleMembers(hashes, files, pushed, checkUnpublished = true)
 // scripts/publisher/currentSave.ts
 init_zod();
 import { createHash as createHash5, createPublicKey, verify } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 
 // apps/worker/src/save.ts
 init_zod();
@@ -36480,7 +36490,7 @@ var savedChanges = external_exports.object({
     (changes) => new Set(changes.map(({ hash: hash2 }) => hash2)).size === changes.length,
     "Duplicate tooltip hash"
   ),
-  message: external_exports.string().trim().min(1).max(500),
+  message: external_exports.string().trim().min(1).max(500).refine((text) => !text.includes("\0"), "Git takes no NUL character in a message"),
   // "No translation impact" (TR3): English wording changes keep their English revision.
   // Sent only when ticked; ignored for saves without such a change (checkEnglishRevision).
   noTranslationImpact: external_exports.boolean().optional(),
@@ -36701,6 +36711,33 @@ var pinSchema = external_exports.object({
   publisherVersion: external_exports.unknown().optional(),
   capabilities: external_exports.array(external_exports.string())
 });
+function unpacked(bytes) {
+  if (bytes[0] !== 31 || bytes[1] !== 139) return bytes;
+  try {
+    return gunzipSync(bytes, { maxOutputLength: currentSaveUnpackedBytes });
+  } catch {
+    throw new Error("The uploaded save is damaged, or unpacks to more than 48 MiB");
+  }
+}
+var maxFileBytes = 9e7;
+function parseSave(json9) {
+  const save = JSON.parse(json9);
+  for (const key of ["changes", "globals"])
+    for (const [index, row] of (Array.isArray(save?.[key]) ? save[key] : []).entries()) {
+      if (JSON.stringify(row).length > currentSaveRowLength)
+        throw new Error(`${key} ${index} in the uploaded save is too large`);
+      const checked = savedChangesSchema.safeParse({ message: "Row", changes: [], [key]: [row] });
+      if (!checked.success) throw new Error(`${key} ${index}: ${checked.error.message}`);
+    }
+  return savedChangesSchema.parse(save);
+}
+function wordsOf(error62) {
+  try {
+    return error62.message.slice(0, 2e3);
+  } catch {
+    return "The uploaded save is not valid";
+  }
+}
 function readSubmission(pub, head, id, record3) {
   const { payload, sig } = record3.envelope;
   const key = createPublicKey(pub.options.publicKey);
@@ -36709,24 +36746,19 @@ function readSubmission(pub, head, id, record3) {
   const intent = currentSaveIntent.parse(JSON.parse(payload));
   if (stableStringify(intent) !== payload || intent.requestId !== id || intent.repo !== pub.options.repo || intent.branch !== pub.options.dataBranch || intent.parts !== record3.parts || stableStringify(intent.requester) !== stableStringify(record3.requester) || !pub.git.ancestor(intent.sourceCommit, head))
     throw new Error("Staged Current save source identity changed");
-  const source2 = pub.git.tree(intent.sourceCommit);
-  const staged = currentSaveStageRecord.parse(pub.read(source2, currentSaveStagePaths.record(id)));
-  if (staged.status !== "uploading" || staged.parts !== intent.parts || stableStringify(staged.requester) !== stableStringify(intent.requester))
-    throw new Error("Staged Current save manifest does not match its source");
+  const tree = pub.git.tree(head);
   const chunks = [];
   for (let part = 0; part < intent.parts; part++) {
-    const raw = pub.read(source2, currentSaveStagePaths.part(id, part));
+    const raw = pub.read(tree, currentSaveStagePaths.part(id, part));
     if (typeof raw !== "string") throw new Error("Missing staged Current save part");
     const bytes2 = Buffer.from(raw, "base64");
-    if (!bytes2.length || bytes2.length > currentSavePartBytes || bytes2.toString("base64") !== raw)
+    if (!bytes2.length || bytes2.length > currentSavePackedPartBytes || bytes2.toString("base64") !== raw)
       throw new Error("Invalid staged Current save part");
     chunks.push(bytes2);
   }
   const bytes = Buffer.concat(chunks);
   if (sha2564(bytes) !== intent.digest) throw new Error("Staged Current save content changed");
-  return savedChangesSchema.parse(
-    JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
-  );
+  return parseSave(new TextDecoder("utf-8", { fatal: true }).decode(unpacked(bytes)));
 }
 function requestIds(tree) {
   return Object.keys(tree).flatMap((path) => {
@@ -36769,6 +36801,7 @@ async function drainCurrentSaves(pub) {
         let plan;
         let globals2 = [];
         let landed = tree;
+        let conflicts = "";
         try {
           const input2 = readSubmission(pub, head, id, started);
           const access = requireAccess(
@@ -36846,6 +36879,9 @@ async function drainCurrentSaves(pub) {
             if (cleared.get(hash2) !== "removal")
               throw new HttpError(422, clearedSaveMessage(hash2), { hash: hash2 });
           plan ??= validated;
+          if ("conflicts" in plan) conflicts = json2(plan);
+          if (Buffer.byteLength(conflicts) > maxFileBytes)
+            throw new Error("Too many of these tooltips changed meanwhile. Save fewer at once");
         } catch (error62) {
           if (!(error62 instanceof Error)) throw error62;
           plan = void 0;
@@ -36856,14 +36892,14 @@ async function drainCurrentSaves(pub) {
             json2({
               ...outcome2,
               status: "failed",
-              error: error62.message.slice(0, 2e3),
+              error: wordsOf(error62),
               ...refused.success && { details: refused.data }
             })
           );
         }
         if (plan) {
           if ("conflicts" in plan) {
-            tree[currentSaveStagePaths.conflicts(id)] = pub.writeBlob(json2(plan));
+            tree[currentSaveStagePaths.conflicts(id)] = pub.writeBlob(conflicts);
             tree[currentSaveStagePaths.record(id)] = pub.writeBlob(json2({ ...outcome2, status: "conflicts" }));
           } else {
             if (Object.keys(plan.writes).length || globals2.length) {
