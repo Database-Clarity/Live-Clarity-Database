@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "hash": 2979486801,
+  "english": "Only usable while airborne.\n\nPerforms a dive to the ground in the direction of your movement input. Not inputting a movement direction results in a vertical downward dive.\n\nApplies <solar Cure x2 /> to you and allies within 9 meters upon landing.\n\n#solar1\n#solar2\n#solar3\n\n// These are removed on the prismatic version of Phoenix Dive\nvar solar1 = Grants additional benefits if <solar Heat Rises /> is active:\nvar solar2 = • Grants you <solar Restoration x2 /> for 3 seconds (4.5 with <solar Ember of Solace />) instantly upon activation.\nvar solar3 = • Deals 100 Damage and applies 40 <solar Scorch /> Stacks (60 with <solar Ember of Ashes />) to enemies within 5 meters upon landing.",
+  "sourceCommit": "b3f9741bb2bba7a82325e4a1f403a5fa051ae472",
+  "source": {
+    "tab": "Class Abilities",
+    "gid": "527596209",
+    "range": "D45:M45",
+    "text": "Dive that applies Cure x2 to the user and their allies within 9 meters.\n\nWhile Heat Rises is active:\nApplies Restoration x2 for 3+1.5 seconds upon diving.\nDeals 100 damage and x40+20 Scorch to enemies within 5 metres upon landing."
+  },
+  "styleGuide": "v4.19",
+  "createdAt": "2026-12-31T04:02:36.291Z",
+  "model": "claude-opus-5-6",
+  "basedOn": "Only usable while airborne.\n\nPerforms a dive to the ground in the direction of your movement input. Not inputting a movement direction results in a vertical downward dive.\n\nApplies <solar Cure /> x2 to you and allies within 9 meters upon landing.\n\n#solar1\n#solar2\n#solar3\n\n// These are removed on the prismatic version of Phoenix Dive\nvar solar1 = Grants additional benefits if <solar Heat Rises /> is active:\nvar solar2 = • Grants you <solar Restoration /> x2 for 3 seconds (4.5 with <solar Ember of Solace />) instantly upon activation.\nvar solar3 = • Deals 100 Damage and applies 40 <solar Scorch /> Stacks (60 with <solar Ember of Ashes />) to enemies within 5 meters upon landing.",
+  "mismatchNote": "Stack wording: the number of Cure and Restoration now stands inside the tag.",
+  "styleGuideSha": "3c48d00c8f641bc6a50123be22fd6e925b550617"
+}
