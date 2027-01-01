@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hash": 3081867624,
-  "english": "Scoring a Kill with any weapon grants 1 stack of Master of Arms, granting 15% increased damage for <enhanced/>${7+#d} seconds.\n\nScoring a Kill with any weapon with Master of Arms active raises it to 2 stacks, granting 25% increased damage for <enhanced/>${4+#f} seconds.\n\nAt 2 stacks, Master of Arms expiring reverts the buff back to 1 stack.\n\nenhanced (\nvar d = 1\nvar f = 0.5\n<enhanced/> Buff duration is increased by 1 second at 1 stack and 0.5 seconds at 2 stacks.\n)",
+  "english": "Scoring a Kill with any weapon grants Master of Arms x1, granting 15% increased damage for <enhanced/>${7+#d} seconds.\n\nScoring a Kill with any weapon with Master of Arms active grants Master of Arms x2, granting 25% increased damage for <enhanced/>${4+#f} seconds.\n\nMaster of Arms x2 expiring reverts the buff back to Master of Arms x1.\n\nenhanced (\nvar d = 1\nvar f = 0.5\n<enhanced/> Buff duration is increased by 1 second for x1 and 0.5 seconds for x2.\n)",
   "sourceCommit": "ff8afa124644f53d5ce577962ac37dc9cda09ecd",
   "source": {
     "tab": "Weapon Perks",
