@@ -1,27 +1,28 @@
 {
-  "associated": [],
   "hash": 1089671869,
-  "legacy": {
-    "inLiveDatabase": true,
-    "lastUpload": 1791495267470,
-    "updateTracker": {
-      "descriptions": {
-        "en": {
-          "lastUpdate": 1767713442862,
-          "updatedBy": "Stardust"
-        }
-      }
-    },
-    "uploadToLive": false,
-    "uploadedBy": "Stardust"
-  },
   "text": {
     "en": {
-      "text": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${20+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. Kinetic Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• Kinetic: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1.25%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 3\n<enhanced/> Buff duration is increased by 3 seconds.\n)",
-      "updatedAt": "2026-01-06T15:30:42.862Z",
-      "updatedBy": "Stardust"
+      "text": "Dealing Elemental Damage grants a stack of Elemental Honing for <enhanced/>${21+#d} seconds for each unique Element used. Maximum of 5 stacks.\n\nGaining a stack refreshes the buff duration. Duration cannot be refreshed once at 5 stacks.\n\nBuff can be activated while stowed. <kinetic Kinetic /> Damage does not trigger the buff.\n\nWeapon damage increase at 1|2|3|4|5 stacks by weapon damage type:\n• <kinetic Kinetic />: 10%|20%|30%|35%|40%\n• Elemental (PVE): 2.5%|10%|20%|30%|35%<pve/>\n• Elemental (PVP): 1%|5%|20%|30%|35% <pvp/>\n\nenhanced (\nvar d = 2\n<enhanced/> Buff duration is increased by 2 seconds.\n)",
+      "updatedAt": "2026-12-30T19:03:40.191Z",
+      "updatedBy": "StardustD2",
+      "numbers": {
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          6,
+          7,
+          8,
+          9
+        ],
+        "next": 11,
+        "retired": {}
+      }
     }
   },
+  "associated": [],
   "compendium": {
     "gid": "1662574278",
     "rowKey": "Elemental Honing",
@@ -472,6 +473,25 @@
         }
       ]
     },
-    "snapshotAt": "2026-11-28T20:23:12.671Z"
+    "snapshotAt": "2026-12-30T19:03:40.200Z"
+  },
+  "bungieSnapshot": {
+    "name": "Elemental Honing",
+    "description": "Dealing unique elemental damage grants this weapon a stacking damage bonus. This bonus is increased for kinetic weapons.",
+    "snapshotAt": "2026-12-30T19:03:40.196Z"
+  },
+  "legacy": {
+    "uploadedBy": "Stardust",
+    "lastUpload": 1791495267470,
+    "inLiveDatabase": true,
+    "uploadToLive": false,
+    "updateTracker": {
+      "descriptions": {
+        "en": {
+          "lastUpdate": 1767713442862,
+          "updatedBy": "Stardust"
+        }
+      }
+    }
   }
 }
