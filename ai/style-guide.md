@@ -1,4 +1,4 @@
-# Owner tooltip style guide (Stardust / StardustD2), v4.19
+# Owner tooltip style guide (Stardust / StardustD2), v4.20
 
 # PART A. ACTIVE DRAFTER KIT
 ## First principle: explain this perk for the player
@@ -18,7 +18,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Keep untouched value markup as written: never convert between `<enhanced/>${…}` math blocks, `{{base}{<enhanced/>enh}}` pairs, and plain numbers; leave untouched `#d` unbraced (`<enhanced/>${10-#d}`).
 - Apply the rules below only to new/changed text; keep existing extra details and useful `//` notes unless contradicted, replaced, or answered.
 
-## v4.19 HARD owner directions
+## v4.20 HARD owner directions
 - No one-item lists or trivial stat-pair lists; write a sentence.
 - Known additive damage increases read `X% additional Base <stat> Damage`; never imply a multiplicative bonus.
 - Combined improvements are unmistakable TOTALS (`70% total with Ember`); keep natural source verbs (Hurls).
@@ -26,7 +26,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Preserve `?` (one is enough, even if the cell has `??`) and never change additive/multiplicative semantics.
 - Use `refresh` for duration resets. Omit generic refresh narration when it would essentially just restate the normal trigger condition with the same duration; keep it only for complex patterns (e.g. Golden Tricorn), source exceptions, or owner requests.
 - Never name a buff before introducing it; otherwise say `the buff`. Generic buffs/debuffs are lowercase; preserve source buff names (`Resist x4`). Never merge distinct buff types (Weapon Surge, Activity Surge, and general weapon damage).
-- In specific cases where the tooltips mention a buff with stacks (e.g. `[Element] Weapon Surge x3`, `Resist x2`, `Restoration x1`, `Cure x3`) but which isn't actually stackable, retain `[buff] x[stack]` wording.
+- Stackable effects (Bolt Charge, Frost Armor, Slow, and Scorch) and a perk's own named stacks that build up or run down one by one use `N stack(s) of [name]`, never `xN` (`1 stack of <arc Bolt Charge />`, `At 3 stacks of Vanishing Shadow`). Non-stackable or fixed-level buffs and debuffs use `[name] xN`, with `xN` inside any element tag (`<solar Restoration x2 />`, `<solar Cure x1 />`, `<arc Arc Weapon Surge x4 />`, `Resist x2`, `Golden Tricorn x2`, `Master of Arms x2`). Apply this even to wording kept from the saved tooltip.
 - Drop lines merely restating the activation condition; never over-specify beyond source/owner corrections.
 - Omit stow persistence unless contrasting with a part removed on stow. Activating while stowed is notable (`Can be activated while stowed.` / `This works even while stowed.`); write `Stowing the weapon removes the buff.` when removed.
 - **Keywords and durations**: Keyword explanations belong in keyword tooltips, not parent perks. Keyword tooltips omit how long the keyword lasts, keeping inherent timings (cooldowns, tick intervals, pickup field lifetime). Exceptions: Suspend, Freeze, and Transcendence keep durations in their keyword tooltips; tooltips applying Suspend or Freeze state a duration only when it differs from normal. Every tooltip granting/applying any other timed keyword states its duration there (Gyrfalcon: `Exiting <void Invisibility /> grants <void Volatile Rounds /> for <pve 9 /> <pvp [3] /> seconds.`); instant/stack-only keywords are exempt. If the entry's cell omits a duration, take the keyword's stated default duration (not an extension cap) from its supplied Compendium cell; if either is absent, write `?` and note it rather than guessing.
@@ -57,6 +57,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Weapon Parts/Mods: no tooltip if stat-only; with a separate, notable effect, list plain stats first, then the effect (`Passively grants 30 Reload Speed with 10% decreased Reload Animation Duration.`).
 - Facts come from the cell, explicit item-specific owner corrections, or supplied verified supplemental cells. Unconfirmed owner hypotheses stay unconfirmed; never guess undocumented mechanics.
 - Keep every applicable value (radii/distances too), condition, limit, and exception unless owner-omitted. Drop ability cooldown metadata, Chunk Scalar rows, and bare datasheet headlines. Integrate grenade trajectory concisely into a mechanical sentence.
+- Always include every damage value the cell gives for what an item or ability does (shots, pellets, bolts, beam ticks, explosions, damage over time, charge levels, and melee hits) along with its Precision Multiplier, PvP value, hit count or rate, and falloff, placing each once on the perk it belongs to (normal shot damage goes on the main exotic perk, never the Catalyst). "Bare datasheet headlines" means only weapon-archetype headers (such as `Solar 150RPM Hand Cannon`), not damage lines, and a missing damage value in an existing tooltip is never treated as owner-omitted.
 - Output raw Clarity markup, never HTML entities; no item title. Remove `//` question comments once answered; keep only useful editorial `//` notes (unresolved source mechanics and drafting doubts go in notes, not new `//` lines).
 
 ## A3. Numbers and notation (fixed conventions)
@@ -67,7 +68,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 | `7 ↑7.5` | enhanced categories: `{{7}{<enhanced/>7.5}}` (plain numbers, no `${…}` around literals; enhanced starts with `<enhanced/>`; `%` inside/outside) + enhanced block; others use base `7` |
 | calculated value | math block only when computed (e.g. from a variable), alone: `<enhanced/>${10+#{d}}` (renders both; never wrap in `{{…}{…}}` or repeat base before it) |
 | enhanced-only line | enhanced categories: `<enhanced/> …` inside closing `enhanced ( … )`; others drop it |
-| `x3 Buff` | `3 stacks of Buff` normally, unless covered by the non-stackable buffs rule |
+| `x3 Effect` / `Effect x3` | `3 stacks of Effect` if stackable; `Effect x3` if fixed-level or non-stackable (`x3` inside any element tag) |
 | mod count tiers | `10%\|13%\|15% … with 1\|2\|3 mods equipped`; identify selector from source/owner evidence, never guess (drop the `\`s in the draft, this is only to format the style guide correctly) |
 | unlabeled 2-row mod tiers | first row PvE, second PvP; pair EACH tier, never "Alternatively" |
 | owner-confirmed item tiers | select this item's tier, not PvE/PvP or copies (Nightmare Breaker 66%, higher 133%, highest 200%) |
@@ -95,7 +96,7 @@ Work out what the perk does for the player, then write the clearest, most concis
 - Keep useful trajectory, dimensions, timing, and pickup/refund loops/restrictions; never narrate obvious ability use. Owner-approved easter eggs are optional, not license for new jokes.
 
 ## A5. Markup (fixed conventions)
-- Tag every element name — `<kinetic Kinetic />` too — even where no symbol appears today (`<arc Arc /> damage`, `<kinetic Kinetic /> damage`; no icon prefix in new text). Tag whole elemental keywords in full (`<stasis Frost Armor />`, both words of `<void Volatile Rounds />`), abilities (also every grenade in a list), pickups, fragments, aspects, short Super names (`<solar Golden Gun />`, `<void Nova Bomb />`, `<void Shadowshot />`), and `<prismatic Transcendence />`/`<prismatic Transcendent />` (not inside perk names); repeated short mentions stay tagged. Leave an ability's name in its own tooltip and `Truesight` untagged. Retained base text may modernize markup without rewording.
+- Tag every element name — `<kinetic Kinetic />` too — even where no symbol appears today (`<arc Arc /> damage`, `<kinetic Kinetic /> damage`; no icon prefix in new text). Tag whole elemental keywords and elemental Weapon Surge in full, including any `xN` (`<stasis Frost Armor />`, both words of `<void Volatile Rounds />`, `<arc Arc Weapon Surge x4 />`, never `<arc Arc /> Weapon Surge x4`), abilities (also every grenade in a list), pickups, fragments, aspects, short Super names (`<solar Golden Gun />`, `<void Nova Bomb />`, `<void Shadowshot />`), and `<prismatic Transcendence />`/`<prismatic Transcendent />` (not inside perk names); repeated short mentions stay tagged. Leave an ability's name in its own tooltip, `Weapon Surge` without an element in its name, and `Truesight` untagged. Retained base text may modernize markup without rewording.
 - Standalone icons (weapon ammo types, Champion types, classes): `<primary/>Primary`, `<special/>Special`, `<heavy/>Heavy`, `<barrier/>Barrier`/`<barrier/>Shield-Piercing`, `<overload/>Overload`, `<unstoppable/>Unstoppable`, `<hunter/>Hunters`, `<warlock/>Warlocks`, `<titan/>Titans` (use Champion icons for Barrier/Overload/Unstoppable Champions, not a Combatant Classifications link).
 - Ranks: `<link Elites, Minibosses, Bosses, and Vehicles [#CombatantClassifications] />`, ONE link per whole list (including Vehicles). A rank-based bullet list gets one `based on <link Enemy Rank [#CombatantClassifications] />:` header.
 - Other exotic names: `<exotic Telesto />`, not the item's own name or a legendary perk. Magazine refill: `<title refills [G_refill] />`.
